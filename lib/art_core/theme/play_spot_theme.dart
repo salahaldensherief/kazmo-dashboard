@@ -1,7 +1,14 @@
 import 'package:flutter/material.dart';
 
-/// Semantic PlaySpot Dashboard surfaces and ink. Components read these tokens
-/// instead of hard-coded dark colors so Light and Dark remain coherent.
+import 'app_color_tokens.dart';
+import 'app_component_tokens.dart';
+import 'app_elevation_tokens.dart';
+import 'app_radius_tokens.dart';
+import 'app_typography_tokens.dart';
+
+/// Semantic PlaySpot / KAZMO Dashboard surfaces and ink.
+/// Backed by canonical [AppColorTokens] so Light and Dark stay in lockstep
+/// with the mobile app and `ui-handoff/02-tokens.md`.
 @immutable
 class PlaySpotColors extends ThemeExtension<PlaySpotColors> {
   const PlaySpotColors({
@@ -45,35 +52,35 @@ class PlaySpotColors extends ThemeExtension<PlaySpotColors> {
   }
 
   static const dark = PlaySpotColors(
-    canvas: Color(0xFF07080D),
-    surface: Color(0xFF11131D),
-    surfaceRaised: Color(0xFF191C2B),
-    surfaceSunken: Color(0xFF0B0C13),
-    border: Color(0xFF212536),
-    borderStrong: Color(0xFF31364E),
-    ink: Color(0xFFF5F6FA),
-    inkSecondary: Color(0xFFA3A8BD),
-    inkMuted: Color(0xFF6E748C),
-    accent: Color(0xFF6366F1),
-    accentSoft: Color(0x266366F1),
-    success: Color(0xFF10B981),
-    warning: Color(0xFFF59E0B),
-    danger: Color(0xFFEF4444),
+    canvas: Color(0xFF0B0F17),
+    surface: Color(0xFF121826),
+    surfaceRaised: Color(0xFF202A3D),
+    surfaceSunken: Color(0xFF1A2233),
+    border: Color(0xFF273244),
+    borderStrong: Color(0xFF3A4A63),
+    ink: Color(0xFFF8FAFC),
+    inkSecondary: Color(0xFF94A3B8),
+    inkMuted: Color(0xFF64748B),
+    accent: Color(0xFF6265F1),
+    accentSoft: Color(0x296265F1),
+    success: Color(0xFF34D399),
+    warning: Color(0xFFFBBF24),
+    danger: Color(0xFFF87171),
     onAccent: Color(0xFFFFFFFF),
   );
 
   static const light = PlaySpotColors(
-    canvas: Color(0xFFE6E9F2),
+    canvas: Color(0xFFF8F9FB),
     surface: Color(0xFFFFFFFF),
-    surfaceRaised: Color(0xFFFFFFFF),
-    surfaceSunken: Color(0xFFDCE0EC),
-    border: Color(0xFFD2D7E5),
-    borderStrong: Color(0xFFBCC3D6),
-    ink: Color(0xFF11121A),
-    inkSecondary: Color(0xFF4D5166),
-    inkMuted: Color(0xFF71768E),
-    accent: Color(0xFF4F46E5),
-    accentSoft: Color(0xFFEEF2FF),
+    surfaceRaised: Color(0xFFFBFCFE),
+    surfaceSunken: Color(0xFFF1F3F6),
+    border: Color(0xFFC0C9D6),
+    borderStrong: Color(0xFF868F9D),
+    ink: Color(0xFF111827),
+    inkSecondary: Color(0xFF5B6472),
+    inkMuted: Color(0xFF9CA3AF),
+    accent: Color(0xFF4338CA),
+    accentSoft: Color(0xFFEEF0FF),
     success: Color(0xFF059669),
     warning: Color(0xFFD97706),
     danger: Color(0xFFDC2626),
@@ -82,39 +89,26 @@ class PlaySpotColors extends ThemeExtension<PlaySpotColors> {
 
   bool get isDark => canvas.computeLuminance() < 0.2;
   Color get info => accent;
-  Color get purple => isDark ? const Color(0xFFA855F7) : const Color(0xFF7C3AED);
+  Color get purple =>
+      isDark ? const Color(0xFFA855F7) : const Color(0xFF7C3AED);
   Color get cyan => isDark ? const Color(0xFF22D3EE) : const Color(0xFF0891B2);
   Color get successSoft =>
-      isDark ? success.withValues(alpha: 0.14) : const Color(0xFFECFDF5);
+      isDark ? const Color(0x1F34D399) : const Color(0xFFECFDF5);
   Color get warningSoft =>
-      isDark ? warning.withValues(alpha: 0.14) : const Color(0xFFFFFBEB);
+      isDark ? const Color(0x1FFBBF24) : const Color(0xFFFFF7ED);
   Color get dangerSoft =>
-      isDark ? danger.withValues(alpha: 0.14) : const Color(0xFFFFF1F2);
-  Color get infoSoft =>
-      isDark ? accent.withValues(alpha: 0.14) : accentSoft;
+      isDark ? const Color(0x1FF87171) : const Color(0xFFFEF2F2);
+  Color get infoSoft => accentSoft;
   Color get purpleSoft =>
-      isDark ? purple.withValues(alpha: 0.14) : const Color(0xFFF5F3FF);
+      isDark ? purple.withValues(alpha: 0.16) : const Color(0xFFF5F3FF);
   LinearGradient get primaryGradient => LinearGradient(
     colors: isDark
-        ? [accent, const Color(0xFF7C3AED)]
-        : [const Color(0xFF4F46E5), const Color(0xFF7C3AED)],
+        ? [accent, const Color(0xFF7C7FF5)]
+        : [accent, const Color(0xFF3730A3)],
     begin: AlignmentDirectional.centerStart,
     end: AlignmentDirectional.centerEnd,
   );
-  List<BoxShadow> get cardShadow => isDark
-      ? const []
-      : [
-          BoxShadow(
-            color: const Color(0xFF4F46E5).withValues(alpha: 0.06),
-            blurRadius: 18,
-            offset: const Offset(0, 6),
-          ),
-          BoxShadow(
-            color: const Color(0xFF0F172A).withValues(alpha: 0.03),
-            blurRadius: 6,
-            offset: const Offset(0, 2),
-          ),
-        ];
+  List<BoxShadow> get cardShadow => AppElevationTokens.none;
 
   @override
   PlaySpotColors copyWith({
@@ -156,63 +150,71 @@ class PlaySpotColors extends ThemeExtension<PlaySpotColors> {
   @override
   PlaySpotColors lerp(PlaySpotColors? other, double t) {
     if (other == null) return this;
+    Color mix(Color a, Color b) => Color.lerp(a, b, t) ?? a;
     return PlaySpotColors(
-      canvas: Color.lerp(canvas, other.canvas, t)!,
-      surface: Color.lerp(surface, other.surface, t)!,
-      surfaceRaised: Color.lerp(surfaceRaised, other.surfaceRaised, t)!,
-      surfaceSunken: Color.lerp(surfaceSunken, other.surfaceSunken, t)!,
-      border: Color.lerp(border, other.border, t)!,
-      borderStrong: Color.lerp(borderStrong, other.borderStrong, t)!,
-      ink: Color.lerp(ink, other.ink, t)!,
-      inkSecondary: Color.lerp(inkSecondary, other.inkSecondary, t)!,
-      inkMuted: Color.lerp(inkMuted, other.inkMuted, t)!,
-      accent: Color.lerp(accent, other.accent, t)!,
-      accentSoft: Color.lerp(accentSoft, other.accentSoft, t)!,
-      success: Color.lerp(success, other.success, t)!,
-      warning: Color.lerp(warning, other.warning, t)!,
-      danger: Color.lerp(danger, other.danger, t)!,
-      onAccent: Color.lerp(onAccent, other.onAccent, t)!,
+      canvas: mix(canvas, other.canvas),
+      surface: mix(surface, other.surface),
+      surfaceRaised: mix(surfaceRaised, other.surfaceRaised),
+      surfaceSunken: mix(surfaceSunken, other.surfaceSunken),
+      border: mix(border, other.border),
+      borderStrong: mix(borderStrong, other.borderStrong),
+      ink: mix(ink, other.ink),
+      inkSecondary: mix(inkSecondary, other.inkSecondary),
+      inkMuted: mix(inkMuted, other.inkMuted),
+      accent: mix(accent, other.accent),
+      accentSoft: mix(accentSoft, other.accentSoft),
+      success: mix(success, other.success),
+      warning: mix(warning, other.warning),
+      danger: mix(danger, other.danger),
+      onAccent: mix(onAccent, other.onAccent),
     );
   }
 }
 
 class PlaySpotTheme {
-  static ThemeData get light => _build(Brightness.light, PlaySpotColors.light);
-  static ThemeData get dark => _build(Brightness.dark, PlaySpotColors.dark);
+  static ThemeData get light =>
+      _build(Brightness.light, PlaySpotColors.light, AppColorTokens.light);
+  static ThemeData get dark =>
+      _build(Brightness.dark, PlaySpotColors.dark, AppColorTokens.dark);
 
-  static ThemeData _build(Brightness brightness, PlaySpotColors colors) {
-    final scheme = ColorScheme.fromSeed(
-      seedColor: colors.accent,
-      brightness: brightness,
-    ).copyWith(
-      primary: colors.accent,
-      onPrimary: colors.onAccent,
-      surface: colors.surface,
-      onSurface: colors.ink,
-      onSurfaceVariant: colors.inkSecondary,
-      error: colors.danger,
-      outline: colors.borderStrong,
-      outlineVariant: colors.border,
-      surfaceContainerLow: colors.surfaceSunken,
-      surfaceContainerHighest: colors.surfaceRaised,
-    );
+  static ThemeData _build(
+    Brightness brightness,
+    PlaySpotColors colors,
+    AppColorTokens tokens,
+  ) {
+    final scheme =
+        ColorScheme.fromSeed(
+          seedColor: tokens.accent,
+          brightness: brightness,
+        ).copyWith(
+          primary: tokens.accent,
+          onPrimary: tokens.onAccent,
+          surface: tokens.surface,
+          onSurface: tokens.ink,
+          onSurfaceVariant: tokens.ink2,
+          error: tokens.danger,
+          outline: tokens.borderControl,
+          outlineVariant: tokens.border,
+          surfaceContainerLow: tokens.surfaceSubtle,
+          surfaceContainerHighest: tokens.surfaceRaised,
+        );
     final base = ThemeData(
       useMaterial3: true,
       brightness: brightness,
       colorScheme: scheme,
-      scaffoldBackgroundColor: colors.canvas,
-      fontFamily: 'Tajawal',
+      scaffoldBackgroundColor: tokens.canvas,
+      fontFamily: AppTypographyTokens.uiFontFamily,
     );
     TextStyle? centerStyle(TextStyle? style) => style?.copyWith(
-      fontFamily: 'Tajawal',
+      fontFamily: AppTypographyTokens.uiFontFamily,
       leadingDistribution: TextLeadingDistribution.even,
       height: style.height ?? 1.35,
     );
 
     final appliedText = base.textTheme.apply(
-      fontFamily: 'Tajawal',
-      bodyColor: colors.ink,
-      displayColor: colors.ink,
+      fontFamily: AppTypographyTokens.uiFontFamily,
+      bodyColor: tokens.ink,
+      displayColor: tokens.ink,
     );
     final centeredTextTheme = appliedText.copyWith(
       displayLarge: centerStyle(appliedText.displayLarge),
@@ -233,58 +235,74 @@ class PlaySpotTheme {
     );
 
     return base.copyWith(
-      extensions: [colors],
+      extensions: [colors, tokens],
       textTheme: centeredTextTheme,
-      dividerColor: colors.border,
+      dividerColor: tokens.border,
       cardTheme: CardThemeData(
-        color: colors.surface,
+        color: tokens.surface,
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-          side: BorderSide(color: colors.border),
+          borderRadius: AppRadiusTokens.cardBorderRadius,
+          side: BorderSide(color: tokens.border),
         ),
       ),
       dialogTheme: DialogThemeData(
-        backgroundColor: colors.surface,
+        backgroundColor: tokens.surface,
         surfaceTintColor: Colors.transparent,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shape: const RoundedRectangleBorder(
+          borderRadius: AppRadiusTokens.dialogBorderRadius,
+        ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: colors.surfaceSunken,
+        fillColor: tokens.surface,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
-          borderSide: BorderSide(color: colors.border),
+          borderRadius: AppRadiusTokens.controlBorderRadius,
+          borderSide: BorderSide(color: tokens.borderControl),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
-          borderSide: BorderSide(color: colors.border),
+          borderRadius: AppRadiusTokens.controlBorderRadius,
+          borderSide: BorderSide(color: tokens.borderControl),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
-          borderSide: BorderSide(color: colors.accent, width: 1.5),
+          borderRadius: AppRadiusTokens.controlBorderRadius,
+          borderSide: BorderSide(color: tokens.accent, width: 1.5),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: AppRadiusTokens.controlBorderRadius,
+          borderSide: BorderSide(color: tokens.danger),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: AppRadiusTokens.controlBorderRadius,
+          borderSide: BorderSide(color: tokens.danger, width: 1.5),
         ),
       ),
       chipTheme: base.chipTheme.copyWith(
-        backgroundColor: colors.surfaceSunken,
-        selectedColor: colors.accentSoft,
-        side: BorderSide(color: colors.border),
+        backgroundColor: tokens.surfaceSubtle,
+        selectedColor: tokens.accentSoft,
+        side: BorderSide(color: tokens.border),
         labelStyle: TextStyle(
-          color: colors.ink,
-          fontFamily: 'Tajawal',
+          color: tokens.ink,
+          fontFamily: AppTypographyTokens.uiFontFamily,
           height: 1.35,
           leadingDistribution: TextLeadingDistribution.even,
         ),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        shape: const RoundedRectangleBorder(
+          borderRadius: AppRadiusTokens.pillBorderRadius,
+        ),
       ),
-      dividerTheme: DividerThemeData(color: colors.border, thickness: 1),
-      iconTheme: IconThemeData(color: colors.inkSecondary),
+      dividerTheme: DividerThemeData(color: tokens.border, thickness: 1),
+      iconTheme: IconThemeData(color: tokens.ink2),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: colors.accent,
-          foregroundColor: colors.onAccent,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+          backgroundColor: tokens.accent,
+          foregroundColor: tokens.onAccent,
+          elevation: 0,
+          minimumSize: const Size(0, AppComponentTokens.buttonHeight),
+          shape: const RoundedRectangleBorder(
+            borderRadius: AppRadiusTokens.controlBorderRadius,
+          ),
         ),
       ),
     );
