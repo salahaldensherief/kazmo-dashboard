@@ -2,12 +2,15 @@ import 'dart:math' as math;
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_typography_tokens.dart';
 import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
+import 'package:play_spot_dashboard/art_core/widgets/kazmo/kazmo.dart';
 
 /// Interactive Room & Session Discount Modal Dialog
 /// Enables cashiers/managers to apply a room-specific discount
@@ -127,14 +130,15 @@ class _RoomDiscountDialogState extends State<RoomDiscountDialog> {
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
     final screenSize = MediaQuery.sizeOf(context);
-    final dialogWidth = math.min(440.w, screenSize.width - 32);
-    final colors = PlaySpotColors.of(context);
+    final dialogWidth = math.min(460.0, screenSize.width - 32);
+    final tokens = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
 
     return Dialog(
-      backgroundColor: colors.surface,
+      backgroundColor: tokens.surface,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16.r),
-        side: BorderSide(color: colors.border),
+        borderRadius: AppRadiusTokens.dialogBorderRadius,
+        side: BorderSide(color: tokens.border),
       ),
       child: Container(
         width: dialogWidth,
@@ -143,147 +147,92 @@ class _RoomDiscountDialogState extends State<RoomDiscountDialog> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Title Header
             Padding(
-              padding: EdgeInsets.fromLTRB(20.r, 20.r, 20.r, 12.r),
+              padding: const EdgeInsetsDirectional.fromSTEB(20, 20, 20, 12),
               child: Row(
                 children: [
                   Container(
-                    padding: EdgeInsets.all(8.r),
+                    padding: const EdgeInsetsDirectional.all(
+                      AppSpacingTokens.s8,
+                    ),
                     decoration: BoxDecoration(
-                      color: colors.warning.withValues(alpha: 0.14),
+                      color: tokens.warningSoft,
                       shape: BoxShape.circle,
                     ),
                     child: Icon(
                       Icons.local_offer_rounded,
-                      color: colors.warning,
-                      size: 20.r,
+                      color: tokens.warning,
+                      size: 20,
                     ),
                   ),
-                  SizedBox(width: 10.w),
+                  const SizedBox(width: AppSpacingTokens.s12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        AppText.subHeading(
+                        Text(
                           'room_discount_title'.tr(
-                            args: [(widget.roomName).toString()],
+                            args: [widget.roomName],
                           ),
-                          fontSize: 15.sp,
-                          color: colors.ink,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTypographyTokens.title(
+                            color: tokens.ink,
+                            isArabic: isArabic,
+                          ),
                         ),
-                        AppText.body(
+                        Text(
                           'current_price_label'.tr(
                             args: [
-                              (widget.currentPrice.toStringAsFixed(
-                                0,
-                              )).toString(),
-                              (AppStrings.egp).toString(),
+                              widget.currentPrice.toStringAsFixed(2),
+                              AppStrings.egp,
                             ],
                           ),
-                          fontSize: 11.sp,
-                          color: colors.accent,
+                          style: AppTypographyTokens.caption(
+                            color: tokens.accentInk,
+                            isArabic: isArabic,
+                          ),
                         ),
                       ],
                     ),
                   ),
                   IconButton(
                     onPressed: () => Navigator.of(context).pop(),
-                    icon: Icon(
-                      Icons.close,
-                      color: colors.inkSecondary,
-                    ),
-                    padding: EdgeInsets.zero,
-                    constraints: const BoxConstraints(),
+                    icon: Icon(Icons.close, color: tokens.ink2),
                   ),
                 ],
               ),
             ),
-            Divider(height: 1, color: colors.border),
-            // Scrollable Body
+            Divider(height: 1, color: tokens.border),
             Flexible(
               child: Scrollbar(
                 thumbVisibility: true,
                 controller: _scrollController,
                 child: SingleChildScrollView(
                   controller: _scrollController,
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 20.r,
-                    vertical: 16.r,
+                  padding: const EdgeInsetsDirectional.symmetric(
+                    horizontal: 20,
+                    vertical: AppSpacingTokens.s16,
                   ),
                   child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      // Discount Type Toggle Tabs
-                      Container(
-                        padding: EdgeInsets.all(3.r),
-                        decoration: BoxDecoration(
-                          color: colors.surfaceSunken,
-                          borderRadius: BorderRadius.circular(10.r),
-                          border: Border.all(color: colors.border),
-                        ),
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: InkWell(
-                                onTap: () =>
-                                    setState(() => _isPercentage = true),
-                                borderRadius: BorderRadius.circular(8.r),
-                                child: Container(
-                                  padding: EdgeInsets.symmetric(vertical: 8.h),
-                                  decoration: BoxDecoration(
-                                    color: _isPercentage
-                                        ? colors.accent
-                                        : Colors.transparent,
-                                    borderRadius: BorderRadius.circular(8.r),
-                                  ),
-                                  alignment: Alignment.center,
-                                  child: Text(
-                                    'discount_percentage_label'.tr(),
-                                    style: TextStyle(
-                                      color: _isPercentage
-                                          ? colors.onAccent
-                                          : colors.inkSecondary,
-                                      fontSize: 11.sp,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                            Expanded(
-                              child: InkWell(
-                                onTap: () =>
-                                    setState(() => _isPercentage = false),
-                                borderRadius: BorderRadius.circular(8.r),
-                                child: Container(
-                                  padding: EdgeInsets.symmetric(vertical: 8.h),
-                                  decoration: BoxDecoration(
-                                    color: !_isPercentage
-                                        ? colors.accent
-                                        : Colors.transparent,
-                                    borderRadius: BorderRadius.circular(8.r),
-                                  ),
-                                  alignment: Alignment.center,
-                                  child: Text(
-                                    'discount_fixed_egp_label'.tr(),
-                                    style: TextStyle(
-                                      color: !_isPercentage
-                                          ? colors.onAccent
-                                          : colors.inkSecondary,
-                                      fontSize: 11.sp,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
+                      KazmoSegmentedControl<bool>(
+                        items: [
+                          KazmoSegmentItem(
+                            value: true,
+                            label: 'discount_percentage_label'.tr(),
+                          ),
+                          KazmoSegmentItem(
+                            value: false,
+                            label: 'discount_fixed_egp_label'.tr(),
+                          ),
+                        ],
+                        selectedValue: _isPercentage,
+                        onChanged: (value) =>
+                            setState(() => _isPercentage = value),
                       ),
-                      SizedBox(height: 16.h),
-
-                      // Value Input Field
+                      const SizedBox(height: AppSpacingTokens.s16),
                       AppTextField(
                         controller: _valueController,
                         label: _isPercentage
@@ -305,78 +254,79 @@ class _RoomDiscountDialogState extends State<RoomDiscountDialog> {
                           _isPercentage
                               ? Icons.percent
                               : Icons.payments_outlined,
-                          color: colors.accent,
-                          size: 18.r,
+                          color: tokens.accentInk,
+                          size: 18,
                         ),
                       ),
-                      SizedBox(height: 12.h),
-
-                      // Reason Input Field
+                      const SizedBox(height: AppSpacingTokens.s12),
                       AppTextField(
                         controller: _reasonController,
                         label: AppStrings.discountReasonRequiredLabel,
                         hintText: AppStrings.roomDiscountReasonHint,
                       ),
-                      SizedBox(height: 16.h),
-
-                      // Calculation Summary Card
+                      const SizedBox(height: AppSpacingTokens.s16),
                       Container(
-                        padding: EdgeInsets.all(12.r),
+                        padding: const EdgeInsetsDirectional.all(
+                          AppSpacingTokens.s12,
+                        ),
                         decoration: BoxDecoration(
-                          color: colors.surfaceSunken,
-                          borderRadius: BorderRadius.circular(10.r),
-                          border: Border.all(color: colors.border),
+                          color: tokens.surfaceSubtle,
+                          borderRadius: AppRadiusTokens.controlBorderRadius,
+                          border: Border.all(color: tokens.border),
                         ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                AppText.body(
-                                  'discount_summary_label'.tr(
-                                    args: [
-                                      (_calculatedDiscountAmount
-                                              .toStringAsFixed(0))
-                                          .toString(),
-                                      (AppStrings.egp).toString(),
-                                      (_calculatedDiscountPercentage
-                                              .toStringAsFixed(0))
-                                          .toString(),
-                                    ],
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'discount_summary_label'.tr(
+                                      args: [
+                                        _calculatedDiscountAmount
+                                            .toStringAsFixed(2),
+                                        AppStrings.egp,
+                                        _calculatedDiscountPercentage
+                                            .toStringAsFixed(0),
+                                      ],
+                                    ),
+                                    style: AppTypographyTokens.caption(
+                                      color: tokens.warning,
+                                      isArabic: isArabic,
+                                    ),
                                   ),
-                                  fontSize: 11.sp,
-                                  color: colors.warning,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                                SizedBox(height: 2.h),
-                                AppText.body(
-                                  'price_before_discount_label'.tr(
-                                    args: [
-                                      (widget.currentPrice.toStringAsFixed(
-                                        0,
-                                      )).toString(),
-                                      (AppStrings.egp).toString(),
-                                    ],
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    'price_before_discount_label'.tr(
+                                      args: [
+                                        widget.currentPrice.toStringAsFixed(2),
+                                        AppStrings.egp,
+                                      ],
+                                    ),
+                                    style: AppTypographyTokens.overline(
+                                      color: tokens.inkMuted,
+                                      isArabic: isArabic,
+                                    ),
                                   ),
-                                  fontSize: 10.sp,
-                                  color: colors.inkMuted,
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
+                            const SizedBox(width: AppSpacingTokens.s12),
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.end,
                               children: [
-                                AppText.body(
+                                Text(
                                   'final_net_total_label'.tr(),
-                                  fontSize: 10.sp,
-                                  color: colors.inkMuted,
+                                  style: AppTypographyTokens.overline(
+                                    color: tokens.ink2,
+                                    isArabic: isArabic,
+                                  ),
                                 ),
-                                AppText.subHeading(
-                                  '${_finalPrice.toStringAsFixed(0)} ${AppStrings.egp}',
-                                  fontSize: 15.sp,
-                                  color: colors.success,
-                                  fontWeight: FontWeight.bold,
+                                KazmoMoneyText(
+                                  amount: _finalPrice.toStringAsFixed(2),
+                                  currency: AppStrings.egp,
+                                  size: 18,
                                 ),
                               ],
                             ),
@@ -388,23 +338,25 @@ class _RoomDiscountDialogState extends State<RoomDiscountDialog> {
                 ),
               ),
             ),
-            Divider(height: 1, color: colors.border),
-            // Action Buttons
+            Divider(height: 1, color: tokens.border),
             Padding(
-              padding: EdgeInsets.all(16.r),
+              padding: const EdgeInsetsDirectional.all(AppSpacingTokens.s16),
               child: Row(
                 children: [
                   Expanded(
                     child: AppButton(
                       text: AppStrings.cancel,
                       variant: AppButtonVariant.outlined,
+                      height: 44,
                       onPressed: () => Navigator.of(context).pop(),
                     ),
                   ),
-                  SizedBox(width: 10.w),
+                  const SizedBox(width: AppSpacingTokens.s8),
                   Expanded(
                     child: AppButton(
                       text: 'apply_discount'.tr(),
+                      height: 44,
+                      isLoading: _submitting,
                       onPressed: _submitting ? null : _handleConfirm,
                     ),
                   ),
