@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAZMO — الوردية</title>
+<link rel="stylesheet" href="styles.css">
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search);
+    var root = document.documentElement;
+    root.dataset.theme = p.get('theme') === 'light' ? 'light' : 'dark';
+    var state = p.get('state');
+    if (state === 'noshift' || state === 'quiet') root.classList.add('state-' + state);
+  })();
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"/></symbol>
+  <symbol id="i-door" viewBox="0 0 24 24"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><circle cx="15" cy="12" r=".9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 8h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z"/><path d="M16 9h2a2 2 0 0 1 0 4h-2"/><path d="M4 21h12"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></symbol>
+  <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v5c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 11v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0l-7.2-7.2A2 2 0 0 1 3 12V5a2 2 0 0 1 2-2h7a2 2 0 0 1 1.4.6l7.2 7.2a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.1"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 5.5a3 3 0 0 1 0 5.6"/><path d="M18.5 14.5A5.5 5.5 0 0 1 22 20"/></symbol>
+  <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l7 4V6L6 10H4a1 1 0 0 0-1 1Z"/><path d="M17 8a5 5 0 0 1 0 8"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 5H5v2a3 3 0 0 0 3 3"/><path d="M16 5h3v2a3 3 0 0 1-3 3"/><path d="M12 13v4"/><path d="M8 21h8"/><path d="M10 21v-2a2 2 0 0 1 4 0v2"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/><path d="M10 21v-3h4v3"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17" r=".85" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="2.5" y="13" width="4" height="6" rx="1.6"/><rect x="17.5" y="13" width="4" height="6" rx="1.6"/><path d="M20 19a4 4 0 0 1-4 3h-2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6Z"/><path d="M10.5 20a2 2 0 0 0 3 0"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.2"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 14h10v7H7z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/><path d="M6.5 14.5h3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.6" cy="6" r="1" fill="currentColor" stroke="none"/><circle cx="3.6" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="3.6" cy="18" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-grid2" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 20h18.4L12 4Z"/><path d="M12 10v4"/><circle cx="12" cy="17.2" r=".9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.2 2 2 0 0 1 6 3Z"/></symbol>
+  <symbol id="i-transfer" viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></symbol>
+  <symbol id="i-extend" viewBox="0 0 24 24"><circle cx="10" cy="12" r="7.5"/><path d="M10 8.5V12l2.5 1.5"/><path d="M19 5v4M17 7h4"/></symbol>
+  <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M4 8h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z"/><path d="M16 9h2a2 2 0 0 1 0 4h-2"/><path d="M4 21h12"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h9"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8 15.5a6 6 0 0 1 8 0"/><circle cx="12" cy="18.5" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 10h8M8 14h5"/></symbol>
+  <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></symbol>
+</defs></svg>
+
+<div class="app">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="side">
+    <div class="brand">
+      <div class="brand-dot">K</div>
+      <div>
+        <div class="wordmark">KAZMO</div>
+        <div class="brand-sub">لوحة تشغيل الصالة</div>
+      </div>
+    </div>
+    <button class="branch">
+      <svg class="i pin"><use href="#i-pin"/></svg>
+      <span class="grow">
+        <b>فرع المعادي</b>
+        <small>مفتوح · 10 غرف</small>
+      </span>
+      <svg class="i sm chev"><use href="#i-chev"/></svg>
+    </button>
+    <nav class="nav">
+      <a class="nav-item" href="#"><svg class="i"><use href="#i-grid"/></svg><span class="label">نظرة عامة</span></a>
+      <div class="nav-label">التشغيل</div>
+      <a class="nav-item active" href="#"><svg class="i"><use href="#i-pulse"/></svg><span class="label">الوردية</span><span class="badge hot">2</span></a>
+      <a class="nav-item" href="#"><svg class="i"><use href="#i-door"/></svg><span class="label">الغرف</span></a>
+      <a class="nav-item" href="#"><svg class="i"><use href="#i-cup"/></svg><span class="label">المقصف والإضافات</span></a>
+      <a class="nav-item" href="#"><svg class="i"><use href="#i-star"/></svg><span class="label">التقييمات</span></a>
+      <div class="nav-label">المال</div>
+      <a class="nav-item" href="#"><svg class="i"><use href="#i-clock"/></svg><span class="label">الورديات</span></a>
+      <a class="nav-item" href="#"><svg class="i"><use href="#i-coins"/></svg><span class="label">المستحقات</span></a>
+      <a class="nav-item" href="#"><svg class="i"><use href="#i-chart"/></svg><span class="label">التقارير الشهرية</span></a>
+      <a class="nav-item" href="#"><svg class="i"><use href="#i-tag"/></svg><span class="label">قواعد التسعير</span></a>
+      <a class="nav-item" href="#"><svg class="i"><use href="#i-shield"/></svg><span class="label">سجل التدقيق</span></a>
+      <div class="nav-label">الإدارة</div>
+      <a class="nav-item" href="#"><svg class="i"><use href="#i-users"/></svg><span class="label">الموظفون والصلاحيات</span></a>
+      <a class="nav-item" href="#"><svg class="i"><use href="#i-megaphone"/></svg><span class="label">التسويق</span></a>
+      <a class="nav-item" href="#"><svg class="i"><use href="#i-trophy"/></svg><span class="label">البطولات</span></a>
+      <a class="nav-item" href="#"><svg class="i"><use href="#i-building"/></svg><span class="label">ملف الصالة</span></a>
+      <div class="nav-label">الدعم</div>
+      <a class="nav-item" href="#"><svg class="i"><use href="#i-help"/></svg><span class="label">مركز المساعدة</span></a>
+      <a class="nav-item" href="#"><svg class="i"><use href="#i-headset"/></svg><span class="label">الدعم</span></a>
+      <a class="nav-item" href="#"><svg class="i"><use href="#i-user"/></svg><span class="label">ملفي الشخصي</span></a>
+    </nav>
+    <div class="side-foot">
+      <div class="user">
+        <div class="avatar">أم</div>
+        <div class="grow">
+          <b>أحمد محمود</b>
+          <small>كاشير · وردية مسائية</small>
+        </div>
+        <button class="iconbtn"><svg class="i sm"><use href="#i-logout"/></svg></button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main">
+    <header class="topbar">
+      <div class="headline">
+        <h1>الوردية</h1>
+        <span class="sub">الأربعاء 16 ديسمبر · فرع المعادي</span>
+      </div>
+      <div class="spacer"></div>
+      <span class="conn"><span class="dot"></span> متصل</span>
+      <span class="clock"><span class="num">11:42 م</span></span>
+      <div class="toolbar-divider"></div>
+      <div class="searchbar">
+        <svg class="i sm"><use href="#i-search"/></svg>
+        <span class="grow">ابحث عن غرفة أو عميل</span>
+        <kbd>⌘K</kbd>
+      </div>
+      <button class="iconbtn outline"><svg class="i sm"><use href="#i-bell"/></svg><span class="dot-badge"></span></button>
+    </header>
+
+    <div class="content">
+  <!-- shift strip -->
+  <section class="shiftbar" data-base="shift">
+    <div class="shift-state">
+      <span class="pulse"></span>
+      <div>
+        <b>وردية مفتوحة</b>
+        <small>أحمد محمود · بدأت <span class="num">8:12 م</span></small>
+      </div>
+    </div>
+    <div class="metric">
+      <span class="k">غير محصّل على الجلسات</span>
+      <span class="v warn"><span class="money warn"><span class="num">615.00</span><span class="cur">ج.م</span></span></span>
+    </div>
+    <div class="metric">
+      <span class="k"><svg class="i xs"><use href="#i-lock"/></svg> الصندوق المتوقع</span>
+      <span class="mask"><svg class="i sm"><use href="#i-lock"/></svg>••••••</span>
+      <span class="blind-note">إغلاق أعمى · يُكشف بعد الإغلاق</span>
+    </div>
+    <div class="metric desktop-only">
+      <span class="k">مصروفات الوردية</span>
+      <span class="v"><span class="money"><span class="num">0.00</span><span class="cur">ج.م</span></span></span>
+    </div>
+    <div class="shift-actions">
+      <button class="btn"><svg class="i sm"><use href="#i-receipt"/></svg> تسجيل مصروف</button>
+      <button class="btn"><svg class="i sm"><use href="#i-lock"/></svg> إغلاق الوردية</button>
+    </div>
+  </section>
+
+  <!-- no active shift (cashier) -->
+  <section class="noshift-banner" data-show="noshift" hidden>
+    <span class="ico"><svg class="i"><use href="#i-alert"/></svg></span>
+    <div class="grow">
+      <b>مفيش وردية مفتوحة</b>
+      <small>افتح وردية الأول عشان التحصيل يتسجّل باسمك وورديتك — تقدر تشوف الجلسات وتديرها عادي.</small>
+    </div>
+    <button class="btn btn-primary"><svg class="i sm"><use href="#i-clock"/></svg> فتح وردية جديدة</button>
+  </section>
+
+  <!-- quiet night shift strip -->
+  <section class="shiftbar" data-show="quiet" hidden>
+    <div class="shift-state">
+      <span class="pulse"></span>
+      <div>
+        <b>وردية مفتوحة</b>
+        <small>أحمد محمود · بدأت <span class="num">8:12 م</span></small>
+      </div>
+    </div>
+    <div class="metric">
+      <span class="k">غير محصّل على الجلسات</span>
+      <span class="v"><span class="money"><span class="num">0.00</span><span class="cur">ج.م</span></span></span>
+    </div>
+    <div class="metric">
+      <span class="k"><svg class="i xs"><use href="#i-lock"/></svg> الصندوق المتوقع</span>
+      <span class="mask"><svg class="i sm"><use href="#i-lock"/></svg>••••••</span>
+      <span class="blind-note">إغلاق أعمى · يُكشف بعد الإغلاق</span>
+    </div>
+    <div class="metric desktop-only">
+      <span class="k">مصروفات الوردية</span>
+      <span class="v"><span class="money"><span class="num">0.00</span><span class="cur">ج.م</span></span></span>
+    </div>
+    <div class="shift-actions">
+      <button class="btn"><svg class="i sm"><use href="#i-receipt"/></svg> تسجيل مصروف</button>
+      <button class="btn"><svg class="i sm"><use href="#i-lock"/></svg> إغلاق الوردية</button>
+    </div>
+  </section>
+
+      <div class="content-row">
+      <div class="board-col">
+        <!-- tablet inboxes -->
+        <div class="inboxes" data-base="inbox">
+          <button class="inbox warn">
+            <svg class="i"><use href="#i-coffee"/></svg>
+            <span class="grow">طلبات الخدمة</span>
+            <span class="count">3</span>
+          </button>
+          <button class="inbox acc">
+            <svg class="i"><use href="#i-transfer"/></svg>
+            <span class="grow">تحويلات بانتظار المراجعة</span>
+            <span class="count">2</span>
+          </button>
+        </div>
+        <div class="inboxes" data-show="quiet" hidden>
+          <button class="inbox">
+            <svg class="i muted2"><use href="#i-coffee"/></svg>
+            <span class="grow">طلبات الخدمة</span>
+            <span class="count">0</span>
+          </button>
+          <button class="inbox">
+            <svg class="i muted2"><use href="#i-transfer"/></svg>
+            <span class="grow">تحويلات بانتظار المراجعة</span>
+            <span class="count">0</span>
+          </button>
+        </div>
+
+        <!-- board head -->
+        <div class="board-head">
+          <div class="pills" data-base="pill">
+            <button class="pill active"><span class="dot dot-run"></span> الكل <span class="n">10</span></button>
+            <button class="pill"><span class="dot dot-attn"></span> يحتاج انتباه <span class="n">2</span></button>
+            <button class="pill"><span class="dot dot-run"></span> قيد اللعب <span class="n">3</span></button>
+            <button class="pill"><span class="dot dot-up"></span> قادم <span class="n">2</span></button>
+            <button class="pill"><span class="dot dot-free"></span> متاح <span class="n">3</span></button>
+          </div>
+          <div class="pills" data-show="quiet" hidden>
+            <button class="pill active"><span class="dot dot-free"></span> الكل <span class="n">0</span></button>
+            <button class="pill"><span class="dot dot-attn"></span> يحتاج انتباه <span class="n">0</span></button>
+            <button class="pill"><span class="dot dot-run"></span> قيد اللعب <span class="n">0</span></button>
+            <button class="pill"><span class="dot dot-up"></span> قادم <span class="n">0</span></button>
+            <button class="pill"><span class="dot dot-free"></span> متاح <span class="n">9</span></button>
+          </div>
+          <div class="spacer"></div>
+          <div class="seg">
+            <button class="on"><svg class="i sm"><use href="#i-grid2"/></svg> شبكة</button>
+            <button><svg class="i sm"><use href="#i-list"/></svg> جدول</button>
+          </div>
+          <button class="btn btn-primary"><svg class="i sm"><use href="#i-plus"/></svg> حجز جديد</button>
+        </div>
+
+        <div class="board-scroll">
+          <!-- attention -->
+          <section class="section" data-base="sec">
+            <div class="section-head attn">
+              <span class="mark"></span>
+              <h2>يحتاج انتباهك الآن</h2>
+              <span class="count">2</span>
+              <span class="hint">الأقرب للخطر أولًا</span>
+            </div>
+            <div class="grid2">
+              <article class="station attn">
+                <div class="st-top">
+                  <div class="grow">
+                    <div class="room">غرفة <span class="num">3</span> — PS5</div>
+                    <div class="plat">جماعي <span class="sep">·</span> PlayStation 5</div>
+                  </div>
+                  <span class="tag warn"><svg class="i"><use href="#i-alert"/></svg> غير مدفوع</span>
+                </div>
+                <div class="who">
+                  <div class="avatar sm">كس</div>
+                  <div class="grow">
+                    <div class="name">كريم السيد</div>
+                    <div class="phone"><span class="num">01023456789</span> · <span class="num">2</span> لاعب</div>
+                  </div>
+                </div>
+                <div class="between">
+                  <div class="col">
+                    <span class="t-overline muted2">متبقّي على الجلسة</span>
+                    <span class="t-cap muted">ينتهي <span class="num">12:00 ص</span></span>
+                  </div>
+                  <div class="timer">
+                    <span class="val ok">00:18:14</span>
+                  </div>
+                </div>
+                <div class="amount">
+                  <span class="k">المتبقي للدفع</span>
+                  <span class="v"><span class="money"><span class="num">330.00</span><span class="cur">ج.م</span></span></span>
+                </div>
+                <div class="actions">
+                  <button class="btn btn-ghost">إدارة الجلسة</button>
+                  <button class="btn btn-primary grow2"><svg class="i sm"><use href="#i-cash"/></svg> تحصيل <span class="num">330.00</span></button>
+                </div>
+                <div class="reason-line" data-show="noshift" hidden><svg class="i"><use href="#i-lock"/></svg> التحصيل محتاج وردية مفتوحة</div>
+              </article>
+
+              <article class="station attn">
+                <div class="st-top">
+                  <div class="grow">
+                    <div class="room">غرفة <span class="num">2</span> — PS5</div>
+                    <div class="plat">فردي <span class="sep">·</span> PlayStation 5</div>
+                  </div>
+                  <span class="tag bad"><svg class="i"><use href="#i-clock"/></svg> تجاوز الوقت</span>
+                </div>
+                <div class="who">
+                  <div class="avatar sm muted">يع</div>
+                  <div class="grow">
+                    <div class="name">يوسف عمرو</div>
+                    <div class="phone">انتهى <span class="num">11:38 م</span> · التالي <span class="num">12:30 ص</span></div>
+                  </div>
+                </div>
+                <div class="between">
+                  <div class="col">
+                    <span class="t-overline danger">في وقت إضافي</span>
+                    <span class="t-cap muted">انتهى <span class="num">11:38 م</span></span>
+                  </div>
+                  <div class="timer">
+                    <span class="val bad">00:04:32</span>
+                  </div>
+                </div>
+                <div class="amount">
+                  <span class="k">المتبقي للدفع</span>
+                  <span class="v"><span class="money"><span class="num">285.00</span><span class="cur">ج.م</span></span></span>
+                </div>
+                <div class="actions">
+                  <button class="btn btn-ghost">إدارة الجلسة</button>
+                  <button class="btn btn-primary grow2"><svg class="i sm"><use href="#i-cash"/></svg> تحصيل <span class="num">285.00</span></button>
+                </div>
+                <div class="reason-line" data-show="noshift" hidden><svg class="i"><use href="#i-lock"/></svg> التحصيل محتاج وردية مفتوحة</div>
+              </article>
+            </div>
+          </section>
+
+          <!-- running -->
+          <section class="section" data-base="sec">
+            <div class="section-head run">
+              <span class="mark"></span>
+              <h2>قيد اللعب</h2>
+              <span class="count">3</span>
+              <span class="hint">مدفوع أو وقت مفتوح — لا يحتاج إجراءً الآن</span>
+            </div>
+            <div class="rows">
+              <div class="srow">
+                <div class="roomline">
+                  <div class="grow">
+                    <div class="room">غرفة <span class="num">1</span> — PS5</div>
+                    <div class="plat">فردي · <span class="num">2</span> لاعب</div>
+                  </div>
+                  <span class="tag ok"><svg class="i"><use href="#i-check"/></svg> مدفوع</span>
+                </div>
+                <div class="wsmeta">
+                  <div class="who">
+                    <div class="avatar xs muted">مس</div>
+                    <div class="grow"><div class="name">مصطفى سالم</div></div>
+                  </div>
+                </div>
+                <div class="timer"><span class="val ok">00:42:05</span></div>
+                <div class="due"><div class="v"><span class="money"><span class="num">0.00</span><span class="cur">ج.م</span></span></div><div class="k">لا يوجد مستحق</div></div>
+                <div class="rowact" style="text-align:end"><button class="btn sm">إدارة</button></div>
+              </div>
+              <div class="srow">
+                <div class="roomline">
+                  <div class="grow">
+                    <div class="room">VIP — PS5</div>
+                    <div class="plat">وقت مفتوح · <span class="num">4</span> لاعبين</div>
+                  </div>
+                  <span class="tag acc"><svg class="i"><use href="#i-pulse"/></svg> وقت مفتوح</span>
+                </div>
+                <div class="wsmeta">
+                  <div class="who">
+                    <div class="avatar xs muted">مع</div>
+                    <div class="grow"><div class="name">محمد عبد الرحمن</div></div>
+                  </div>
+                </div>
+                <div class="timer"><span class="val ok">01:22:10</span></div>
+                <div class="due"><div class="v"><span class="money"><span class="num">200.00</span><span class="cur">ج.م</span></span></div><div class="k">عربون مدفوع</div></div>
+                <div class="rowact" style="text-align:end"><button class="btn sm">إدارة</button></div>
+              </div>
+              <div class="srow">
+                <div class="roomline">
+                  <div class="grow">
+                    <div class="room">بلياردو <span class="num">1</span></div>
+                    <div class="plat">طاولة · <span class="num">4</span> لاعبين</div>
+                  </div>
+                  <span class="tag ok"><svg class="i"><use href="#i-check"/></svg> مدفوع</span>
+                </div>
+                <div class="wsmeta">
+                  <div class="who">
+                    <div class="avatar xs muted">نم</div>
+                    <div class="grow"><div class="name">نورهان مصطفى</div></div>
+                  </div>
+                </div>
+                <div class="timer"><span class="val ok">00:27:48</span></div>
+                <div class="due"><div class="v"><span class="money"><span class="num">0.00</span><span class="cur">ج.م</span></span></div><div class="k">لا يوجد مستحق</div></div>
+                <div class="rowact" style="text-align:end"><button class="btn sm">إدارة</button></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- upcoming -->
+          <section class="section" data-base="sec">
+            <div class="section-head up">
+              <span class="mark"></span>
+              <h2>قادم</h2>
+              <span class="count">2</span>
+              <span class="hint">حجوزات مؤكدة، لم تبدأ بعد</span>
+            </div>
+            <div class="rows">
+              <div class="srow upcoming">
+                <div class="roomline">
+                  <div class="grow">
+                    <div class="room">غرفة <span class="num">2</span> — PS5</div>
+                    <div class="plat">جماعي · <span class="num">90</span> دقيقة</div>
+                  </div>
+                  <span class="tag"><svg class="i"><use href="#i-clock"/></svg> بعد <span class="num">13</span> دقيقة</span>
+                </div>
+                <div class="wsmeta">
+                  <div class="who">
+                    <div class="avatar xs">در</div>
+                    <div class="grow"><div class="name">دينا رمزي</div></div>
+                  </div>
+                </div>
+                <div class="timer"><span class="val">12:15 ص</span></div>
+                <div class="due"><div class="v"><span class="money"><span class="num">120.00</span><span class="cur">ج.م</span></span></div><div class="k">عربون مدفوع</div></div>
+                <div class="rowact" style="text-align:end"><button class="btn sm">بدء الجلسة</button></div>
+              </div>
+              <div class="srow upcoming">
+                <div class="roomline">
+                  <div class="grow">
+                    <div class="room">بلياردو <span class="num">2</span></div>
+                    <div class="plat">طاولة · <span class="num">60</span> دقيقة</div>
+                  </div>
+                  <span class="tag"><svg class="i"><use href="#i-clock"/></svg> بعد <span class="num">21</span> دقيقة</span>
+                </div>
+                <div class="wsmeta">
+                  <div class="who">
+                    <div class="avatar xs">عخ</div>
+                    <div class="grow"><div class="name">عمرو خالد</div></div>
+                  </div>
+                </div>
+                <div class="timer"><span class="val">11:55 م</span></div>
+                <div class="due"><div class="v"><span class="money"><span class="num">60.00</span><span class="cur">ج.م</span></span></div><div class="k">عربون مدفوع</div></div>
+                <div class="rowact" style="text-align:end"><button class="btn sm">بدء الجلسة</button></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- free -->
+          <section class="section" data-base="sec">
+            <div class="section-head free">
+              <span class="mark"></span>
+              <h2>متاح الآن</h2>
+              <span class="count">3</span>
+            </div>
+            <div class="grid3">
+              <div class="tile">
+                <svg class="i muted2"><use href="#i-door"/></svg>
+                <div class="grow">
+                  <div class="room">غرفة <span class="num">4</span></div>
+                  <small>PS5 · جماعي</small>
+                </div>
+                <button class="btn sm">حجز</button>
+              </div>
+              <div class="tile">
+                <svg class="i muted2"><use href="#i-door"/></svg>
+                <div class="grow">
+                  <div class="room">غرفة <span class="num">5</span></div>
+                  <small>PS5 · فردي</small>
+                </div>
+                <button class="btn sm">حجز</button>
+              </div>
+              <div class="tile">
+                <svg class="i muted2"><use href="#i-cup"/></svg>
+                <div class="grow">
+                  <div class="room">بلياردو <span class="num">3</span></div>
+                  <small>طاولة · ساعة</small>
+                </div>
+                <button class="btn sm">حجز</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- quiet night: empty states -->
+          <div data-show="quiet" hidden>
+            <section class="section">
+              <div class="empty">
+                <span class="ico"><svg class="i"><use href="#i-pulse"/></svg></span>
+                <h3>مفيش شغل دلوقتي</h3>
+                <p>مفيش جلسات شغالة ولا حجوزات قادمة — الصالة فاضية والوردية مفتوحة.</p>
+                <div class="row"><button class="btn btn-primary"><svg class="i sm"><use href="#i-plus"/></svg> حجز جديد</button></div>
+              </div>
+            </section>
+            <section class="section">
+              <div class="section-head free">
+                <span class="mark"></span>
+                <h2>متاح الآن</h2>
+                <span class="count">9</span>
+                <span class="hint">كل الأماكن فاضية</span>
+              </div>
+              <div class="grid3">
+                <div class="tile">
+                  <svg class="i muted2"><use href="#i-door"/></svg>
+                  <div class="grow"><div class="room">غرفة <span class="num">1</span></div><small>PS5 · فردي</small></div>
+                  <button class="btn sm">حجز</button>
+                </div>
+                <div class="tile">
+                  <svg class="i muted2"><use href="#i-door"/></svg>
+                  <div class="grow"><div class="room">غرفة <span class="num">2</span></div><small>PS5 · فردي</small></div>
+                  <button class="btn sm">حجز</button>
+                </div>
+                <div class="tile">
+                  <svg class="i muted2"><use href="#i-door"/></svg>
+                  <div class="grow"><div class="room">غرفة <span class="num">3</span></div><small>PS5 · جماعي</small></div>
+                  <button class="btn sm">حجز</button>
+                </div>
+                <div class="tile">
+                  <svg class="i muted2"><use href="#i-door"/></svg>
+                  <div class="grow"><div class="room">غرفة <span class="num">4</span></div><small>PS5 · جماعي</small></div>
+                  <button class="btn sm">حجز</button>
+                </div>
+                <div class="tile">
+                  <svg class="i muted2"><use href="#i-door"/></svg>
+                  <div class="grow"><div class="room">غرفة <span class="num">5</span></div><small>PS5 · فردي</small></div>
+                  <button class="btn sm">حجز</button>
+                </div>
+                <div class="tile">
+                  <svg class="i muted2"><use href="#i-door"/></svg>
+                  <div class="grow"><div class="room">غرفة <span class="num">6</span> — VIP</div><small>PS5 · وقت مفتوح</small></div>
+                  <button class="btn sm">حجز</button>
+                </div>
+                <div class="tile">
+                  <svg class="i muted2"><use href="#i-cup"/></svg>
+                  <div class="grow"><div class="room">بلياردو <span class="num">1</span></div><small>طاولة · ساعة</small></div>
+                  <button class="btn sm">حجز</button>
+                </div>
+                <div class="tile">
+                  <svg class="i muted2"><use href="#i-cup"/></svg>
+                  <div class="grow"><div class="room">بلياردو <span class="num">2</span></div><small>طاولة · ساعة</small></div>
+                  <button class="btn sm">حجز</button>
+                </div>
+                <div class="tile">
+                  <svg class="i muted2"><use href="#i-cup"/></svg>
+                  <div class="grow"><div class="room">بلياردو <span class="num">3</span></div><small>طاولة · ساعة</small></div>
+                  <button class="btn sm">حجز</button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ SERVICE RAIL ============ -->
+      <aside class="rail">
+        <div class="rail-head">
+          <h2>مركز الخدمة</h2>
+          <span class="tag warn" data-base="rmeta"><span class="dot dot-attn" style="width:6px;height:6px;border-radius:999px"></span> 5 بانتظار</span>
+          <span class="tag" data-show="quiet" hidden>مفيش جديد</span>
+          <div class="spacer"></div>
+          <button class="iconbtn outline"><svg class="i sm"><use href="#i-bell"/></svg></button>
+        </div>
+        <div class="rail-scroll" data-base="rmeta">
+          <div class="panel">
+            <div class="panel-head">
+              <svg class="i sm" style="color:var(--warning)"><use href="#i-coffee"/></svg>
+              <h3>طلبات الخدمة</h3>
+              <span class="count warn">3</span>
+            </div>
+            <div class="panel-body">
+              <div class="req">
+                <div class="req-top">
+                  <span class="req-type warning"><svg class="i"><use href="#i-bell"/></svg> نداء عامل</span>
+                  <span class="req-time">11:39 م</span>
+                </div>
+                <div class="req-room">غرفة <span class="num">3</span> — PS5</div>
+                <div class="req-meta">كريم السيد · <span class="num">01023456789</span></div>
+                <div class="req-note">طلب مناديل ورقية</div>
+                <div class="req-actions"><button class="btn btn-soft sm block"><svg class="i sm"><use href="#i-check"/></svg> تم التنفيذ</button></div>
+              </div>
+              <div class="req">
+                <div class="req-top">
+                  <span class="req-type accent"><svg class="i"><use href="#i-extend"/></svg> تمديد جلسة</span>
+                  <span class="req-time">11:36 م</span>
+                </div>
+                <div class="req-room">غرفة <span class="num">1</span> — PS5</div>
+                <div class="req-meta">مصطفى سالم · <span class="num">01114567890</span></div>
+                <div class="req-note">طلب تمديد الجلسة <span class="num">+30</span> دقيقة — <span class="num">75.00</span> ج.م</div>
+                <div class="req-actions">
+                  <button class="btn btn-soft sm"><svg class="i sm"><use href="#i-check"/></svg> قبول</button>
+                  <button class="btn btn-ghost sm">رفض</button>
+                </div>
+              </div>
+              <div class="req">
+                <div class="req-top">
+                  <span class="req-type warning"><svg class="i"><use href="#i-coffee"/></svg> طلب مقصف</span>
+                  <span class="req-time">11:34 م</span>
+                </div>
+                <div class="req-room">بلياردو <span class="num">1</span></div>
+                <div class="req-meta">نورهان مصطفى · <span class="num">01276543210</span></div>
+                <div class="req-note">شاي <span class="num">1×</span> · مياه <span class="num">1×</span> — <span class="num">45.00</span> ج.م</div>
+                <div class="req-actions"><button class="btn btn-soft sm block"><svg class="i sm"><use href="#i-check"/></svg> تم التجهيز</button></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <svg class="i sm" style="color:var(--accent)"><use href="#i-transfer"/></svg>
+              <h3>تحويلات بانتظار المراجعة</h3>
+              <span class="count acc">2</span>
+            </div>
+            <div class="panel-body" style="gap:0">
+              <div class="transfer">
+                <div class="grow">
+                  <div class="amt"><span class="money"><span class="num">240.00</span><span class="cur">ج.م</span></span></div>
+                  <div class="req-meta">غرفة <span class="num">2</span> · دينا رمزي</div>
+                  <div class="t-cap muted2">إنستاباي · منذ <span class="num">4</span> دقائق</div>
+                </div>
+                <button class="btn sm">مراجعة</button>
+              </div>
+              <div class="transfer">
+                <div class="grow">
+                  <div class="amt"><span class="money"><span class="num">120.00</span><span class="cur">ج.م</span></span></div>
+                  <div class="req-meta">تنس طاولة <span class="num">2</span> · عمرو خالد</div>
+                  <div class="t-cap muted2">محفظة إلكترونية · منذ <span class="num">9</span> دقائق</div>
+                </div>
+                <button class="btn sm">مراجعة</button>
+              </div>
+              <button class="link" style="align-self:flex-start;margin-top:8px">عرض كل التحويلات</button>
+            </div>
+          </div>
+
+
+        </div>
+
+        <div class="rail-scroll" data-show="quiet" hidden>
+          <div class="panel">
+            <div class="panel-head">
+              <svg class="i sm muted2"><use href="#i-coffee"/></svg>
+              <h3>طلبات الخدمة</h3>
+              <span class="count">0</span>
+            </div>
+            <div class="panel-body" style="padding:12px">
+              <div class="empty sm">
+                <span class="ico"><svg class="i sm"><use href="#i-coffee"/></svg></span>
+                <h3>مفيش طلبات خدمة</h3>
+                <p>لما حد يطلب مقصف أو مناديل أو عامل هيظهر هنا فورًا.</p>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <svg class="i sm muted2"><use href="#i-transfer"/></svg>
+              <h3>تحويلات بانتظار المراجعة</h3>
+              <span class="count">0</span>
+            </div>
+            <div class="panel-body" style="padding:12px">
+              <div class="empty sm">
+                <span class="ico"><svg class="i sm"><use href="#i-transfer"/></svg></span>
+                <h3>مفيش تحويلات للمراجعة</h3>
+                <p>أي تحويل جديد محتاج مراجعة هيوصلك هنا على طول.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav class="bottomnav">
+  <a class="on" href="#"><svg class="i"><use href="#i-pulse"/></svg> الوردية <span class="badge">2</span></a>
+  <a href="#"><svg class="i"><use href="#i-coffee"/></svg> الطلبات <span class="badge">3</span></a>
+  <a href="#"><svg class="i"><use href="#i-cash"/></svg> الصندوق</a>
+  <a href="#"><svg class="i"><use href="#i-more"/></svg> المزيد</a>
+</nav>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var state = root.classList.contains('state-noshift') ? 'noshift' : root.classList.contains('state-quiet') ? 'quiet' : '';
+    if (!state) return;
+    if (state === 'quiet') {
+      document.querySelectorAll('[data-base="shift"],[data-base="pill"],[data-base="sec"],[data-base="inbox"],[data-base="rmeta"]').forEach(function (el) { el.hidden = true; });
+      document.querySelectorAll('[data-show="quiet"]').forEach(function (el) { el.hidden = false; });
+    }
+    if (state === 'noshift') {
+      document.querySelectorAll('.shiftbar[data-base="shift"]').forEach(function (el) { el.hidden = true; });
+      document.querySelectorAll('[data-show="noshift"]').forEach(function (el) { el.hidden = false; });
+      document.querySelectorAll('.actions .btn-primary').forEach(function (b) { b.disabled = true; b.classList.add('is-disabled'); });
+    }
+  })();
+</script>
+</body>
+</html>

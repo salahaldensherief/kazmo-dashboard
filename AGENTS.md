@@ -88,13 +88,27 @@ Read this file before changing code. It is the single agent guidance for this Fl
 - Keep provider creation free of network side effects. Load data at the appropriate screen or Cubit lifecycle point, with explicit cancellation and stale-result handling.
 - Make state transitions predictable and use value equality where it prevents redundant work. Add `buildWhen`, `listenWhen`, or selectors when the dependency is narrower than the whole state; avoid predicates that conceal necessary updates.
 
-## Dashboard UI and accessibility
+## Dashboard UI, KAZMO Counter v3 Design System & accessibility
 
-- The current `dev` Dashboard presentation is the approved baseline. The user rejected the station overview and live operations redesign proposed in Dashboard PR #75; it was closed without merge. Preserve the existing presentation unless a new design is reviewed and accepted. Keep functional fixes separate from visual redesigns.
-- Use `AppStrings` and the translation files for user-facing text. Keep Arabic and English, RTL and LTR, and locale changes working. Use directional layout values where direction matters.
-- Reuse shared buttons, text, tables, states, and design tokens when they fit the same interaction. Extract a component when it represents the same reusable pattern; do not centralize unrelated feature UI solely because it looks similar.
-- Build responsive layouts from available constraints and test narrow widths and enlarged text. Avoid unbounded constraints, overflow, unnecessary whole-screen rebuilds, and perpetual animations.
-- Make loading, empty, error, retry, disabled, focus, hover, and repeated-action states clear. Give icon-only actions accessible labels and usable hit targets.
+These rules supersede older pre-KAZMO styling habits on `feat/kazmo-dashboard-redesign`. The visual contract lives in `docs/design/kazmo/` (`figma-spec/` round-3 Counter v3 is the visual ground truth; `prototype/` and `DESIGN.md` supply tokens; `DECISIONS.md` supplies behavioral invariants).
+
+- **Brand & typography:** Product name is **KAZMO**. Use `Tajawal` (300–800) for **both** Arabic and English UI text via `AppText` (never raw `Text(...)` where a typography role applies). Arabic keeps the same font size and weight as English, adds `+2 px` line-height, and uses `0` tracking (never `×1.12` scaling or `400→500` weight bump). `Orbitron` (600/700) is strictly for the `KAZMO` wordmark (`LogoWidget`), with `TextDirection.ltr` in both locales.
+- **Tokens only (unscaled logical px):** Every color, typography role, radius, spacing, component dimension, elevation, and motion MUST come from `lib/art_core/theme/app_*_tokens.dart` (`AppColorTokens`, `AppTypographyTokens`, `AppSpacingTokens`, `AppRadiusTokens`, `AppElevationTokens`, `AppMotionTokens`, `AppComponentTokens`). Zero raw hex literals (`Color(0x...)`) and zero inline `TextStyle(...)` inside feature code. Dark theme small indigo text (tabs, links, soft buttons) uses `#7C7FF5` (≥ 4.5:1); primary CTA keeps `#6265F1` with white text. Money is always `Ink` (never green/red unless it is an actual gain/loss such as handover surplus/deficit).
+- **Single Component Architecture & reuse:** `AppButton` is the single button component across the codebase (no raw `ElevatedButton`, `OutlinedButton`, or `TextButton` in feature code). Two occurrences of the same UI pattern trigger extraction into `lib/art_core/widgets/` before a third copy is written. Reusable `lib/art_core/widgets/` components remain 100% domain-agnostic (never import feature Cubits, models, or repositories).
+- **Zero Force-Unwrapping (`!` ban):** Never use the null-assertion operator (`value!`) in production `lib/` code (only `_formKey.currentState!.validate()` is exempt). Use local variable promotion or explicit `??` fallbacks. (Boolean negation `!flag` is unrestricted.)
+- **Operational honesty & behavioral invariants:**
+  - Numerals, timers, money, IDs, phone numbers, and counts render as Latin tabular digits inside `Directionality(textDirection: TextDirection.ltr, ...)`; money keeps amount + currency inside one non-breaking isolate (`ج.م` / `EGP`).
+  - Timers MUST NOT jitter in RTL — use fixed-width digit boxes inside an LTR `Row` without ScreenUtil.
+  - **Server truth stays server truth:** never recalculate final amounts, checkout totals, shift close expected cash, or permissions on the client. Estimated amounts are explicitly labeled estimated.
+  - **Blind close:** expected cash is never displayed before shift close (`••••••` + blind-close note); the handover summary is the only place the server expected amount and variance appear.
+  - **Disabled + reason:** controls the server or permission cannot satisfy stay visible, disabled, with a one-line reason — never silently hidden.
+  - **Transfers are not cash:** label pending transfers explicitly as outside the cash drawer.
+  - **One filled primary CTA per screen:** destructive actions are never filled next to a primary CTA; use a danger link + confirm dialog.
+  - **No unused constructor parameters or fields** in any class you create or edit.
+- **Localization & RTL/LTR safety:** Put all user-facing copy in `AppStrings` and `assets/translations/{ar,en}.json`. Always use directional properties (`EdgeInsetsDirectional`, `AlignmentDirectional`, `PositionedDirectional`).
+- **Responsive shell & breakpoints:** Use `LayoutBuilder` with shared breakpoint constants (`≥ 1200` 260 px sidebar, `601–1199` 80 px icon rail + inbox buttons, `≤ 600` 64 px bottom nav + more sheet). Never wrap a `Scaffold`, shell, sidebar, or top bar in a global `BlocBuilder`; use targeted `BlocBuilder`/`BlocSelector` with explicit `buildWhen`/`listenWhen`.
+- **Lifecycle & error contracts:** Dispose every `TextEditingController`, `ScrollController`, `FocusNode`, `AnimationController`, `Timer`, and `StreamSubscription` in `close()`/`dispose()`. Repositories/usecases return `Either<Failure, T>` with localized failure keys (`Either<String, T>` is non-compliant). Never auto-retry inside a `BlocListener`.
+- **Accessibility & states:** Make loading (shaped skeleton matching real dimensions), empty, error + user-initiated retry, disabled + reason, focus ring, hover, and pressed states clear. Give icon-only actions accessible labels and ≥ 44 px hit targets on phone (48×48 where practical).
 
 ## Clean code and verification
 
