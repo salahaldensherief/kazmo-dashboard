@@ -41,7 +41,10 @@ class KazmoPill extends StatelessWidget {
           onTap: onTap,
           borderRadius: AppRadiusTokens.pillBorderRadius,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 36),
+            constraints: const BoxConstraints(
+              minHeight: AppSpacingTokens.s48,
+              minWidth: AppSpacingTokens.s48,
+            ),
             child: Container(
               padding: const EdgeInsetsDirectional.symmetric(
                 horizontal: AppSpacingTokens.s12,

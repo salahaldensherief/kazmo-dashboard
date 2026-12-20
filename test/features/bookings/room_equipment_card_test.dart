@@ -1,7 +1,8 @@
+import 'package:flutter/services.dart';
 import 'dart:io' show Platform;
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import '../../support/kazmo_fonts.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
@@ -24,12 +25,7 @@ void main() {
   setUpAll(() async {
     SharedPreferences.setMockInitialValues({});
     await EasyLocalization.ensureInitialized();
-    final loader = FontLoader('Tajawal')
-      ..addFont(rootBundle.load('assets/fonts/Tajawal/Tajawal-Regular.ttf'));
-    await loader.load();
-    final icons = FontLoader('MaterialIcons')
-      ..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'));
-    await icons.load();
+    await loadKazmoFonts();
     for (final type in [
       'console',
       'pc',

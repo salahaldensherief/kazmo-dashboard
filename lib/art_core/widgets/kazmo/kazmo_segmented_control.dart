@@ -33,7 +33,7 @@ class KazmoSegmentedControl<T> extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           for (final item in items)
-            Expanded(
+            Flexible(
               child: _SegmentButton(
                 label: item.label,
                 selected: item.value == selectedValue,
@@ -70,26 +70,34 @@ class _SegmentButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
-    return Material(
-      color: selected ? tokens.surface : Colors.transparent,
-      borderRadius: BorderRadius.circular(AppRadiusTokens.control - 3),
-      child: InkWell(
-        onTap: onTap,
+    return Semantics(
+      selected: selected,
+      button: true,
+      inMutuallyExclusiveGroup: true,
+      child: Material(
+        color: selected ? tokens.surface : Colors.transparent,
         borderRadius: BorderRadius.circular(AppRadiusTokens.control - 3),
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 34),
-          padding: const EdgeInsetsDirectional.symmetric(
-            horizontal: AppSpacingTokens.s12,
-            vertical: 6,
-          ),
-          alignment: Alignment.center,
-          child: Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: AppTypographyTokens.label(
-              color: selected ? tokens.ink : tokens.ink2,
-              isArabic: isArabic,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(AppRadiusTokens.control - 3),
+          child: Container(
+            constraints: const BoxConstraints(
+              minHeight: AppSpacingTokens.s48,
+              minWidth: AppSpacingTokens.s48,
+            ),
+            padding: const EdgeInsetsDirectional.symmetric(
+              horizontal: AppSpacingTokens.s12,
+              vertical: 6,
+            ),
+            alignment: Alignment.center,
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTypographyTokens.label(
+                color: selected ? tokens.ink : tokens.ink2,
+                isArabic: isArabic,
+              ),
             ),
           ),
         ),

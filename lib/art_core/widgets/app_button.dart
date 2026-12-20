@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'dart:math' as math;
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../theme/app_radius_tokens.dart';
+import '../theme/app_spacing_tokens.dart';
 import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
 
 enum AppButtonVariant { primary, gradient, outlined, danger, text }
@@ -68,12 +69,12 @@ class AppButton extends StatelessWidget {
             ? colors.accent
             : colors.ink);
 
-    final double effectiveRadius = borderRadius ?? 8.r;
+    final double effectiveRadius = borderRadius ?? AppRadiusTokens.control;
 
     Widget buttonContent = isLoading
         ? SizedBox(
-            height: 18.r,
-            width: 18.r,
+            height: AppSpacingTokens.s16,
+            width: AppSpacingTokens.s16,
             child: CircularProgressIndicator(
               strokeWidth: 2,
               color: effectiveFg,
@@ -85,8 +86,8 @@ class AppButton extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               if (icon != null) ...[
-                Icon(icon, size: 16.r, color: effectiveFg),
-                SizedBox(width: 6.w),
+                Icon(icon, size: AppSpacingTokens.s16, color: effectiveFg),
+                const SizedBox(width: AppSpacingTokens.s8),
               ],
               Flexible(
                 child: Text(
@@ -107,14 +108,13 @@ class AppButton extends StatelessWidget {
         padding ?? EdgeInsets.symmetric(horizontal: 14, vertical: 10);
 
     final bool useRichGradient =
-        isGradient ||
-        (isPrimary && backgroundColor == null && !colors.isDark);
+        isGradient || (isPrimary && backgroundColor == null && !colors.isDark);
 
     if (useRichGradient) {
       final Gradient effectiveGradient = gradient ?? colors.primaryGradient;
 
       return Padding(
-        padding: EdgeInsets.symmetric(vertical: 4.h),
+        padding: const EdgeInsets.symmetric(vertical: AppSpacingTokens.s4),
         child: Container(
           width: width,
           constraints: BoxConstraints(minHeight: math.max(height ?? 48, 48)),
@@ -152,7 +152,7 @@ class AppButton extends StatelessWidget {
     }
 
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 4.h),
+      padding: const EdgeInsets.symmetric(vertical: AppSpacingTokens.s4),
       child: ElevatedButton(
         onPressed: isLoading ? null : onPressed,
         style: ElevatedButton.styleFrom(
@@ -160,8 +160,7 @@ class AppButton extends StatelessWidget {
           foregroundColor: effectiveFg,
           disabledBackgroundColor:
               disabledBackgroundColor ?? colors.surfaceRaised,
-          disabledForegroundColor:
-              disabledForegroundColor ?? colors.inkMuted,
+          disabledForegroundColor: disabledForegroundColor ?? colors.inkMuted,
           padding: defaultPadding,
           minimumSize: Size(width ?? 0, math.max(height ?? 48, 48)),
           shape: RoundedRectangleBorder(
@@ -177,4 +176,3 @@ class AppButton extends StatelessWidget {
     );
   }
 }
-
