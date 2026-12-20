@@ -2,7 +2,12 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_typography_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
+import 'package:play_spot_dashboard/art_core/widgets/kazmo/kazmo.dart';
 import 'package:play_spot_dashboard/art_core/widgets/live_indicator_badge.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_state.dart';
@@ -40,6 +45,7 @@ class BookingsCockpitStatsBar extends StatelessWidget {
               activeShift: activeShift,
               userLounge: userLounge,
             );
+            final tokens = AppColorTokens.of(context);
             final metrics = [
               _Metric(label: AppStrings.activeSessions, value: '$activeCount'),
               _Metric(
@@ -48,8 +54,8 @@ class BookingsCockpitStatsBar extends StatelessWidget {
               ),
               _Metric(
                 label: AppStrings.displayedCompletedBookingValue,
-                value:
-                    '${completedBookingValue.toStringAsFixed(0)} ${AppStrings.egp}',
+                value: completedBookingValue.toStringAsFixed(0),
+                currency: AppStrings.egp,
               ),
             ];
             return LayoutBuilder(
@@ -64,50 +70,53 @@ class BookingsCockpitStatsBar extends StatelessWidget {
                   height: 44,
                   onPressed: onNewBooking,
                 );
-                return Material(
-                  color: Theme.of(context).colorScheme.surfaceContainer,
-                  borderRadius: BorderRadius.circular(12),
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: wide
-                        ? Row(
-                            children: [
-                              const LiveIndicatorBadge(),
-                              const SizedBox(width: 24),
-                              for (final metric in metrics)
-                                Expanded(child: metric),
-                              newBooking,
-                            ],
-                          )
-                        : Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              Wrap(
-                                spacing: 12,
-                                runSpacing: 8,
-                                crossAxisAlignment: WrapCrossAlignment.center,
-                                children: [
-                                  const LiveIndicatorBadge(),
-                                  if (onOpenRequests != null)
-                                    IconButton(
-                                      tooltip: AppStrings.pendingRequests,
-                                      onPressed: onOpenRequests,
-                                      icon: const Icon(
-                                        Icons.notifications_active_outlined,
-                                      ),
-                                    ),
-                                  newBooking,
-                                ],
-                              ),
-                              const Divider(height: 24),
-                              Wrap(
-                                spacing: 24,
-                                runSpacing: 12,
-                                children: metrics,
-                              ),
-                            ],
-                          ),
+                return Container(
+                  decoration: BoxDecoration(
+                    color: tokens.surface,
+                    borderRadius: AppRadiusTokens.cardBorderRadius,
+                    border: Border.all(color: tokens.border),
                   ),
+                  padding: const EdgeInsetsDirectional.all(
+                    AppSpacingTokens.s16,
+                  ),
+                  child: wide
+                      ? Row(
+                          children: [
+                            const LiveIndicatorBadge(),
+                            const SizedBox(width: AppSpacingTokens.s24),
+                            for (final metric in metrics)
+                              Expanded(child: metric),
+                            newBooking,
+                          ],
+                        )
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Wrap(
+                              spacing: AppSpacingTokens.s12,
+                              runSpacing: AppSpacingTokens.s8,
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              children: [
+                                const LiveIndicatorBadge(),
+                                if (onOpenRequests != null)
+                                  IconButton(
+                                    tooltip: AppStrings.pendingRequests,
+                                    onPressed: onOpenRequests,
+                                    icon: const Icon(
+                                      Icons.notifications_active_outlined,
+                                    ),
+                                  ),
+                                newBooking,
+                              ],
+                            ),
+                            Divider(height: AppSpacingTokens.s24, color: tokens.border),
+                            Wrap(
+                              spacing: AppSpacingTokens.s24,
+                              runSpacing: AppSpacingTokens.s12,
+                              children: metrics,
+                            ),
+                          ],
+                        ),
                 );
               },
             );
@@ -119,31 +128,38 @@ class BookingsCockpitStatsBar extends StatelessWidget {
 }
 
 class _Metric extends StatelessWidget {
-  const _Metric({required this.label, required this.value});
+  const _Metric({
+    required this.label,
+    required this.value,
+    this.currency,
+  });
+
   final String label;
   final String value;
+  final String? currency;
+
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final tokens = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
+    final unit = currency;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
           label,
-          style: theme.textTheme.labelLarge?.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
+          style: AppTypographyTokens.caption(
+            color: tokens.ink2,
+            isArabic: isArabic,
           ),
         ),
         const SizedBox(height: 2),
-        Text(
-          value,
-          style: theme.textTheme.titleLarge?.copyWith(
-            color: theme.colorScheme.onSurface,
-            fontWeight: FontWeight.w700,
-            fontFeatures: const [FontFeature.tabularFigures()],
-          ),
-        ),
+        if (unit != null)
+          KazmoMoneyText(amount: value, currency: unit, size: 20)
+        else
+          KazmoNumText(value, size: 20, weight: FontWeight.w700),
       ],
     );
   }

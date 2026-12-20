@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
 import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
-import 'package:play_spot_dashboard/core/responsive/responsive.dart';
 import 'package:play_spot_dashboard/core/router/router_keys.dart';
 import 'package:play_spot_dashboard/features/auth/domain/entities/user_entity.dart';
 import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
@@ -24,6 +23,7 @@ import 'package:play_spot_dashboard/features/system/presentation/cubit/app_statu
 import 'package:play_spot_dashboard/features/system/presentation/widgets/maintenance_overlay.dart';
 import '../dashboard_sidebar.dart';
 import '../dashboard_top_bar.dart';
+import 'kazmo_mobile_bottom_nav.dart';
 
 class DashboardShellContent extends StatefulWidget {
   final String location;
@@ -262,25 +262,38 @@ class _DashboardShellContentState extends State<DashboardShellContent> {
               !widget.isSuperAdmin;
 
           final colors = PlaySpotColors.of(context);
+          final width = MediaQuery.sizeOf(context).width;
+          final showSidebar = width >= 1200;
+          final showBottomNav = width <= 600;
+
           return Scaffold(
             backgroundColor: colors.canvas,
-            drawer: !Responsive.isDesktop(context)
+            drawer: !showSidebar
                 ? Drawer(
                     child: DashboardSidebar(activeRoute: widget.activeRoute),
+                  )
+                : null,
+            bottomNavigationBar: showBottomNav
+                ? Builder(
+                    builder: (navContext) => KazmoMobileBottomNav(
+                      activeRoute: widget.activeRoute,
+                      isSuperAdmin: widget.isSuperAdmin,
+                      onOpenMore: () => Scaffold.of(navContext).openDrawer(),
+                    ),
                   )
                 : null,
             body: Stack(
               children: [
                 Row(
                   children: [
-                    if (Responsive.isDesktop(context))
+                    if (showSidebar)
                       DashboardSidebar(activeRoute: widget.activeRoute),
                     Expanded(
                       child: Column(
                         children: [
                           DashboardTopBar(
                             title: widget.title,
-                            showMenuButton: !Responsive.isDesktop(context),
+                            showMenuButton: !showSidebar,
                             actions: widget.activeRoute == RouterKeys.profile
                                 ? [
                                     IconButton(
@@ -305,28 +318,8 @@ class _DashboardShellContentState extends State<DashboardShellContent> {
                           ),
                           if (!widget.isSuperAdmin) const ShiftHeaderBanner(),
                           Expanded(
-                            child: DecoratedBox(
-                              decoration: BoxDecoration(
-                                gradient: colors.isDark
-                                    ? null
-                                    : LinearGradient(
-                                        colors: [
-                                          colors.canvas,
-                                          Color.lerp(
-                                            colors.canvas,
-                                            colors.accent,
-                                            0.035,
-                                          )!,
-                                          Color.lerp(
-                                            colors.canvas,
-                                            colors.purple,
-                                            0.03,
-                                          )!,
-                                        ],
-                                        begin: AlignmentDirectional.topStart,
-                                        end: AlignmentDirectional.bottomEnd,
-                                      ),
-                              ),
+                            child: ColoredBox(
+                              color: colors.canvas,
                               child: widget.child,
                             ),
                           ),

@@ -1,13 +1,16 @@
 import 'dart:ui' as ui;
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../core/responsive/responsive.dart';
 import '../../features/permissions/presentation/cubit/permissions_cubit.dart';
 import '../../features/permissions/presentation/cubit/permissions_state.dart';
 import '../app_strings.dart';
 import '../assets_manager.dart';
+import '../theme/app_color_tokens.dart';
+import '../theme/app_radius_tokens.dart';
+import '../theme/app_spacing_tokens.dart';
+import '../theme/app_typography_tokens.dart';
 import '../theme/play_spot_theme.dart';
 import '../widgets/app_dialog.dart';
 import '../../features/auth/domain/entities/user_entity.dart';
@@ -33,24 +36,24 @@ class DashboardSidebar extends StatelessWidget {
               prev.status != curr.status ||
               prev.userPermissions != curr.userPermissions,
           builder: (context, permState) {
+            final tokens = AppColorTokens.of(context);
             final double sidebarWidth = Responsive.isDesktop(context)
                 ? 260.0
                 : 280.0;
-            final colors = PlaySpotColors.of(context);
 
             return Container(
               width: sidebarWidth,
               decoration: BoxDecoration(
-                color: colors.surface,
+                color: tokens.surface,
                 border: BorderDirectional(
-                  end: BorderSide(color: colors.border),
+                  end: BorderSide(color: tokens.border),
                 ),
               ),
               child: Column(
                 children: [
-                  SizedBox(height: 24.h),
+                  const SizedBox(height: AppSpacingTokens.s24),
                   _buildLogo(context, user),
-                  SizedBox(height: 20.h),
+                  const SizedBox(height: AppSpacingTokens.s16),
                   Expanded(
                     child: SingleChildScrollView(
                       physics: const BouncingScrollPhysics(),
@@ -61,7 +64,8 @@ class DashboardSidebar extends StatelessWidget {
                       ),
                     ),
                   ),
-                  Divider(color: colors.border, height: 1),
+                  Divider(color: tokens.border, height: 1),
+                  const SizedBox(height: AppSpacingTokens.s8),
                   SidebarItem(
                     icon: Icons.language,
                     label: context.locale.languageCode == 'en'
@@ -82,7 +86,7 @@ class DashboardSidebar extends StatelessWidget {
                     isActive: false,
                     onTap: () => _showLogoutConfirmation(context),
                   ),
-                  SizedBox(height: 16.h),
+                  const SizedBox(height: AppSpacingTokens.s16),
                 ],
               ),
             );
@@ -121,33 +125,35 @@ class DashboardSidebar extends StatelessWidget {
         : AppStrings.roleStaff;
 
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 24.w),
+      padding: const EdgeInsetsDirectional.symmetric(
+        horizontal: AppSpacingTokens.s24,
+      ),
       child: Directionality(
         textDirection: ui.TextDirection.ltr,
         child: Row(
           children: [
             Container(
-              padding: EdgeInsets.all(4.r),
+              padding: const EdgeInsets.all(AppSpacingTokens.s4),
               decoration: BoxDecoration(
-                color: colors.purpleSoft,
-                borderRadius: BorderRadius.circular(8.r),
+                color: colors.accentSoft,
+                borderRadius: AppRadiusTokens.controlBorderRadius,
               ),
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(6.r),
+                borderRadius: BorderRadius.circular(6),
                 child: Image.asset(
                   AssetsManager.logo,
-                  width: 32.r,
-                  height: 32.r,
+                  width: 32,
+                  height: 32,
                   fit: BoxFit.contain,
                   errorBuilder: (context, error, stackTrace) => Icon(
                     Icons.sports_esports,
                     color: colors.accent,
-                    size: 24.r,
+                    size: 24,
                   ),
                 ),
               ),
             ),
-            SizedBox(width: 12.w),
+            const SizedBox(width: AppSpacingTokens.s12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -161,8 +167,10 @@ class DashboardSidebar extends StatelessWidget {
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 0.5,
-                      fontFamily: 'Orbitron',
-                      fontFamilyFallback: const ['Tajawal'],
+                      fontFamily: AppTypographyTokens.wordmarkFontFamily,
+                      fontFamilyFallback: const [
+                        AppTypographyTokens.uiFontFamily,
+                      ],
                     ),
                   ),
                   Text(

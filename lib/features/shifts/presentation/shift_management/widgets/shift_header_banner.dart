@@ -1,10 +1,12 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_typography_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
+import 'package:play_spot_dashboard/art_core/widgets/kazmo/kazmo.dart';
 import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
 import 'package:play_spot_dashboard/features/auth/presentation/login/login_state.dart';
 import 'package:play_spot_dashboard/features/permissions/presentation/cubit/permissions_cubit.dart';
@@ -23,6 +25,7 @@ class ShiftHeaderBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
     return BlocBuilder<LoginCubit, LoginState>(
+      buildWhen: (prev, curr) => prev.user != curr.user,
       builder: (context, loginState) {
         final user = loginState.user;
         if (user == null || user.isSuperAdmin) return const SizedBox.shrink();
@@ -30,10 +33,11 @@ class ShiftHeaderBanner extends StatelessWidget {
         if (loungeId.isEmpty) return const SizedBox.shrink();
 
         return BlocBuilder<ShiftCubit, ShiftState>(
+          buildWhen: (prev, curr) =>
+              prev.status != curr.status || prev.activeShift != curr.activeShift,
           builder: (context, state) {
-            // If no active shift
-            if (state.status == ShiftStatus.initial &&
-                state.activeShift == null) {
+            final activeShift = state.activeShift;
+            if (state.status == ShiftStatus.initial && activeShift == null) {
               return _buildNoActiveShiftBanner(
                 context,
                 loungeId,
@@ -41,13 +45,8 @@ class ShiftHeaderBanner extends StatelessWidget {
               );
             }
 
-            // If there is an active shift
-            if (state.activeShift != null) {
-              return _buildActiveShiftBanner(
-                context,
-                state.activeShift!,
-                loungeId,
-              );
+            if (activeShift != null) {
+              return _buildActiveShiftBanner(context, activeShift, loungeId);
             }
 
             return const SizedBox.shrink();
@@ -62,32 +61,45 @@ class ShiftHeaderBanner extends StatelessWidget {
     String loungeId, {
     bool isMandatory = false,
   }) {
-    final colors = PlaySpotColors.of(context);
+    final tokens = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-      color: isMandatory ? colors.dangerSoft : colors.infoSoft,
+      padding: const EdgeInsetsDirectional.symmetric(
+        horizontal: AppSpacingTokens.s16,
+        vertical: AppSpacingTokens.s8,
+      ),
+      decoration: BoxDecoration(
+        color: isMandatory ? tokens.dangerSoft : tokens.warningSoft,
+        border: Border(
+          bottom: BorderSide(
+            color: (isMandatory ? tokens.danger : tokens.warning)
+                .withValues(alpha: 0.28),
+          ),
+        ),
+      ),
       child: Wrap(
         alignment: WrapAlignment.spaceBetween,
         crossAxisAlignment: WrapCrossAlignment.center,
-        spacing: 12.w,
-        runSpacing: 8.h,
+        spacing: AppSpacingTokens.s12,
+        runSpacing: AppSpacingTokens.s8,
         children: [
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(
                 isMandatory ? Icons.warning_amber_rounded : Icons.info_outline,
-                color: isMandatory ? colors.danger : colors.accent,
-                size: 20.r,
+                color: isMandatory ? tokens.danger : tokens.warning,
+                size: 18,
               ),
-              SizedBox(width: 8.w),
-              Text(
-                AppStrings.noActiveShift,
-                style: TextStyle(
-                  color: isMandatory ? colors.danger : colors.ink,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 14.sp,
+              const SizedBox(width: AppSpacingTokens.s8),
+              Flexible(
+                child: Text(
+                  AppStrings.noActiveShift,
+                  style: AppTypographyTokens.label(
+                    color: isMandatory ? tokens.danger : tokens.ink,
+                    isArabic: isArabic,
+                  ),
                 ),
               ),
             ],
@@ -100,7 +112,7 @@ class ShiftHeaderBanner extends StatelessWidget {
               isDismissible: !isMandatory,
             ),
             variant: AppButtonVariant.primary,
-            height: 32.h,
+            height: 36,
           ),
         ],
       ),
@@ -130,69 +142,40 @@ class ShiftHeaderBanner extends StatelessWidget {
           userId: user.id,
         );
 
-    final colors = PlaySpotColors.of(context);
+    final tokens = AppColorTokens.of(context);
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+      padding: const EdgeInsetsDirectional.symmetric(
+        horizontal: AppSpacingTokens.s16,
+        vertical: AppSpacingTokens.s8,
+      ),
       decoration: BoxDecoration(
-        color: colors.isDark ? colors.successSoft : null,
-        gradient: colors.isDark
-            ? null
-            : const LinearGradient(
-                colors: [Color(0xFFECFDF5), Color(0xFFF0FDFA)],
-                begin: AlignmentDirectional.centerStart,
-                end: AlignmentDirectional.centerEnd,
-              ),
-        border: Border(
-          bottom: BorderSide(
-            color: colors.isDark
-                ? colors.border
-                : colors.success.withValues(alpha: 0.22),
-          ),
-        ),
+        color: tokens.surface,
+        border: Border(bottom: BorderSide(color: tokens.border)),
       ),
       child: Wrap(
-        spacing: 12,
-        runSpacing: 8,
+        spacing: AppSpacingTokens.s12,
+        runSpacing: AppSpacingTokens.s8,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          Container(
-            padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
-            decoration: BoxDecoration(
-              color: colors.success.withValues(alpha: 0.16),
-              borderRadius: BorderRadius.circular(4.r),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  width: 8.r,
-                  height: 8.r,
-                  decoration: BoxDecoration(
-                    color: colors.success,
-                    shape: BoxShape.circle,
-                  ),
-                ),
-                const SizedBox(width: 6),
-                Text(
-                  AppStrings.shiftActive,
-                  style: TextStyle(
-                    color: colors.success,
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ],
-            ),
+          KazmoTag(
+            label: AppStrings.shiftActive,
+            tone: KazmoTone.success,
+            showDot: true,
           ),
           _buildInfoItem(context, AppStrings.cashier, shift.cashierName ?? 'N/A'),
-          _buildInfoItem(context, AppStrings.startTimeLabel, startTime),
+          _buildInfoItem(
+            context,
+            AppStrings.startTimeLabel,
+            startTime,
+            isNumeric: true,
+          ),
           if (isMyShift) ...[
             AppButton(
               text: AppStrings.recordExpense,
               icon: Icons.receipt_long_outlined,
               variant: AppButtonVariant.outlined,
-              height: 32.h,
+              height: 36,
               onPressed: () => _showAddExpenseDialog(context, shift, loungeId),
             ),
             if (canClose)
@@ -201,14 +184,14 @@ class ShiftHeaderBanner extends StatelessWidget {
                 onPressed: () =>
                     _showCloseShiftDialog(context, shift, loungeId),
                 variant: AppButtonVariant.outlined,
-                height: 32.h,
+                height: 36,
               ),
           ] else if (canClose) ...[
             AppButton(
               text: 'close_shift_handover'.tr(),
               onPressed: () => _showCloseShiftDialog(context, shift, loungeId),
               variant: AppButtonVariant.outlined,
-              height: 32.h,
+              height: 36,
             ),
           ],
         ],
@@ -216,24 +199,35 @@ class ShiftHeaderBanner extends StatelessWidget {
     );
   }
 
-  Widget _buildInfoItem(BuildContext context, String label, String value) {
-    final colors = PlaySpotColors.of(context);
+  Widget _buildInfoItem(
+    BuildContext context,
+    String label,
+    String value, {
+    bool isNumeric = false,
+  }) {
+    final tokens = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
           '$label:',
-          style: TextStyle(color: colors.inkSecondary, fontSize: 13.sp),
-        ),
-        SizedBox(width: 4.w),
-        Text(
-          value,
-          style: TextStyle(
-            color: colors.ink,
-            fontSize: 13.sp,
-            fontWeight: FontWeight.bold,
+          style: AppTypographyTokens.caption(
+            color: tokens.ink2,
+            isArabic: isArabic,
           ),
         ),
+        const SizedBox(width: AppSpacingTokens.s4),
+        if (isNumeric)
+          KazmoNumText(value, size: 13, weight: FontWeight.w600)
+        else
+          Text(
+            value,
+            style: AppTypographyTokens.label(
+              color: tokens.ink,
+              isArabic: isArabic,
+            ),
+          ),
       ],
     );
   }
