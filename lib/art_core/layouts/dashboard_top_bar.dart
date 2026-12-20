@@ -1,6 +1,7 @@
 ﻿import '../../features/knowledge/presentation/contextual_knowledge_button.dart';
 import 'package:flutter/material.dart';
 import 'package:play_spot_dashboard/core/responsive/app_breakpoints.dart';
+import '../theme/app_typography_tokens.dart';
 import '../theme/play_spot_theme.dart';
 import '../theme/theme_mode_controller.dart';
 import 'top_bar/top_bar_audio_toggle.dart';
@@ -76,7 +77,7 @@ class DashboardTopBar extends StatelessWidget implements PreferredSizeWidget {
                             fontSize: isMobile ? 16 : 20,
                             fontWeight: FontWeight.bold,
                             color: colors.ink,
-                            fontFamily: 'Tajawal',
+                            fontFamily: AppTypographyTokens.uiFontFamily,
                           ),
                         ),
                       ),

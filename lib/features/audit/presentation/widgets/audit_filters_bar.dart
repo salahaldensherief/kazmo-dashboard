@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/app_strings.dart';
+import '../../../../art_core/theme/app_typography_tokens.dart';
 import '../../../../art_core/theme/play_spot_theme.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../../../../art_core/widgets/app_text_field.dart';
@@ -193,7 +194,7 @@ class _AuditFiltersBarState extends State<AuditFiltersBar> {
                 style: TextStyle(
                   color: colors.ink,
                   fontSize: 12.sp,
-                  fontFamily: 'Tajawal',
+                  fontFamily: AppTypographyTokens.uiFontFamily,
                 ),
                 items: [
                   DropdownMenuItem(
@@ -263,7 +264,7 @@ class _AuditFiltersBarState extends State<AuditFiltersBar> {
                 style: TextStyle(
                   color: colors.ink,
                   fontSize: 12.sp,
-                  fontFamily: 'Tajawal',
+                  fontFamily: AppTypographyTokens.uiFontFamily,
                 ),
                 items: [
                   DropdownMenuItem(

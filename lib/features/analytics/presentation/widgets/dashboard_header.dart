@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_typography_tokens.dart';
 import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
 import 'package:play_spot_dashboard/art_core/widgets/live_indicator_badge.dart';
 import '../dashboard_cubit.dart';
@@ -45,7 +46,7 @@ class DashboardHeader extends StatelessWidget {
                       color: colors.ink,
                       fontSize: 32.sp,
                       fontWeight: FontWeight.bold,
-                      fontFamily: 'Tajawal',
+                      fontFamily: AppTypographyTokens.uiFontFamily,
                     ),
                   ),
                   if (!isSuperAdmin) const LiveIndicatorBadge(),

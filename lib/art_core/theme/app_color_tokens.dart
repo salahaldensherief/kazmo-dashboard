@@ -58,6 +58,11 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
   Color get surface2 => surfaceSubtle;
   Color get surface3 => surfaceRaised;
   Color get inkSecondary => ink2;
+  bool get isDark => canvas.computeLuminance() < 0.2;
+
+  /// Accessible indigo for small text/icons (tabs, links, soft buttons).
+  /// Dark mode uses `#7C7FF5` (~5.2:1 on `#121826`) while primary CTA keeps `#6265F1`.
+  Color get accentInk => isDark ? const Color(0xFF7C7FF5) : accent;
 
   static AppColorTokens of(BuildContext context) {
     final theme = Theme.of(context);

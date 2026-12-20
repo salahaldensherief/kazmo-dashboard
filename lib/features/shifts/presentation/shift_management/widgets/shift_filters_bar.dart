@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_typography_tokens.dart';
 import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
@@ -110,7 +111,7 @@ class _ShiftFiltersBarState extends State<ShiftFiltersBar> {
                     style: TextStyle(
                       color: colors.ink,
                       fontSize: 13.sp,
-                      fontFamily: 'Tajawal',
+                      fontFamily: AppTypographyTokens.uiFontFamily,
                     ),
                     icon: Icon(
                       Icons.arrow_drop_down,
