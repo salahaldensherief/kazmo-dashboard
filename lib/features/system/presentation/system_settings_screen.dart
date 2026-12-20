@@ -4,6 +4,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
 import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_typography_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/shimmer_loading.dart';
 import 'system_settings_cubit.dart';
@@ -145,28 +147,36 @@ class _SystemSettingsScreenState extends State<SystemSettingsScreen> {
   }
 
   Widget _buildHeader(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    final tokens = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
+    return Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: AppSpacingTokens.s16,
+      runSpacing: AppSpacingTokens.s12,
       children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              AppStrings.systemSettingsAndAnnouncements,
-              style: TextStyle(
-                color: AppColorTokens.of(context).ink,
-                fontSize: 24.sp,
-                fontWeight: FontWeight.bold,
-                fontFamily: 'Orbitron',
-                fontFamilyFallback: const ['Tajawal'],
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 680),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                AppStrings.systemSettingsAndAnnouncements,
+                style: AppTypographyTokens.heading(
+                  color: tokens.ink,
+                  isArabic: isArabic,
+                ).copyWith(fontSize: 22),
               ),
-            ),
-            SizedBox(height: 4.h),
-            Text(
-              AppStrings.systemSettingsDesc,
-              style: TextStyle(color: AppColorTokens.of(context).ink2, fontSize: 14.sp),
-            ),
-          ],
+              const SizedBox(height: AppSpacingTokens.s4),
+              Text(
+                AppStrings.systemSettingsDesc,
+                style: AppTypographyTokens.body(
+                  color: tokens.ink2,
+                  isArabic: isArabic,
+                ),
+              ),
+            ],
+          ),
         ),
         AppButton(
           text: AppStrings.refreshData,

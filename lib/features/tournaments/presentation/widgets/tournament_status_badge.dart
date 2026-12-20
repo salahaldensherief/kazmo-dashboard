@@ -13,26 +13,48 @@ class TournamentStatusBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
+    final tokens = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
+
     switch (status) {
       case TournamentStatus.published:
-        return StatusBadge(text: AppStrings.active, color: AppColorTokens.of(context).success);
+        return StatusBadge(text: AppStrings.active, color: tokens.success);
       case TournamentStatus.inProgress:
         return StatusBadge(
           text: AppStrings.inProgress,
-          color: AppColorTokens.of(context).accentInk,
+          color: tokens.accentInk,
         );
       case TournamentStatus.completed:
         return StatusBadge(text: AppStrings.completed, color: Colors.blue);
       case TournamentStatus.cancelled:
-        return StatusBadge(text: AppStrings.cancelled, color: AppColorTokens.of(context).danger);
+        return StatusBadge(text: AppStrings.cancelled, color: tokens.danger);
       case TournamentStatus.draft:
-        return StatusBadge(text: AppStrings.pending, color: AppColorTokens.of(context).warning);
+        return StatusBadge(text: AppStrings.pending, color: tokens.warning);
       case TournamentStatus.registrationOpen:
+        return StatusBadge(
+          text: isArabic ? 'التسجيل مفتوح' : 'Registration Open',
+          color: tokens.accentInk,
+        );
       case TournamentStatus.registrationClosed:
+        return StatusBadge(
+          text: isArabic ? 'التسجيل مغلق' : 'Registration Closed',
+          color: tokens.warning,
+        );
       case TournamentStatus.checkInOpen:
+        return StatusBadge(
+          text: isArabic ? 'تسجيل الحضور مفتوح' : 'Check-In Open',
+          color: tokens.success,
+        );
       case TournamentStatus.checkInClosed:
+        return StatusBadge(
+          text: isArabic ? 'تسجيل الحضور مغلق' : 'Check-In Closed',
+          color: tokens.ink2,
+        );
       case TournamentStatus.drawCompleted:
-        return StatusBadge(text: status.name, color: AppColorTokens.of(context).accentInk);
+        return StatusBadge(
+          text: isArabic ? 'تمت القرعة' : 'Draw Completed',
+          color: tokens.accentInk,
+        );
     }
   }
 }

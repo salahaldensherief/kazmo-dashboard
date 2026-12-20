@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/app_strings.dart';
 import '../../../../art_core/theme/app_color_tokens.dart';
+import '../../../../art_core/theme/app_spacing_tokens.dart';
+import '../../../../art_core/theme/app_typography_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../../../../core/responsive/app_breakpoints.dart';
 
@@ -19,24 +21,26 @@ class TournamentHeaderBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
+    final tokens = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
     if (AppBreakpoints.isMobile(context)) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             AppStrings.tournamentsHub,
-            style: TextStyle(
-              color: AppColorTokens.of(context).ink,
-              fontSize: 20.sp,
-              fontWeight: FontWeight.bold,
-              fontFamily: 'Orbitron',
-              fontFamilyFallback: const ['Tajawal'],
+            style: AppTypographyTokens.heading(
+              color: tokens.ink,
+              isArabic: isArabic,
             ),
           ),
-          SizedBox(height: 4.h),
+          const SizedBox(height: AppSpacingTokens.s4),
           Text(
             AppStrings.tournamentsHubSub,
-            style: TextStyle(color: AppColorTokens.of(context).ink2, fontSize: 13.sp),
+            style: AppTypographyTokens.body(
+              color: tokens.ink2,
+              isArabic: isArabic,
+            ),
           ),
           SizedBox(height: 12.h),
           Row(
@@ -72,20 +76,17 @@ class TournamentHeaderBar extends StatelessWidget {
             children: [
               Text(
                 AppStrings.tournamentsHub,
-                style: TextStyle(
-                  color: AppColorTokens.of(context).ink,
-                  fontSize: 24.sp,
-                  fontWeight: FontWeight.bold,
-                  fontFamily: 'Orbitron',
-                  fontFamilyFallback: const ['Tajawal'],
-                ),
+                style: AppTypographyTokens.heading(
+                  color: tokens.ink,
+                  isArabic: isArabic,
+                ).copyWith(fontSize: 22),
               ),
-              SizedBox(height: 4.h),
+              const SizedBox(height: AppSpacingTokens.s4),
               Text(
                 AppStrings.tournamentsHubSub,
-                style: TextStyle(
-                  color: AppColorTokens.of(context).ink2,
-                  fontSize: 14.sp,
+                style: AppTypographyTokens.body(
+                  color: tokens.ink2,
+                  isArabic: isArabic,
                 ),
               ),
             ],
