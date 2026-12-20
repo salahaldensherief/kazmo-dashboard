@@ -1,10 +1,11 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
-import 'package:play_spot_dashboard/art_core/widgets/status_badge.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_typography_tokens.dart';
+import 'package:play_spot_dashboard/art_core/widgets/kazmo/kazmo.dart';
 import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
 import 'booking_products_preview.dart';
 import 'booking_refund_dialog.dart';
@@ -18,31 +19,39 @@ class BookingDetailsFinancialSummary extends StatelessWidget {
   Widget _buildBillRow(
     BuildContext context,
     String label,
-    String value, {
+    String amount, {
     bool isTotal = false,
     Color? color,
   }) {
-    final colors = PlaySpotColors.of(context);
+    final tokens = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 4.h),
+      padding: const EdgeInsetsDirectional.symmetric(
+        vertical: AppSpacingTokens.s4,
+      ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            label,
-            style: TextStyle(
-              color: isTotal ? colors.ink : colors.inkSecondary,
-              fontWeight: isTotal ? FontWeight.bold : FontWeight.normal,
-              fontSize: isTotal ? 13.sp : 12.sp,
+          Flexible(
+            child: Text(
+              label,
+              style: isTotal
+                  ? AppTypographyTokens.label(
+                      color: tokens.ink,
+                      isArabic: isArabic,
+                    )
+                  : AppTypographyTokens.caption(
+                      color: tokens.ink2,
+                      isArabic: isArabic,
+                    ),
             ),
           ),
-          Text(
-            value,
-            style: TextStyle(
-              color: color ?? colors.ink,
-              fontWeight: isTotal ? FontWeight.bold : FontWeight.w600,
-              fontSize: isTotal ? 15.sp : 12.sp,
-            ),
+          const SizedBox(width: AppSpacingTokens.s8),
+          KazmoMoneyText(
+            amount: amount,
+            currency: AppStrings.egp,
+            size: isTotal ? 18 : 13,
+            color: color ?? tokens.ink,
           ),
         ],
       ),
@@ -52,30 +61,39 @@ class BookingDetailsFinancialSummary extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
-    final colors = PlaySpotColors.of(context);
+    final tokens = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
     double extrasTotal = 0.0;
     for (final item in booking.extras) {
       final q = (item['quantity'] ?? item['qty'] ?? 1) as num;
       final p = (item['price'] ?? item['unit_price'] ?? 0.0) as num;
       extrasTotal += (q * p).toDouble();
     }
-    if (extrasTotal == 0.0 &&
-        booking.addonsPrice != null &&
-        booking.addonsPrice! > 0) {
-      extrasTotal = booking.addonsPrice!;
+    final addonsPrice = booking.addonsPrice;
+    if (extrasTotal == 0.0 && addonsPrice != null && addonsPrice > 0) {
+      extrasTotal = addonsPrice;
     }
+    final discountAmount = booking.discountAmount;
     final roomBasePrice = (booking.totalPrice - extrasTotal).clamp(
       0.0,
       double.infinity,
     );
     final hasExtras = extrasTotal > 0 || booking.extras.isNotEmpty;
+    final refundedText = SessionFinancialSummary.formatRefunded(booking);
+
+    final (statusLabel, statusTone) = switch (booking.paymentStatus) {
+      PaymentStatus.paid => (AppStrings.paid, KazmoTone.success),
+      PaymentStatus.partial => (AppStrings.partial, KazmoTone.warning),
+      PaymentStatus.refunded => (AppStrings.refunded, KazmoTone.danger),
+      _ => (AppStrings.unpaid, KazmoTone.warning),
+    };
 
     return Container(
-      padding: EdgeInsets.all(16.r),
+      padding: const EdgeInsetsDirectional.all(AppSpacingTokens.s16),
       decoration: BoxDecoration(
-        color: colors.surfaceSunken,
-        borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: colors.border),
+        color: tokens.surfaceSubtle,
+        borderRadius: AppRadiusTokens.controlBorderRadius,
+        border: Border.all(color: tokens.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -83,53 +101,56 @@ class BookingDetailsFinancialSummary extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              AppText.subHeading(AppStrings.financialSummary, fontSize: 13.sp),
-              switch (booking.paymentStatus) {
-                PaymentStatus.paid => StatusBadge.success(AppStrings.paid),
-                PaymentStatus.partial => StatusBadge.warning(AppStrings.partial),
-                PaymentStatus.refunded => StatusBadge.danger(AppStrings.refunded),
-                _ => StatusBadge.warning(AppStrings.unpaid),
-              },
+              Text(
+                AppStrings.financialSummary,
+                style: AppTypographyTokens.label(
+                  color: tokens.ink,
+                  isArabic: isArabic,
+                ),
+              ),
+              KazmoTag(
+                label: statusLabel,
+                tone: statusTone,
+                showDot: true,
+              ),
             ],
           ),
-          SizedBox(height: 12.h),
+          const SizedBox(height: AppSpacingTokens.s12),
           _buildBillRow(
             context,
             AppStrings.roomBasePrice,
-            '${roomBasePrice.toStringAsFixed(0)} ${AppStrings.egp}',
+            roomBasePrice.toStringAsFixed(2),
           ),
           _buildBillRow(
             context,
             AppStrings.extrasTotal,
-            '${extrasTotal.toStringAsFixed(0)} ${AppStrings.egp}',
-            color: hasExtras ? colors.warning : null,
+            extrasTotal.toStringAsFixed(2),
           ),
-          if (booking.discountAmount != null && booking.discountAmount! > 0)
+          if (discountAmount != null && discountAmount > 0)
             _buildBillRow(
               context,
               AppStrings.discount,
-              '-${booking.discountAmount!.toStringAsFixed(0)} ${AppStrings.egp}',
-              color: colors.danger,
+              '-${discountAmount.toStringAsFixed(2)}',
+              color: tokens.danger,
             ),
-          Divider(color: colors.border),
+          Divider(color: tokens.border, height: AppSpacingTokens.s16),
           _buildBillRow(
             context,
             AppStrings.totalAmount,
-            '${booking.totalPrice.toStringAsFixed(0)} ${AppStrings.egp}',
+            booking.totalPrice.toStringAsFixed(2),
             isTotal: true,
-            color: colors.success,
           ),
           _buildBillRow(
             context,
             'cashier.collected'.tr(),
             SessionFinancialSummary.formatCollected(booking),
           ),
-          if (SessionFinancialSummary.formatRefunded(booking) != null)
+          if (refundedText != null)
             _buildBillRow(
               context,
               'refund_returned'.tr(),
-              SessionFinancialSummary.formatRefunded(booking)!,
-              color: colors.danger,
+              refundedText,
+              color: tokens.danger,
             ),
           _buildBillRow(
             context,
@@ -137,9 +158,9 @@ class BookingDetailsFinancialSummary extends StatelessWidget {
             SessionFinancialSummary.formatDue(booking),
           ),
           if (hasExtras) ...[
-            SizedBox(height: 12.h),
-            Divider(color: colors.border, height: 1),
-            SizedBox(height: 10.h),
+            const SizedBox(height: AppSpacingTokens.s12),
+            Divider(color: tokens.border, height: 1),
+            const SizedBox(height: AppSpacingTokens.s8),
             BookingProductsPreview(booking: booking, maxVisibleItems: 10),
           ],
           BookingRefundButton(booking: booking),

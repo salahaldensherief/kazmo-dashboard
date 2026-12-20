@@ -1,10 +1,12 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_typography_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
+import 'package:play_spot_dashboard/art_core/widgets/kazmo/kazmo.dart';
 import 'package:play_spot_dashboard/core/utils/operational_branch.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/widgets/add_booking_dialog.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/widgets/open_time_session_dialog.dart';
@@ -27,17 +29,19 @@ class RoomOccupancyAvailableSection extends StatelessWidget {
     final allowOpenTimePolicy =
         branch?.id == loungeId && branch?.allowOpenTimeSessions == true;
 
-    final colors = PlaySpotColors.of(context);
+    final tokens = AppColorTokens.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Container(
-          padding: EdgeInsets.all(10.r),
+          padding: const EdgeInsetsDirectional.all(AppSpacingTokens.s12),
           decoration: BoxDecoration(
-            color: colors.successSoft,
-            borderRadius: BorderRadius.circular(10.r),
-            border: Border.all(color: colors.success.withValues(alpha: 0.25)),
+            color: tokens.surfaceRaised,
+            borderRadius: AppRadiusTokens.controlBorderRadius,
+            border: Border.all(
+              color: tokens.success.withValues(alpha: 0.35),
+            ),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -47,7 +51,7 @@ class RoomOccupancyAvailableSection extends StatelessWidget {
                 AppStrings.singlePriceLabel,
                 room.pricePerHourSingle,
               ),
-              const SizedBox(height: 4),
+              const SizedBox(height: AppSpacingTokens.s4),
               _priceRow(
                 context,
                 AppStrings.multiPriceLabel,
@@ -56,29 +60,30 @@ class RoomOccupancyAvailableSection extends StatelessWidget {
             ],
           ),
         ),
-        SizedBox(height: 12.h),
+        const SizedBox(height: AppSpacingTokens.s12),
         if (room.openTimeEnabled) ...[
-          Tooltip(
-            message: allowOpenTimePolicy
-                ? ''
-                : AppStrings.openTimeDisabledByPolicy,
-            child: AppButton(
-              text: AppStrings.openTime,
-              icon: Icons.all_inclusive_rounded,
-              variant: AppButtonVariant.primary,
-              height: 36.h,
-              onPressed: allowOpenTimePolicy
-                  ? () {
-                      showDialog(
-                        context: context,
-                        useRootNavigator: false,
-                        builder: (_) => OpenTimeSessionDialog(room: room),
-                      );
-                    }
-                  : null,
-            ),
+          AppButton(
+            text: AppStrings.openTime,
+            icon: allowOpenTimePolicy
+                ? Icons.all_inclusive_rounded
+                : Icons.lock_outline_rounded,
+            variant: AppButtonVariant.primary,
+            height: 40,
+            onPressed: allowOpenTimePolicy
+                ? () {
+                    showDialog(
+                      context: context,
+                      useRootNavigator: false,
+                      builder: (_) => OpenTimeSessionDialog(room: room),
+                    );
+                  }
+                : null,
           ),
-          SizedBox(height: 8.h),
+          if (!allowOpenTimePolicy) ...[
+            const SizedBox(height: AppSpacingTokens.s4),
+            KazmoReasonLine(message: AppStrings.openTimeDisabledByPolicy),
+          ],
+          const SizedBox(height: AppSpacingTokens.s8),
         ],
 
         LayoutBuilder(
@@ -133,19 +138,27 @@ class RoomOccupancyAvailableSection extends StatelessWidget {
   }
 
   Widget _priceRow(BuildContext context, String label, double rate) {
-    final colors = PlaySpotColors.of(context);
+    final tokens = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        Expanded(child: AppText.body(label, color: colors.inkSecondary)),
-        const SizedBox(width: 8),
         Expanded(
-          child: AppText.body(
-            '${rate.toStringAsFixed(0)} ${AppStrings.egp}/${AppStrings.perHour}',
-            textAlign: TextAlign.end,
-            color: colors.ink,
-            fontWeight: FontWeight.bold,
+          child: Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTypographyTokens.caption(
+              color: tokens.ink2,
+              isArabic: isArabic,
+            ),
           ),
+        ),
+        const SizedBox(width: AppSpacingTokens.s8),
+        KazmoMoneyText(
+          amount: rate.toStringAsFixed(0),
+          currency: '${AppStrings.egp}/${AppStrings.perHour}',
+          size: 14,
         ),
       ],
     );
