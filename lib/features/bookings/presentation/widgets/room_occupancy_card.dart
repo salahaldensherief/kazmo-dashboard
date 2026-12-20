@@ -146,7 +146,6 @@ class RoomOccupancyCard extends StatelessWidget {
                           label: statusText,
                           tone: statusTone,
                           icon: statusIcon,
-                          showDot: isOccupied,
                         ),
                       ],
                     ),

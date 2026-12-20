@@ -44,12 +44,14 @@ class KazmoMoneyText extends StatelessWidget {
               maxLines: 1,
               softWrap: false,
               overflow: TextOverflow.ellipsis,
-              style: AppTypographyTokens.mono(
+              style: AppTypographyTokens.price(
                 color: effectiveColor,
-                size: size,
-                weight: weight,
-                letterSpacing: -0.5,
+                isArabic: false,
               ).copyWith(
+                fontSize: size,
+                fontWeight: weight,
+                height: 1.05,
+                letterSpacing: -0.3,
                 decoration: struck ? TextDecoration.lineThrough : null,
                 decorationColor: effectiveColor,
               ),
