@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_typography_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
+import 'package:play_spot_dashboard/art_core/widgets/kazmo/kazmo.dart';
 
-/// Blind Shift Closing Dialog.
+/// Blind Shift Closing Dialog (KAZMO Counter v3).
 /// Prompts the cashier ONLY for the physical counted cash (`p_counted_cash`) and notes.
-/// Does NOT expose `expected_cash` prior to submission.
+/// Never exposes `expected_cash` prior to submission.
 class CloseShiftDialog extends StatefulWidget {
   final Function(double actualCash, String? notes) onConfirm;
 
@@ -36,10 +39,13 @@ class _CloseShiftDialogState extends State<CloseShiftDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
+
     return AppDialog(
       title: AppStrings.closeShift,
       icon: Icons.lock_clock_outlined,
-      maxWidth: 440.w,
+      maxWidth: 460,
       actions: [
         AppButton(
           text: AppStrings.cancel,
@@ -65,13 +71,29 @@ class _CloseShiftDialogState extends State<CloseShiftDialog> {
         key: _formKey,
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            Container(
+              padding: const EdgeInsetsDirectional.all(AppSpacingTokens.s12),
+              decoration: BoxDecoration(
+                color: tokens.surfaceSubtle,
+                borderRadius: AppRadiusTokens.controlBorderRadius,
+                border: Border.all(color: tokens.border),
+              ),
+              child: KazmoMaskedValue(
+                note: AppStrings.shiftFinancialsWithheld,
+                size: 16,
+              ),
+            ),
+            const SizedBox(height: AppSpacingTokens.s16),
             Text(
               AppStrings.confirmCashInstruction,
-              style: TextStyle(color: AppColors.textSecondary, fontSize: 14.sp),
+              style: AppTypographyTokens.body(
+                color: tokens.ink2,
+                isArabic: isArabic,
+              ),
             ),
-            SizedBox(height: 24.h),
+            const SizedBox(height: AppSpacingTokens.s16),
             AppTextField(
               controller: _cashController,
               label: AppStrings.actualCash,
@@ -89,7 +111,7 @@ class _CloseShiftDialogState extends State<CloseShiftDialog> {
                 return null;
               },
             ),
-            SizedBox(height: 16.h),
+            const SizedBox(height: AppSpacingTokens.s12),
             AppTextField(
               controller: _notesController,
               label: AppStrings.notes,

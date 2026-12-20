@@ -1,9 +1,10 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_typography_tokens.dart';
+import 'package:play_spot_dashboard/art_core/widgets/kazmo/kazmo.dart';
 
 class LiveRequestsHeader extends StatelessWidget {
   final int unreadCount;
@@ -18,50 +19,56 @@ class LiveRequestsHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
+    final tokens = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Row(
-          children: [
-            Container(
-              padding: EdgeInsets.all(8.r),
-              decoration: BoxDecoration(
-                color: AppColors.neonBlue.withValues(alpha: 0.12),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                unreadCount > 0
-                    ? Icons.notifications_active_rounded
-                    : Icons.notifications_none_rounded,
-                color: AppColors.neonBlue,
-                size: 20.r,
-              ),
-            ),
-            SizedBox(width: 10.w),
-            AppText.heading(AppStrings.requestsFeed, fontSize: 16.sp),
-            if (unreadCount > 0) ...[
-              SizedBox(width: 8.w),
+        Expanded(
+          child: Row(
+            children: [
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.h),
+                padding: const EdgeInsetsDirectional.all(AppSpacingTokens.s8),
                 decoration: BoxDecoration(
-                  color: AppColors.neonBlue.withValues(alpha: 0.2),
-                  borderRadius: BorderRadius.circular(12.r),
+                  color: tokens.accentSoft,
+                  shape: BoxShape.circle,
                 ),
-                child: AppText.body(
-                  '$unreadCount',
-                  color: AppColors.neonBlue,
-                  fontSize: 11.sp,
-                  fontWeight: FontWeight.bold,
+                child: Icon(
+                  unreadCount > 0
+                      ? Icons.notifications_active_rounded
+                      : Icons.notifications_none_rounded,
+                  color: tokens.accentInk,
+                  size: 18,
                 ),
               ),
+              const SizedBox(width: AppSpacingTokens.s8),
+              Flexible(
+                child: Text(
+                  AppStrings.requestsFeed,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTypographyTokens.title(
+                    color: tokens.ink,
+                    isArabic: isArabic,
+                  ),
+                ),
+              ),
+              if (unreadCount > 0) ...[
+                const SizedBox(width: AppSpacingTokens.s8),
+                KazmoTag(
+                  label: '$unreadCount',
+                  tone: KazmoTone.warning,
+                ),
+              ],
             ],
-          ],
+          ),
         ),
         if (isLoading)
-          SizedBox(
-            width: 16.r,
-            height: 16.r,
-            child: const CircularProgressIndicator(strokeWidth: 2),
+          const SizedBox(
+            width: 16,
+            height: 16,
+            child: CircularProgressIndicator(strokeWidth: 2),
           ),
       ],
     );

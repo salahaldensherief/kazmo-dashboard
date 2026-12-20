@@ -4,8 +4,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_typography_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
+import 'package:play_spot_dashboard/art_core/widgets/kazmo/kazmo.dart';
 import 'package:play_spot_dashboard/core/utils/app_logger.dart';
 import 'package:play_spot_dashboard/features/analytics/presentation/dashboard_cubit.dart';
 import 'package:play_spot_dashboard/features/requests/domain/entities/client_request_entity.dart';
@@ -31,20 +36,27 @@ class RequestCard extends StatelessWidget {
     final isCanteen = request.isCanteenOrder;
     final timeFormatted = DateFormat('hh:mm a').format(request.createdAt);
 
-    Color themeColor;
-    String typeTagAr;
+    final tokens = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
+    final KazmoTone tagTone;
+    final Color themeColor;
+    final String typeTagAr;
 
     if (isCallStaff) {
-      themeColor = AppColors.warning;
+      tagTone = KazmoTone.warning;
+      themeColor = tokens.warning;
       typeTagAr = AppStrings.callStaff;
     } else if (isExtension) {
-      themeColor = AppColors.neonBlue;
+      tagTone = KazmoTone.accent;
+      themeColor = tokens.accentInk;
       typeTagAr = AppStrings.clientRequestedExtension;
     } else if (isCanteen) {
-      themeColor = AppColors.success;
+      tagTone = KazmoTone.success;
+      themeColor = tokens.success;
       typeTagAr = AppStrings.canteenOrder;
     } else {
-      themeColor = AppColors.neonPurple;
+      tagTone = KazmoTone.accent;
+      themeColor = tokens.accentInk;
       typeTagAr = AppStrings.serviceCall;
     }
 
@@ -60,143 +72,105 @@ class RequestCard extends StatelessWidget {
     }
 
     final roomDisplayName = request.roomName ?? AppStrings.roomLabel;
-    final userDisplayName =
-        (request.userName != null && request.userName!.isNotEmpty)
-        ? request.userName!
+    final rawUserName = request.userName;
+    final userDisplayName = (rawUserName != null && rawUserName.isNotEmpty)
+        ? rawUserName
         : AppStrings.anonymous;
+    final bookingId = request.bookingId;
 
     return Container(
       decoration: BoxDecoration(
         color: request.isAttended
-            ? AppColors.cardBackground.withValues(alpha: 0.4)
-            : AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(14.r),
+            ? tokens.surfaceSubtle.withValues(alpha: 0.7)
+            : tokens.surface,
+        borderRadius: AppRadiusTokens.cardBorderRadius,
         border: Border.all(
           color: request.isAttended
-              ? AppColors.borderDefault.withValues(alpha: 0.5)
+              ? tokens.border
               : themeColor.withValues(alpha: 0.35),
-          width: 1.2,
         ),
-        boxShadow: [
-          if (!request.isAttended)
-            BoxShadow(
-              color: themeColor.withValues(alpha: 0.08),
-              blurRadius: 10,
-              offset: const Offset(0, 4),
-            ),
-        ],
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(14.r),
+        borderRadius: AppRadiusTokens.cardBorderRadius,
         child: Container(
           decoration: BoxDecoration(
-            border: Border(
-              right: BorderSide(color: themeColor, width: 4.r),
+            border: BorderDirectional(
+              start: BorderSide(color: themeColor, width: 3.5),
             ),
           ),
-          padding: EdgeInsets.all(14.r),
+          padding: const EdgeInsetsDirectional.all(AppSpacingTokens.s12),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              // 1. Top Bar: Type Tag + Time
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 8.w,
-                      vertical: 3.h,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.mutedBackground,
-                      borderRadius: BorderRadius.circular(6.r),
-                      border: Border.all(color: AppColors.borderDefault),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Container(
-                          width: 6.r,
-                          height: 6.r,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: themeColor,
-                          ),
-                        ),
-                        SizedBox(width: 6.w),
-                        AppText.body(
-                          typeTagAr,
-                          color: AppColors.textPrimary,
-                          fontSize: 11.sp,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ],
+                  Flexible(
+                    child: KazmoTag(
+                      label: typeTagAr,
+                      tone: tagTone,
+                      showDot: !request.isAttended,
                     ),
                   ),
+                  const SizedBox(width: AppSpacingTokens.s8),
                   Row(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(
                         Icons.access_time_rounded,
-                        size: 12.r,
-                        color: AppColors.textMuted,
+                        size: 13,
+                        color: tokens.inkMuted,
                       ),
-                      SizedBox(width: 4.w),
-                      AppText.body(
+                      const SizedBox(width: AppSpacingTokens.s4),
+                      KazmoNumText(
                         timeFormatted,
-                        fontSize: 11.sp,
-                        color: AppColors.textMuted,
+                        size: 11,
+                        weight: FontWeight.w500,
+                        color: tokens.inkMuted,
                       ),
                     ],
                   ),
                 ],
               ),
-              SizedBox(height: 12.h),
-
-              // 2. Room Name Header
-              AppText.subHeading(
+              const SizedBox(height: AppSpacingTokens.s8),
+              Text(
                 roomDisplayName,
-                fontSize: 14.sp,
-                color: AppColors.textPrimary,
-                fontWeight: FontWeight.bold,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTypographyTokens.bodyStrong(
+                  color: tokens.ink,
+                  isArabic: isArabic,
+                ),
               ),
-              SizedBox(height: 10.h),
-
-              // 3. Customer Info Tile
+              const SizedBox(height: AppSpacingTokens.s8),
               RequestCustomerTile(
                 userName: userDisplayName,
                 userPhone: request.userPhone,
                 userAvatarUrl: request.userAvatarUrl,
               ),
-              SizedBox(height: 10.h),
-
-              // 4. Description Body
-              AppText.body(
+              const SizedBox(height: AppSpacingTokens.s8),
+              Text(
                 descriptionText,
-                fontSize: 12.sp,
-                color: AppColors.textSecondary,
+                style: AppTypographyTokens.caption(
+                  color: tokens.ink2,
+                  isArabic: isArabic,
+                ),
               ),
-
-              // 5. Details Section (Canteen Items or Extension)
               if (isExtension) ...[
-                SizedBox(height: 10.h),
+                const SizedBox(height: AppSpacingTokens.s8),
                 ExtensionDetailsRow(metadata: request.metadata),
               ] else if (isCanteen && request.canteenItems.isNotEmpty) ...[
-                SizedBox(height: 10.h),
+                const SizedBox(height: AppSpacingTokens.s8),
                 CanteenItemsDetailsBox(
                   items: request.canteenItems,
                   totalPrice: request.totalPrice,
                   note: request.metadata.notes,
                 ),
               ],
-
-              // 5b. Embedded Receipt Preview if available
-              if (request.bookingId != null && request.bookingId!.isNotEmpty)
-                _RequestReceiptPreview(bookingId: request.bookingId!),
-
-              SizedBox(height: 14.h),
-
-              // 6. Action Button Footer
+              if (bookingId != null && bookingId.isNotEmpty)
+                _RequestReceiptPreview(bookingId: bookingId),
+              const SizedBox(height: AppSpacingTokens.s12),
               SizedBox(
                 width: double.infinity,
                 child: RequestCardActions(

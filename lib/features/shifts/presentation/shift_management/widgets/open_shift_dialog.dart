@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_typography_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
@@ -47,12 +48,15 @@ class _OpenShiftDialogState extends State<OpenShiftDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
+
     return PopScope(
       canPop: widget.isDismissible && !_submitting,
       child: AppDialog(
         title: AppStrings.openNewShift,
         icon: Icons.vpn_key_outlined,
-        maxWidth: 440.w,
+        maxWidth: 440,
         actions: [
           if (widget.isDismissible)
             AppButton(
@@ -86,12 +90,12 @@ class _OpenShiftDialogState extends State<OpenShiftDialog> {
             children: [
               Text(
                 AppStrings.noActiveShift,
-                style: TextStyle(
-                  color: AppColors.textSecondary,
-                  fontSize: 14.sp,
+                style: AppTypographyTokens.body(
+                  color: tokens.ink2,
+                  isArabic: isArabic,
                 ),
               ),
-              SizedBox(height: 24.h),
+              const SizedBox(height: AppSpacingTokens.s16),
               AppTextField(
                 controller: _controller,
                 label: AppStrings.startingCash,
