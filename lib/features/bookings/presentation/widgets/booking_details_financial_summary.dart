@@ -109,7 +109,7 @@ class BookingDetailsFinancialSummary extends StatelessWidget {
                 ),
               ),
               KazmoTag(
-                label: statusLabel,
+                label: isArabic ? statusLabel : statusLabel.toUpperCase(),
                 tone: statusTone,
                 showDot: true,
               ),
