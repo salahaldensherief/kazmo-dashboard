@@ -7,7 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
 import 'package:play_spot_dashboard/art_core/di/provider_scope.dart';
 import 'package:play_spot_dashboard/art_core/layouts/dashboard_shell.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/core/di/di.dart';
 import 'package:play_spot_dashboard/core/router/go_router_refresh_stream.dart';
@@ -79,8 +79,8 @@ class AppRouter {
                   previous.status != current.status,
               builder: (context, authState) {
                 if (authState.status == LoginStatus.checking) {
-                  return const Scaffold(
-                    backgroundColor: AppColors.scaffoldBackground,
+                  return Scaffold(
+                    backgroundColor: AppColorTokens.of(context).canvas,
                   );
                 }
                 _hideWebSplash();
@@ -181,8 +181,8 @@ class AppRouter {
           children: [
             Text(
               AppStrings.pageNotFound,
-              style: const TextStyle(
-                color: AppColors.textPrimary,
+              style: TextStyle(
+                color: AppColorTokens.of(context).ink,
                 fontSize: 24,
               ),
             ),

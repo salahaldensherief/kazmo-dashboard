@@ -164,7 +164,7 @@ class RoomOccupancyCard extends StatelessWidget {
                     children: [
                       if (room.isOpenArea)
                         KazmoTag(
-                          label: isArabic ? 'منطقة مفتوحة' : 'Open Area',
+                          label: AppStrings.openArea,
                           tone: KazmoTone.neutral,
                         ),
                       Text(

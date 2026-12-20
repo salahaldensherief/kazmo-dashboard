@@ -1,5 +1,5 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart' hide TextDirection;
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
 import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/theme/app_radius_tokens.dart';
@@ -17,6 +17,7 @@ class ShiftHandoverSummaryDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
     final tokens = AppColorTokens.of(context);
     final isArabic = Directionality.of(context) == TextDirection.rtl;
     final actual = shift.actualCash ?? 0.0;
@@ -82,11 +83,7 @@ class ShiftHandoverSummaryDialog extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          KazmoReasonLine(
-            message: isArabic
-                ? 'طباعة ملخص التسليم غير مفعّلة حاليًا لحين ربط خدمة الطباعة'
-                : 'Handover printing is disabled until printing service is connected',
-          ),
+          KazmoReasonLine(message: AppStrings.handoverPrintDisabled),
           const SizedBox(height: AppSpacingTokens.s12),
           Center(
             child: KazmoNumText(
@@ -193,6 +190,7 @@ class _MoneyDetailRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
     final tokens = AppColorTokens.of(context);
     final isArabic = Directionality.of(context) == TextDirection.rtl;
     return Row(
@@ -219,6 +217,7 @@ class _TextDetailRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
     final tokens = AppColorTokens.of(context);
     final isArabic = Directionality.of(context) == TextDirection.rtl;
     return Row(

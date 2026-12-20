@@ -115,7 +115,6 @@ class _KazmoLiveOpsBoardState extends State<KazmoLiveOpsBoard> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     _BoardHead(
-                      isArabic: isArabic,
                       selected: _filter,
                       onSelect: (f) => setState(() => _filter = f),
                       allCount: totalCount,
@@ -132,13 +131,9 @@ class _KazmoLiveOpsBoardState extends State<KazmoLiveOpsBoard> {
                             _filter == _BoardFilter.attention) &&
                         attention.isNotEmpty) ...[
                       _SectionBar(
-                        title: isArabic
-                            ? 'يحتاج انتباهك الآن'
-                            : 'Needs attention now',
+                        title: AppStrings.liveOpsNeedsAttentionNow,
                         count: attention.length,
-                        caption: isArabic
-                            ? 'الأقرب للخطر أولًا'
-                            : 'Highest risk first',
+                        caption: AppStrings.liveOpsHighestRiskFirst,
                         toneColor: AppColorTokens.of(context).warning,
                       ),
                       const SizedBox(height: AppSpacingTokens.s12),
@@ -155,11 +150,9 @@ class _KazmoLiveOpsBoardState extends State<KazmoLiveOpsBoard> {
                             _filter == _BoardFilter.running) &&
                         running.isNotEmpty) ...[
                       _SectionBar(
-                        title: isArabic ? 'قيد اللعب' : 'Running',
+                        title: AppStrings.liveOpsRunning,
                         count: running.length,
-                        caption: isArabic
-                            ? 'مدفوع أو وقت مفتوح'
-                            : 'Paid or open time',
+                        caption: AppStrings.liveOpsPaidOrOpenTime,
                         toneColor: AppColorTokens.of(context).success,
                       ),
                       const SizedBox(height: AppSpacingTokens.s12),
@@ -178,11 +171,9 @@ class _KazmoLiveOpsBoardState extends State<KazmoLiveOpsBoard> {
                             _filter == _BoardFilter.upcoming) &&
                         upcoming.isNotEmpty) ...[
                       _SectionBar(
-                        title: isArabic ? 'قادم' : 'Upcoming',
+                        title: AppStrings.upcoming,
                         count: upcoming.length,
-                        caption: isArabic
-                            ? 'حجوزات بانتظار البدء'
-                            : 'Waiting to start',
+                        caption: AppStrings.liveOpsWaitingToStart,
                         toneColor: AppColorTokens.of(context).accentInk,
                       ),
                       const SizedBox(height: AppSpacingTokens.s12),
@@ -201,11 +192,9 @@ class _KazmoLiveOpsBoardState extends State<KazmoLiveOpsBoard> {
                             _filter == _BoardFilter.available) &&
                         availableRooms.isNotEmpty) ...[
                       _SectionBar(
-                        title: isArabic ? 'متاح الآن' : 'Available now',
+                        title: AppStrings.liveOpsAvailableNow,
                         count: availableRooms.length,
-                        caption: isArabic
-                            ? 'جاهز لحجز جديد'
-                            : 'Ready for booking',
+                        caption: AppStrings.liveOpsReadyForBooking,
                         toneColor: AppColorTokens.of(context).inkMuted,
                       ),
                       const SizedBox(height: AppSpacingTokens.s12),
@@ -222,9 +211,7 @@ class _KazmoLiveOpsBoardState extends State<KazmoLiveOpsBoard> {
                         ),
                         child: Center(
                           child: Text(
-                            isArabic
-                                ? 'مفيش شغل دلوقتي'
-                                : 'No active sessions right now',
+                            AppStrings.liveOpsEmptySessions,
                             style: AppTypographyTokens.title(
                               color: AppColorTokens.of(context).ink2,
                               isArabic: isArabic,
@@ -252,19 +239,15 @@ class _KazmoLiveOpsBoardState extends State<KazmoLiveOpsBoard> {
     return KazmoStationRow(
       title: _roomTitle(booking, room, isArabic),
       kind: _deviceKindFor(room),
-      platformLabel: _platformLabel(room, isArabic),
-      openAreaLabel: (room?.isOpenArea ?? false)
-          ? (isArabic ? 'منطقة مفتوحة' : 'Open Area')
-          : null,
-      stateLabel: isRunning
-          ? (isArabic ? 'قيد اللعب' : 'Running')
-          : (isArabic ? 'قادم' : 'Upcoming'),
+      platformLabel: _platformLabel(room),
+      openAreaLabel: (room?.isOpenArea ?? false) ? AppStrings.openArea : null,
+      stateLabel: isRunning ? AppStrings.liveOpsRunning : AppStrings.upcoming,
       stateTone: isRunning ? KazmoTone.success : KazmoTone.accent,
       customerName: booking.userName ?? AppStrings.anonymous,
       timeText: booking.startTime.isNotEmpty ? booking.startTime : '--:--',
       amount: booking.totalPrice.toStringAsFixed(2),
       currency: AppStrings.egp,
-      manageLabel: isArabic ? 'إدارة الجلسة' : 'Manage',
+      manageLabel: AppStrings.liveOpsManageShort,
       onManage: () => widget.onOpenBooking(booking),
     );
   }
@@ -272,7 +255,6 @@ class _KazmoLiveOpsBoardState extends State<KazmoLiveOpsBoard> {
 
 class _BoardHead extends StatelessWidget {
   const _BoardHead({
-    required this.isArabic,
     required this.selected,
     required this.onSelect,
     required this.allCount,
@@ -285,7 +267,6 @@ class _BoardHead extends StatelessWidget {
     required this.onNewBooking,
   });
 
-  final bool isArabic;
   final _BoardFilter selected;
   final ValueChanged<_BoardFilter> onSelect;
   final int allCount;
@@ -311,34 +292,34 @@ class _BoardHead extends StatelessWidget {
           runSpacing: AppSpacingTokens.s8,
           children: [
             KazmoPill(
-              label: isArabic ? 'الكل' : 'All',
+              label: AppStrings.all,
               count: allCount,
               selected: selected == _BoardFilter.all,
               onTap: () => onSelect(_BoardFilter.all),
             ),
             KazmoPill(
-              label: isArabic ? 'يحتاج انتباه' : 'Attention',
+              label: AppStrings.liveOpsAttention,
               count: attentionCount,
               dotColor: tokens.warning,
               selected: selected == _BoardFilter.attention,
               onTap: () => onSelect(_BoardFilter.attention),
             ),
             KazmoPill(
-              label: isArabic ? 'قيد اللعب' : 'Running',
+              label: AppStrings.liveOpsRunning,
               count: runningCount,
               dotColor: tokens.success,
               selected: selected == _BoardFilter.running,
               onTap: () => onSelect(_BoardFilter.running),
             ),
             KazmoPill(
-              label: isArabic ? 'قادم' : 'Upcoming',
+              label: AppStrings.upcoming,
               count: upcomingCount,
               dotColor: tokens.accentInk,
               selected: selected == _BoardFilter.upcoming,
               onTap: () => onSelect(_BoardFilter.upcoming),
             ),
             KazmoPill(
-              label: isArabic ? 'متاح' : 'Available',
+              label: AppStrings.liveOpsAvailable,
               count: availableCount,
               dotColor: tokens.inkMuted,
               selected: selected == _BoardFilter.available,
@@ -353,8 +334,8 @@ class _BoardHead extends StatelessWidget {
           children: [
             AppButton(
               text: isTableView
-                  ? (isArabic ? 'شبكة' : 'Grid')
-                  : (isArabic ? 'جدول' : 'Table'),
+                  ? AppStrings.liveOpsViewGrid
+                  : AppStrings.liveOpsViewTable,
               icon: isTableView
                   ? Icons.grid_view_rounded
                   : Icons.view_list_rounded,
@@ -461,15 +442,11 @@ class _AttentionGrid extends StatelessWidget {
         ? KazmoTone.danger
         : (isOpen ? KazmoTone.success : KazmoTone.accent);
     final stateLabel = isOver
-        ? (isArabic ? 'في وقت إضافي' : 'Overtime')
-        : (isOpen
-              ? (isArabic ? 'وقت مفتوح' : 'Open time')
-              : (isArabic ? 'جلسة محددة' : 'Timed session'));
+        ? AppStrings.liveOpsOvertime
+        : (isOpen ? AppStrings.openTime : AppStrings.liveOpsTimedSession);
     final counterLabel = isOver
-        ? (isArabic ? 'متأخر' : 'Overtime')
-        : (isOpen
-              ? (isArabic ? 'الوقت المنقضي' : 'Elapsed')
-              : (isArabic ? 'المتبقي للجلسة' : 'Time left'));
+        ? AppStrings.liveOpsOvertimeLabel
+        : (isOpen ? AppStrings.liveOpsElapsed : AppStrings.liveOpsTimeLeft);
 
     final amountText = booking.totalPrice.toStringAsFixed(2);
     return KazmoStationCard(
@@ -477,32 +454,24 @@ class _AttentionGrid extends StatelessWidget {
       stateLabel: stateLabel,
       stateTone: stateTone,
       kind: _deviceKindFor(room),
-      platformLabel: _platformLabel(room, isArabic),
-      openAreaLabel: (room?.isOpenArea ?? false)
-          ? (isArabic ? 'منطقة مفتوحة' : 'Open Area')
-          : null,
+      platformLabel: _platformLabel(room),
+      openAreaLabel: (room?.isOpenArea ?? false) ? AppStrings.openArea : null,
       counterLabel: counterLabel,
       counterValue: _counterValue(booking),
       counterSub: booking.endTime.isNotEmpty
-          ? (isArabic
-                ? 'ينتهي ${booking.endTime}'
-                : 'Ends ${booking.endTime}')
+          ? AppStrings.liveOpsEndsAt(booking.endTime)
           : null,
       customerName: booking.userName ?? AppStrings.anonymous,
       customerMeta: booking.userPhone ?? AppStrings.unspecified,
-      dueLabel: isOpen
-          ? (isArabic ? 'تقديري' : 'Estimated')
-          : (isArabic ? 'المتبقي للدفع' : 'Due'),
+      dueLabel: isOpen ? AppStrings.liveOpsEstimated : AppStrings.liveOpsDue,
       amount: amountText,
       currency: AppStrings.egp,
-      manageLabel: isArabic ? 'إدارة الجلسة' : 'Manage session',
-      collectLabel: isArabic ? 'تحصيل $amountText' : 'Collect $amountText',
+      manageLabel: AppStrings.liveOpsManageSession,
+      collectLabel: AppStrings.liveOpsCollectAmount(amountText),
       isPrimaryCollect: true,
       collectDisabledReason: hasOpenShift
           ? null
-          : (isArabic
-                ? 'التحصيل محتاج وردية مفتوحة'
-                : 'Collecting needs an open shift'),
+          : AppStrings.liveOpsCollectNeedsOpenShift,
       onManage: () => onOpenBooking(booking),
       onCollect: hasOpenShift
           ? () => BookingDetailsDialog.show(context, booking: booking)
@@ -545,8 +514,8 @@ class _AvailableGrid extends StatelessWidget {
                       : (room.nameEn.isNotEmpty ? room.nameEn : room.nameAr),
                   kind: _deviceKindFor(room),
                   subtitle: room.isOpenArea
-                      ? (isArabic ? 'منطقة مفتوحة · متاح' : 'Open Area · Free')
-                      : (isArabic ? 'متاح الآن' : 'Available now'),
+                      ? AppStrings.liveOpsOpenAreaFree
+                      : AppStrings.liveOpsAvailableNow,
                   onTap: () => showDialog<void>(
                     context: context,
                     useRootNavigator: false,
@@ -598,14 +567,14 @@ KazmoDeviceKind _deviceKindFor(RoomEntity? room) {
   return KazmoDeviceKind.console;
 }
 
-String _platformLabel(RoomEntity? room, bool isArabic) {
-  if (room == null) return isArabic ? 'جهاز لعب' : 'Gaming station';
+String _platformLabel(RoomEntity? room) {
+  if (room == null) return AppStrings.liveOpsDeviceGeneric;
   return switch (_deviceKindFor(room)) {
-    KazmoDeviceKind.pc => isArabic ? 'جهاز مكتبي' : 'Gaming PC',
-    KazmoDeviceKind.billiard => isArabic ? 'بلياردو' : 'Billiards',
+    KazmoDeviceKind.pc => AppStrings.liveOpsDevicePc,
+    KazmoDeviceKind.billiard => AppStrings.liveOpsDeviceBilliards,
     KazmoDeviceKind.vr => 'VR',
-    KazmoDeviceKind.room => isArabic ? 'غرفة خاصة' : 'Private room',
-    KazmoDeviceKind.console => isArabic ? 'بلايستيشن' : 'Console',
+    KazmoDeviceKind.room => AppStrings.liveOpsDeviceRoom,
+    KazmoDeviceKind.console => AppStrings.liveOpsDeviceConsole,
   };
 }
 

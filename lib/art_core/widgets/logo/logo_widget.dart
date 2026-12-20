@@ -4,7 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../assets_manager.dart';
 import '../app_text.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 
 class LogoWidget extends StatefulWidget {
   final double? width;
@@ -77,6 +77,7 @@ class _LogoWidgetState extends State<LogoWidget>
 
   @override
   Widget build(BuildContext context) {
+    final resolvedColor = widget.color ?? AppColorTokens.of(context).ink;
     return Directionality(
       textDirection: TextDirection.ltr,
       child: Row(
@@ -85,7 +86,7 @@ class _LogoWidgetState extends State<LogoWidget>
           AppText(
             'PlaySp',
             fontSize: widget.fontSize ?? 23.sp,
-            color: widget.color ?? AppColors.textPrimary,
+            color: resolvedColor,
             fontFamily: GoogleFonts.orbitron().fontFamily,
           ),
           widget.animate
@@ -94,13 +95,13 @@ class _LogoWidgetState extends State<LogoWidget>
                   builder: (context, child) {
                     return Transform.rotate(angle: _wobble.value, child: child);
                   },
-                  child: _icon(),
+                  child: _icon(resolvedColor),
                 )
-              : _icon(),
+              : _icon(resolvedColor),
           AppText(
             't',
             fontSize: widget.fontSize ?? 23.sp,
-            color: widget.color ?? AppColors.textPrimary,
+            color: resolvedColor,
             fontFamily: GoogleFonts.orbitron().fontFamily,
           ),
         ],
@@ -108,11 +109,11 @@ class _LogoWidgetState extends State<LogoWidget>
     );
   }
 
-  Widget _icon() {
+  Widget _icon(Color resolvedColor) {
     return SvgPicture.asset(
       AssetsManager.joystickIcon,
       colorFilter: ColorFilter.mode(
-        widget.color ?? AppColors.textPrimary,
+        resolvedColor,
         BlendMode.srcIn,
       ),
       width: widget.width ?? 24.w,

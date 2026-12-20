@@ -18,31 +18,30 @@ No push, no PR, no deploy, no backend (`supabase/`) or mobile (`playspot_V2`) ed
 - **Phase 2G–2I Complete `lib/features/` `AppColorTokens` Migration (`a802f682`, `d0210f24`, `a11423f6`, `fa50e50b`, `283bf857`)**:
   - **`283bf857`** migrated the remaining **161 files** (`+1659 / -1649` lines) across `lib/features/` to `AppColorTokens.of(context).*`.
   - **0 remaining legacy UI `AppColors.*`** anywhere in `lib/features/`. Only 18 domain-specific metal/rating references remain (`bronzeTier`, `silverTier`, `goldTier`, `platinumTier` in `loyalty_stats_tab.dart`; `starRating` in `reviews/`).
+- **Light Mode `core`/`art_core` & Localization Cleanup (latest commit)**:
+  - Migrated `lib/core/router/app_router.dart`, `lib/art_core/widgets/app_cached_image.dart`, and `lib/art_core/widgets/logo/logo_widget.dart` to `AppColorTokens.of(context).*`.
+  - Extracted all inline bilingual strings (`isArabic ? ... : ...`) from `kazmo_live_ops_board.dart`, `kazmo_mobile_bottom_nav.dart`, `room_occupancy_card.dart`, and `shift_handover_summary_dialog.dart` into `AppStrings` + `assets/translations/{ar,en}.json` (**32 new keys**, total **2109 / 2109** with **0 diffs**).
 
-## 2. Verification Evidence (Latest HEAD `283bf857`)
+## 2. Verification Evidence
 
-- **Full test suite (`flutter test`)**: **`01:50 +1500 ~6: All tests passed!`** (includes goldens and responsive/theme/locale tests).
-- **Full repository analyzer (`flutter analyze --no-fatal-infos`)**: **`Errors: 0, Warnings: 0, Infos: 331`** (327 pre-existing `avoid_catches_without_on_clauses` + 1 `curly_braces_in_flow_control_structures` in `booking_json_parser.dart` + 3 `use_build_context_synchronously` in `start_session_button.dart`).
-- **Focused analyzer (`canteen_items_details_box.dart`)**: **`No issues found! (ran in 1.3s)`**.
-- **Translation key parity (`assets/translations/{ar,en}.json`)**: **`AR: 2077, EN: 2077` (0 diffs)**.
-- **Targeted suites previously verified**: `kazmo_components_test.dart` (`+13`), `room_equipment_card_test.dart` (`+11`), `refunded_financial_status_test.dart` (`+5`).
+- **Full test suite (`flutter test` at `283bf857`)**: **`01:50 +1500 ~6: All tests passed!`** (includes goldens and responsive/theme/locale tests).
+- **Targeted tests (after Light Mode & localization cleanup)**: `kazmo_components_test.dart` + `room_equipment_card_test.dart` + `test/features/shifts/` → **`00:08 +77: All tests passed!`**.
+- **Full repository analyzer (`flutter analyze --no-fatal-infos` at `283bf857`)**: **`Errors: 0, Warnings: 0, Infos: 331`** (327 pre-existing `avoid_catches_without_on_clauses` + 1 `curly_braces_in_flow_control_structures` in `booking_json_parser.dart` + 3 `use_build_context_synchronously` in `start_session_button.dart`).
+- **Focused analyzer (all 8 files edited in cleanup)**: **0 errors, 0 warnings** (`shift_handover_summary_dialog.dart` → `No issues found! (ran in 1.4s)` after removing unused `intl` import; `app_router.dart` has 1 pre-existing `avoid_catches_without_on_clauses` info).
+- **Translation key parity (`assets/translations/{ar,en}.json`)**: **`AR: 2109, EN: 2109` (0 diffs)**.
 
 ## 3. Not Verified & Known Follow-Ups
 
-- **Not verified:** Live authenticated Flutter Web browser runtime against a real Supabase environment, visual inspection of every non-golden route (2G–2I screens) in Light/Dark × AR/EN.
+- **Not verified:** Live authenticated Flutter Web browser runtime against a real Supabase environment, visual inspection of every non-golden route (2G–2I screens) in Light/Dark × AR/EN, and re-running the full 1500+ suite after the targeted cleanup commit (only the 77 affected tests were re-run).
 - **Formatting (`dart format --output=none --set-exit-if-changed lib test`):** Reports pre-existing formatting differences across files including newly touched files; no bulk reformat was applied to keep git diffs minimal.
-- **Remaining `AppColors.*` outside `lib/features/` (19 hits across 7 files):**
+- **Remaining `AppColors.*` outside `lib/features/` (10 hits across 4 non-screen/const files):**
   - `lib/art_core/theme/operations_tokens.dart` (4 hits — intentionally scoped dark cashier `const` tokens)
   - `lib/art_core/utils/generate_assets.dart` (4 hits — dev icon generator tool)
   - `lib/art_core/widgets/app_avatar.dart` (1 hit — `const` default param)
-  - `lib/art_core/widgets/app_cached_image.dart` (4 hits — placeholder/error colors)
   - `lib/art_core/widgets/app_icon_badge.dart` (1 hit — `const` default param)
-  - `lib/art_core/widgets/logo/logo_widget.dart` (3 hits — fallback color)
-  - `lib/core/router/app_router.dart` (2 hits — auth-check scaffold & 404 text)
-- **Inline bilingual strings (`isArabic ? '...' : '...'`)** exist in `kazmo_live_ops_board.dart`, `kazmo_mobile_bottom_nav.dart`, `room_occupancy_card.dart`, and `shift_handover_summary_dialog.dart`; migrate them into `AppStrings` + `assets/translations/{ar,en}.json` in a dedicated localization cleanup pass.
 - **Open server questions** (documented in `IMPLEMENTATION_PLAN.md` §3): partial cash, finish-then-collect vs atomic, no-shift collect, handover variance audit, pending transfers outside drawer, and 10% discount cap.
 
 ## 4. Suggested Next Step
 
 1. Visually smoke-test the running Flutter Web app (`flutter run -d chrome`) against staging/local Supabase in Light/Dark × AR/EN, focusing on `/lounge-admin/live-operations` (Figma frame `3:696`), `/lounge-admin/shifts`, `/super-admin/users`, and 404/loading states.
-2. Optionally finish the 3 tiny Light Mode `core`/`art_core` follow-ups (`app_router.dart`, `app_cached_image.dart`, `logo_widget.dart`) and move inline bilingual strings from `kazmo_live_ops_board.dart` and `kazmo_mobile_bottom_nav.dart` into `assets/translations/{ar,en}.json`.
+2. Run a full `flutter test` pass before merging `feat/kazmo-dashboard-redesign` into your target branch.

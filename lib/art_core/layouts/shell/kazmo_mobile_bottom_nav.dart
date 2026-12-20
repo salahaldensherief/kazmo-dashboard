@@ -92,7 +92,7 @@ class KazmoMobileBottomNav extends StatelessWidget {
             Expanded(
               child: _BottomNavButton(
                 icon: Icons.menu_rounded,
-                label: isArabic ? 'المزيد' : 'More',
+                label: AppStrings.navMore,
                 selected: false,
                 isArabic: isArabic,
                 onTap: onOpenMore,

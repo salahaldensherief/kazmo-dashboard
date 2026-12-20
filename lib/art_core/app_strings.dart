@@ -1849,6 +1849,43 @@ class AppStrings {
   static String get secondPlacePrize => 'second_place_prize'.tr();
   static String get bonusPoints => 'bonus_points'.tr();
   static String get newReward => 'new_reward'.tr();
+  static String get navMore => 'nav_more'.tr();
+  static String get handoverPrintDisabled => 'handover_print_disabled'.tr();
+  static String get liveOpsNeedsAttentionNow =>
+      'live_ops_needs_attention_now'.tr();
+  static String get liveOpsHighestRiskFirst =>
+      'live_ops_highest_risk_first'.tr();
+  static String get liveOpsRunning => 'live_ops_running'.tr();
+  static String get liveOpsPaidOrOpenTime => 'live_ops_paid_or_open_time'.tr();
+  static String get liveOpsWaitingToStart => 'live_ops_waiting_to_start'.tr();
+  static String get liveOpsAvailable => 'live_ops_available'.tr();
+  static String get liveOpsAvailableNow => 'live_ops_available_now'.tr();
+  static String get liveOpsReadyForBooking => 'live_ops_ready_for_booking'.tr();
+  static String get liveOpsEmptySessions => 'live_ops_empty_sessions'.tr();
+  static String get liveOpsManageShort => 'live_ops_manage_short'.tr();
+  static String get liveOpsManageSession => 'live_ops_manage_session'.tr();
+  static String get liveOpsAttention => 'live_ops_attention'.tr();
+  static String get liveOpsViewGrid => 'live_ops_view_grid'.tr();
+  static String get liveOpsViewTable => 'live_ops_view_table'.tr();
+  static String get liveOpsOvertime => 'live_ops_overtime'.tr();
+  static String get liveOpsOvertimeLabel => 'live_ops_overtime_label'.tr();
+  static String get liveOpsTimedSession => 'live_ops_timed_session'.tr();
+  static String get liveOpsElapsed => 'live_ops_elapsed'.tr();
+  static String get liveOpsTimeLeft => 'live_ops_time_left'.tr();
+  static String liveOpsEndsAt(String time) =>
+      'live_ops_ends_at'.tr(namedArgs: {'time': time});
+  static String get liveOpsEstimated => 'live_ops_estimated'.tr();
+  static String get liveOpsDue => 'live_ops_due'.tr();
+  static String liveOpsCollectAmount(String amount) =>
+      'live_ops_collect_amount'.tr(namedArgs: {'amount': amount});
+  static String get liveOpsCollectNeedsOpenShift =>
+      'live_ops_collect_needs_open_shift'.tr();
+  static String get liveOpsOpenAreaFree => 'live_ops_open_area_free'.tr();
+  static String get liveOpsDeviceGeneric => 'live_ops_device_generic'.tr();
+  static String get liveOpsDevicePc => 'live_ops_device_pc'.tr();
+  static String get liveOpsDeviceBilliards => 'live_ops_device_billiards'.tr();
+  static String get liveOpsDeviceRoom => 'live_ops_device_room'.tr();
+  static String get liveOpsDeviceConsole => 'live_ops_device_console'.tr();
 
   static const List<String> months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
 }
