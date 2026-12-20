@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../../domain/entities/tournament_entity.dart';
 import 'tournament_status_badge.dart';
@@ -39,9 +39,9 @@ class TournamentSelectorBar extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
       decoration: BoxDecoration(
-        color: AppColors.cardBackground,
+        color: AppColorTokens.of(context).surface,
         borderRadius: BorderRadius.circular(10.r),
-        border: Border.all(color: AppColors.borderDefault),
+        border: Border.all(color: AppColorTokens.of(context).border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -51,7 +51,7 @@ class TournamentSelectorBar extends StatelessWidget {
               Text(
                 '${AppStrings.tournaments}: ',
                 style: TextStyle(
-                  color: AppColors.textSecondary,
+                  color: AppColorTokens.of(context).ink2,
                   fontSize: 14.sp,
                   fontWeight: FontWeight.bold,
                 ),
@@ -62,9 +62,9 @@ class TournamentSelectorBar extends StatelessWidget {
                   child: DropdownButton<String>(
                     isExpanded: true,
                     value: selected?.id,
-                    dropdownColor: AppColors.cardBackground,
+                    dropdownColor: AppColorTokens.of(context).surface,
                     style: TextStyle(
-                      color: AppColors.textPrimary,
+                      color: AppColorTokens.of(context).ink,
                       fontFamilyFallback: const ['Tajawal'],
                       fontSize: 14.sp,
                       fontWeight: FontWeight.bold,
@@ -117,7 +117,7 @@ class TournamentSelectorBar extends StatelessWidget {
                 if (selected!.isDraft) ...[
                   AppButton(
                     text: AppStrings.publishTournament,
-                    backgroundColor: AppColors.success,
+                    backgroundColor: AppColorTokens.of(context).success,
                     fontSize: 12.sp,
                     padding: EdgeInsets.symmetric(
                       horizontal: 10.w,

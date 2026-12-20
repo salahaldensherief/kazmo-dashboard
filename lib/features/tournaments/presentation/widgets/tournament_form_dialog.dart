@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:uuid/uuid.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../../../../art_core/widgets/app_dialog.dart';
 import '../../../../art_core/widgets/app_image_picker.dart';
@@ -150,7 +150,7 @@ class _TournamentFormDialogState extends State<TournamentFormDialog> {
 
   void _showError(String message) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message), backgroundColor: AppColors.danger),
+      SnackBar(content: Text(message), backgroundColor: AppColorTokens.of(context).danger),
     );
   }
 

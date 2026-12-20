@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../../../../art_core/widgets/data_table_widget.dart';
 import '../../../../art_core/widgets/status_badge.dart';
@@ -39,9 +39,9 @@ class TournamentParticipantsTable extends StatelessWidget {
       return Container(
         padding: EdgeInsets.all(40.r),
         decoration: BoxDecoration(
-          color: AppColors.cardBackground,
+          color: AppColorTokens.of(context).surface,
           borderRadius: BorderRadius.circular(12.r),
-          border: Border.all(color: AppColors.borderDefault),
+          border: Border.all(color: AppColorTokens.of(context).border),
         ),
         child: Center(
           child: Column(
@@ -49,13 +49,13 @@ class TournamentParticipantsTable extends StatelessWidget {
               Icon(
                 Icons.people_outline,
                 size: 48.r,
-                color: AppColors.textSecondary,
+                color: AppColorTokens.of(context).ink2,
               ),
               SizedBox(height: 12.h),
               Text(
                 AppStrings.users,
                 style: TextStyle(
-                  color: AppColors.textSecondary,
+                  color: AppColorTokens.of(context).ink2,
                   fontSize: 16.sp,
                 ),
               ),
@@ -88,7 +88,7 @@ class TournamentParticipantsTable extends StatelessWidget {
                         args: [(participants.length).toString()],
                       ),
                       style: TextStyle(
-                        color: AppColors.textPrimary,
+                        color: AppColorTokens.of(context).ink,
                         fontSize: 16.sp,
                         fontWeight: FontWeight.bold,
                       ),
@@ -100,16 +100,16 @@ class TournamentParticipantsTable extends StatelessWidget {
                           vertical: 4.h,
                         ),
                         decoration: BoxDecoration(
-                          color: AppColors.warning.withAlpha(30),
+                          color: AppColorTokens.of(context).warning.withAlpha(30),
                           borderRadius: BorderRadius.circular(12.r),
-                          border: Border.all(color: AppColors.warning),
+                          border: Border.all(color: AppColorTokens.of(context).warning),
                         ),
                         child: Text(
                           'tournament_waitlist_count'.tr(
                             args: [(waitlistCount).toString()],
                           ),
                           style: TextStyle(
-                            color: AppColors.warning,
+                            color: AppColorTokens.of(context).warning,
                             fontSize: 12.sp,
                             fontWeight: FontWeight.bold,
                           ),
@@ -122,7 +122,7 @@ class TournamentParticipantsTable extends StatelessWidget {
                   AppButton(
                     text: 'promote_from_waitlist'.tr(),
                     icon: Icons.arrow_upward_rounded,
-                    backgroundColor: AppColors.warning,
+                    backgroundColor: AppColorTokens.of(context).warning,
                     fontSize: 12.sp,
                     padding: EdgeInsets.symmetric(
                       horizontal: 12.w,
@@ -144,9 +144,9 @@ class TournamentParticipantsTable extends StatelessWidget {
                 return Container(
                   padding: EdgeInsets.all(14.r),
                   decoration: BoxDecoration(
-                    color: AppColors.cardBackground,
+                    color: AppColorTokens.of(context).surface,
                     borderRadius: BorderRadius.circular(8.r),
-                    border: Border.all(color: AppColors.borderDefault),
+                    border: Border.all(color: AppColorTokens.of(context).border),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -156,35 +156,35 @@ class TournamentParticipantsTable extends StatelessWidget {
                           Expanded(
                             child: Text(
                               p.userName,
-                              style: const TextStyle(
-                                color: AppColors.textPrimary,
+                              style: TextStyle(
+                                color: AppColorTokens.of(context).ink,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
                           ),
-                          _buildPaymentBadge(p.paymentStatus),
+                          _buildPaymentBadge(context, p.paymentStatus),
                         ],
                       ),
                       SizedBox(height: 6.h),
                       Text(
                         p.userPhone ?? '--',
-                        style: const TextStyle(color: AppColors.textSecondary),
+                        style: TextStyle(color: AppColorTokens.of(context).ink2),
                       ),
                       Text(
                         dateFormat.format(p.registeredAt),
-                        style: const TextStyle(color: AppColors.textSecondary),
+                        style: TextStyle(color: AppColorTokens.of(context).ink2),
                       ),
                       if (p.isWaitlist)
                         Text(
                           AppStrings.waitlistLabel,
-                          style: const TextStyle(color: AppColors.warning),
+                          style: TextStyle(color: AppColorTokens.of(context).warning),
                         ),
                       if (p.isCheckedIn)
                         Text(
                           AppStrings.attended,
-                          style: const TextStyle(color: AppColors.success),
+                          style: TextStyle(color: AppColorTokens.of(context).success),
                         ),
-                      Divider(height: 20.h, color: AppColors.borderDefault),
+                      Divider(height: 20.h, color: AppColorTokens.of(context).border),
                       _buildActions(context, p),
                     ],
                   ),
@@ -211,13 +211,13 @@ class TournamentParticipantsTable extends StatelessWidget {
                         Row(
                           children: [
                             CircleAvatar(
-                              backgroundColor: AppColors.neonBlue.withAlpha(40),
+                              backgroundColor: AppColorTokens.of(context).accentInk.withAlpha(40),
                               child: Text(
                                 p.userName.isNotEmpty
                                     ? p.userName[0].toUpperCase()
                                     : 'P',
-                                style: const TextStyle(
-                                  color: AppColors.neonBlue,
+                                style: TextStyle(
+                                  color: AppColorTokens.of(context).accentInk,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
@@ -230,7 +230,7 @@ class TournamentParticipantsTable extends StatelessWidget {
                                 Text(
                                   p.userName,
                                   style: TextStyle(
-                                    color: AppColors.textPrimary,
+                                    color: AppColorTokens.of(context).ink,
                                     fontSize: 14.sp,
                                     fontWeight: FontWeight.w600,
                                   ),
@@ -239,7 +239,7 @@ class TournamentParticipantsTable extends StatelessWidget {
                                   Text(
                                     AppStrings.waitlistLabel,
                                     style: TextStyle(
-                                      color: AppColors.warning,
+                                      color: AppColorTokens.of(context).warning,
                                       fontSize: 11.sp,
                                       fontWeight: FontWeight.bold,
                                     ),
@@ -253,26 +253,26 @@ class TournamentParticipantsTable extends StatelessWidget {
                         Text(
                           p.userPhone ?? '--',
                           style: TextStyle(
-                            color: AppColors.textSecondary,
+                            color: AppColorTokens.of(context).ink2,
                             fontSize: 13.sp,
                           ),
                         ),
                       ),
-                      DataCell(_buildPaymentBadge(p.paymentStatus)),
+                      DataCell(_buildPaymentBadge(context, p.paymentStatus)),
                       DataCell(
                         p.isCheckedIn
                             ? Row(
                                 children: [
-                                  const Icon(
+                                  Icon(
                                     Icons.check_circle,
-                                    color: AppColors.success,
+                                    color: AppColorTokens.of(context).success,
                                     size: 18,
                                   ),
                                   SizedBox(width: 6.w),
                                   Text(
                                     AppStrings.attended,
                                     style: TextStyle(
-                                      color: AppColors.success,
+                                      color: AppColorTokens.of(context).success,
                                       fontSize: 13.sp,
                                       fontWeight: FontWeight.bold,
                                     ),
@@ -282,7 +282,7 @@ class TournamentParticipantsTable extends StatelessWidget {
                             : Text(
                                 AppStrings.unread,
                                 style: TextStyle(
-                                  color: AppColors.textSecondary,
+                                  color: AppColorTokens.of(context).ink2,
                                   fontSize: 13.sp,
                                 ),
                               ),
@@ -291,7 +291,7 @@ class TournamentParticipantsTable extends StatelessWidget {
                         Text(
                           dateFormat.format(p.registeredAt),
                           style: TextStyle(
-                            color: AppColors.textSecondary,
+                            color: AppColorTokens.of(context).ink2,
                             fontSize: 13.sp,
                           ),
                         ),
@@ -337,7 +337,7 @@ class TournamentParticipantsTable extends StatelessWidget {
         if (p.isPaymentApproved && p.isConfirmed && !p.isCheckedIn)
           AppButton(
             text: AppStrings.checkIn,
-            backgroundColor: AppColors.success,
+            backgroundColor: AppColorTokens.of(context).success,
             fontSize: 12.sp,
             padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
             onPressed: () => onCheckIn(p),
@@ -364,32 +364,35 @@ class TournamentParticipantsTable extends StatelessWidget {
     );
   }
 
-  Widget _buildPaymentBadge(ParticipantPaymentStatus status) {
+  Widget _buildPaymentBadge(
+    BuildContext context,
+    ParticipantPaymentStatus status,
+  ) {
     switch (status) {
       case ParticipantPaymentStatus.approved:
-        return StatusBadge(text: AppStrings.approved, color: AppColors.success);
+        return StatusBadge(text: AppStrings.approved, color: AppColorTokens.of(context).success);
       case ParticipantPaymentStatus.rejected:
-        return StatusBadge(text: AppStrings.reject, color: AppColors.danger);
+        return StatusBadge(text: AppStrings.reject, color: AppColorTokens.of(context).danger);
       case ParticipantPaymentStatus.cashPending:
-        return StatusBadge(text: AppStrings.pending, color: AppColors.warning);
+        return StatusBadge(text: AppStrings.pending, color: AppColorTokens.of(context).warning);
       case ParticipantPaymentStatus.pending:
-        return StatusBadge(text: AppStrings.pending, color: AppColors.warning);
+        return StatusBadge(text: AppStrings.pending, color: AppColorTokens.of(context).warning);
       case ParticipantPaymentStatus.unpaid:
-        return StatusBadge(text: AppStrings.unpaid, color: AppColors.warning);
+        return StatusBadge(text: AppStrings.unpaid, color: AppColorTokens.of(context).warning);
       case ParticipantPaymentStatus.refundPending:
         return StatusBadge(
           text: 'tournament_refund_pending'.tr(),
-          color: AppColors.warning,
+          color: AppColorTokens.of(context).warning,
         );
       case ParticipantPaymentStatus.cancelled:
         return StatusBadge(
           text: AppStrings.cancelled,
-          color: AppColors.textSecondary,
+          color: AppColorTokens.of(context).ink2,
         );
       case ParticipantPaymentStatus.unknown:
         return StatusBadge(
           text: 'tournament_payment_unknown'.tr(),
-          color: AppColors.textSecondary,
+          color: AppColorTokens.of(context).ink2,
         );
     }
   }

@@ -3,7 +3,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../../../../art_core/widgets/app_section_header.dart';
 import '../../../../core/di/di.dart';
@@ -98,9 +98,9 @@ class _AuditTimelineState extends State<AuditTimeline> {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: AppColors.cardBackground,
+        color: AppColorTokens.of(context).surface,
         borderRadius: BorderRadius.circular(8.r),
-        border: Border.all(color: AppColors.borderDefault),
+        border: Border.all(color: AppColorTokens.of(context).border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -109,7 +109,7 @@ class _AuditTimelineState extends State<AuditTimeline> {
           AppSectionHeader(
             title: AppStrings.auditTimeline,
             icon: Icons.timeline_rounded,
-            iconColor: AppColors.neonBlue,
+            iconColor: AppColorTokens.of(context).accentInk,
           ),
           SizedBox(height: 12.h),
 
@@ -120,9 +120,9 @@ class _AuditTimelineState extends State<AuditTimeline> {
                 child: SizedBox(
                   width: 24.r,
                   height: 24.r,
-                  child: const CircularProgressIndicator(
+                  child: CircularProgressIndicator(
                     strokeWidth: 2,
-                    color: AppColors.neonBlue,
+                    color: AppColorTokens.of(context).accentInk,
                   ),
                 ),
               ),
@@ -133,14 +133,14 @@ class _AuditTimelineState extends State<AuditTimeline> {
                 children: [
                   Text(
                     (_error ?? '').tr(),
-                    style: TextStyle(color: AppColors.danger, fontSize: 12.sp),
+                    style: TextStyle(color: AppColorTokens.of(context).danger, fontSize: 12.sp),
                   ),
                   SizedBox(height: 6.h),
                   AppButton(
                     text: AppStrings.retry,
                     icon: Icons.refresh,
                     variant: AppButtonVariant.text,
-                    foregroundColor: AppColors.neonBlue,
+                    foregroundColor: AppColorTokens.of(context).accentInk,
                     onPressed: _fetchTimeline,
                   ),
                 ],
@@ -153,7 +153,7 @@ class _AuditTimelineState extends State<AuditTimeline> {
                 child: Text(
                   AppStrings.noAuditLogs,
                   style: TextStyle(
-                    color: AppColors.textSecondary,
+                    color: AppColorTokens.of(context).ink2,
                     fontSize: 12.sp,
                   ),
                 ),
@@ -165,7 +165,7 @@ class _AuditTimelineState extends State<AuditTimeline> {
               physics: const NeverScrollableScrollPhysics(),
               itemCount: _logs.length,
               separatorBuilder: (ctx, i) =>
-                  Divider(color: AppColors.borderDefault, height: 16.h),
+                  Divider(color: AppColorTokens.of(context).border, height: 16.h),
               itemBuilder: (ctx, index) {
                 final item = _logs[index];
                 return InkWell(
@@ -184,11 +184,11 @@ class _AuditTimelineState extends State<AuditTimeline> {
                       children: [
                         CircleAvatar(
                           radius: 14.r,
-                          backgroundColor: AppColors.mutedBackground,
+                          backgroundColor: AppColorTokens.of(context).surfaceSubtle,
                           child: Icon(
                             Icons.history_rounded,
                             size: 16.r,
-                            color: AppColors.neonBlue,
+                            color: AppColorTokens.of(context).accentInk,
                           ),
                         ),
                         SizedBox(width: 10.w),
@@ -202,7 +202,7 @@ class _AuditTimelineState extends State<AuditTimeline> {
                                   payload: item.newData,
                                 ),
                                 style: TextStyle(
-                                  color: AppColors.textPrimary,
+                                  color: AppColorTokens.of(context).ink,
                                   fontSize: 12.sp,
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -211,7 +211,7 @@ class _AuditTimelineState extends State<AuditTimeline> {
                               Text(
                                 '${item.actorName ?? item.actorUserId ?? 'system_actor'.tr()} • ${_formatDateTime(item.createdAt)}',
                                 style: TextStyle(
-                                  color: AppColors.textSecondary,
+                                  color: AppColorTokens.of(context).ink2,
                                   fontSize: 11.sp,
                                 ),
                               ),
@@ -223,7 +223,7 @@ class _AuditTimelineState extends State<AuditTimeline> {
                         Icon(
                           Icons.chevron_right_rounded,
                           size: 18.r,
-                          color: AppColors.textSecondary,
+                          color: AppColorTokens.of(context).ink2,
                         ),
                       ],
                     ),

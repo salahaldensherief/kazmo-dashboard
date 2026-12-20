@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:uuid/uuid.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../../../../art_core/widgets/app_dialog.dart';
 import '../offline_workspace_cubit.dart';
@@ -85,23 +85,23 @@ class _OfflineReservationDialogState extends State<OfflineReservationDialog> {
           Container(
             padding: EdgeInsets.all(10.r),
             decoration: BoxDecoration(
-              color: AppColors.neonBlue.withValues(alpha: 0.1),
+              color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(8.r),
             ),
             child: Text(
               'offline_workspace.fixed_only'.tr(),
-              style: TextStyle(color: AppColors.neonBlue, fontSize: 13.sp),
+              style: TextStyle(color: AppColorTokens.of(context).accentInk, fontSize: 13.sp),
             ),
           ),
           SizedBox(height: 16.h),
           TextField(
             controller: name,
             maxLength: 120,
-            style: TextStyle(color: AppColors.textPrimary, fontSize: 14.sp),
+            style: TextStyle(color: AppColorTokens.of(context).ink, fontSize: 14.sp),
             decoration: InputDecoration(
               labelText: 'offline_workspace.customer'.tr(),
               filled: true,
-              fillColor: AppColors.scaffoldBackground,
+              fillColor: AppColorTokens.of(context).canvas,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(8.r),
               ),
@@ -112,11 +112,11 @@ class _OfflineReservationDialogState extends State<OfflineReservationDialog> {
             controller: phone,
             maxLength: 32,
             keyboardType: TextInputType.phone,
-            style: TextStyle(color: AppColors.textPrimary, fontSize: 14.sp),
+            style: TextStyle(color: AppColorTokens.of(context).ink, fontSize: 14.sp),
             decoration: InputDecoration(
               labelText: 'offline_workspace.phone'.tr(),
               filled: true,
-              fillColor: AppColors.scaffoldBackground,
+              fillColor: AppColorTokens.of(context).canvas,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(8.r),
               ),
@@ -126,11 +126,11 @@ class _OfflineReservationDialogState extends State<OfflineReservationDialog> {
           DropdownButtonFormField<String>(
             initialValue: room,
             isExpanded: true,
-            dropdownColor: AppColors.cardBackground,
+            dropdownColor: AppColorTokens.of(context).surface,
             decoration: InputDecoration(
               labelText: 'offline_workspace.room'.tr(),
               filled: true,
-              fillColor: AppColors.scaffoldBackground,
+              fillColor: AppColorTokens.of(context).canvas,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(8.r),
               ),
@@ -157,11 +157,11 @@ class _OfflineReservationDialogState extends State<OfflineReservationDialog> {
           DropdownButtonFormField<String>(
             initialValue: mode,
             isExpanded: true,
-            dropdownColor: AppColors.cardBackground,
+            dropdownColor: AppColorTokens.of(context).surface,
             decoration: InputDecoration(
               labelText: 'offline_workspace.mode'.tr(),
               filled: true,
-              fillColor: AppColors.scaffoldBackground,
+              fillColor: AppColorTokens.of(context).canvas,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(8.r),
               ),
@@ -182,11 +182,11 @@ class _OfflineReservationDialogState extends State<OfflineReservationDialog> {
           DropdownButtonFormField<int>(
             initialValue: minutes,
             isExpanded: true,
-            dropdownColor: AppColors.cardBackground,
+            dropdownColor: AppColorTokens.of(context).surface,
             decoration: InputDecoration(
               labelText: 'offline_workspace.duration'.tr(),
               filled: true,
-              fillColor: AppColors.scaffoldBackground,
+              fillColor: AppColorTokens.of(context).canvas,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(8.r),
               ),
@@ -209,7 +209,7 @@ class _OfflineReservationDialogState extends State<OfflineReservationDialog> {
             SizedBox(height: 12.h),
             Text(
               error?.tr() ?? '',
-              style: TextStyle(color: AppColors.danger, fontSize: 13.sp),
+              style: TextStyle(color: AppColorTokens.of(context).danger, fontSize: 13.sp),
             ),
           ],
         ],

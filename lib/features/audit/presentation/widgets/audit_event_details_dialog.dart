@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../../../../art_core/widgets/app_dialog.dart';
 import '../../domain/entities/audit_log_entity.dart';
@@ -19,7 +19,7 @@ class AuditEventDetailsDialog extends StatelessWidget {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(AppStrings.eventIdCopied),
-        backgroundColor: AppColors.success,
+        backgroundColor: AppColorTokens.of(context).success,
         duration: const Duration(seconds: 2),
       ),
     );
@@ -60,13 +60,14 @@ class AuditEventDetailsDialog extends StatelessWidget {
           Container(
             padding: EdgeInsets.all(12.r),
             decoration: BoxDecoration(
-              color: AppColors.mutedBackground,
+              color: AppColorTokens.of(context).surfaceSubtle,
               borderRadius: BorderRadius.circular(8.r),
-              border: Border.all(color: AppColors.borderDefault),
+              border: Border.all(color: AppColorTokens.of(context).border),
             ),
             child: Column(
               children: [
                 _buildDetailRow(
+                  context,
                   label: AppStrings.actor,
                   value: event.actorName ?? event.actorUserId ?? 'N/A',
                   subtitle: event.actorRole,
@@ -74,6 +75,7 @@ class AuditEventDetailsDialog extends StatelessWidget {
                 ),
                 SizedBox(height: 8.h),
                 _buildDetailRow(
+                  context,
                   label: AppStrings.sentDate,
                   value: _formatDateTime(event.createdAt),
                   icon: Icons.access_time_rounded,
@@ -84,13 +86,13 @@ class AuditEventDetailsDialog extends StatelessWidget {
                     Icon(
                       Icons.key_rounded,
                       size: 16.r,
-                      color: AppColors.textSecondary,
+                      color: AppColorTokens.of(context).ink2,
                     ),
                     SizedBox(width: 8.w),
                     Text(
                       '${AppStrings.eventId}: ',
                       style: TextStyle(
-                        color: AppColors.textSecondary,
+                        color: AppColorTokens.of(context).ink2,
                         fontSize: 12.sp,
                       ),
                     ),
@@ -98,7 +100,7 @@ class AuditEventDetailsDialog extends StatelessWidget {
                       child: Text(
                         event.id,
                         style: TextStyle(
-                          color: AppColors.textPrimary,
+                          color: AppColorTokens.of(context).ink,
                           fontSize: 12.sp,
                           fontFamily: 'Monospace',
                           fontWeight: FontWeight.bold,
@@ -118,13 +120,13 @@ class AuditEventDetailsDialog extends StatelessWidget {
                               Icon(
                                 Icons.copy_rounded,
                                 size: 14.r,
-                                color: AppColors.neonBlue,
+                                color: AppColorTokens.of(context).accentInk,
                               ),
                               SizedBox(width: 4.w),
                               Text(
                                 AppStrings.copyEventId,
                                 style: TextStyle(
-                                  color: AppColors.neonBlue,
+                                  color: AppColorTokens.of(context).accentInk,
                                   fontSize: 11.sp,
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -145,7 +147,7 @@ class AuditEventDetailsDialog extends StatelessWidget {
           Text(
             AppStrings.reason,
             style: TextStyle(
-              color: AppColors.textPrimary,
+              color: AppColorTokens.of(context).ink,
               fontSize: 13.sp,
               fontWeight: FontWeight.bold,
             ),
@@ -155,8 +157,8 @@ class AuditEventDetailsDialog extends StatelessWidget {
             hasReason ? reason : AppStrings.noReasonProvided,
             style: TextStyle(
               color: hasReason
-                  ? AppColors.textPrimary
-                  : AppColors.textSecondary,
+                  ? AppColorTokens.of(context).ink
+                  : AppColorTokens.of(context).ink2,
               fontSize: 12.sp,
             ),
           ),
@@ -167,7 +169,7 @@ class AuditEventDetailsDialog extends StatelessWidget {
             Text(
               AppStrings.fieldChanges,
               style: TextStyle(
-                color: AppColors.textPrimary,
+                color: AppColorTokens.of(context).ink,
                 fontSize: 13.sp,
                 fontWeight: FontWeight.bold,
               ),
@@ -184,9 +186,9 @@ class AuditEventDetailsDialog extends StatelessWidget {
                   return Container(
                     padding: EdgeInsets.all(8.r),
                     decoration: BoxDecoration(
-                      color: AppColors.mutedBackground,
+                      color: AppColorTokens.of(context).surfaceSubtle,
                       borderRadius: BorderRadius.circular(6.r),
-                      border: Border.all(color: AppColors.borderDefault),
+                      border: Border.all(color: AppColorTokens.of(context).border),
                     ),
                     child: Row(
                       children: [
@@ -195,7 +197,7 @@ class AuditEventDetailsDialog extends StatelessWidget {
                           child: Text(
                             change.labelKey,
                             style: TextStyle(
-                              color: AppColors.textPrimary,
+                              color: AppColorTokens.of(context).ink,
                               fontSize: 12.sp,
                               fontWeight: FontWeight.bold,
                             ),
@@ -206,7 +208,7 @@ class AuditEventDetailsDialog extends StatelessWidget {
                           child: Text(
                             '${change.oldValue ?? "N/A"}',
                             style: TextStyle(
-                              color: AppColors.danger,
+                              color: AppColorTokens.of(context).danger,
                               fontSize: 11.sp,
                               decoration: TextDecoration.lineThrough,
                             ),
@@ -215,7 +217,7 @@ class AuditEventDetailsDialog extends StatelessWidget {
                         Icon(
                           Icons.arrow_forward_rounded,
                           size: 14.r,
-                          color: AppColors.textSecondary,
+                          color: AppColorTokens.of(context).ink2,
                         ),
                         SizedBox(width: 4.w),
                         Expanded(
@@ -223,7 +225,7 @@ class AuditEventDetailsDialog extends StatelessWidget {
                           child: Text(
                             '${change.newValue ?? "N/A"}',
                             style: TextStyle(
-                              color: AppColors.success,
+                              color: AppColorTokens.of(context).success,
                               fontSize: 11.sp,
                               fontWeight: FontWeight.bold,
                             ),
@@ -241,7 +243,8 @@ class AuditEventDetailsDialog extends StatelessWidget {
     );
   }
 
-  Widget _buildDetailRow({
+  Widget _buildDetailRow(
+    BuildContext context, {
     required String label,
     required String value,
     String? subtitle,
@@ -249,16 +252,16 @@ class AuditEventDetailsDialog extends StatelessWidget {
   }) {
     return Row(
       children: [
-        Icon(icon, size: 16.r, color: AppColors.textSecondary),
+        Icon(icon, size: 16.r, color: AppColorTokens.of(context).ink2),
         SizedBox(width: 8.w),
         Text(
           '$label: ',
-          style: TextStyle(color: AppColors.textSecondary, fontSize: 12.sp),
+          style: TextStyle(color: AppColorTokens.of(context).ink2, fontSize: 12.sp),
         ),
         Text(
           value,
           style: TextStyle(
-            color: AppColors.textPrimary,
+            color: AppColorTokens.of(context).ink,
             fontSize: 12.sp,
             fontWeight: FontWeight.bold,
           ),
@@ -267,7 +270,7 @@ class AuditEventDetailsDialog extends StatelessWidget {
           SizedBox(width: 6.w),
           Text(
             '($subtitle)',
-            style: TextStyle(color: AppColors.textSecondary, fontSize: 11.sp),
+            style: TextStyle(color: AppColorTokens.of(context).ink2, fontSize: 11.sp),
           ),
         ],
       ],

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../../../../art_core/widgets/app_dialog.dart';
 import '../offline_workspace_cubit.dart';
@@ -98,11 +98,11 @@ class _OfflineSaleDialogState extends State<OfflineSaleDialog> {
               keyboardType: const TextInputType.numberWithOptions(
                 decimal: true,
               ),
-              style: TextStyle(color: AppColors.textPrimary, fontSize: 14.sp),
+              style: TextStyle(color: AppColorTokens.of(context).ink, fontSize: 14.sp),
               decoration: InputDecoration(
                 labelText: 'offline_workspace.amount'.tr(),
                 filled: true,
-                fillColor: AppColors.scaffoldBackground,
+                fillColor: AppColorTokens.of(context).canvas,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8.r),
                 ),
@@ -112,11 +112,11 @@ class _OfflineSaleDialogState extends State<OfflineSaleDialog> {
             DropdownButtonFormField<String>(
               initialValue: product,
               isExpanded: true,
-              dropdownColor: AppColors.cardBackground,
+              dropdownColor: AppColorTokens.of(context).surface,
               decoration: InputDecoration(
                 labelText: 'offline_workspace.product'.tr(),
                 filled: true,
-                fillColor: AppColors.scaffoldBackground,
+                fillColor: AppColorTokens.of(context).canvas,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8.r),
                 ),
@@ -143,11 +143,11 @@ class _OfflineSaleDialogState extends State<OfflineSaleDialog> {
             DropdownButtonFormField<int>(
               initialValue: quantity,
               isExpanded: true,
-              dropdownColor: AppColors.cardBackground,
+              dropdownColor: AppColorTokens.of(context).surface,
               decoration: InputDecoration(
                 labelText: 'offline_workspace.quantity'.tr(),
                 filled: true,
-                fillColor: AppColors.scaffoldBackground,
+                fillColor: AppColorTokens.of(context).canvas,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8.r),
                 ),
@@ -163,7 +163,7 @@ class _OfflineSaleDialogState extends State<OfflineSaleDialog> {
             SizedBox(height: 12.h),
             Text(
               error?.tr() ?? '',
-              style: TextStyle(color: AppColors.danger, fontSize: 13.sp),
+              style: TextStyle(color: AppColorTokens.of(context).danger, fontSize: 13.sp),
             ),
           ],
         ],

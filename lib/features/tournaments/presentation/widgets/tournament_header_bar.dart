@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../../../../core/responsive/app_breakpoints.dart';
 
@@ -26,7 +26,7 @@ class TournamentHeaderBar extends StatelessWidget {
           Text(
             AppStrings.tournamentsHub,
             style: TextStyle(
-              color: AppColors.textPrimary,
+              color: AppColorTokens.of(context).ink,
               fontSize: 20.sp,
               fontWeight: FontWeight.bold,
               fontFamily: 'Orbitron',
@@ -36,7 +36,7 @@ class TournamentHeaderBar extends StatelessWidget {
           SizedBox(height: 4.h),
           Text(
             AppStrings.tournamentsHubSub,
-            style: TextStyle(color: AppColors.textSecondary, fontSize: 13.sp),
+            style: TextStyle(color: AppColorTokens.of(context).ink2, fontSize: 13.sp),
           ),
           SizedBox(height: 12.h),
           Row(
@@ -73,7 +73,7 @@ class TournamentHeaderBar extends StatelessWidget {
               Text(
                 AppStrings.tournamentsHub,
                 style: TextStyle(
-                  color: AppColors.textPrimary,
+                  color: AppColorTokens.of(context).ink,
                   fontSize: 24.sp,
                   fontWeight: FontWeight.bold,
                   fontFamily: 'Orbitron',
@@ -84,7 +84,7 @@ class TournamentHeaderBar extends StatelessWidget {
               Text(
                 AppStrings.tournamentsHubSub,
                 style: TextStyle(
-                  color: AppColors.textSecondary,
+                  color: AppColorTokens.of(context).ink2,
                   fontSize: 14.sp,
                 ),
               ),

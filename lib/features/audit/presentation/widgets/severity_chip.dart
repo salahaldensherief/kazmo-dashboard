@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../domain/entities/audit_log_entity.dart';
 
 class SeverityChip extends StatelessWidget {
@@ -10,14 +10,14 @@ class SeverityChip extends StatelessWidget {
 
   const SeverityChip({super.key, required this.severity});
 
-  Color _getSeverityColor() {
+  Color _getSeverityColor(BuildContext context) {
     switch (severity) {
       case AuditSeverity.critical:
-        return AppColors.danger;
+        return AppColorTokens.of(context).danger;
       case AuditSeverity.warning:
-        return AppColors.warning;
+        return AppColorTokens.of(context).warning;
       case AuditSeverity.info:
-        return AppColors.textSecondary;
+        return AppColorTokens.of(context).ink2;
     }
   }
 
@@ -35,7 +35,7 @@ class SeverityChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
-    final color = _getSeverityColor();
+    final color = _getSeverityColor(context);
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
       decoration: BoxDecoration(

@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_text_field.dart';
 
 class TournamentBasicDetailsSection extends StatelessWidget {
@@ -66,22 +66,22 @@ class TournamentBasicDetailsSection extends StatelessWidget {
                   Text(
                     AppStrings.treeSize,
                     style: TextStyle(
-                      color: AppColors.textPrimary,
+                      color: AppColorTokens.of(context).ink,
                       fontSize: 14.sp,
                     ),
                   ),
                   SizedBox(height: 8.h),
                   DropdownButtonFormField<int>(
                     initialValue: treeSize,
-                    dropdownColor: AppColors.cardBackground,
-                    style: const TextStyle(color: AppColors.textPrimary),
+                    dropdownColor: AppColorTokens.of(context).surface,
+                    style: TextStyle(color: AppColorTokens.of(context).ink),
                     decoration: InputDecoration(
                       filled: true,
-                      fillColor: AppColors.mutedBackground,
+                      fillColor: AppColorTokens.of(context).surfaceSubtle,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(8.r),
-                        borderSide: const BorderSide(
-                          color: AppColors.borderDefault,
+                        borderSide: BorderSide(
+                          color: AppColorTokens.of(context).border,
                         ),
                       ),
                     ),

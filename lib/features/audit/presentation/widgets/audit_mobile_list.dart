@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'audit_labels.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../domain/entities/audit_log_entity.dart';
 import 'audit_event_details_dialog.dart';
 import 'severity_chip.dart';
@@ -51,9 +51,9 @@ class AuditMobileList extends StatelessWidget {
                 child: SizedBox(
                   width: 24.r,
                   height: 24.r,
-                  child: const CircularProgressIndicator(
+                  child: CircularProgressIndicator(
                     strokeWidth: 2,
-                    color: AppColors.neonBlue,
+                    color: AppColorTokens.of(context).accentInk,
                   ),
                 ),
               ),
@@ -75,9 +75,9 @@ class AuditMobileList extends StatelessWidget {
               child: Container(
                 padding: EdgeInsets.all(14.r),
                 decoration: BoxDecoration(
-                  color: AppColors.cardBackground,
+                  color: AppColorTokens.of(context).surface,
                   borderRadius: BorderRadius.circular(8.r),
-                  border: Border.all(color: AppColors.borderDefault),
+                  border: Border.all(color: AppColorTokens.of(context).border),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -90,13 +90,13 @@ class AuditMobileList extends StatelessWidget {
                             vertical: 2.h,
                           ),
                           decoration: BoxDecoration(
-                            color: AppColors.mutedBackground,
+                            color: AppColorTokens.of(context).surfaceSubtle,
                             borderRadius: BorderRadius.circular(4.r),
                           ),
                           child: Text(
                             auditEntityLabel(log.entityType),
                             style: TextStyle(
-                              color: AppColors.neonBlue,
+                              color: AppColorTokens.of(context).accentInk,
                               fontSize: 10.sp,
                               fontWeight: FontWeight.bold,
                             ),
@@ -107,7 +107,7 @@ class AuditMobileList extends StatelessWidget {
                           child: Text(
                             auditActionLabel(log.action, payload: log.newData),
                             style: TextStyle(
-                              color: AppColors.textPrimary,
+                              color: AppColorTokens.of(context).ink,
                               fontSize: 13.sp,
                               fontWeight: FontWeight.bold,
                             ),
@@ -126,7 +126,7 @@ class AuditMobileList extends StatelessWidget {
                             Icon(
                               Icons.person_outline_rounded,
                               size: 14.r,
-                              color: AppColors.textSecondary,
+                              color: AppColorTokens.of(context).ink2,
                             ),
                             SizedBox(width: 4.w),
                             Text(
@@ -134,7 +134,7 @@ class AuditMobileList extends StatelessWidget {
                                   log.actorUserId ??
                                   'system_actor'.tr(),
                               style: TextStyle(
-                                color: AppColors.textSecondary,
+                                color: AppColorTokens.of(context).ink2,
                                 fontSize: 12.sp,
                               ),
                             ),
@@ -145,13 +145,13 @@ class AuditMobileList extends StatelessWidget {
                             Icon(
                               Icons.access_time_rounded,
                               size: 14.r,
-                              color: AppColors.textSecondary,
+                              color: AppColorTokens.of(context).ink2,
                             ),
                             SizedBox(width: 4.w),
                             Text(
                               _formatDateTime(log.createdAt),
                               style: TextStyle(
-                                color: AppColors.textSecondary,
+                                color: AppColorTokens.of(context).ink2,
                                 fontSize: 11.sp,
                               ),
                             ),

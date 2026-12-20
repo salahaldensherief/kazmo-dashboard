@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import 'package:play_spot_dashboard/core/responsive/responsive.dart';
 import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
@@ -45,15 +45,15 @@ class _LoungePermissionsSettingsTabState
             SizedBox(height: 32.h),
             if (state.status == PermissionsStatus.loading &&
                 state.permissions.isEmpty)
-              const Center(
-                child: CircularProgressIndicator(color: AppColors.neonBlue),
+              Center(
+                child: CircularProgressIndicator(color: AppColorTokens.of(context).accentInk),
               )
             else if (state.status == PermissionsStatus.failure &&
                 state.permissions.isEmpty)
               Center(
                 child: AppText.body(
                   state.errorMessage ?? AppStrings.errorLoadingPermissions,
-                  color: AppColors.danger,
+                  color: AppColorTokens.of(context).danger,
                 ),
               )
             else
@@ -83,12 +83,12 @@ class _LoungePermissionsSettingsTabState
       },
       style: ButtonStyle(
         backgroundColor: WidgetStateProperty.resolveWith<Color>((states) {
-          if (states.contains(WidgetState.selected)) return AppColors.neonBlue;
-          return AppColors.cardBackground;
+          if (states.contains(WidgetState.selected)) return AppColorTokens.of(context).accentInk;
+          return AppColorTokens.of(context).surface;
         }),
         foregroundColor: WidgetStateProperty.resolveWith<Color>((states) {
           if (states.contains(WidgetState.selected)) return Colors.black;
-          return AppColors.textPrimary;
+          return AppColorTokens.of(context).ink;
         }),
       ),
     );
@@ -130,11 +130,11 @@ class _LoungePermissionsSettingsTabState
   ) {
     final categoryTitle = category.tr();
     return Material(
-      color: AppColors.cardBackground,
+      color: AppColorTokens.of(context).surface,
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16.r),
-        side: const BorderSide(color: AppColors.borderDefault),
+        side: BorderSide(color: AppColorTokens.of(context).border),
       ),
       child: Container(
         padding: EdgeInsets.all(24.r),
@@ -148,17 +148,17 @@ class _LoungePermissionsSettingsTabState
                 AppText.heading(
                   categoryTitle,
                   fontSize: 18.sp,
-                  color: AppColors.neonPurple,
+                  color: AppColorTokens.of(context).accentInk,
                 ),
               ],
             ),
             SizedBox(height: 16.h),
-            const Divider(color: AppColors.divider),
+            Divider(color: AppColorTokens.of(context).border),
             Expanded(
               child: ListView.separated(
                 itemCount: permissions.length,
                 separatorBuilder: (context, index) =>
-                    const Divider(color: AppColors.divider, height: 1),
+                    Divider(color: AppColorTokens.of(context).border, height: 1),
                 itemBuilder: (context, index) =>
                     _buildPermissionTile(permissions[index], role),
               ),
@@ -183,7 +183,7 @@ class _LoungePermissionsSettingsTabState
     } else {
       icon = Icons.settings_outlined;
     }
-    return Icon(icon, color: AppColors.neonPurple, size: 24.r);
+    return Icon(icon, color: AppColorTokens.of(context).accentInk, size: 24.r);
   }
 
   Widget _buildPermissionTile(PermissionItemEntity p, String role) {
@@ -209,11 +209,11 @@ class _LoungePermissionsSettingsTabState
       ),
       subtitle: AppText.body(
         isArabic ? p.descriptionAr : p.descriptionEn,
-        color: AppColors.textSecondary,
+        color: AppColorTokens.of(context).ink2,
         fontSize: 12.sp,
       ),
-      activeTrackColor: AppColors.neonBlue,
-      activeThumbColor: AppColors.textPrimary,
+      activeTrackColor: AppColorTokens.of(context).accentInk,
+      activeThumbColor: AppColorTokens.of(context).ink,
       contentPadding: EdgeInsets.zero,
     );
   }

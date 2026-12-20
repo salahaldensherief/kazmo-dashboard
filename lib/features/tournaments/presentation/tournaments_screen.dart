@@ -5,7 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../art_core/app_strings.dart';
 import '../../../art_core/layouts/dashboard_layout.dart';
-import '../../../art_core/theme/app_colors.dart';
+import '../../../art_core/theme/app_color_tokens.dart';
 import '../../../art_core/widgets/app_button.dart';
 import '../../../art_core/widgets/app_dialog.dart';
 import '../../../art_core/widgets/app_text_field.dart';
@@ -139,7 +139,7 @@ class _TournamentsScreenState extends State<TournamentsScreen>
           children: [
             Text(
               '${AppStrings.cancelTournament} "${tournament.title}"؟',
-              style: TextStyle(color: AppColors.textSecondary, fontSize: 14.sp),
+              style: TextStyle(color: AppColorTokens.of(context).ink2, fontSize: 14.sp),
             ),
             SizedBox(height: 16.h),
             AppTextField(
@@ -163,21 +163,21 @@ class _TournamentsScreenState extends State<TournamentsScreen>
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: AppColors.cardBackground,
+        backgroundColor: AppColorTokens.of(context).surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12.r),
         ),
         title: Text(
           AppStrings.deleteDraft,
           style: TextStyle(
-            color: AppColors.textPrimary,
+            color: AppColorTokens.of(context).ink,
             fontSize: 18.sp,
             fontWeight: FontWeight.bold,
           ),
         ),
         content: Text(
           '${AppStrings.deleteWarning} "${tournament.title}"؟',
-          style: TextStyle(color: AppColors.textSecondary, fontSize: 14.sp),
+          style: TextStyle(color: AppColorTokens.of(context).ink2, fontSize: 14.sp),
         ),
         actions: [
           AppButton(
@@ -204,7 +204,7 @@ class _TournamentsScreenState extends State<TournamentsScreen>
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(AppStrings.tournamentCancelledInfo),
-          backgroundColor: AppColors.neonBlue,
+          backgroundColor: AppColorTokens.of(context).accentInk,
         ),
       );
       return;
@@ -257,7 +257,7 @@ class _TournamentsScreenState extends State<TournamentsScreen>
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content: Text(state.errorMessage!),
-                  backgroundColor: AppColors.danger,
+                  backgroundColor: AppColorTokens.of(context).danger,
                 ),
               );
             }
@@ -272,7 +272,7 @@ class _TournamentsScreenState extends State<TournamentsScreen>
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(state.successMessage!),
-                backgroundColor: AppColors.success,
+                backgroundColor: AppColorTokens.of(context).success,
               ),
             );
           } else if (state.status == TournamentCubitStatus.failure &&
@@ -280,7 +280,7 @@ class _TournamentsScreenState extends State<TournamentsScreen>
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(state.errorMessage!),
-                backgroundColor: AppColors.danger,
+                backgroundColor: AppColorTokens.of(context).danger,
               ),
             );
           }
@@ -310,9 +310,9 @@ class _TournamentsScreenState extends State<TournamentsScreen>
                 ),
                 SizedBox(height: 12.h),
                 if (state.status == TournamentCubitStatus.loading) ...[
-                  const LinearProgressIndicator(
-                    color: AppColors.neonBlue,
-                    backgroundColor: AppColors.mutedBackground,
+                  LinearProgressIndicator(
+                    color: AppColorTokens.of(context).accentInk,
+                    backgroundColor: AppColorTokens.of(context).surfaceSubtle,
                   ),
                   SizedBox(height: 12.h),
                 ],
@@ -362,9 +362,9 @@ class _TournamentsScreenState extends State<TournamentsScreen>
                 TabBar(
                   controller: _tabController,
                   isScrollable: true,
-                  indicatorColor: AppColors.neonBlue,
-                  labelColor: AppColors.neonBlue,
-                  unselectedLabelColor: AppColors.textSecondary,
+                  indicatorColor: AppColorTokens.of(context).accentInk,
+                  labelColor: AppColorTokens.of(context).accentInk,
+                  unselectedLabelColor: AppColorTokens.of(context).ink2,
                   tabs: [
                     Tab(text: AppStrings.tournaments),
                     Tab(
@@ -392,13 +392,13 @@ class _TournamentsScreenState extends State<TournamentsScreen>
                                 vertical: 2.h,
                               ),
                               decoration: BoxDecoration(
-                                color: AppColors.danger,
+                                color: AppColorTokens.of(context).danger,
                                 borderRadius: BorderRadius.circular(10.r),
                               ),
                               child: Text(
                                 '$disputedCount',
-                                style: const TextStyle(
-                                  color: AppColors.textPrimary,
+                                style: TextStyle(
+                                  color: AppColorTokens.of(context).ink,
                                   fontSize: 10,
                                   fontWeight: FontWeight.bold,
                                 ),

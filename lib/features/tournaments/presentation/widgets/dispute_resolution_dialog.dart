@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../../../../art_core/widgets/app_cached_image.dart';
 import '../../../../art_core/widgets/app_dialog.dart';
@@ -67,7 +67,7 @@ class _DisputeResolutionDialogState extends State<DisputeResolutionDialog> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(AppStrings.selectWinnerError),
-          backgroundColor: AppColors.danger,
+          backgroundColor: AppColorTokens.of(context).danger,
         ),
       );
       return;
@@ -77,7 +77,7 @@ class _DisputeResolutionDialogState extends State<DisputeResolutionDialog> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(AppStrings.notesRequiredError),
-          backgroundColor: AppColors.danger,
+          backgroundColor: AppColorTokens.of(context).danger,
         ),
       );
       return;
@@ -109,7 +109,7 @@ class _DisputeResolutionDialogState extends State<DisputeResolutionDialog> {
         SizedBox(width: 12.w),
         AppButton(
           text: AppStrings.resolveDispute,
-          backgroundColor: AppColors.success,
+          backgroundColor: AppColorTokens.of(context).success,
           onPressed: _handleSubmit,
         ),
       ],
@@ -120,7 +120,7 @@ class _DisputeResolutionDialogState extends State<DisputeResolutionDialog> {
           Container(
             padding: EdgeInsets.all(16.r),
             decoration: BoxDecoration(
-              color: AppColors.mutedBackground,
+              color: AppColorTokens.of(context).surfaceSubtle,
               borderRadius: BorderRadius.circular(10.r),
             ),
             child: Row(
@@ -131,7 +131,7 @@ class _DisputeResolutionDialogState extends State<DisputeResolutionDialog> {
                     Text(
                       AppStrings.disputePlayerOne,
                       style: TextStyle(
-                        color: AppColors.textSecondary,
+                        color: AppColorTokens.of(context).ink2,
                         fontSize: 12.sp,
                       ),
                     ),
@@ -139,7 +139,7 @@ class _DisputeResolutionDialogState extends State<DisputeResolutionDialog> {
                     Text(
                       m.player1Name ?? 'P1',
                       style: TextStyle(
-                        color: AppColors.textPrimary,
+                        color: AppColorTokens.of(context).ink,
                         fontWeight: FontWeight.bold,
                         fontSize: 16.sp,
                       ),
@@ -149,7 +149,7 @@ class _DisputeResolutionDialogState extends State<DisputeResolutionDialog> {
                 Text(
                   AppStrings.vs,
                   style: TextStyle(
-                    color: AppColors.neonBlue,
+                    color: AppColorTokens.of(context).accentInk,
                     fontWeight: FontWeight.bold,
                     fontSize: 18.sp,
                   ),
@@ -159,7 +159,7 @@ class _DisputeResolutionDialogState extends State<DisputeResolutionDialog> {
                     Text(
                       AppStrings.disputePlayerTwo,
                       style: TextStyle(
-                        color: AppColors.textSecondary,
+                        color: AppColorTokens.of(context).ink2,
                         fontSize: 12.sp,
                       ),
                     ),
@@ -167,7 +167,7 @@ class _DisputeResolutionDialogState extends State<DisputeResolutionDialog> {
                     Text(
                       m.player2Name ?? 'P2',
                       style: TextStyle(
-                        color: AppColors.textPrimary,
+                        color: AppColorTokens.of(context).ink,
                         fontWeight: FontWeight.bold,
                         fontSize: 16.sp,
                       ),
@@ -183,7 +183,7 @@ class _DisputeResolutionDialogState extends State<DisputeResolutionDialog> {
             Text(
               AppStrings.disputeReasonLabel,
               style: TextStyle(
-                color: AppColors.danger,
+                color: AppColorTokens.of(context).danger,
                 fontWeight: FontWeight.bold,
                 fontSize: 14.sp,
               ),
@@ -193,13 +193,13 @@ class _DisputeResolutionDialogState extends State<DisputeResolutionDialog> {
               width: double.infinity,
               padding: EdgeInsets.all(12.r),
               decoration: BoxDecoration(
-                color: AppColors.danger.withAlpha(20),
+                color: AppColorTokens.of(context).danger.withAlpha(20),
                 borderRadius: BorderRadius.circular(8.r),
-                border: Border.all(color: AppColors.danger.withAlpha(80)),
+                border: Border.all(color: AppColorTokens.of(context).danger.withAlpha(80)),
               ),
               child: Text(
                 m.disputeReason ?? '',
-                style: TextStyle(color: AppColors.textPrimary, fontSize: 13.sp),
+                style: TextStyle(color: AppColorTokens.of(context).ink, fontSize: 13.sp),
               ),
             ),
             SizedBox(height: 16.h),
@@ -207,14 +207,14 @@ class _DisputeResolutionDialogState extends State<DisputeResolutionDialog> {
           if (m.proofUrl != null && (m.proofUrl?.isNotEmpty ?? false)) ...[
             Text(
               AppStrings.disputeProofImageLabel,
-              style: TextStyle(color: AppColors.textPrimary, fontSize: 14.sp),
+              style: TextStyle(color: AppColorTokens.of(context).ink, fontSize: 14.sp),
             ),
             SizedBox(height: 6.h),
             Container(
               height: 220.h,
               width: double.infinity,
               decoration: BoxDecoration(
-                color: AppColors.mutedBackground,
+                color: AppColorTokens.of(context).surfaceSubtle,
                 borderRadius: BorderRadius.circular(8.r),
               ),
               clipBehavior: Clip.antiAlias,
@@ -228,7 +228,7 @@ class _DisputeResolutionDialogState extends State<DisputeResolutionDialog> {
           Text(
             AppStrings.disputeSelectWinner,
             style: TextStyle(
-              color: AppColors.textPrimary,
+              color: AppColorTokens.of(context).ink,
               fontWeight: FontWeight.bold,
               fontSize: 15.sp,
             ),
@@ -244,12 +244,12 @@ class _DisputeResolutionDialogState extends State<DisputeResolutionDialog> {
                     title: Text(
                       m.player1Name ?? 'P1',
                       style: TextStyle(
-                        color: AppColors.textPrimary,
+                        color: AppColorTokens.of(context).ink,
                         fontSize: 14.sp,
                       ),
                     ),
                     value: m.player1Id ?? '',
-                    activeColor: AppColors.neonBlue,
+                    activeColor: AppColorTokens.of(context).accentInk,
                   ),
                 ),
                 Expanded(
@@ -257,12 +257,12 @@ class _DisputeResolutionDialogState extends State<DisputeResolutionDialog> {
                     title: Text(
                       m.player2Name ?? 'P2',
                       style: TextStyle(
-                        color: AppColors.textPrimary,
+                        color: AppColorTokens.of(context).ink,
                         fontSize: 14.sp,
                       ),
                     ),
                     value: m.player2Id ?? '',
-                    activeColor: AppColors.neonBlue,
+                    activeColor: AppColorTokens.of(context).accentInk,
                   ),
                 ),
               ],

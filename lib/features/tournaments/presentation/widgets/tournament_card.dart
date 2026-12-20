@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../../domain/entities/tournament_entity.dart';
 import 'tournament_status_badge.dart';
@@ -31,13 +31,13 @@ class TournamentCard extends StatelessWidget {
     final t = tournament;
     return Card(
       color: isSelected
-          ? AppColors.neonBlue.withAlpha(15)
-          : AppColors.cardBackground,
+          ? AppColorTokens.of(context).accentInk.withAlpha(15)
+          : AppColorTokens.of(context).surface,
       margin: EdgeInsets.only(bottom: 12.h),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(10.r),
         side: BorderSide(
-          color: isSelected ? AppColors.neonBlue : AppColors.borderDefault,
+          color: isSelected ? AppColorTokens.of(context).accentInk : AppColorTokens.of(context).border,
         ),
       ),
       child: ListTile(
@@ -47,7 +47,7 @@ class TournamentCard extends StatelessWidget {
             Text(
               t.title,
               style: TextStyle(
-                color: AppColors.textPrimary,
+                color: AppColorTokens.of(context).ink,
                 fontWeight: FontWeight.bold,
                 fontSize: 16.sp,
               ),
@@ -62,12 +62,12 @@ class TournamentCard extends StatelessWidget {
             SizedBox(height: 6.h),
             Text(
               '${AppStrings.gameTitle}: ${t.gameTitle ?? "eSports"} | ${AppStrings.entryFee}: ${t.entryFee} | ${AppStrings.prizePool}: ${t.prizePool}',
-              style: TextStyle(color: AppColors.textSecondary, fontSize: 13.sp),
+              style: TextStyle(color: AppColorTokens.of(context).ink2, fontSize: 13.sp),
             ),
             SizedBox(height: 4.h),
             Text(
               '${AppStrings.maxPlayers}: ${t.registeredCount} / ${t.maxPlayers} (${AppStrings.treeSize}: ${t.treeSize})',
-              style: TextStyle(color: AppColors.textSecondary, fontSize: 13.sp),
+              style: TextStyle(color: AppColorTokens.of(context).ink2, fontSize: 13.sp),
             ),
             if (t.prizes.isNotEmpty) ...[
               SizedBox(height: 8.h),
@@ -105,16 +105,16 @@ class TournamentCard extends StatelessWidget {
                       vertical: 4.h,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.mutedBackground,
+                      color: AppColorTokens.of(context).surfaceSubtle,
                       borderRadius: BorderRadius.circular(6.r),
                       border: Border.all(
-                        color: AppColors.borderDefault.withAlpha(80),
+                        color: AppColorTokens.of(context).border.withAlpha(80),
                       ),
                     ),
                     child: Text(
                       '$placementLabel $rewardsSummary',
                       style: TextStyle(
-                        color: AppColors.textPrimary,
+                        color: AppColorTokens.of(context).ink,
                         fontSize: 12.sp,
                       ),
                     ),

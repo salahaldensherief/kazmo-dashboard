@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../../../../art_core/widgets/app_dialog.dart';
 import '../../domain/entities/tournament_audit_log_entity.dart';
@@ -89,16 +89,16 @@ class AuditLogsModal extends StatelessWidget {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.history_toggle_off_rounded,
-                      color: AppColors.textSecondary,
+                      color: AppColorTokens.of(context).ink2,
                       size: 40,
                     ),
                     SizedBox(height: 12.h),
                     Text(
                       'tournament_audit_empty'.tr(),
                       style: TextStyle(
-                        color: AppColors.textSecondary,
+                        color: AppColorTokens.of(context).ink2,
                         fontSize: 14.sp,
                       ),
                     ),
@@ -108,15 +108,15 @@ class AuditLogsModal extends StatelessWidget {
             )
           : Container(
               decoration: BoxDecoration(
-                color: AppColors.cardBackground,
+                color: AppColorTokens.of(context).surface,
                 borderRadius: BorderRadius.circular(10.r),
-                border: Border.all(color: AppColors.borderDefault),
+                border: Border.all(color: AppColorTokens.of(context).border),
               ),
               child: ListView.separated(
                 shrinkWrap: true,
                 itemCount: logs.length,
                 separatorBuilder: (ctx, i) =>
-                    const Divider(color: AppColors.borderDefault, height: 1),
+                    Divider(color: AppColorTokens.of(context).border, height: 1),
                 itemBuilder: (ctx, index) {
                   final log = logs[index];
                   final performer =
@@ -131,17 +131,17 @@ class AuditLogsModal extends StatelessWidget {
                       vertical: 8.h,
                     ),
                     leading: CircleAvatar(
-                      backgroundColor: AppColors.neonBlue.withAlpha(30),
-                      child: const Icon(
+                      backgroundColor: AppColorTokens.of(context).accentInk.withAlpha(30),
+                      child: Icon(
                         Icons.history,
-                        color: AppColors.neonBlue,
+                        color: AppColorTokens.of(context).accentInk,
                         size: 20,
                       ),
                     ),
                     title: Text(
                       formatAuditActionType(log.actionType),
                       style: TextStyle(
-                        color: AppColors.textPrimary,
+                        color: AppColorTokens.of(context).ink,
                         fontWeight: FontWeight.bold,
                         fontSize: 14.sp,
                       ),
@@ -155,7 +155,7 @@ class AuditLogsModal extends StatelessWidget {
                             args: [(performer).toString()],
                           ),
                           style: TextStyle(
-                            color: AppColors.textSecondary,
+                            color: AppColorTokens.of(context).ink2,
                             fontSize: 12.sp,
                           ),
                         ),
@@ -167,7 +167,7 @@ class AuditLogsModal extends StatelessWidget {
                               args: [(log.details ?? '').toString()],
                             ),
                             style: TextStyle(
-                              color: AppColors.textSecondary,
+                              color: AppColorTokens.of(context).ink2,
                               fontSize: 11.sp,
                             ),
                             maxLines: 2,
@@ -179,7 +179,7 @@ class AuditLogsModal extends StatelessWidget {
                     trailing: Text(
                       dateFormat.format(log.createdAt.toLocal()),
                       style: TextStyle(
-                        color: AppColors.textSecondary,
+                        color: AppColorTokens.of(context).ink2,
                         fontSize: 11.sp,
                       ),
                     ),

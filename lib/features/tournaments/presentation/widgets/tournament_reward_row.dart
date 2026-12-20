@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_text_field.dart';
 import '../../domain/entities/tournament_prize_reward_entity.dart';
 
@@ -31,9 +31,9 @@ class TournamentRewardRow extends StatelessWidget {
       margin: EdgeInsets.only(bottom: 12.h),
       padding: EdgeInsets.all(12.r),
       decoration: BoxDecoration(
-        color: AppColors.mutedBackground,
+        color: AppColorTokens.of(context).surfaceSubtle,
         borderRadius: BorderRadius.circular(8.r),
-        border: Border.all(color: AppColors.borderDefault.withAlpha(50)),
+        border: Border.all(color: AppColorTokens.of(context).border.withAlpha(50)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -48,29 +48,29 @@ class TournamentRewardRow extends StatelessWidget {
                     Text(
                       AppStrings.prizeType,
                       style: TextStyle(
-                        color: AppColors.textSecondary,
+                        color: AppColorTokens.of(context).ink2,
                         fontSize: 11.sp,
                       ),
                     ),
                     SizedBox(height: 4.h),
                     DropdownButtonFormField<TournamentPrizeType>(
                       initialValue: reward.type,
-                      dropdownColor: AppColors.cardBackground,
+                      dropdownColor: AppColorTokens.of(context).surface,
                       style: TextStyle(
-                        color: AppColors.textPrimary,
+                        color: AppColorTokens.of(context).ink,
                         fontSize: 13.sp,
                       ),
                       decoration: InputDecoration(
                         filled: true,
-                        fillColor: AppColors.cardBackground,
+                        fillColor: AppColorTokens.of(context).surface,
                         contentPadding: EdgeInsets.symmetric(
                           horizontal: 10.w,
                           vertical: 8.h,
                         ),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8.r),
-                          borderSide: const BorderSide(
-                            color: AppColors.borderDefault,
+                          borderSide: BorderSide(
+                            color: AppColorTokens.of(context).border,
                           ),
                         ),
                       ),
@@ -132,9 +132,9 @@ class TournamentRewardRow extends StatelessWidget {
               if (canDelete) ...[
                 SizedBox(width: 8.w),
                 IconButton(
-                  icon: const Icon(
+                  icon: Icon(
                     Icons.close,
-                    color: AppColors.danger,
+                    color: AppColorTokens.of(context).danger,
                     size: 20,
                   ),
                   tooltip: AppStrings.cancel,

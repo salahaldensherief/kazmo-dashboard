@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_text_field.dart';
 
 class TournamentScheduleSection extends StatelessWidget {
@@ -44,11 +44,11 @@ class TournamentScheduleSection extends StatelessWidget {
       builder: (context, child) {
         return Theme(
           data: Theme.of(context).copyWith(
-            colorScheme: const ColorScheme.dark(
-              primary: AppColors.neonBlue,
+            colorScheme: ColorScheme.dark(
+              primary: AppColorTokens.of(context).accentInk,
               onPrimary: Colors.black,
-              surface: AppColors.cardBackground,
-              onSurface: AppColors.textPrimary,
+              surface: AppColorTokens.of(context).surface,
+              onSurface: AppColorTokens.of(context).ink,
             ),
           ),
           child: child ?? const SizedBox(),
@@ -63,11 +63,11 @@ class TournamentScheduleSection extends StatelessWidget {
         builder: (context, child) {
           return Theme(
             data: Theme.of(context).copyWith(
-              colorScheme: const ColorScheme.dark(
-                primary: AppColors.neonBlue,
+              colorScheme: ColorScheme.dark(
+                primary: AppColorTokens.of(context).accentInk,
                 onPrimary: Colors.black,
-                surface: AppColors.cardBackground,
-                onSurface: AppColors.textPrimary,
+                surface: AppColorTokens.of(context).surface,
+                onSurface: AppColorTokens.of(context).ink,
               ),
             ),
             child: child ?? const SizedBox(),
@@ -115,7 +115,7 @@ class TournamentScheduleSection extends StatelessWidget {
         Text(
           AppStrings.schedule,
           style: TextStyle(
-            color: AppColors.textPrimary,
+            color: AppColorTokens.of(context).ink,
             fontSize: 16.sp,
             fontWeight: FontWeight.bold,
           ),

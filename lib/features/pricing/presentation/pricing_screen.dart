@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../art_core/app_strings.dart';
-import '../../../art_core/theme/app_colors.dart';
+import '../../../art_core/theme/app_color_tokens.dart';
 import '../../../art_core/widgets/app_button.dart';
 import '../../../art_core/widgets/app_section_header.dart';
 import '../../../core/di/di.dart';
@@ -91,9 +91,9 @@ class _PricingScreenContentState extends State<_PricingScreenContent> {
             margin: EdgeInsets.all(24.r),
             padding: EdgeInsets.all(32.r),
             decoration: BoxDecoration(
-              color: AppColors.cardBackground,
+              color: AppColorTokens.of(context).surface,
               borderRadius: BorderRadius.circular(8.r),
-              border: Border.all(color: AppColors.borderDefault),
+              border: Border.all(color: AppColorTokens.of(context).border),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -101,13 +101,13 @@ class _PricingScreenContentState extends State<_PricingScreenContent> {
                 Icon(
                   Icons.style_outlined,
                   size: 56.r,
-                  color: AppColors.textSecondary,
+                  color: AppColorTokens.of(context).ink2,
                 ),
                 SizedBox(height: 16.h),
                 Text(
                   AppStrings.accessDeniedAudit,
                   style: TextStyle(
-                    color: AppColors.textPrimary,
+                    color: AppColorTokens.of(context).ink,
                     fontSize: 16.sp,
                     fontWeight: FontWeight.bold,
                   ),
@@ -133,11 +133,11 @@ class _PricingScreenContentState extends State<_PricingScreenContent> {
                   title: AppStrings.pricingEngineTitle,
                   subtitle: AppStrings.pricingRulesDesc,
                   icon: Icons.style_rounded,
-                  iconColor: AppColors.neonBlue,
+                  iconColor: AppColorTokens.of(context).accentInk,
                   trailing: AppButton(
                     text: AppStrings.addPricingRule,
                     icon: Icons.add_rounded,
-                    backgroundColor: AppColors.neonBlue,
+                    backgroundColor: AppColorTokens.of(context).accentInk,
                     onPressed: () => _openDrawer(),
                   ),
                 ),
@@ -247,10 +247,10 @@ class _PricingScreenContentState extends State<_PricingScreenContent> {
     return ChoiceChip(
       label: Text(label),
       selected: isSelected,
-      selectedColor: AppColors.neonBlue,
-      backgroundColor: AppColors.cardBackground,
+      selectedColor: AppColorTokens.of(context).accentInk,
+      backgroundColor: AppColorTokens.of(context).surface,
       labelStyle: TextStyle(
-        color: isSelected ? Colors.black : AppColors.textPrimary,
+        color: isSelected ? Colors.black : AppColorTokens.of(context).ink,
         fontWeight: FontWeight.bold,
         fontSize: 12.sp,
       ),

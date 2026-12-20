@@ -1,7 +1,7 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 
 class PricingWeeklyPreviewBar extends StatelessWidget {
   final List<int> selectedDays;
@@ -34,7 +34,7 @@ class PricingWeeklyPreviewBar extends StatelessWidget {
     return int.tryParse(parts[0]) ?? 0;
   }
 
-  Color _getHourColor(int day, int hour) {
+  Color _getHourColor(BuildContext context, int day, int hour) {
     final startHour = _parseHour(startTime);
     final endHour = _parseHour(endTime);
 
@@ -49,18 +49,18 @@ class PricingWeeklyPreviewBar extends StatelessWidget {
     }
 
     if (!isHourSelected) {
-      return AppColors.borderDefault.withAlpha(50);
+      return AppColorTokens.of(context).border.withAlpha(50);
     }
 
     switch (ruleType) {
       case 'peak':
-        return AppColors.warning;
+        return AppColorTokens.of(context).warning;
       case 'off_peak':
-        return AppColors.success;
+        return AppColorTokens.of(context).success;
       case 'custom':
-        return AppColors.neonBlue;
+        return AppColorTokens.of(context).accentInk;
       default:
-        return AppColors.neonBlue;
+        return AppColorTokens.of(context).accentInk;
     }
   }
 
@@ -70,9 +70,9 @@ class PricingWeeklyPreviewBar extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(12.r),
       decoration: BoxDecoration(
-        color: AppColors.mutedBackground,
+        color: AppColorTokens.of(context).surfaceSubtle,
         borderRadius: BorderRadius.circular(8.r),
-        border: Border.all(color: AppColors.borderDefault),
+        border: Border.all(color: AppColorTokens.of(context).border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -85,7 +85,7 @@ class PricingWeeklyPreviewBar extends StatelessWidget {
               Text(
                 'pricing_weekly_preview_title'.tr(),
                 style: TextStyle(
-                  color: AppColors.textPrimary,
+                  color: AppColorTokens.of(context).ink,
                   fontSize: 12.sp,
                   fontWeight: FontWeight.bold,
                 ),
@@ -94,10 +94,10 @@ class PricingWeeklyPreviewBar extends StatelessWidget {
                 spacing: 8,
                 runSpacing: 6,
                 children: [
-                  _buildLegendDot(AppColors.warning, 'pricing_peak'.tr()),
-                  _buildLegendDot(AppColors.success, 'pricing_off_peak'.tr()),
+                  _buildLegendDot(AppColorTokens.of(context).warning, 'pricing_peak'.tr()),
+                  _buildLegendDot(AppColorTokens.of(context).success, 'pricing_off_peak'.tr()),
                   _buildLegendDot(
-                    AppColors.borderDefault,
+                    AppColorTokens.of(context).border,
                     'pricing_regular'.tr(),
                   ),
                 ],
@@ -118,8 +118,8 @@ class PricingWeeklyPreviewBar extends StatelessWidget {
                         dayNames[dayIndex],
                         style: TextStyle(
                           color: selectedDays.contains(dayNumber)
-                              ? AppColors.neonBlue
-                              : AppColors.textSecondary,
+                              ? AppColorTokens.of(context).accentInk
+                              : AppColorTokens.of(context).ink2,
                           fontSize: 11.sp,
                           fontWeight: FontWeight.bold,
                         ),
@@ -133,7 +133,7 @@ class PricingWeeklyPreviewBar extends StatelessWidget {
                               height: 12.h,
                               margin: EdgeInsets.symmetric(horizontal: 0.5.w),
                               decoration: BoxDecoration(
-                                color: _getHourColor(dayNumber, hour),
+                                color: _getHourColor(context, dayNumber, hour),
                                 borderRadius: BorderRadius.circular(2.r),
                               ),
                             ),
@@ -163,7 +163,7 @@ class PricingWeeklyPreviewBar extends StatelessWidget {
         SizedBox(width: 4.w),
         Text(
           label,
-          style: TextStyle(color: AppColors.textSecondary, fontSize: 10.sp),
+          style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 10.sp),
         ),
       ],
     );

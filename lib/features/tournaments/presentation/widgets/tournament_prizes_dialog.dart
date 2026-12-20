@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:uuid/uuid.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../../../../art_core/widgets/app_dialog.dart';
 import '../../domain/entities/tournament_entity.dart';
@@ -208,7 +208,7 @@ class _TournamentPrizesDialogState extends State<TournamentPrizesDialog> {
                 Text(
                   AppStrings.tournamentPrizes,
                   style: TextStyle(
-                    color: AppColors.textPrimary,
+                    color: AppColorTokens.of(context).ink,
                     fontSize: 16.sp,
                     fontWeight: FontWeight.bold,
                   ),

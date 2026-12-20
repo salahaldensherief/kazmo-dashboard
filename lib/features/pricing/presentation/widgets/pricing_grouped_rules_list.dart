@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../domain/entities/pricing_rule_entity.dart';
 import '../pricing_state.dart';
 
@@ -37,21 +37,21 @@ class PricingGroupedRulesList extends StatelessWidget {
     }
   }
 
-  Widget _buildStatusChip(PricingRuleStatus status) {
+  Widget _buildStatusChip(BuildContext context, PricingRuleStatus status) {
     Color color;
     String label;
 
     switch (status) {
       case PricingRuleStatus.active:
-        color = AppColors.success;
+        color = AppColorTokens.of(context).success;
         label = AppStrings.activeStatus;
         break;
       case PricingRuleStatus.scheduled:
-        color = AppColors.warning;
+        color = AppColorTokens.of(context).warning;
         label = AppStrings.scheduledStatus;
         break;
       case PricingRuleStatus.expired:
-        color = AppColors.textSecondary;
+        color = AppColorTokens.of(context).ink2;
         label = AppStrings.expiredStatus;
         break;
     }
@@ -82,9 +82,9 @@ class PricingGroupedRulesList extends StatelessWidget {
         child: Container(
           padding: EdgeInsets.all(24.r),
           decoration: BoxDecoration(
-            color: AppColors.cardBackground,
+            color: AppColorTokens.of(context).surface,
             borderRadius: BorderRadius.circular(8.r),
-            border: Border.all(color: AppColors.borderDefault),
+            border: Border.all(color: AppColorTokens.of(context).border),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -92,13 +92,13 @@ class PricingGroupedRulesList extends StatelessWidget {
               Icon(
                 Icons.style_outlined,
                 size: 48.r,
-                color: AppColors.textSecondary,
+                color: AppColorTokens.of(context).ink2,
               ),
               SizedBox(height: 12.h),
               Text(
                 'pricing_rules_empty'.tr(),
                 style: TextStyle(
-                  color: AppColors.textPrimary,
+                  color: AppColorTokens.of(context).ink,
                   fontSize: 16.sp,
                   fontWeight: FontWeight.bold,
                 ),
@@ -132,13 +132,13 @@ class PricingGroupedRulesList extends StatelessWidget {
                   Icon(
                     Icons.folder_open_rounded,
                     size: 18.r,
-                    color: AppColors.neonBlue,
+                    color: AppColorTokens.of(context).accentInk,
                   ),
                   SizedBox(width: 8.w),
                   Text(
                     groupKey,
                     style: TextStyle(
-                      color: AppColors.neonBlue,
+                      color: AppColorTokens.of(context).accentInk,
                       fontSize: 14.sp,
                       fontWeight: FontWeight.bold,
                     ),
@@ -156,9 +156,9 @@ class PricingGroupedRulesList extends StatelessWidget {
                 return Container(
                   padding: EdgeInsets.all(16.r),
                   decoration: BoxDecoration(
-                    color: AppColors.cardBackground,
+                    color: AppColorTokens.of(context).surface,
                     borderRadius: BorderRadius.circular(8.r),
-                    border: Border.all(color: AppColors.borderDefault),
+                    border: Border.all(color: AppColorTokens.of(context).border),
                   ),
                   child: Row(
                     children: [
@@ -171,13 +171,13 @@ class PricingGroupedRulesList extends StatelessWidget {
                                 Text(
                                   rule.nameAr,
                                   style: TextStyle(
-                                    color: AppColors.textPrimary,
+                                    color: AppColorTokens.of(context).ink,
                                     fontSize: 14.sp,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
                                 SizedBox(width: 8.w),
-                                _buildStatusChip(rule.status),
+                                _buildStatusChip(context, rule.status),
                               ],
                             ),
                             SizedBox(height: 6.h),
@@ -191,7 +191,7 @@ class PricingGroupedRulesList extends StatelessWidget {
                                 ],
                               ),
                               style: TextStyle(
-                                color: AppColors.textSecondary,
+                                color: AppColorTokens.of(context).ink2,
                                 fontSize: 12.sp,
                               ),
                             ),
@@ -202,7 +202,7 @@ class PricingGroupedRulesList extends StatelessWidget {
                         icon: Icon(
                           Icons.edit_outlined,
                           size: 18.r,
-                          color: AppColors.neonBlue,
+                          color: AppColorTokens.of(context).accentInk,
                         ),
                         onPressed: () => onEdit(rule),
                       ),
@@ -210,7 +210,7 @@ class PricingGroupedRulesList extends StatelessWidget {
                         icon: Icon(
                           Icons.delete_outline_rounded,
                           size: 18.r,
-                          color: AppColors.danger,
+                          color: AppColorTokens.of(context).danger,
                         ),
                         onPressed: () => onDelete(rule),
                       ),

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import '../../../art_core/layouts/dashboard_layout.dart';
-import '../../../art_core/theme/app_colors.dart';
+import '../../../art_core/theme/app_color_tokens.dart';
 import '../../../art_core/widgets/app_button.dart';
 import '../../auth/presentation/login/login_cubit.dart';
 import '../../auth/presentation/login/login_state.dart';
@@ -101,7 +101,7 @@ class _OfflineWorkspacePageState extends State<OfflineWorkspacePage> {
                       state.error?.tr() ?? '',
                       style: Theme.of(
                         context,
-                      ).textTheme.bodyMedium?.copyWith(color: AppColors.danger),
+                      ).textTheme.bodyMedium?.copyWith(color: AppColorTokens.of(context).danger),
                     ),
                   ),
                 Text(
