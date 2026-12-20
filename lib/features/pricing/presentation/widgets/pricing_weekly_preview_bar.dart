@@ -94,9 +94,10 @@ class PricingWeeklyPreviewBar extends StatelessWidget {
                 spacing: 8,
                 runSpacing: 6,
                 children: [
-                  _buildLegendDot(AppColorTokens.of(context).warning, 'pricing_peak'.tr()),
-                  _buildLegendDot(AppColorTokens.of(context).success, 'pricing_off_peak'.tr()),
+                  _buildLegendDot(context, AppColorTokens.of(context).warning, 'pricing_peak'.tr()),
+                  _buildLegendDot(context, AppColorTokens.of(context).success, 'pricing_off_peak'.tr()),
                   _buildLegendDot(
+                    context,
                     AppColorTokens.of(context).border,
                     'pricing_regular'.tr(),
                   ),
@@ -151,7 +152,7 @@ class PricingWeeklyPreviewBar extends StatelessWidget {
     );
   }
 
-  Widget _buildLegendDot(Color color, String label) {
+  Widget _buildLegendDot(BuildContext context, Color color, String label) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -163,7 +164,7 @@ class PricingWeeklyPreviewBar extends StatelessWidget {
         SizedBox(width: 4.w),
         Text(
           label,
-          style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 10.sp),
+          style: TextStyle(color: AppColorTokens.of(context).ink2, fontSize: 10.sp),
         ),
       ],
     );
