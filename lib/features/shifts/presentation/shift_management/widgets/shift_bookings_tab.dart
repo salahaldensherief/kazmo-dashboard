@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import '../shift_cubit.dart';
 import '../shift_state.dart';
@@ -25,12 +25,12 @@ class ShiftBookingsTab extends StatelessWidget {
                 Icon(
                   Icons.bookmark_border_rounded,
                   size: 48.r,
-                  color: AppColors.textSecondary,
+                  color: AppColorTokens.of(context).ink2,
                 ),
                 SizedBox(height: 12.h),
                 AppText.body(
                   AppStrings.noLinkedBookings,
-                  color: AppColors.textSecondary,
+                  color: AppColorTokens.of(context).ink2,
                   fontWeight: FontWeight.bold,
                 ),
               ],
@@ -41,7 +41,7 @@ class ShiftBookingsTab extends StatelessWidget {
         return ListView.separated(
           itemCount: state.shiftBookings.length,
           separatorBuilder: (context, index) =>
-              Divider(color: AppColors.borderDefault, height: 1.h),
+              Divider(color: AppColorTokens.of(context).border, height: 1.h),
           itemBuilder: (context, index) {
             final b = state.shiftBookings[index];
             final customerName =
@@ -53,31 +53,31 @@ class ShiftBookingsTab extends StatelessWidget {
 
             return ListTile(
               leading: CircleAvatar(
-                backgroundColor: AppColors.neonBlue.withValues(alpha: 0.15),
+                backgroundColor: AppColorTokens.of(context).accentInk.withValues(alpha: 0.15),
                 child: Icon(
                   Icons.videogame_asset,
-                  color: AppColors.neonBlue,
+                  color: AppColorTokens.of(context).accentInk,
                   size: 20.r,
                 ),
               ),
               title: Text(
                 '$customerName ($roomName)',
-                style: const TextStyle(
-                  color: AppColors.textPrimary,
+                style: TextStyle(
+                  color: AppColorTokens.of(context).ink,
                   fontWeight: FontWeight.bold,
                 ),
               ),
               subtitle: Text(
                 '${AppStrings.statusLabel(b['status']?.toString() ?? "N/A")} | ${AppStrings.paymentStatusLabel(b['payment_status']?.toString() ?? "N/A")}',
-                style: const TextStyle(
-                  color: AppColors.textSecondary,
+                style: TextStyle(
+                  color: AppColorTokens.of(context).ink2,
                   fontSize: 12,
                 ),
               ),
               trailing: Text(
                 '${price.toStringAsFixed(2)} ${AppStrings.egp}',
-                style: const TextStyle(
-                  color: AppColors.neonBlue,
+                style: TextStyle(
+                  color: AppColorTokens.of(context).accentInk,
                   fontWeight: FontWeight.bold,
                   fontSize: 15,
                 ),

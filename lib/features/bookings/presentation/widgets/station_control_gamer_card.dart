@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/widgets/customer_visit_badge.dart';
 
@@ -32,9 +32,9 @@ class StationControlGamerCard extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(14.r),
       decoration: BoxDecoration(
-        color: AppColors.mutedBackground,
+        color: AppColorTokens.of(context).surfaceSubtle,
         borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: AppColors.borderDefault),
+        border: Border.all(color: AppColorTokens.of(context).border),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -48,8 +48,8 @@ class StationControlGamerCard extends StatelessWidget {
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  AppColors.neonBlue.withValues(alpha: 0.75),
-                  AppColors.neonPurple.withValues(alpha: 0.75),
+                  AppColorTokens.of(context).accentInk.withValues(alpha: 0.75),
+                  AppColorTokens.of(context).accentInk.withValues(alpha: 0.75),
                 ],
               ),
             ),
@@ -57,7 +57,7 @@ class StationControlGamerCard extends StatelessWidget {
             child: Text(
               _getInitials(userName),
               style: TextStyle(
-                color: AppColors.textPrimary,
+                color: AppColorTokens.of(context).ink,
                 fontWeight: FontWeight.bold,
                 fontSize: 14.sp,
               ),
@@ -74,7 +74,7 @@ class StationControlGamerCard extends StatelessWidget {
                       child: Text(
                         userName,
                         style: TextStyle(
-                          color: AppColors.textPrimary,
+                          color: AppColorTokens.of(context).ink,
                           fontSize: 14.sp,
                           fontWeight: FontWeight.bold,
                         ),
@@ -94,13 +94,13 @@ class StationControlGamerCard extends StatelessWidget {
                       Icon(
                         Icons.phone_outlined,
                         size: 12.sp,
-                        color: AppColors.neonBlue,
+                        color: AppColorTokens.of(context).accentInk,
                       ),
                       SizedBox(width: 4.w),
                       Text(
                         userPhone,
                         style: TextStyle(
-                          color: AppColors.neonBlue,
+                          color: AppColorTokens.of(context).accentInk,
                           fontSize: 12.sp,
                           fontWeight: FontWeight.w600,
                         ),
@@ -113,14 +113,14 @@ class StationControlGamerCard extends StatelessWidget {
                             SnackBar(
                               content: Text(AppStrings.phoneCopied),
                               duration: const Duration(seconds: 2),
-                              backgroundColor: AppColors.success,
+                              backgroundColor: AppColorTokens.of(context).success,
                             ),
                           );
                         },
                         child: Icon(
                           Icons.copy_rounded,
                           size: 12.sp,
-                          color: AppColors.textMuted,
+                          color: AppColorTokens.of(context).inkMuted,
                         ),
                       ),
                     ],

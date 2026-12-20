@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/responsive/app_breakpoints.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_image_picker.dart';
 import '../../../../art_core/widgets/app_text.dart';
 
@@ -65,15 +65,15 @@ class KycStep extends StatelessWidget {
         Container(
           padding: EdgeInsets.all(16.r),
           decoration: BoxDecoration(
-            color: AppColors.neonBlue.withValues(alpha: 0.05),
+            color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.05),
             borderRadius: BorderRadius.circular(12.r),
             border: Border.all(
-              color: AppColors.neonBlue.withValues(alpha: 0.2),
+              color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.2),
             ),
           ),
           child: Row(
             children: [
-              const Icon(Icons.info_outline, color: AppColors.neonBlue),
+              Icon(Icons.info_outline, color: AppColorTokens.of(context).accentInk),
               SizedBox(width: 12.w),
               Expanded(
                 child: AppText.body(

@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_adaptive_page_header.dart';
 
 class BookingsHeader extends StatelessWidget {
@@ -17,9 +17,9 @@ class BookingsHeader extends StatelessWidget {
       secondaryAction: Container(
         padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
         decoration: BoxDecoration(
-          color: AppColors.success.withValues(alpha: 0.15),
+          color: AppColorTokens.of(context).success.withValues(alpha: 0.15),
           borderRadius: BorderRadius.circular(20.r),
-          border: Border.all(color: AppColors.success.withValues(alpha: 0.3)),
+          border: Border.all(color: AppColorTokens.of(context).success.withValues(alpha: 0.3)),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -27,8 +27,8 @@ class BookingsHeader extends StatelessWidget {
             Container(
               width: 8.r,
               height: 8.r,
-              decoration: const BoxDecoration(
-                color: AppColors.success,
+              decoration: BoxDecoration(
+                color: AppColorTokens.of(context).success,
                 shape: BoxShape.circle,
               ),
             ),
@@ -36,7 +36,7 @@ class BookingsHeader extends StatelessWidget {
             Text(
               'live'.tr(),
               style: TextStyle(
-                color: AppColors.success,
+                color: AppColorTokens.of(context).success,
                 fontSize: 12.sp,
                 fontWeight: FontWeight.bold,
               ),

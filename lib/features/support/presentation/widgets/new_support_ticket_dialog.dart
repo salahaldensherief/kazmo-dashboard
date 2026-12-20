@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
 
@@ -37,7 +37,7 @@ class _NewSupportTicketDialogState extends State<NewSupportTicketDialog> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(AppStrings.actionFailed),
-            backgroundColor: AppColors.danger,
+            backgroundColor: AppColorTokens.of(context).danger,
           ),
         );
       }
@@ -71,11 +71,11 @@ class _NewSupportTicketDialogState extends State<NewSupportTicketDialog> {
         children: [
           DropdownButtonFormField<String>(
             initialValue: _issueType,
-            dropdownColor: AppColors.cardBackground,
+            dropdownColor: AppColorTokens.of(context).surface,
             decoration: InputDecoration(
               labelText: AppStrings.issueType,
               filled: true,
-              fillColor: AppColors.scaffoldBackground,
+              fillColor: AppColorTokens.of(context).canvas,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(8.r),
               ),
@@ -107,11 +107,11 @@ class _NewSupportTicketDialogState extends State<NewSupportTicketDialog> {
             controller: _messageController,
             maxLines: 5,
             maxLength: 2000,
-            style: TextStyle(color: AppColors.textPrimary, fontSize: 14.sp),
+            style: TextStyle(color: AppColorTokens.of(context).ink, fontSize: 14.sp),
             decoration: InputDecoration(
               labelText: AppStrings.message,
               filled: true,
-              fillColor: AppColors.scaffoldBackground,
+              fillColor: AppColorTokens.of(context).canvas,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(8.r),
               ),

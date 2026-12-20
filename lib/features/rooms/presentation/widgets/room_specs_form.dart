@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
 import 'package:play_spot_dashboard/art_core/widgets/custom_dropdown.dart';
 import 'package:play_spot_dashboard/core/utils/app_validator.dart';
@@ -130,7 +130,7 @@ class RoomSpecsForm extends StatelessWidget {
           Text(
             AppStrings.specs,
             style: TextStyle(
-              color: AppColors.textPrimary,
+              color: AppColorTokens.of(context).ink,
               fontSize: 14.sp,
               fontWeight: FontWeight.w500,
             ),
@@ -140,14 +140,14 @@ class RoomSpecsForm extends StatelessWidget {
             spacing: 24.w,
             runSpacing: 12.h,
             children: [
-              _buildFeatureCheckbox(
+              _buildFeatureCheckbox(context, 
                 AppStrings.airConditioning,
                 'Air Conditioning',
               ),
-              _buildFeatureCheckbox(AppStrings.soundproof, 'Soundproof'),
-              _buildFeatureCheckbox(AppStrings.soundSystem, 'Sound System'),
+              _buildFeatureCheckbox(context, AppStrings.soundproof, 'Soundproof'),
+              _buildFeatureCheckbox(context, AppStrings.soundSystem, 'Sound System'),
               if (requiresScreen)
-                _buildFeatureCheckbox(AppStrings.screen4k, '4K Screen'),
+                _buildFeatureCheckbox(context, AppStrings.screen4k, '4K Screen'),
             ],
           ),
         ],
@@ -155,7 +155,7 @@ class RoomSpecsForm extends StatelessWidget {
     );
   }
 
-  Widget _buildFeatureCheckbox(String label, String value) {
+  Widget _buildFeatureCheckbox(BuildContext context, String label, String value) {
     final isSelected = featuresEn.contains(value);
     return InkWell(
       onTap: () => onFeatureChanged(value, !isSelected),
@@ -165,11 +165,11 @@ class RoomSpecsForm extends StatelessWidget {
           Checkbox(
             value: isSelected,
             onChanged: (v) => onFeatureChanged(value, v ?? false),
-            activeColor: AppColors.neonBlue,
+            activeColor: AppColorTokens.of(context).accentInk,
           ),
           Text(
             label,
-            style: TextStyle(color: AppColors.textPrimary, fontSize: 13.sp),
+            style: TextStyle(color: AppColorTokens.of(context).ink, fontSize: 13.sp),
           ),
         ],
       ),

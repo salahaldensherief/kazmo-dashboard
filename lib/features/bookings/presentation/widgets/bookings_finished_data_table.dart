@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/data_table_widget.dart';
 import 'package:play_spot_dashboard/art_core/widgets/payment_method_badge.dart';
 import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
@@ -24,9 +24,9 @@ class BookingsFinishedDataTable extends StatelessWidget {
     EasyLocalization.of(context);
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.cardBackground,
+        color: AppColorTokens.of(context).surface,
         borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: AppColors.borderDefault),
+        border: Border.all(color: AppColorTokens.of(context).border),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.08),
@@ -50,8 +50,8 @@ class BookingsFinishedDataTable extends StatelessWidget {
               DataCell(
                 Text(
                   b.userName ?? AppStrings.anonymous,
-                  style: const TextStyle(
-                    color: AppColors.textPrimary,
+                  style: TextStyle(
+                    color: AppColorTokens.of(context).ink,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -59,8 +59,8 @@ class BookingsFinishedDataTable extends StatelessWidget {
               DataCell(
                 Text(
                   b.roomName,
-                  style: const TextStyle(
-                    color: AppColors.neonPurple,
+                  style: TextStyle(
+                    color: AppColorTokens.of(context).accentInk,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -68,14 +68,14 @@ class BookingsFinishedDataTable extends StatelessWidget {
               DataCell(
                 Text(
                   b.startTime,
-                  style: const TextStyle(color: AppColors.textSecondary),
+                  style: TextStyle(color: AppColorTokens.of(context).ink2),
                 ),
               ),
               DataCell(
                 Text(
                   '${b.totalPrice.toStringAsFixed(0)} ${AppStrings.egp}',
-                  style: const TextStyle(
-                    color: AppColors.neonGreen,
+                  style: TextStyle(
+                    color: AppColorTokens.of(context).success,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -92,18 +92,18 @@ class BookingsFinishedDataTable extends StatelessWidget {
                   children: [
                     if (b.status == BookingStatus.pending) ...[
                       IconButton(
-                        icon: const Icon(
+                        icon: Icon(
                           Icons.check_circle_rounded,
-                          color: AppColors.success,
+                          color: AppColorTokens.of(context).success,
                         ),
                         tooltip: AppStrings.approve,
                         onPressed: () =>
                             context.read<BookingCubit>().approveBooking(b.id),
                       ),
                       IconButton(
-                        icon: const Icon(
+                        icon: Icon(
                           Icons.cancel_rounded,
-                          color: AppColors.danger,
+                          color: AppColorTokens.of(context).danger,
                         ),
                         tooltip: AppStrings.reject,
                         onPressed: () =>
@@ -111,9 +111,9 @@ class BookingsFinishedDataTable extends StatelessWidget {
                       ),
                     ],
                     IconButton(
-                      icon: const Icon(
+                      icon: Icon(
                         Icons.open_in_new_rounded,
-                        color: AppColors.neonBlue,
+                        color: AppColorTokens.of(context).accentInk,
                       ),
                       tooltip: AppStrings.details,
                       onPressed: () => onShowDetails(b),

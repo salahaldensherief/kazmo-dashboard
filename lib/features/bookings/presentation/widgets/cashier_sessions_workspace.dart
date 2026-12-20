@@ -3,7 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'dart:async';
 import 'package:easy_localization/easy_localization.dart';
 import '../../../../core/responsive/app_breakpoints.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/app_strings.dart';
 import '../../../../art_core/widgets/app_empty_state_widget.dart';
 import '../../domain/entities/booking.dart';

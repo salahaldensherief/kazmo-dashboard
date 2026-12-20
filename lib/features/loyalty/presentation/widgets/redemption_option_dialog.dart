@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
@@ -170,21 +170,21 @@ class _RedemptionOptionDialogState extends State<RedemptionOptionDialog> {
                       Text(
                         AppStrings.rewardType,
                         style: TextStyle(
-                          color: AppColors.textSecondary,
+                          color: AppColorTokens.of(context).ink2,
                           fontSize: 12.sp,
                         ),
                       ),
                       SizedBox(height: 8.h),
                       DropdownButtonFormField<String>(
                         initialValue: _rewardType,
-                        dropdownColor: AppColors.cardBackground,
+                        dropdownColor: AppColorTokens.of(context).surface,
                         items: [
                           DropdownMenuItem(
                             value: 'discount_fixed',
                             child: Text(
                               AppStrings.directDiscount,
-                              style: const TextStyle(
-                                color: AppColors.textPrimary,
+                              style: TextStyle(
+                                color: AppColorTokens.of(context).ink,
                               ),
                             ),
                           ),
@@ -192,8 +192,8 @@ class _RedemptionOptionDialogState extends State<RedemptionOptionDialog> {
                             value: 'free_hour',
                             child: Text(
                               AppStrings.playHours,
-                              style: const TextStyle(
-                                color: AppColors.textPrimary,
+                              style: TextStyle(
+                                color: AppColorTokens.of(context).ink,
                               ),
                             ),
                           ),
@@ -205,7 +205,7 @@ class _RedemptionOptionDialogState extends State<RedemptionOptionDialog> {
                         },
                         decoration: InputDecoration(
                           filled: true,
-                          fillColor: AppColors.scaffoldBackground,
+                          fillColor: AppColorTokens.of(context).canvas,
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8.r),
                           ),

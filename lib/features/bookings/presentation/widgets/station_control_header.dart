@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/status_badge.dart';
 import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
 
@@ -25,8 +25,8 @@ class StationControlHeader extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
       decoration: BoxDecoration(
         color: accent.withValues(alpha: 0.08),
-        border: const Border(
-          bottom: BorderSide(color: AppColors.borderDefault),
+        border: Border(
+          bottom: BorderSide(color: AppColorTokens.of(context).border),
         ),
       ),
       child: Row(
@@ -58,7 +58,7 @@ class StationControlHeader extends StatelessWidget {
                             ? booking.roomName
                             : AppStrings.roomLabel,
                         style: TextStyle(
-                          color: AppColors.textPrimary,
+                          color: AppColorTokens.of(context).ink,
                           fontSize: 16.sp,
                           fontWeight: FontWeight.bold,
                         ),
@@ -71,7 +71,7 @@ class StationControlHeader extends StatelessWidget {
                   Text(
                     booking.playMode ?? "فردي",
                     style: TextStyle(
-                      color: AppColors.textSecondary,
+                      color: AppColorTokens.of(context).ink2,
                       fontSize: 11.sp,
                     ),
                   ),
@@ -83,7 +83,7 @@ class StationControlHeader extends StatelessWidget {
             onPressed: onClose,
             icon: Icon(
               Icons.close,
-              color: AppColors.textSecondary,
+              color: AppColorTokens.of(context).ink2,
               size: 20.sp,
             ),
           ),

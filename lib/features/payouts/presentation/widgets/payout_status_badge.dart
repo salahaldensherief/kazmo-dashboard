@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:play_spot_dashboard/art_core/widgets/status_badge.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 
 class PayoutStatusBadge extends StatelessWidget {
   final String status;
@@ -32,7 +32,7 @@ class PayoutStatusBadge extends StatelessWidget {
       default:
         return StatusBadge(
           text: status.toUpperCase(),
-          color: AppColors.textPrimary,
+          color: AppColorTokens.of(context).ink,
         );
     }
   }

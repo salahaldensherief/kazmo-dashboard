@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/data_table_widget.dart';
 
@@ -23,7 +23,7 @@ class PendingPayoutsTab extends StatelessWidget {
       return Center(
         child: Text(
           AppStrings.noPendingPayouts,
-          style: const TextStyle(color: AppColors.textSecondary),
+          style: TextStyle(color: AppColorTokens.of(context).ink2),
         ),
       );
     }
@@ -41,9 +41,9 @@ class PendingPayoutsTab extends StatelessWidget {
         return Container(
           padding: EdgeInsets.all(16.r),
           decoration: BoxDecoration(
-            color: AppColors.cardBackground,
+            color: AppColorTokens.of(context).surface,
             borderRadius: BorderRadius.circular(12.r),
-            border: Border.all(color: AppColors.borderDefault),
+            border: Border.all(color: AppColorTokens.of(context).border),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -55,7 +55,7 @@ class PendingPayoutsTab extends StatelessWidget {
                     child: Text(
                       p['lounge_name']?.toString() ?? '',
                       style: TextStyle(
-                        color: AppColors.textPrimary,
+                        color: AppColorTokens.of(context).ink,
                         fontWeight: FontWeight.bold,
                         fontSize: 14.sp,
                       ),
@@ -65,7 +65,7 @@ class PendingPayoutsTab extends StatelessWidget {
                   Text(
                     '\$$amount',
                     style: TextStyle(
-                      color: AppColors.neonGreen,
+                      color: AppColorTokens.of(context).success,
                       fontWeight: FontWeight.bold,
                       fontSize: 14.sp,
                     ),
@@ -79,7 +79,7 @@ class PendingPayoutsTab extends StatelessWidget {
                   Text(
                     '${AppStrings.paymentsCount}: ${p['pending_payments_count'] ?? 0}',
                     style: TextStyle(
-                      color: AppColors.textSecondary,
+                      color: AppColorTokens.of(context).ink2,
                       fontSize: 12.sp,
                     ),
                   ),
@@ -108,8 +108,8 @@ class PendingPayoutsTab extends StatelessWidget {
             DataCell(
               Text(
                 p['lounge_name'] ?? '',
-                style: const TextStyle(
-                  color: AppColors.textPrimary,
+                style: TextStyle(
+                  color: AppColorTokens.of(context).ink,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -117,13 +117,13 @@ class PendingPayoutsTab extends StatelessWidget {
             DataCell(
               Text(
                 '\$${((p['pending_amount'] as num?) ?? 0).toStringAsFixed(2)}',
-                style: const TextStyle(color: AppColors.neonGreen),
+                style: TextStyle(color: AppColorTokens.of(context).success),
               ),
             ),
             DataCell(
               Text(
                 (p['pending_payments_count'] ?? 0).toString(),
-                style: const TextStyle(color: AppColors.textSecondary),
+                style: TextStyle(color: AppColorTokens.of(context).ink2),
               ),
             ),
             DataCell(

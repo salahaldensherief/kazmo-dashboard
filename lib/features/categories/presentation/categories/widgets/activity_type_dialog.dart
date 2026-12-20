@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
@@ -169,7 +169,7 @@ class _ActivityTypeDialogState extends State<ActivityTypeDialog> {
                 padding: EdgeInsets.only(bottom: 12.h),
                 child: Text(
                   AppStrings.actionFailed,
-                  style: const TextStyle(color: AppColors.danger),
+                  style: TextStyle(color: AppColorTokens.of(context).danger),
                 ),
               ),
             Row(
@@ -280,20 +280,20 @@ class _ActivityTypeDialogState extends State<ActivityTypeDialog> {
                           errorBuilder: (_, _, _) => Container(
                             width: 48.r,
                             height: 48.r,
-                            color: AppColors.mutedBackground,
-                            child: const Icon(
+                            color: AppColorTokens.of(context).surfaceSubtle,
+                            child: Icon(
                               Icons.image_not_supported_outlined,
-                              color: AppColors.textMuted,
+                              color: AppColorTokens.of(context).inkMuted,
                             ),
                           ),
                         )
                       : Container(
                           width: 48.r,
                           height: 48.r,
-                          color: AppColors.mutedBackground,
-                          child: const Icon(
+                          color: AppColorTokens.of(context).surfaceSubtle,
+                          child: Icon(
                             Icons.image_outlined,
-                            color: AppColors.textMuted,
+                            color: AppColorTokens.of(context).inkMuted,
                           ),
                         ),
                 ),
@@ -302,20 +302,20 @@ class _ActivityTypeDialogState extends State<ActivityTypeDialog> {
             SizedBox(height: 8.h),
             SwitchListTile.adaptive(
               contentPadding: EdgeInsets.zero,
-              activeThumbColor: AppColors.neonBlue,
+              activeThumbColor: AppColorTokens.of(context).accentInk,
               title: Text(
                 AppStrings.requiresScreen,
-                style: const TextStyle(color: AppColors.textPrimary),
+                style: TextStyle(color: AppColorTokens.of(context).ink),
               ),
               value: _requiresScreen,
               onChanged: (value) => setState(() => _requiresScreen = value),
             ),
             SwitchListTile.adaptive(
               contentPadding: EdgeInsets.zero,
-              activeThumbColor: AppColors.neonBlue,
+              activeThumbColor: AppColorTokens.of(context).accentInk,
               title: Text(
                 AppStrings.requiresControllers,
-                style: const TextStyle(color: AppColors.textPrimary),
+                style: TextStyle(color: AppColorTokens.of(context).ink),
               ),
               value: _requiresControllers,
               onChanged: (value) =>

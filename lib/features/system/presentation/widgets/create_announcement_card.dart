@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
@@ -58,7 +58,7 @@ class _CreateAnnouncementCardState extends State<CreateAnnouncementCard> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(AppStrings.selectTargetLoungeError),
-            backgroundColor: AppColors.danger,
+            backgroundColor: AppColorTokens.of(context).danger,
           ),
         );
         return;
@@ -94,7 +94,7 @@ class _CreateAnnouncementCardState extends State<CreateAnnouncementCard> {
               Text(
                 'announcement_send_confirmation_body'.tr(),
                 style: TextStyle(
-                  color: AppColors.textSecondary,
+                  color: AppColorTokens.of(context).ink2,
                   fontSize: 14.sp,
                 ),
               ),
@@ -102,9 +102,9 @@ class _CreateAnnouncementCardState extends State<CreateAnnouncementCard> {
               Container(
                 padding: EdgeInsets.all(12.w),
                 decoration: BoxDecoration(
-                  color: AppColors.mutedBackground,
+                  color: AppColorTokens.of(context).surfaceSubtle,
                   borderRadius: BorderRadius.circular(8.r),
-                  border: Border.all(color: AppColors.borderDefault),
+                  border: Border.all(color: AppColorTokens.of(context).border),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -114,7 +114,7 @@ class _CreateAnnouncementCardState extends State<CreateAnnouncementCard> {
                         namedArgs: {'title': title},
                       ),
                       style: TextStyle(
-                        color: AppColors.textPrimary,
+                        color: AppColorTokens.of(context).ink,
                         fontWeight: FontWeight.bold,
                         fontSize: 13.sp,
                       ),
@@ -123,7 +123,7 @@ class _CreateAnnouncementCardState extends State<CreateAnnouncementCard> {
                     Text(
                       'announcement_body_preview'.tr(namedArgs: {'body': body}),
                       style: TextStyle(
-                        color: AppColors.textSecondary,
+                        color: AppColorTokens.of(context).ink2,
                         fontSize: 12.sp,
                       ),
                     ),
@@ -193,7 +193,7 @@ class _CreateAnnouncementCardState extends State<CreateAnnouncementCard> {
               Text(
                 AppStrings.targetAudience,
                 style: TextStyle(
-                  color: AppColors.textPrimary,
+                  color: AppColorTokens.of(context).ink,
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w500,
                 ),
@@ -253,7 +253,7 @@ class _CreateAnnouncementCardState extends State<CreateAnnouncementCard> {
               Text(
                 AppStrings.announcementType,
                 style: TextStyle(
-                  color: AppColors.textPrimary,
+                  color: AppColorTokens.of(context).ink,
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w500,
                 ),
@@ -263,21 +263,21 @@ class _CreateAnnouncementCardState extends State<CreateAnnouncementCard> {
                 children: [
                   TypeOptionChip(
                     label: AppStrings.typeInfo,
-                    color: AppColors.neonBlue,
+                    color: AppColorTokens.of(context).accentInk,
                     isSelected: _announcementType == 'info',
                     onTap: () => setState(() => _announcementType = 'info'),
                   ),
                   SizedBox(width: 12.w),
                   TypeOptionChip(
                     label: AppStrings.typeWarning,
-                    color: AppColors.warning,
+                    color: AppColorTokens.of(context).warning,
                     isSelected: _announcementType == 'warning',
                     onTap: () => setState(() => _announcementType = 'warning'),
                   ),
                   SizedBox(width: 12.w),
                   TypeOptionChip(
                     label: AppStrings.typeUpdate,
-                    color: AppColors.neonPurple,
+                    color: AppColorTokens.of(context).accentInk,
                     isSelected: _announcementType == 'update',
                     onTap: () => setState(() => _announcementType = 'update'),
                   ),

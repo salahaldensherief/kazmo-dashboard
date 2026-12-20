@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import '../../../domain/entities/lounge_comparison_entity.dart';
 
@@ -18,9 +18,9 @@ class LoungeComparisonWidget extends StatelessWidget {
       return Container(
         padding: EdgeInsets.all(20.r),
         decoration: BoxDecoration(
-          color: AppColors.cardBackground,
+          color: AppColorTokens.of(context).surface,
           borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(color: AppColors.borderDefault),
+          border: Border.all(color: AppColorTokens.of(context).border),
         ),
         child: Center(
           child: Column(
@@ -28,12 +28,12 @@ class LoungeComparisonWidget extends StatelessWidget {
               Icon(
                 Icons.store_mall_directory_outlined,
                 size: 40.r,
-                color: AppColors.textSecondary,
+                color: AppColorTokens.of(context).ink2,
               ),
               SizedBox(height: 8.h),
               AppText.body(
                 AppStrings.noDataFound,
-                color: AppColors.textSecondary,
+                color: AppColorTokens.of(context).ink2,
               ),
             ],
           ),
@@ -44,9 +44,9 @@ class LoungeComparisonWidget extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(20.r),
       decoration: BoxDecoration(
-        color: AppColors.cardBackground,
+        color: AppColorTokens.of(context).surface,
         borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: AppColors.borderDefault),
+        border: Border.all(color: AppColorTokens.of(context).border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -55,7 +55,7 @@ class LoungeComparisonWidget extends StatelessWidget {
             children: [
               Icon(
                 Icons.compare_arrows_rounded,
-                color: AppColors.neonBlue,
+                color: AppColorTokens.of(context).accentInk,
                 size: 22.r,
               ),
               SizedBox(width: 8.w),
@@ -70,79 +70,79 @@ class LoungeComparisonWidget extends StatelessWidget {
             scrollDirection: Axis.horizontal,
             child: DataTable(
               headingRowColor: WidgetStateProperty.all(
-                AppColors.mutedBackground,
+                AppColorTokens.of(context).surfaceSubtle,
               ),
               columnSpacing: 20.w,
               columns: [
                 DataColumn(
                   label: Text(
                     AppStrings.loungeName,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontWeight: FontWeight.bold,
-                      color: AppColors.textPrimary,
+                      color: AppColorTokens.of(context).ink,
                     ),
                   ),
                 ),
                 DataColumn(
                   label: Text(
                     AppStrings.comparisonTotalShiftsCol,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontWeight: FontWeight.bold,
-                      color: AppColors.textPrimary,
+                      color: AppColorTokens.of(context).ink,
                     ),
                   ),
                 ),
                 DataColumn(
                   label: Text(
                     AppStrings.comparisonOpenNowCol,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontWeight: FontWeight.bold,
-                      color: AppColors.textPrimary,
+                      color: AppColorTokens.of(context).ink,
                     ),
                   ),
                 ),
                 DataColumn(
                   label: Text(
                     AppStrings.comparisonTotalSalesCol,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontWeight: FontWeight.bold,
-                      color: AppColors.textPrimary,
+                      color: AppColorTokens.of(context).ink,
                     ),
                   ),
                 ),
                 DataColumn(
                   label: Text(
                     AppStrings.comparisonTotalExpensesCol,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontWeight: FontWeight.bold,
-                      color: AppColors.textPrimary,
+                      color: AppColorTokens.of(context).ink,
                     ),
                   ),
                 ),
                 DataColumn(
                   label: Text(
                     AppStrings.comparisonTotalDifferencesCol,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontWeight: FontWeight.bold,
-                      color: AppColors.textPrimary,
+                      color: AppColorTokens.of(context).ink,
                     ),
                   ),
                 ),
                 DataColumn(
                   label: Text(
                     AppStrings.comparisonAvgShiftSalesCol,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontWeight: FontWeight.bold,
-                      color: AppColors.textPrimary,
+                      color: AppColorTokens.of(context).ink,
                     ),
                   ),
                 ),
                 DataColumn(
                   label: Text(
                     AppStrings.comparisonPendingApprovalCol,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontWeight: FontWeight.bold,
-                      color: AppColors.textPrimary,
+                      color: AppColorTokens.of(context).ink,
                     ),
                   ),
                 ),
@@ -154,8 +154,8 @@ class LoungeComparisonWidget extends StatelessWidget {
                     DataCell(
                       Text(
                         c.loungeName,
-                        style: const TextStyle(
-                          color: AppColors.textPrimary,
+                        style: TextStyle(
+                          color: AppColorTokens.of(context).ink,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -163,14 +163,14 @@ class LoungeComparisonWidget extends StatelessWidget {
                     DataCell(
                       Text(
                         c.shiftCount.toString(),
-                        style: const TextStyle(color: AppColors.textPrimary),
+                        style: TextStyle(color: AppColorTokens.of(context).ink),
                       ),
                     ),
                     DataCell(
                       Text(
                         c.openShiftCount.toString(),
-                        style: const TextStyle(
-                          color: AppColors.success,
+                        style: TextStyle(
+                          color: AppColorTokens.of(context).success,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -178,8 +178,8 @@ class LoungeComparisonWidget extends StatelessWidget {
                     DataCell(
                       Text(
                         '${c.totalSales.toStringAsFixed(0)} ${AppStrings.egp}',
-                        style: const TextStyle(
-                          color: AppColors.neonBlue,
+                        style: TextStyle(
+                          color: AppColorTokens.of(context).accentInk,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -187,7 +187,7 @@ class LoungeComparisonWidget extends StatelessWidget {
                     DataCell(
                       Text(
                         '${c.totalExpenses.toStringAsFixed(0)} ${AppStrings.egp}',
-                        style: const TextStyle(color: AppColors.danger),
+                        style: TextStyle(color: AppColorTokens.of(context).danger),
                       ),
                     ),
                     DataCell(
@@ -195,8 +195,8 @@ class LoungeComparisonWidget extends StatelessWidget {
                         '${c.totalDifference.toStringAsFixed(0)} ${AppStrings.egp}',
                         style: TextStyle(
                           color: isHealthy
-                              ? AppColors.success
-                              : AppColors.danger,
+                              ? AppColorTokens.of(context).success
+                              : AppColorTokens.of(context).danger,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -204,13 +204,13 @@ class LoungeComparisonWidget extends StatelessWidget {
                     DataCell(
                       Text(
                         '${c.averageShiftSales.toStringAsFixed(0)} ${AppStrings.egp}',
-                        style: const TextStyle(color: AppColors.textPrimary),
+                        style: TextStyle(color: AppColorTokens.of(context).ink),
                       ),
                     ),
                     DataCell(
                       Text(
                         c.pendingApprovalCount.toString(),
-                        style: const TextStyle(color: AppColors.warning),
+                        style: TextStyle(color: AppColorTokens.of(context).warning),
                       ),
                     ),
                   ],

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../../../auth/domain/entities/user_entity.dart';
 import '../../domain/knowledge_catalog.dart';
@@ -67,9 +67,9 @@ class _ContextualKnowledgeSheetState extends State<ContextualKnowledgeSheet> {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final isDark = theme.brightness == Brightness.dark;
-    final primaryText = isDark ? AppColors.textPrimary : colorScheme.onSurface;
+    final primaryText = isDark ? AppColorTokens.of(context).ink : colorScheme.onSurface;
     final secondaryText = isDark
-        ? AppColors.textSecondary
+        ? AppColorTokens.of(context).ink2
         : colorScheme.onSurfaceVariant;
 
     return Padding(
@@ -108,15 +108,15 @@ class _ContextualKnowledgeSheetState extends State<ContextualKnowledgeSheet> {
               vertical: 6,
             ),
             decoration: BoxDecoration(
-              color: AppColors.success.withValues(alpha: 0.12),
+              color: AppColorTokens.of(context).success.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Row(
               children: [
-                const Icon(
+                Icon(
                   Icons.lock_clock_outlined,
                   size: 16,
-                  color: AppColors.success,
+                  color: AppColorTokens.of(context).success,
                 ),
                 const SizedBox(width: 6),
                 Expanded(
@@ -133,7 +133,7 @@ class _ContextualKnowledgeSheetState extends State<ContextualKnowledgeSheet> {
             ),
           ),
           const SizedBox(height: 12),
-          const Divider(height: 1),
+          Divider(height: 1),
           const SizedBox(height: 12),
           Flexible(
             child: SingleChildScrollView(
@@ -148,7 +148,7 @@ class _ContextualKnowledgeSheetState extends State<ContextualKnowledgeSheet> {
             ),
           ),
           const SizedBox(height: 12),
-          const Divider(height: 1),
+          Divider(height: 1),
           const SizedBox(height: 12),
           Wrap(
             spacing: 10,

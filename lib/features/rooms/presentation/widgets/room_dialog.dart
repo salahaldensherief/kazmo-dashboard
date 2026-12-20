@@ -3,7 +3,7 @@ import '../../../audit/presentation/widgets/audit_timeline.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_multi_image_picker.dart';
 import 'package:play_spot_dashboard/art_core/widgets/custom_dropdown.dart';
@@ -167,7 +167,7 @@ class _RoomDialogState extends State<RoomDialog> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(AppStrings.minImagesError),
-            backgroundColor: AppColors.danger,
+            backgroundColor: AppColorTokens.of(context).danger,
           ),
         );
         return;
@@ -293,7 +293,7 @@ class _RoomDialogState extends State<RoomDialog> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text('${AppStrings.error}: $e'),
-              backgroundColor: AppColors.danger,
+              backgroundColor: AppColorTokens.of(context).danger,
             ),
           );
         }
@@ -345,7 +345,7 @@ class _RoomDialogState extends State<RoomDialog> {
     );
 
     return Dialog(
-      backgroundColor: AppColors.cardBackground,
+      backgroundColor: AppColorTokens.of(context).surface,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
       insetPadding: EdgeInsets.symmetric(
         horizontal: isMobile ? 12.w : 24.w,
@@ -380,18 +380,18 @@ class _RoomDialogState extends State<RoomDialog> {
                     onChanged: (v) => setState(() => _selectedSpaceTypeId = v),
                   )
                 else if (roomState.spaceTypesStatus == RoomStatus.loading)
-                  const LinearProgressIndicator()
+                  LinearProgressIndicator()
                 else
                   TextButton.icon(
                     onPressed: context.read<RoomCubit>().loadSpaceTypes,
-                    icon: const Icon(Icons.refresh),
+                    icon: Icon(Icons.refresh),
                     label: Text(AppStrings.roomSpaceTypesUnavailable),
                   ),
                 SizedBox(height: 24.h),
                 Text(
                   AppStrings.roomActivities,
                   style: TextStyle(
-                    color: AppColors.textPrimary,
+                    color: AppColorTokens.of(context).ink,
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w600,
                   ),
@@ -400,12 +400,12 @@ class _RoomDialogState extends State<RoomDialog> {
                 Text(AppStrings.roomActivitiesOptional),
                 if (canManageActivities)
                   TextButton.icon(
-                    icon: const Icon(Icons.add),
+                    icon: Icon(Icons.add),
                     label: Text(AppStrings.addNewActivity),
                     onPressed: _isUploading ? null : _editActivity,
                   ),
                 if (activityTypes.isEmpty && categoryState.status.isLoading)
-                  const LinearProgressIndicator()
+                  LinearProgressIndicator()
                 else if (activityTypes.isEmpty)
                   Text(AppStrings.roomActivitiesOptional)
                 else
@@ -429,7 +429,7 @@ class _RoomDialogState extends State<RoomDialog> {
                   ),
                 if (widget.room != null) ...[
                   TextButton.icon(
-                    icon: const Icon(Icons.tune),
+                    icon: Icon(Icons.tune),
                     label: Text(AppStrings.activityPricing),
                     onPressed:
                         _isUploading ||
@@ -452,7 +452,7 @@ class _RoomDialogState extends State<RoomDialog> {
                   ),
                   Text(
                     AppStrings.activityPricingSaveAssignmentsFirst,
-                    style: const TextStyle(color: AppColors.textSecondary),
+                    style: TextStyle(color: AppColorTokens.of(context).ink2),
                   ),
                 ],
                 SizedBox(height: 24.h),
@@ -557,7 +557,7 @@ class _RoomDialogState extends State<RoomDialog> {
         Text(
           widget.room == null ? AppStrings.addNewRoom : AppStrings.editRoom,
           style: TextStyle(
-            color: AppColors.textPrimary,
+            color: AppColorTokens.of(context).ink,
             fontSize: 24.sp,
             fontWeight: FontWeight.bold,
             fontFamily: 'Orbitron',
@@ -565,7 +565,7 @@ class _RoomDialogState extends State<RoomDialog> {
         ),
         IconButton(
           onPressed: () => Navigator.pop(context),
-          icon: const Icon(Icons.close, color: AppColors.textSecondary),
+          icon: Icon(Icons.close, color: AppColorTokens.of(context).ink2),
         ),
       ],
     );

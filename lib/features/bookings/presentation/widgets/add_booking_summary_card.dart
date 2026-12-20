@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import 'package:play_spot_dashboard/features/bookings/domain/entities/booking_price_calculator.dart';
 import 'package:play_spot_dashboard/features/rooms/domain/entities/room_entity.dart';
@@ -41,9 +41,9 @@ class AddBookingSummaryCard extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: AppColors.neonBlue.withValues(alpha: 0.05),
+        color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: AppColors.neonBlue.withValues(alpha: 0.2)),
+        border: Border.all(color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.2)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -54,20 +54,20 @@ class AddBookingSummaryCard extends StatelessWidget {
               children: [
                 AppText.body(
                   "${AppStrings.schedule}: $durationHours ${AppStrings.hours}",
-                  color: AppColors.textSecondary,
+                  color: AppColorTokens.of(context).ink2,
                   fontSize: 12.sp,
                 ),
                 SizedBox(height: 2.h),
                 AppText.body(
                   "${AppStrings.pricePerHour}: ${calculation.pricePerHour.toStringAsFixed(0)} ${AppStrings.egp}",
-                  color: AppColors.textSecondary,
+                  color: AppColorTokens.of(context).ink2,
                   fontSize: 12.sp,
                 ),
                 if (calculation.extrasTotal > 0) ...[
                   SizedBox(height: 2.h),
                   AppText.body(
                     "${AppStrings.bookingExtrasTotal}: ${calculation.extrasTotal.toStringAsFixed(0)} ${AppStrings.egp}",
-                    color: AppColors.neonPurple,
+                    color: AppColorTokens.of(context).accentInk,
                     fontSize: 12.sp,
                   ),
                 ],
@@ -75,7 +75,7 @@ class AddBookingSummaryCard extends StatelessWidget {
                   SizedBox(height: 2.h),
                   AppText.body(
                     "${AppStrings.bookingVoucherDiscount}: -${calculation.voucherDiscount.toStringAsFixed(2)} ${AppStrings.egp}",
-                    color: AppColors.success,
+                    color: AppColorTokens.of(context).success,
                     fontSize: 12.sp,
                     fontWeight: FontWeight.bold,
                   ),
@@ -96,7 +96,7 @@ class AddBookingSummaryCard extends StatelessWidget {
                 SizedBox(height: 4.h),
                 AppText.subHeading(
                   "${calculation.grandTotal.toStringAsFixed(2)} ${AppStrings.egp}",
-                  color: AppColors.neonBlue,
+                  color: AppColorTokens.of(context).accentInk,
                   fontSize: 18.sp,
                 ),
               ],

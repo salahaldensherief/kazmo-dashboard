@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../../../../art_core/widgets/data_table_widget.dart';
 import '../../../../art_core/widgets/app_text.dart';
@@ -41,7 +41,7 @@ class TasksTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (tasks.isEmpty) {
-      return _buildEmptyState();
+      return _buildEmptyState(context);
     }
 
     final isArabic = context.locale.languageCode == 'ar';
@@ -70,12 +70,12 @@ class TasksTab extends StatelessWidget {
                     Container(
                       padding: EdgeInsets.all(8.r),
                       decoration: BoxDecoration(
-                        color: AppColors.neonBlue.withValues(alpha: 0.1),
+                        color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(8.r),
                       ),
                       child: Icon(
                         Icons.task_alt_outlined,
-                        color: AppColors.neonBlue,
+                        color: AppColorTokens.of(context).accentInk,
                         size: 20.r,
                       ),
                     ),
@@ -96,7 +96,7 @@ class TasksTab extends StatelessWidget {
                   child: AppText.body(
                     description,
                     fontSize: 12.sp,
-                    color: AppColors.textSecondary,
+                    color: AppColorTokens.of(context).ink2,
                     maxLines: 2,
                   ),
                 ),
@@ -104,7 +104,7 @@ class TasksTab extends StatelessWidget {
               DataCell(
                 AppText.body(
                   '+${task.pointsReward} ${AppStrings.pointsUnit}',
-                  color: AppColors.success,
+                  color: AppColorTokens.of(context).success,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -117,7 +117,7 @@ class TasksTab extends StatelessWidget {
               DataCell(
                 StatusBadge(
                   text: task.isActive ? AppStrings.active : AppStrings.inactive,
-                  color: task.isActive ? AppColors.success : AppColors.danger,
+                  color: task.isActive ? AppColorTokens.of(context).success : AppColorTokens.of(context).danger,
                 ),
               ),
               DataCell(
@@ -135,14 +135,14 @@ class TasksTab extends StatelessWidget {
     );
   }
 
-  Widget _buildEmptyState() {
+  Widget _buildEmptyState(BuildContext context) {
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Icon(
             Icons.assignment_outlined,
-            color: AppColors.textSecondary,
+            color: AppColorTokens.of(context).ink2,
             size: 64.r,
           ),
           SizedBox(height: 16.h),

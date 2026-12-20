@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import '../../domain/entities/room_activity_pricing.dart';
 import '../cubit/room_activity_pricing_cubit.dart';
 
@@ -82,7 +82,7 @@ class _RoomActivityPricingDialogState extends State<RoomActivityPricingDialog> {
       }
     },
     builder: (context, state) => AlertDialog(
-      backgroundColor: AppColors.cardBackground,
+      backgroundColor: AppColorTokens.of(context).surface,
       title: Text(AppStrings.activityPricing),
       content: SizedBox(
         width: 560,
@@ -93,11 +93,11 @@ class _RoomActivityPricingDialogState extends State<RoomActivityPricingDialog> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (state.busy) const LinearProgressIndicator(),
+                if (state.busy) LinearProgressIndicator(),
                 if (state.error != null) ...[
                   Text(
                     state.error!.tr(),
-                    style: const TextStyle(color: AppColors.danger),
+                    style: TextStyle(color: AppColorTokens.of(context).danger),
                   ),
                   TextButton(
                     onPressed: state.busy
@@ -147,8 +147,8 @@ class _RoomActivityPricingDialogState extends State<RoomActivityPricingDialog> {
                           if (a.singleRate != null)
                             Text(
                               '${AppStrings.activitySavedHourlyRate}: ${a.singleRate!.toStringAsFixed(2)} ${AppStrings.egp}',
-                              style: const TextStyle(
-                                color: AppColors.textSecondary,
+                              style: TextStyle(
+                                color: AppColorTokens.of(context).ink2,
                               ),
                             ),
                           if (mode != 'unified')
@@ -179,8 +179,8 @@ class _RoomActivityPricingDialogState extends State<RoomActivityPricingDialog> {
                               controllers[a.id]?.text.trim().isEmpty == true)
                             Text(
                               AppStrings.activityRateInherited,
-                              style: const TextStyle(
-                                color: AppColors.textSecondary,
+                              style: TextStyle(
+                                color: AppColorTokens.of(context).ink2,
                               ),
                             ),
                         ],

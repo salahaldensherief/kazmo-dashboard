@@ -4,7 +4,7 @@ import 'manual_payment_verification_dialog.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
@@ -55,7 +55,7 @@ class _BookingDetailsActionPanelState extends State<BookingDetailsActionPanel> {
               context.read<BookingCubit>().state.errorMessage ??
                   AppStrings.actionFailed,
             ),
-            backgroundColor: AppColors.danger,
+            backgroundColor: AppColorTokens.of(context).danger,
           ),
         );
       }
@@ -64,7 +64,7 @@ class _BookingDetailsActionPanelState extends State<BookingDetailsActionPanel> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(AppStrings.actionFailed),
-            backgroundColor: AppColors.danger,
+            backgroundColor: AppColorTokens.of(context).danger,
           ),
         );
       }
@@ -117,10 +117,10 @@ class _BookingDetailsActionPanelState extends State<BookingDetailsActionPanel> {
     final isUnpaid = booking.paymentStatus != PaymentStatus.paid;
 
     if (isLoading) {
-      return const Center(
+      return Center(
         child: Padding(
           padding: EdgeInsets.all(8.0),
-          child: CircularProgressIndicator(color: AppColors.neonBlue),
+          child: CircularProgressIndicator(color: AppColorTokens.of(context).accentInk),
         ),
       );
     }
@@ -132,7 +132,7 @@ class _BookingDetailsActionPanelState extends State<BookingDetailsActionPanel> {
           AppButton(
             text: 'accept_booking_now'.tr(),
             variant: AppButtonVariant.primary,
-            backgroundColor: AppColors.success,
+            backgroundColor: AppColorTokens.of(context).success,
             icon: Icons.check_circle_outline_rounded,
             height: 40.h,
             onPressed: context.hasPermission('bookings.manage')
@@ -148,7 +148,7 @@ class _BookingDetailsActionPanelState extends State<BookingDetailsActionPanel> {
               return AppButton(
                 text: 'start_session_now'.tr(),
                 variant: AppButtonVariant.primary,
-                backgroundColor: AppColors.success,
+                backgroundColor: AppColorTokens.of(context).success,
                 icon: Icons.play_arrow_rounded,
                 height: 40.h,
                 onPressed: context.hasPermission('sessions_control')
@@ -161,8 +161,8 @@ class _BookingDetailsActionPanelState extends State<BookingDetailsActionPanel> {
           AppButton(
             text: 'finish_and_bill_session'.tr(),
             variant: AppButtonVariant.primary,
-            backgroundColor: AppColors.warning,
-            foregroundColor: AppColors.onPrimary,
+            backgroundColor: AppColorTokens.of(context).warning,
+            foregroundColor: AppColorTokens.of(context).onAccent,
             icon: Icons.receipt_long_rounded,
             height: 40.h,
             onPressed: context.hasPermission('sessions_control')
@@ -184,8 +184,8 @@ class _BookingDetailsActionPanelState extends State<BookingDetailsActionPanel> {
           AppButton(
             text: AppStrings.confirmCash,
             variant: AppButtonVariant.primary,
-            backgroundColor: AppColors.primary,
-            foregroundColor: AppColors.onPrimary,
+            backgroundColor: AppColorTokens.of(context).accent,
+            foregroundColor: AppColorTokens.of(context).onAccent,
             icon: Icons.payments_rounded,
             height: 40.h,
             onPressed: context.hasPermission('billing_checkout')

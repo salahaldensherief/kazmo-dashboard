@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../../../../art_core/widgets/app_text.dart';
 import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
@@ -40,7 +40,7 @@ class MarketplaceStep extends StatelessWidget {
               separatorBuilder: (_, _) => SizedBox(height: 12.h),
               itemBuilder: (context, index) {
                 final extra = state.extras[index];
-                return _buildExtraItem(extra);
+                return _buildExtraItem(context, extra);
               },
             );
           },
@@ -60,10 +60,10 @@ class MarketplaceStep extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(32.r),
       decoration: BoxDecoration(
-        color: AppColors.cardBackground.withValues(alpha: 0.5),
+        color: AppColorTokens.of(context).surface.withValues(alpha: 0.5),
         borderRadius: BorderRadius.circular(16.r),
         border: Border.all(
-          color: AppColors.borderDefault,
+          color: AppColorTokens.of(context).border,
           style: BorderStyle.solid,
         ),
       ),
@@ -72,7 +72,7 @@ class MarketplaceStep extends StatelessWidget {
           children: [
             Icon(
               Icons.restaurant_menu,
-              color: AppColors.textSecondary,
+              color: AppColorTokens.of(context).ink2,
               size: 48.r,
             ),
             SizedBox(height: 16.h),
@@ -83,13 +83,13 @@ class MarketplaceStep extends StatelessWidget {
     );
   }
 
-  Widget _buildExtraItem(dynamic extra) {
+  Widget _buildExtraItem(BuildContext context, dynamic extra) {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: AppColors.cardBackground,
+        color: AppColorTokens.of(context).surface,
         borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: AppColors.borderDefault),
+        border: Border.all(color: AppColorTokens.of(context).border),
       ),
       child: Row(
         children: [
@@ -97,10 +97,10 @@ class MarketplaceStep extends StatelessWidget {
             width: 48.w,
             height: 48.h,
             decoration: BoxDecoration(
-              color: AppColors.neonPurple.withValues(alpha: 0.1),
+              color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(8.r),
             ),
-            child: const Icon(Icons.fastfood, color: AppColors.neonPurple),
+            child: Icon(Icons.fastfood, color: AppColorTokens.of(context).accentInk),
           ),
           SizedBox(width: 16.w),
           Expanded(

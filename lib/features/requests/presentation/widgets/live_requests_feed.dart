@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/features/requests/presentation/client_requests_cubit.dart';
 import 'package:play_spot_dashboard/features/requests/presentation/client_requests_state.dart';
 import 'package:play_spot_dashboard/features/requests/presentation/widgets/live_requests_empty_state.dart';
@@ -27,9 +27,9 @@ class LiveRequestsFeed extends StatelessWidget {
         return Container(
           padding: EdgeInsets.all(20.r),
           decoration: BoxDecoration(
-            color: AppColors.cardBackground,
+            color: AppColorTokens.of(context).surface,
             borderRadius: BorderRadius.circular(16.r),
-            border: Border.all(color: AppColors.borderDefault, width: 1.0),
+            border: Border.all(color: AppColorTokens.of(context).border, width: 1.0),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

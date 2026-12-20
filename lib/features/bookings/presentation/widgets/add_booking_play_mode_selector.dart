@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import 'package:play_spot_dashboard/features/rooms/domain/entities/room_entity.dart';
 
@@ -45,14 +45,14 @@ class AddBookingPlayModeSelector extends StatelessWidget {
                 label: Text(
                   '${AppStrings.single} (${singleRate.toStringAsFixed(0)} ${AppStrings.egpPerHour})',
                 ),
-                icon: const Icon(Icons.person_outline_rounded),
+                icon: Icon(Icons.person_outline_rounded),
               ),
               ButtonSegment<String>(
                 value: 'multi',
                 label: Text(
                   '${AppStrings.multi} (${multiRate.toStringAsFixed(0)} ${AppStrings.egpPerHour})',
                 ),
-                icon: const Icon(Icons.people_outline_rounded),
+                icon: Icon(Icons.people_outline_rounded),
               ),
             ],
             selected: {selectedMode},
@@ -64,18 +64,18 @@ class AddBookingPlayModeSelector extends StatelessWidget {
             style: ButtonStyle(
               backgroundColor: WidgetStateProperty.resolveWith<Color>((states) {
                 if (states.contains(WidgetState.selected)) {
-                  return AppColors.neonBlue.withValues(alpha: 0.2);
+                  return AppColorTokens.of(context).accentInk.withValues(alpha: 0.2);
                 }
-                return AppColors.cardBackground;
+                return AppColorTokens.of(context).surface;
               }),
               foregroundColor: WidgetStateProperty.resolveWith<Color>((states) {
                 if (states.contains(WidgetState.selected)) {
-                  return AppColors.neonBlue;
+                  return AppColorTokens.of(context).accentInk;
                 }
-                return AppColors.textPrimary;
+                return AppColorTokens.of(context).ink;
               }),
               side: WidgetStateProperty.all(
-                const BorderSide(color: AppColors.borderDefault),
+                BorderSide(color: AppColorTokens.of(context).border),
               ),
             ),
           ),

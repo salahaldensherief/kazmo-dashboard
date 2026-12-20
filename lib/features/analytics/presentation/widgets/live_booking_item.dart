@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
@@ -24,10 +24,10 @@ class LiveBookingItem extends StatelessWidget {
       children: [
         CircleAvatar(
           radius: 20.r,
-          backgroundColor: AppColors.neonBlue.withValues(alpha: 0.1),
+          backgroundColor: AppColorTokens.of(context).accentInk.withValues(alpha: 0.1),
           child: Icon(
             Icons.person_outline,
-            color: AppColors.neonBlue,
+            color: AppColorTokens.of(context).accentInk,
             size: 20.r,
           ),
         ),
@@ -50,12 +50,12 @@ class LiveBookingItem extends StatelessWidget {
         Container(
           padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
           decoration: BoxDecoration(
-            color: _getStatusColor(statusStr).withValues(alpha: 0.1),
+            color: _getStatusColor(context, statusStr).withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(4.r),
           ),
           child: AppText.body(
             statusStr.toUpperCase(),
-            color: _getStatusColor(statusStr),
+            color: _getStatusColor(context, statusStr),
             fontSize: 10.sp,
             fontWeight: FontWeight.bold,
           ),
@@ -66,18 +66,18 @@ class LiveBookingItem extends StatelessWidget {
     );
   }
 
-  Color _getStatusColor(String status) {
+  Color _getStatusColor(BuildContext context, String status) {
     switch (status) {
       case 'pending':
-        return AppColors.warning;
+        return AppColorTokens.of(context).warning;
       case 'upcoming':
-        return AppColors.neonBlue;
+        return AppColorTokens.of(context).accentInk;
       case 'completed':
-        return AppColors.success;
+        return AppColorTokens.of(context).success;
       case 'cancelled':
-        return AppColors.danger;
+        return AppColorTokens.of(context).danger;
       default:
-        return AppColors.neonBlue;
+        return AppColorTokens.of(context).accentInk;
     }
   }
 
@@ -88,7 +88,7 @@ class LiveBookingItem extends StatelessWidget {
         onPressed: () =>
             context.read<BookingCubit>().approveBooking(booking.id),
         variant: AppButtonVariant.primary,
-        backgroundColor: AppColors.success,
+        backgroundColor: AppColorTokens.of(context).success,
         icon: Icons.check_circle_outline_rounded,
       );
     }
@@ -102,8 +102,8 @@ class LiveBookingItem extends StatelessWidget {
           shiftId: context.read<ShiftCubit>().state.activeShift?.id,
         ),
         variant: AppButtonVariant.primary,
-        backgroundColor: AppColors.primary,
-        foregroundColor: AppColors.onPrimary,
+        backgroundColor: AppColorTokens.of(context).accent,
+        foregroundColor: AppColorTokens.of(context).onAccent,
         icon: Icons.payments_rounded,
       );
     }

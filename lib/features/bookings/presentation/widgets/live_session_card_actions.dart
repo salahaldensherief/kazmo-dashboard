@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_icon_badge.dart';
@@ -47,7 +47,7 @@ class _LiveSessionCardActionsState extends State<LiveSessionCardActions> {
       message: AppStrings.confirmEndSessionMessage,
       confirmText: AppStrings.endSession,
       cancelText: AppStrings.cancel,
-      confirmColor: AppColors.danger,
+      confirmColor: AppColorTokens.of(context).danger,
     );
 
     if (confirmed == true && context.mounted) {
@@ -61,7 +61,7 @@ class _LiveSessionCardActionsState extends State<LiveSessionCardActions> {
                   ? AppStrings.sessionEndedSuccess
                   : AppStrings.actionFailed,
             ),
-            backgroundColor: success ? AppColors.success : AppColors.danger,
+            backgroundColor: success ? AppColorTokens.of(context).success : AppColorTokens.of(context).danger,
             duration: const Duration(seconds: 3),
           ),
         );
@@ -97,7 +97,7 @@ class _LiveSessionCardActionsState extends State<LiveSessionCardActions> {
                     ? AppStrings.extrasAddedSuccess
                     : AppStrings.actionFailed,
               ),
-              backgroundColor: success ? AppColors.success : AppColors.danger,
+              backgroundColor: success ? AppColorTokens.of(context).success : AppColorTokens.of(context).danger,
             ),
           );
         }
@@ -116,7 +116,7 @@ class _LiveSessionCardActionsState extends State<LiveSessionCardActions> {
         message: AppStrings.confirmEndSessionMessage,
         confirmText: AppStrings.endSession,
         cancelText: AppStrings.cancel,
-        confirmColor: AppColors.danger,
+        confirmColor: AppColorTokens.of(context).danger,
       );
       if (confirmed != true || !context.mounted) return;
       final bookingCubit = context.read<BookingCubit>();
@@ -132,7 +132,7 @@ class _LiveSessionCardActionsState extends State<LiveSessionCardActions> {
             bookingCubit.state.errorMessage ??
             AppStrings.failedToCompleteOpenTime;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(message), backgroundColor: AppColors.danger),
+          SnackBar(content: Text(message), backgroundColor: AppColorTokens.of(context).danger),
         );
         return;
       }
@@ -150,7 +150,7 @@ class _LiveSessionCardActionsState extends State<LiveSessionCardActions> {
                 ? AppStrings.openTimeCompletedSuccess
                 : '${AppStrings.openTimeCompletedSuccess}. ${AppStrings.totalPrice}: $total ${AppStrings.egp}',
           ),
-          backgroundColor: AppColors.success,
+          backgroundColor: AppColorTokens.of(context).success,
         ),
       );
     } finally {
@@ -173,7 +173,7 @@ class _LiveSessionCardActionsState extends State<LiveSessionCardActions> {
             text: AppStrings.endSession,
             icon: Icons.stop_circle_rounded,
             variant: AppButtonVariant.outlined,
-            foregroundColor: AppColors.danger,
+            foregroundColor: AppColorTokens.of(context).danger,
             height: h,
             onPressed: () => _handleEndSession(context),
           ),
@@ -181,7 +181,7 @@ class _LiveSessionCardActionsState extends State<LiveSessionCardActions> {
         SizedBox(width: 6.w),
         AppIconBadge(
           icon: Icons.add_shopping_cart,
-          color: AppColors.neonCyan,
+          color: AppColorTokens.of(context).accentInk,
           size: h,
           iconSize: 17.r,
           tooltip: AppStrings.addExtrasToSession,
@@ -194,8 +194,8 @@ class _LiveSessionCardActionsState extends State<LiveSessionCardActions> {
                   text: AppStrings.completeAndCalculate,
                   icon: Icons.price_check_rounded,
                   variant: AppButtonVariant.primary,
-                  backgroundColor: AppColors.warning,
-                  foregroundColor: AppColors.onPrimary,
+                  backgroundColor: AppColorTokens.of(context).warning,
+                  foregroundColor: AppColorTokens.of(context).onAccent,
                   height: h,
                   isLoading: _isCompleting,
                   onPressed: _isCompleting

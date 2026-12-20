@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_section_header.dart';
 import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
 
@@ -30,9 +30,9 @@ class BookingTimelineWidget extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(14.r),
       decoration: BoxDecoration(
-        color: AppColors.cardBackground,
+        color: AppColorTokens.of(context).surface,
         borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: AppColors.borderDefault),
+        border: Border.all(color: AppColorTokens.of(context).border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -40,7 +40,7 @@ class BookingTimelineWidget extends StatelessWidget {
           AppSectionHeader(
             title: AppStrings.bookingTimeline,
             icon: Icons.timeline_rounded,
-            iconColor: AppColors.neonBlue,
+            iconColor: AppColorTokens.of(context).accentInk,
           ),
           SizedBox(height: 12.h),
           Row(
@@ -48,37 +48,37 @@ class BookingTimelineWidget extends StatelessWidget {
             children: [
               // Step 1: Booking Placed
               Expanded(
-                child: _buildTimelineStep(
+                child: _buildTimelineStep(context, 
                   title: AppStrings.bookingCreated,
                   subtitle: booking.createdAt != null
                       ? _formatDateTime(booking.createdAt!)
                       : '--:--',
                   isDone: true,
                   isActive: false,
-                  stepColor: AppColors.success,
+                  stepColor: AppColorTokens.of(context).success,
                   icon: Icons.check_circle_rounded,
                 ),
               ),
 
-              _buildConnector(isDone: hasCheckedIn || isCancelled),
+              _buildConnector(context, isDone: hasCheckedIn || isCancelled),
 
               // Step 2: Check-in / In-progress or Cancelled
               if (isCancelled) ...[
                 Expanded(
-                  child: _buildTimelineStep(
+                  child: _buildTimelineStep(context, 
                     title: AppStrings.bookingCancelledTimeline,
                     subtitle: booking.cancelledAt != null
                         ? _formatDateTime(booking.cancelledAt!)
                         : (booking.cancellationReason ?? AppStrings.cancelled),
                     isDone: true,
                     isActive: false,
-                    stepColor: AppColors.danger,
+                    stepColor: AppColorTokens.of(context).danger,
                     icon: Icons.cancel_rounded,
                   ),
                 ),
               ] else ...[
                 Expanded(
-                  child: _buildTimelineStep(
+                  child: _buildTimelineStep(context, 
                     title: AppStrings.sessionStarted,
                     subtitle: booking.checkedInAt != null
                         ? _formatDateTime(booking.checkedInAt!)
@@ -86,28 +86,28 @@ class BookingTimelineWidget extends StatelessWidget {
                     isDone: hasCheckedIn,
                     isActive: isInProgress,
                     stepColor: isInProgress
-                        ? AppColors.neonBlue
+                        ? AppColorTokens.of(context).accentInk
                         : (hasCheckedIn
-                              ? AppColors.success
-                              : AppColors.textSecondary),
+                              ? AppColorTokens.of(context).success
+                              : AppColorTokens.of(context).ink2),
                     icon: isInProgress
                         ? Icons.play_circle_filled_rounded
                         : Icons.check_circle_rounded,
                   ),
                 ),
 
-                _buildConnector(isDone: isCompleted),
+                _buildConnector(context, isDone: isCompleted),
 
                 // Step 3: Completed
                 Expanded(
-                  child: _buildTimelineStep(
+                  child: _buildTimelineStep(context, 
                     title: AppStrings.bookingCompletedTimeline,
                     subtitle: '--:--',
                     isDone: isCompleted,
                     isActive: false,
                     stepColor: isCompleted
-                        ? AppColors.success
-                        : AppColors.textSecondary,
+                        ? AppColorTokens.of(context).success
+                        : AppColorTokens.of(context).ink2,
                     icon: isCompleted
                         ? Icons.task_alt_rounded
                         : Icons.radio_button_unchecked_rounded,
@@ -121,18 +121,18 @@ class BookingTimelineWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildConnector({required bool isDone}) {
+  Widget _buildConnector(BuildContext context, {required bool isDone}) {
     return Container(
       width: 24.w,
       height: 2.h,
       margin: EdgeInsets.only(top: 14.h),
       color: isDone
-          ? AppColors.success.withValues(alpha: 0.6)
-          : AppColors.borderDefault,
+          ? AppColorTokens.of(context).success.withValues(alpha: 0.6)
+          : AppColorTokens.of(context).border,
     );
   }
 
-  Widget _buildTimelineStep({
+  Widget _buildTimelineStep(BuildContext context, {
     required String title,
     required String subtitle,
     required bool isDone,
@@ -146,8 +146,8 @@ class BookingTimelineWidget extends StatelessWidget {
           icon,
           size: 20.r,
           color: isActive
-              ? AppColors.neonBlue
-              : (isDone ? stepColor : AppColors.textSecondary),
+              ? AppColorTokens.of(context).accentInk
+              : (isDone ? stepColor : AppColorTokens.of(context).ink2),
         ),
         SizedBox(height: 6.h),
         Text(
@@ -157,8 +157,8 @@ class BookingTimelineWidget extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
             color: isDone || isActive
-                ? AppColors.textPrimary
-                : AppColors.textSecondary,
+                ? AppColorTokens.of(context).ink
+                : AppColorTokens.of(context).ink2,
             fontSize: 11.sp,
             fontWeight: isDone || isActive
                 ? FontWeight.bold
@@ -172,7 +172,7 @@ class BookingTimelineWidget extends StatelessWidget {
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
-            color: isDone ? stepColor : AppColors.textSecondary,
+            color: isDone ? stepColor : AppColorTokens.of(context).ink2,
             fontSize: 10.sp,
           ),
         ),

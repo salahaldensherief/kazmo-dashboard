@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import '../cubit/lounge_cubit.dart';
 import '../cubit/lounge_state.dart';
@@ -24,7 +24,7 @@ class LoungesHeader extends StatelessWidget {
             Text(
               AppStrings.lounges,
               style: TextStyle(
-                color: AppColors.textPrimary,
+                color: AppColorTokens.of(context).ink,
                 fontSize: 32.sp,
                 fontWeight: FontWeight.bold,
                 fontFamily: 'Orbitron',
@@ -33,7 +33,7 @@ class LoungesHeader extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               AppStrings.loungesHeaderSubtitle,
-              style: TextStyle(color: AppColors.textSecondary, fontSize: 14.sp),
+              style: TextStyle(color: AppColorTokens.of(context).ink2, fontSize: 14.sp),
             ),
           ],
         );
@@ -84,7 +84,7 @@ class LoungesHeader extends StatelessWidget {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(state.errorMessage ?? 'Error'),
-                backgroundColor: AppColors.danger,
+                backgroundColor: AppColorTokens.of(context).danger,
               ),
             );
           }

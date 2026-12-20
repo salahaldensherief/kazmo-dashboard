@@ -3,7 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'dashboard_flow_layout.dart';
 import '../dashboard_cubit.dart';
 import 'chart_card.dart';
@@ -32,8 +32,8 @@ class SuperAdminDashboardView extends StatelessWidget {
       onRefresh: () async {
         await context.read<DashboardCubit>().loadDashboardData();
       },
-      color: AppColors.neonBlue,
-      backgroundColor: AppColors.cardBackground,
+      color: AppColorTokens.of(context).accentInk,
+      backgroundColor: AppColorTokens.of(context).surface,
       child: CustomScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [
@@ -54,8 +54,8 @@ class SuperAdminDashboardView extends StatelessWidget {
                   children: [
                     Text(
                       'revenue_chart_grouping'.tr(),
-                      style: const TextStyle(
-                        color: AppColors.textSecondary,
+                      style: TextStyle(
+                        color: AppColorTokens.of(context).ink2,
                         fontSize: 14,
                       ),
                     ),
@@ -105,7 +105,7 @@ class _SuperAdminContent extends StatelessWidget {
               title: AppStrings.revenueAnalytics,
               subtitle: 'revenue_chart_grouping'.tr(),
               actionIcon: Icons.trending_up,
-              actionIconColor: AppColors.success,
+              actionIconColor: AppColorTokens.of(context).success,
               chart: const RepaintBoundary(child: RevenueChart()),
             ),
           ),

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
@@ -48,7 +48,7 @@ class BookingCardActions extends StatelessWidget {
       title: AppStrings.confirmNoShow,
       message: AppStrings.confirmNoShowMessage,
       confirmText: AppStrings.markNoShow,
-      confirmColor: AppColors.danger,
+      confirmColor: AppColorTokens.of(context).danger,
     );
     if (confirmed == true && context.mounted) {
       final cubit = context.read<BookingCubit>();
@@ -62,7 +62,7 @@ class BookingCardActions extends StatelessWidget {
             content: Text(
               success ? AppStrings.noShowSuccess : AppStrings.noShowFailed,
             ),
-            backgroundColor: success ? AppColors.success : AppColors.danger,
+            backgroundColor: success ? AppColorTokens.of(context).success : AppColorTokens.of(context).danger,
             duration: const Duration(seconds: 3),
           ),
         );
@@ -106,7 +106,7 @@ class BookingCardActions extends StatelessWidget {
       return AppButton(
         text: AppStrings.pendingVerification,
         variant: AppButtonVariant.primary,
-        backgroundColor: AppColors.warning,
+        backgroundColor: AppColorTokens.of(context).warning,
         icon: Icons.verified_user_rounded,
         height: h,
         onPressed: () {
@@ -128,8 +128,8 @@ class BookingCardActions extends StatelessWidget {
               child: AppButton(
                 text: AppStrings.confirmReceipt,
                 variant: AppButtonVariant.primary,
-                backgroundColor: AppColors.primary,
-                foregroundColor: AppColors.onPrimary,
+                backgroundColor: AppColorTokens.of(context).accent,
+                foregroundColor: AppColorTokens.of(context).onAccent,
                 icon: Icons.receipt_long_rounded,
                 height: h,
                 onPressed: () {
@@ -146,7 +146,7 @@ class BookingCardActions extends StatelessWidget {
               child: AppButton(
                 text: AppStrings.reject,
                 variant: AppButtonVariant.outlined,
-                foregroundColor: AppColors.danger,
+                foregroundColor: AppColorTokens.of(context).danger,
                 icon: Icons.cancel_outlined,
                 height: h,
                 onPressed: () {
@@ -185,7 +185,7 @@ class BookingCardActions extends StatelessWidget {
                 child: AppButton(
                   text: AppStrings.confirmBooking,
                   variant: AppButtonVariant.primary,
-                  backgroundColor: AppColors.success,
+                  backgroundColor: AppColorTokens.of(context).success,
                   icon: Icons.check_circle_outline_rounded,
                   height: h,
                   onPressed: () {
@@ -203,7 +203,7 @@ class BookingCardActions extends StatelessWidget {
                 child: AppButton(
                   text: AppStrings.reject,
                   variant: AppButtonVariant.outlined,
-                  foregroundColor: AppColors.danger,
+                  foregroundColor: AppColorTokens.of(context).danger,
                   icon: Icons.cancel_outlined,
                   height: h,
                   onPressed: () {
@@ -232,8 +232,8 @@ class BookingCardActions extends StatelessWidget {
                   ? AppStrings.confirmCash
                   : AppStrings.confirmReceipt,
               variant: AppButtonVariant.primary,
-              backgroundColor: AppColors.primary,
-              foregroundColor: AppColors.onPrimary,
+              backgroundColor: AppColorTokens.of(context).accent,
+              foregroundColor: AppColorTokens.of(context).onAccent,
               icon: booking.isCashPayment
                   ? Icons.payments_rounded
                   : Icons.receipt_long_rounded,
@@ -253,7 +253,7 @@ class BookingCardActions extends StatelessWidget {
             child: AppButton(
               text: AppStrings.reject,
               variant: AppButtonVariant.outlined,
-              foregroundColor: AppColors.danger,
+              foregroundColor: AppColorTokens.of(context).danger,
               icon: Icons.cancel_outlined,
               height: h,
               onPressed: () {
@@ -296,7 +296,7 @@ class BookingCardActions extends StatelessWidget {
                     child: AppButton(
                       text: AppStrings.markNoShowAction,
                       variant: AppButtonVariant.outlined,
-                      foregroundColor: AppColors.warning,
+                      foregroundColor: AppColorTokens.of(context).warning,
                       icon: Icons.person_off_outlined,
                       height: h,
                       onPressed: () => _showNoShowConfirmDialog(context),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../../../auth/domain/entities/user_entity.dart';
 import '../../domain/entities/knowledge_tour_step.dart';
@@ -32,16 +32,16 @@ class KnowledgeGuidedTourBanner extends StatelessWidget {
     final isDark = theme.brightness == Brightness.dark;
 
     final bannerBg = isDark
-        ? AppColors.mutedBackground
+        ? AppColorTokens.of(context).surfaceSubtle
         : colorScheme.surfaceContainerHighest;
     final primaryTextColor = isDark
-        ? AppColors.textPrimary
+        ? AppColorTokens.of(context).ink
         : colorScheme.onSurface;
     final secondaryTextColor = isDark
-        ? AppColors.textSecondary
+        ? AppColorTokens.of(context).ink2
         : colorScheme.onSurfaceVariant;
-    final accentColor = isDark ? AppColors.primary : colorScheme.primary;
-    final onAccentColor = isDark ? AppColors.onPrimary : colorScheme.onPrimary;
+    final accentColor = isDark ? AppColorTokens.of(context).accent : colorScheme.primary;
+    final onAccentColor = isDark ? AppColorTokens.of(context).onAccent : colorScheme.onPrimary;
 
     return ValueListenableBuilder<KnowledgeTourState>(
       valueListenable: controller,
@@ -85,7 +85,7 @@ class KnowledgeGuidedTourBanner extends StatelessWidget {
                           vertical: 4,
                         ),
                         decoration: BoxDecoration(
-                          color: AppColors.success.withValues(alpha: 0.16),
+                          color: AppColorTokens.of(context).success.withValues(alpha: 0.16),
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Text(
@@ -93,7 +93,7 @@ class KnowledgeGuidedTourBanner extends StatelessWidget {
                             'knowledge_tour_completed_badge',
                           ),
                           style: theme.textTheme.labelSmall?.copyWith(
-                            color: AppColors.success,
+                            color: AppColorTokens.of(context).success,
                             fontWeight: FontWeight.w700,
                           ),
                         ),

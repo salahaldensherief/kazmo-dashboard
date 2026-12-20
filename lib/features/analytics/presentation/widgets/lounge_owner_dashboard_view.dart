@@ -2,7 +2,7 @@ import 'package:play_spot_dashboard/core/utils/operational_branch.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/core/responsive/responsive.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
 import 'package:play_spot_dashboard/features/requests/presentation/client_requests_cubit.dart';
@@ -47,8 +47,8 @@ class LoungeOwnerDashboardView extends StatelessWidget {
   Widget build(BuildContext context) {
     return RefreshIndicator(
       onRefresh: () => _handleRefresh(context),
-      color: AppColors.neonBlue,
-      backgroundColor: AppColors.cardBackground,
+      color: AppColorTokens.of(context).accentInk,
+      backgroundColor: AppColorTokens.of(context).surface,
       child: CustomScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [

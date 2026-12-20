@@ -3,7 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:play_spot_dashboard/art_core/widgets/data_table_widget.dart';
 import 'package:play_spot_dashboard/art_core/widgets/shimmer_loading.dart';
@@ -27,7 +27,7 @@ class LoungesDataTable extends StatelessWidget {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(state.errorMessage ?? ''),
-              backgroundColor: AppColors.danger,
+              backgroundColor: AppColorTokens.of(context).danger,
             ),
           );
         }
@@ -51,12 +51,12 @@ class LoungesDataTable extends StatelessWidget {
                 Icon(
                   Icons.business_outlined,
                   size: 64.r,
-                  color: AppColors.textMuted,
+                  color: AppColorTokens.of(context).inkMuted,
                 ),
                 SizedBox(height: 16.h),
                 Text(
                   AppStrings.noLoungesFound,
-                  style: const TextStyle(color: AppColors.textSecondary),
+                  style: TextStyle(color: AppColorTokens.of(context).ink2),
                 ),
               ],
             ),
@@ -85,15 +85,15 @@ class LoungesDataTable extends StatelessWidget {
                         children: [
                           Text(
                             lounge.name,
-                            style: const TextStyle(
-                              color: AppColors.textPrimary,
+                            style: TextStyle(
+                              color: AppColorTokens.of(context).ink,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
                           Text(
                             '${lounge.availableRooms ?? 0} ${AppStrings.rooms}',
                             style: TextStyle(
-                              color: AppColors.textSecondary,
+                              color: AppColorTokens.of(context).ink2,
                               fontSize: 11.sp,
                             ),
                           ),
@@ -107,14 +107,14 @@ class LoungesDataTable extends StatelessWidget {
                         children: [
                           Text(
                             lounge.ownerName ?? AppStrings.notAssigned,
-                            style: const TextStyle(
-                              color: AppColors.textPrimary,
+                            style: TextStyle(
+                              color: AppColorTokens.of(context).ink,
                             ),
                           ),
                           Text(
                             lounge.ownerEmail ?? '-',
                             style: TextStyle(
-                              color: AppColors.textSecondary,
+                              color: AppColorTokens.of(context).ink2,
                               fontSize: 11.sp,
                             ),
                           ),
@@ -124,13 +124,13 @@ class LoungesDataTable extends StatelessWidget {
                     DataCell(
                       Text(
                         lounge.city ?? lounge.location ?? 'N/A',
-                        style: const TextStyle(color: AppColors.textSecondary),
+                        style: TextStyle(color: AppColorTokens.of(context).ink2),
                       ),
                     ),
                     DataCell(
                       Text(
                         AppStrings.pricedPerRoom,
-                        style: const TextStyle(color: AppColors.textPrimary),
+                        style: TextStyle(color: AppColorTokens.of(context).ink),
                       ),
                     ),
                     DataCell(
@@ -146,7 +146,7 @@ class LoungesDataTable extends StatelessWidget {
                           IconButton(
                             icon: Icon(
                               Icons.edit_outlined,
-                              color: AppColors.textSecondary,
+                              color: AppColorTokens.of(context).ink2,
                               size: 20.r,
                             ),
                             onPressed: () => _showEditDialog(context, lounge),
@@ -154,7 +154,7 @@ class LoungesDataTable extends StatelessWidget {
                           IconButton(
                             icon: Icon(
                               Icons.delete_outline,
-                              color: AppColors.danger,
+                              color: AppColorTokens.of(context).danger,
                               size: 20.r,
                             ),
                             onPressed: () =>
@@ -176,9 +176,9 @@ class LoungesDataTable extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: AppColors.cardBackground,
+        color: AppColorTokens.of(context).surface,
         borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: AppColors.borderDefault),
+        border: Border.all(color: AppColorTokens.of(context).border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -193,7 +193,7 @@ class LoungesDataTable extends StatelessWidget {
                     Text(
                       lounge.name,
                       style: TextStyle(
-                        color: AppColors.textPrimary,
+                        color: AppColorTokens.of(context).ink,
                         fontSize: 16.sp,
                         fontWeight: FontWeight.bold,
                       ),
@@ -201,7 +201,7 @@ class LoungesDataTable extends StatelessWidget {
                     Text(
                       '${lounge.availableRooms ?? 0} ${AppStrings.rooms}',
                       style: TextStyle(
-                        color: AppColors.textSecondary,
+                        color: AppColorTokens.of(context).ink2,
                         fontSize: 12.sp,
                       ),
                     ),
@@ -216,28 +216,28 @@ class LoungesDataTable extends StatelessWidget {
                   : StatusBadge.danger(AppStrings.inactive),
             ],
           ),
-          const Divider(height: 24, color: AppColors.divider),
-          _buildInfoRow(
+          Divider(height: 24, color: AppColorTokens.of(context).border),
+          _buildInfoRow(context, 
             Icons.person_outline,
             AppStrings.loungeOwnerAdmin,
             lounge.ownerName ?? AppStrings.notAssigned,
           ),
           SizedBox(height: 8.h),
-          _buildInfoRow(
+          _buildInfoRow(context, 
             Icons.location_on_outlined,
             AppStrings.location,
             lounge.city ?? lounge.location ?? 'N/A',
           ),
           SizedBox(height: 8.h),
-          _buildInfoRow(Icons.payments_outlined, AppStrings.pricedPerRoom, '—'),
-          const Divider(height: 24, color: AppColors.divider),
+          _buildInfoRow(context, Icons.payments_outlined, AppStrings.pricedPerRoom, '—'),
+          Divider(height: 24, color: AppColorTokens.of(context).border),
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
               IconButton(
                 icon: Icon(
                   Icons.edit_outlined,
-                  color: AppColors.neonBlue,
+                  color: AppColorTokens.of(context).accentInk,
                   size: 22.r,
                 ),
                 onPressed: () => _showEditDialog(context, lounge),
@@ -245,7 +245,7 @@ class LoungesDataTable extends StatelessWidget {
               IconButton(
                 icon: Icon(
                   Icons.delete_outline,
-                  color: AppColors.danger,
+                  color: AppColorTokens.of(context).danger,
                   size: 22.r,
                 ),
                 onPressed: () =>
@@ -258,15 +258,15 @@ class LoungesDataTable extends StatelessWidget {
     );
   }
 
-  Widget _buildInfoRow(IconData icon, String label, String value) {
+  Widget _buildInfoRow(BuildContext context, IconData icon, String label, String value) {
     return Row(
       children: [
-        Icon(icon, size: 16.r, color: AppColors.textSecondary),
+        Icon(icon, size: 16.r, color: AppColorTokens.of(context).ink2),
         SizedBox(width: 8.w),
         Flexible(
           child: Text(
             '$label:',
-            style: TextStyle(color: AppColors.textSecondary, fontSize: 12.sp),
+            style: TextStyle(color: AppColorTokens.of(context).ink2, fontSize: 12.sp),
           ),
         ),
         SizedBox(width: 4.w),
@@ -274,7 +274,7 @@ class LoungesDataTable extends StatelessWidget {
           child: Text(
             value,
             style: TextStyle(
-              color: AppColors.textPrimary,
+              color: AppColorTokens.of(context).ink,
               fontSize: 12.sp,
               fontWeight: FontWeight.w500,
             ),
@@ -295,7 +295,7 @@ class LoungesDataTable extends StatelessWidget {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(state.errorMessage ?? 'Error'),
-                backgroundColor: AppColors.danger,
+                backgroundColor: AppColorTokens.of(context).danger,
               ),
             );
           }
@@ -325,7 +325,7 @@ class LoungesDataTable extends StatelessWidget {
       title: AppStrings.deleteLounge,
       message: '${AppStrings.deleteLoungeWarning} ($name)',
       confirmText: AppStrings.delete,
-      confirmColor: AppColors.danger,
+      confirmColor: AppColorTokens.of(context).danger,
     );
 
     if (confirmed == true) {

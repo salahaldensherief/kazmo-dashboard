@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../../../../art_core/widgets/app_text.dart';
 
@@ -35,7 +35,7 @@ class LevelsTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (levels.isEmpty) {
-      return _buildEmptyState();
+      return _buildEmptyState(context);
     }
 
     final isArabic = context.locale.languageCode == 'ar';
@@ -64,7 +64,7 @@ class LevelsTab extends StatelessWidget {
               return Container(
                 padding: EdgeInsets.all(20.r),
                 decoration: BoxDecoration(
-                  color: AppColors.cardBackground,
+                  color: AppColorTokens.of(context).surface,
                   borderRadius: BorderRadius.circular(16.r),
                   border: Border.all(
                     color: levelColor.withValues(alpha: 0.5),
@@ -117,7 +117,7 @@ class LevelsTab extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const Divider(color: AppColors.borderDefault, height: 24),
+                    Divider(color: AppColorTokens.of(context).border, height: 24),
                     const Spacer(),
 
                     // Min Points
@@ -127,7 +127,7 @@ class LevelsTab extends StatelessWidget {
                         AppText.body(
                           AppStrings.minPoints,
                           fontSize: 12.sp,
-                          color: AppColors.textSecondary,
+                          color: AppColorTokens.of(context).ink2,
                         ),
                         AppText.body(
                           '${level.minPoints} ${AppStrings.pointsUnit}',
@@ -144,12 +144,12 @@ class LevelsTab extends StatelessWidget {
                         AppText.body(
                           AppStrings.usersInLevel,
                           fontSize: 12.sp,
-                          color: AppColors.textSecondary,
+                          color: AppColorTokens.of(context).ink2,
                         ),
                         AppText.body(
                           '${level.userCount}',
                           fontWeight: FontWeight.bold,
-                          color: AppColors.neonBlue,
+                          color: AppColorTokens.of(context).accentInk,
                         ),
                       ],
                     ),
@@ -184,17 +184,17 @@ class LevelsTab extends StatelessWidget {
         return Color(int.parse(cleanHex, radix: 16));
       }
     } catch (_) {}
-    return AppColors.neonBlue;
+    return AppColorTokens.dark.accentInk;
   }
 
-  Widget _buildEmptyState() {
+  Widget _buildEmptyState(BuildContext context) {
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Icon(
             Icons.workspace_premium_outlined,
-            color: AppColors.textSecondary,
+            color: AppColorTokens.of(context).ink2,
             size: 64.r,
           ),
           SizedBox(height: 16.h),

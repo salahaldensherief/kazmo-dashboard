@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../auth/domain/entities/user_entity.dart';
 import '../../domain/entities/knowledge_verification_status.dart';
 import '../../domain/knowledge_catalog.dart';
@@ -41,16 +41,16 @@ class KnowledgeArticleDetailView extends StatelessWidget {
     };
   }
 
-  Color _verificationColor(
+  Color _verificationColor(BuildContext context, 
     KnowledgeVerificationStatus status,
     ColorScheme scheme,
   ) {
     return switch (status) {
-      KnowledgeVerificationStatus.verifiedCurrentBehavior => AppColors.success,
+      KnowledgeVerificationStatus.verifiedCurrentBehavior => AppColorTokens.of(context).success,
       KnowledgeVerificationStatus.sourceReviewedOnly => scheme.primary,
-      KnowledgeVerificationStatus.requiresVisualValidation => AppColors.warning,
-      KnowledgeVerificationStatus.incompleteFeature => AppColors.warning,
-      KnowledgeVerificationStatus.outdatedNeedsUpdate => AppColors.danger,
+      KnowledgeVerificationStatus.requiresVisualValidation => AppColorTokens.of(context).warning,
+      KnowledgeVerificationStatus.incompleteFeature => AppColorTokens.of(context).warning,
+      KnowledgeVerificationStatus.outdatedNeedsUpdate => AppColorTokens.of(context).danger,
     };
   }
 
@@ -59,12 +59,12 @@ class KnowledgeArticleDetailView extends StatelessWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final isDark = theme.brightness == Brightness.dark;
-    final primaryText = isDark ? AppColors.textPrimary : colorScheme.onSurface;
+    final primaryText = isDark ? AppColorTokens.of(context).ink : colorScheme.onSurface;
     final secondaryText = isDark
-        ? AppColors.textSecondary
+        ? AppColorTokens.of(context).ink2
         : colorScheme.onSurfaceVariant;
     final sectionBg = isDark
-        ? AppColors.mutedBackground.withValues(alpha: 0.65)
+        ? AppColorTokens.of(context).surfaceSubtle.withValues(alpha: 0.65)
         : colorScheme.surfaceContainerLow;
 
     final whatCanIDo = _safeText(article.whatCanIDoKey);
@@ -85,7 +85,7 @@ class KnowledgeArticleDetailView extends StatelessWidget {
         )
         .toList(growable: false);
 
-    final statusColor = _verificationColor(
+    final statusColor = _verificationColor(context, 
       article.verificationStatus,
       colorScheme,
     );
@@ -159,8 +159,8 @@ class KnowledgeArticleDetailView extends StatelessWidget {
                 decoration: BoxDecoration(
                   color:
                       (isGrantedInBranch
-                              ? AppColors.success
-                              : AppColors.warning)
+                              ? AppColorTokens.of(context).success
+                              : AppColorTokens.of(context).warning)
                           .withValues(alpha: 0.14),
                   borderRadius: BorderRadius.circular(16),
                 ),
@@ -172,8 +172,8 @@ class KnowledgeArticleDetailView extends StatelessWidget {
                   ),
                   style: theme.textTheme.labelSmall?.copyWith(
                     color: isGrantedInBranch
-                        ? AppColors.success
-                        : AppColors.warning,
+                        ? AppColorTokens.of(context).success
+                        : AppColorTokens.of(context).warning,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -204,7 +204,7 @@ class KnowledgeArticleDetailView extends StatelessWidget {
           _buildSectionBlock(
             context: context,
             icon: Icons.checklist_rtl_outlined,
-            accentColor: AppColors.success,
+            accentColor: AppColorTokens.of(context).success,
             backgroundColor: sectionBg,
             primaryText: primaryText,
             title: AppStrings.knowledgeText('knowledge_section_steps'),
@@ -221,8 +221,8 @@ class KnowledgeArticleDetailView extends StatelessWidget {
           _buildSectionBlock(
             context: context,
             icon: Icons.warning_amber_rounded,
-            accentColor: AppColors.warning,
-            backgroundColor: AppColors.warning.withValues(alpha: 0.08),
+            accentColor: AppColorTokens.of(context).warning,
+            backgroundColor: AppColorTokens.of(context).warning.withValues(alpha: 0.08),
             primaryText: primaryText,
             title: AppStrings.knowledgeText('knowledge_section_warnings'),
             body: warnings,
@@ -235,7 +235,7 @@ class KnowledgeArticleDetailView extends StatelessWidget {
           _buildSectionBlock(
             context: context,
             icon: Icons.build_circle_outlined,
-            accentColor: AppColors.danger,
+            accentColor: AppColorTokens.of(context).danger,
             backgroundColor: sectionBg,
             primaryText: primaryText,
             title: AppStrings.knowledgeText('knowledge_section_errors'),

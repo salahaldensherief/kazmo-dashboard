@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
@@ -55,11 +55,11 @@ class _StopConfirmationDialogState extends State<StopConfirmationDialog> {
         AppButton(
           text: AppStrings.enableMaintenanceNow,
           backgroundColor: _canConfirm
-              ? AppColors.danger
-              : AppColors.mutedBackground,
+              ? AppColorTokens.of(context).danger
+              : AppColorTokens.of(context).surfaceSubtle,
           foregroundColor: _canConfirm
-              ? AppColors.textPrimary
-              : AppColors.textMuted,
+              ? AppColorTokens.of(context).ink
+              : AppColorTokens.of(context).inkMuted,
           onPressed: _canConfirm ? () => Navigator.pop(context, true) : null,
         ),
       ],
@@ -69,7 +69,7 @@ class _StopConfirmationDialogState extends State<StopConfirmationDialog> {
           Text(
             AppStrings.confirmMaintenanceWarning,
             style: TextStyle(
-              color: AppColors.textPrimary,
+              color: AppColorTokens.of(context).ink,
               fontSize: 14.sp,
               height: 1.5,
             ),
@@ -77,7 +77,7 @@ class _StopConfirmationDialogState extends State<StopConfirmationDialog> {
           SizedBox(height: 16.h),
           Text(
             AppStrings.confirmMaintenanceHint,
-            style: TextStyle(color: AppColors.textSecondary, fontSize: 13.sp),
+            style: TextStyle(color: AppColorTokens.of(context).ink2, fontSize: 13.sp),
           ),
           SizedBox(height: 12.h),
           AppTextField(

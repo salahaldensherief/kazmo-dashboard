@@ -4,7 +4,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import 'package:play_spot_dashboard/art_core/widgets/shimmer_loading.dart';
@@ -41,12 +41,12 @@ class RevenueChart extends StatelessWidget {
                   Icon(
                     Icons.show_chart_rounded,
                     size: 28.r,
-                    color: AppColors.textMuted,
+                    color: AppColorTokens.of(context).inkMuted,
                   ),
                   SizedBox(height: 6.h),
                   AppText.body(
                     AppStrings.noResultsMatching.replaceFirst("\"{}\"", ""),
-                    color: AppColors.textSecondary,
+                    color: AppColorTokens.of(context).ink2,
                     fontSize: 12.sp,
                   ),
                   SizedBox(height: 8.h),
@@ -81,7 +81,7 @@ class RevenueChart extends StatelessWidget {
                 show: true,
                 drawVerticalLine: false,
                 getDrawingHorizontalLine: (value) => FlLine(
-                  color: AppColors.borderDefault.withValues(alpha: 0.5),
+                  color: AppColorTokens.of(context).border.withValues(alpha: 0.5),
                   strokeWidth: 1,
                   dashArray: [5, 5],
                 ),
@@ -119,13 +119,13 @@ class RevenueChart extends StatelessWidget {
                                     context.locale.languageCode,
                                   ).format(DateTime.parse(day)),
                             style: TextStyle(
-                              color: AppColors.textSecondary,
+                              color: AppColorTokens.of(context).ink2,
                               fontSize: 10.sp,
                             ),
                           ),
                         );
                       }
-                      return const SizedBox();
+                      return SizedBox();
                     },
                     reservedSize: 30.h,
                   ),
@@ -137,7 +137,7 @@ class RevenueChart extends StatelessWidget {
                       return Text(
                         '${value.toInt()}',
                         style: TextStyle(
-                          color: AppColors.textSecondary,
+                          color: AppColorTokens.of(context).ink2,
                           fontSize: 9.sp,
                         ),
                       );
@@ -155,8 +155,8 @@ class RevenueChart extends StatelessWidget {
                 LineChartBarData(
                   spots: spots,
                   isCurved: true,
-                  gradient: const LinearGradient(
-                    colors: [AppColors.neonBlue, AppColors.neonCyan],
+                  gradient: LinearGradient(
+                    colors: [AppColorTokens.of(context).accentInk, AppColorTokens.of(context).accentInk],
                   ),
                   barWidth: 3.w,
                   isStrokeCapRound: true,
@@ -165,8 +165,8 @@ class RevenueChart extends StatelessWidget {
                     show: true,
                     gradient: LinearGradient(
                       colors: [
-                        AppColors.neonBlue.withValues(alpha: 0.2),
-                        AppColors.neonBlue.withValues(alpha: 0.0),
+                        AppColorTokens.of(context).accentInk.withValues(alpha: 0.2),
+                        AppColorTokens.of(context).accentInk.withValues(alpha: 0.0),
                       ],
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,

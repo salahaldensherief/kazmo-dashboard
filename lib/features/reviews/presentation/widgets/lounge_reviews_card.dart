@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/app_strings.dart';
 import '../../../../art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_text.dart';
 import '../../domain/entities/lounge_review_entity.dart';
 import '../reviews_cubit.dart';
@@ -30,9 +31,9 @@ class LoungeReviewsCard extends StatelessWidget {
         return Container(
           padding: EdgeInsets.all(20.r),
           decoration: BoxDecoration(
-            color: AppColors.cardBackground,
+            color: AppColorTokens.of(context).surface,
             borderRadius: BorderRadius.circular(16.r),
-            border: Border.all(color: AppColors.borderDefault),
+            border: Border.all(color: AppColorTokens.of(context).border),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -66,7 +67,7 @@ class LoungeReviewsCard extends StatelessWidget {
                     SizedBox(
                       width: 16.r,
                       height: 16.r,
-                      child: const CircularProgressIndicator(strokeWidth: 2),
+                      child: CircularProgressIndicator(strokeWidth: 2),
                     ),
                 ],
               ),
@@ -76,9 +77,9 @@ class LoungeReviewsCard extends StatelessWidget {
               Container(
                 padding: EdgeInsets.all(16.r),
                 decoration: BoxDecoration(
-                  color: AppColors.mutedBackground.withValues(alpha: 0.5),
+                  color: AppColorTokens.of(context).surfaceSubtle.withValues(alpha: 0.5),
                   borderRadius: BorderRadius.circular(12.r),
-                  border: Border.all(color: AppColors.borderDefault),
+                  border: Border.all(color: AppColorTokens.of(context).border),
                 ),
                 child: Row(
                   children: [
@@ -107,7 +108,7 @@ class LoungeReviewsCard extends StatelessWidget {
                           AppText.body(
                             'out of 5.0',
                             fontSize: 10.sp,
-                            color: AppColors.textMuted,
+                            color: AppColorTokens.of(context).inkMuted,
                           ),
                         ],
                       ),
@@ -122,7 +123,7 @@ class LoungeReviewsCard extends StatelessWidget {
                           AppText.subHeading(
                             AppStrings.averageRating,
                             fontSize: 14.sp,
-                            color: AppColors.textPrimary,
+                            color: AppColorTokens.of(context).ink,
                           ),
                           SizedBox(height: 6.h),
                           Row(
@@ -141,7 +142,7 @@ class LoungeReviewsCard extends StatelessWidget {
                           AppText.body(
                             '${AppStrings.totalReviews}: $totalReviews',
                             fontSize: 11.sp,
-                            color: AppColors.textSecondary,
+                            color: AppColorTokens.of(context).ink2,
                           ),
                         ],
                       ),
@@ -161,12 +162,12 @@ class LoungeReviewsCard extends StatelessWidget {
                         Icon(
                           Icons.rate_review_outlined,
                           size: 36.r,
-                          color: AppColors.textMuted,
+                          color: AppColorTokens.of(context).inkMuted,
                         ),
                         SizedBox(height: 8.h),
                         AppText.body(
                           AppStrings.noReviewsYet,
-                          color: AppColors.textSecondary,
+                          color: AppColorTokens.of(context).ink2,
                           fontSize: 12.sp,
                         ),
                       ],
@@ -179,7 +180,7 @@ class LoungeReviewsCard extends StatelessWidget {
                   physics: const NeverScrollableScrollPhysics(),
                   itemCount: reviews.take(10).length,
                   separatorBuilder: (context, index) =>
-                      Divider(color: AppColors.divider, height: 20.h),
+                      Divider(color: AppColorTokens.of(context).border, height: 20.h),
                   itemBuilder: (context, index) {
                     final review = reviews[index];
                     return _buildReviewTile(context, review);
@@ -204,7 +205,7 @@ class LoungeReviewsCard extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(12.r),
       decoration: BoxDecoration(
-        color: AppColors.mutedBackground.withValues(alpha: 0.3),
+        color: AppColorTokens.of(context).surfaceSubtle.withValues(alpha: 0.3),
         borderRadius: BorderRadius.circular(10.r),
       ),
       child: Row(
@@ -213,11 +214,11 @@ class LoungeReviewsCard extends StatelessWidget {
           // Customer Avatar / Initials Circle
           CircleAvatar(
             radius: 18.r,
-            backgroundColor: AppColors.neonBlue.withValues(alpha: 0.15),
+            backgroundColor: AppColorTokens.of(context).accentInk.withValues(alpha: 0.15),
             child: Text(
               initial,
               style: TextStyle(
-                color: AppColors.neonBlue,
+                color: AppColorTokens.of(context).accentInk,
                 fontSize: 14.sp,
                 fontWeight: FontWeight.bold,
               ),
@@ -237,12 +238,12 @@ class LoungeReviewsCard extends StatelessWidget {
                     AppText.subHeading(
                       review.userName ?? AppStrings.anonymous,
                       fontSize: 13.sp,
-                      color: AppColors.textPrimary,
+                      color: AppColorTokens.of(context).ink,
                     ),
                     AppText.body(
                       dateFormatted,
                       fontSize: 10.sp,
-                      color: AppColors.textMuted,
+                      color: AppColorTokens.of(context).inkMuted,
                     ),
                   ],
                 ),
@@ -276,7 +277,7 @@ class LoungeReviewsCard extends StatelessWidget {
                     child: AppText.body(
                       review.comment ?? '',
                       fontSize: 11.sp,
-                      color: AppColors.textSecondary,
+                      color: AppColorTokens.of(context).ink2,
                     ),
                   ),
                 ],

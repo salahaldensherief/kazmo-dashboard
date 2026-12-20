@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:play_spot_dashboard/features/bookings/domain/entities/customer_cancellation_summary.dart';
@@ -54,7 +54,7 @@ class CustomerCancellationHistoryDialog extends StatelessWidget {
         children: [
           Text(
             'customer_name_label'.tr(args: [userName]),
-            style: TextStyle(color: AppColors.textSecondary, fontSize: 12.sp),
+            style: TextStyle(color: AppColorTokens.of(context).ink2, fontSize: 12.sp),
           ),
           SizedBox(height: 12.h),
           if (history.isEmpty)
@@ -67,13 +67,13 @@ class CustomerCancellationHistoryDialog extends StatelessWidget {
                     Icon(
                       Icons.check_circle_outline_rounded,
                       size: 48.r,
-                      color: AppColors.success,
+                      color: AppColorTokens.of(context).success,
                     ),
                     SizedBox(height: 12.h),
                     Text(
                       AppStrings.noCancellationHistory,
                       style: TextStyle(
-                        color: AppColors.textSecondary,
+                        color: AppColorTokens.of(context).ink2,
                         fontSize: 13.sp,
                       ),
                       textAlign: TextAlign.center,
@@ -94,9 +94,9 @@ class CustomerCancellationHistoryDialog extends StatelessWidget {
                 return Container(
                   padding: EdgeInsets.all(12.r),
                   decoration: BoxDecoration(
-                    color: AppColors.mutedBackground.withValues(alpha: 0.4),
+                    color: AppColorTokens.of(context).surfaceSubtle.withValues(alpha: 0.4),
                     borderRadius: BorderRadius.circular(10.r),
-                    border: Border.all(color: AppColors.borderDefault),
+                    border: Border.all(color: AppColorTokens.of(context).border),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -109,13 +109,13 @@ class CustomerCancellationHistoryDialog extends StatelessWidget {
                               Icon(
                                 Icons.event_seat_rounded,
                                 size: 16.r,
-                                color: AppColors.neonBlue,
+                                color: AppColorTokens.of(context).accentInk,
                               ),
                               SizedBox(width: 6.w),
                               Text(
                                 item.roomName ?? AppStrings.roomLabel,
                                 style: TextStyle(
-                                  color: AppColors.textPrimary,
+                                  color: AppColorTokens.of(context).ink,
                                   fontSize: 13.sp,
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -128,16 +128,16 @@ class CustomerCancellationHistoryDialog extends StatelessWidget {
                               vertical: 2.h,
                             ),
                             decoration: BoxDecoration(
-                              color: AppColors.danger.withValues(alpha: 0.15),
+                              color: AppColorTokens.of(context).danger.withValues(alpha: 0.15),
                               borderRadius: BorderRadius.circular(6.r),
                               border: Border.all(
-                                color: AppColors.danger.withValues(alpha: 0.3),
+                                color: AppColorTokens.of(context).danger.withValues(alpha: 0.3),
                               ),
                             ),
                             child: Text(
                               '#${item.bookingId.length > 8 ? item.bookingId.substring(0, 8) : item.bookingId}',
                               style: TextStyle(
-                                color: AppColors.danger,
+                                color: AppColorTokens.of(context).danger,
                                 fontSize: 10.sp,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -151,7 +151,7 @@ class CustomerCancellationHistoryDialog extends StatelessWidget {
                           Icon(
                             Icons.calendar_today_rounded,
                             size: 13.r,
-                            color: AppColors.textMuted,
+                            color: AppColorTokens.of(context).inkMuted,
                           ),
                           SizedBox(width: 4.w),
                           Text(
@@ -163,7 +163,7 @@ class CustomerCancellationHistoryDialog extends StatelessWidget {
                               ],
                             ),
                             style: TextStyle(
-                              color: AppColors.textSecondary,
+                              color: AppColorTokens.of(context).ink2,
                               fontSize: 11.sp,
                             ),
                           ),
@@ -175,7 +175,7 @@ class CustomerCancellationHistoryDialog extends StatelessWidget {
                           Icon(
                             Icons.access_time_filled_rounded,
                             size: 13.r,
-                            color: AppColors.textMuted,
+                            color: AppColorTokens.of(context).inkMuted,
                           ),
                           SizedBox(width: 4.w),
                           Text(
@@ -183,7 +183,7 @@ class CustomerCancellationHistoryDialog extends StatelessWidget {
                               args: [_formatDateTime(item.cancelledAt)],
                             ),
                             style: TextStyle(
-                              color: AppColors.textSecondary,
+                              color: AppColorTokens.of(context).ink2,
                               fontSize: 11.sp,
                             ),
                           ),
@@ -195,13 +195,13 @@ class CustomerCancellationHistoryDialog extends StatelessWidget {
                           width: double.infinity,
                           padding: EdgeInsets.all(8.r),
                           decoration: BoxDecoration(
-                            color: AppColors.cardBackground,
+                            color: AppColorTokens.of(context).surface,
                             borderRadius: BorderRadius.circular(6.r),
                           ),
                           child: Text(
                             'cancellation_reason_label'.tr(args: [reason]),
                             style: TextStyle(
-                              color: AppColors.warning,
+                              color: AppColorTokens.of(context).warning,
                               fontSize: 11.sp,
                             ),
                           ),

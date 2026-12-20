@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
@@ -117,7 +117,7 @@ class _LiveApproveExtensionDialogState
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
     return AlertDialog(
-      backgroundColor: AppColors.cardBackground,
+      backgroundColor: AppColorTokens.of(context).surface,
       title: AppText.subHeading(
         AppStrings.approveExtensionTitle,
         fontSize: 16.sp,
@@ -145,7 +145,7 @@ class _LiveApproveExtensionDialogState
               ScaffoldMessenger.of(widget.parentContext).showSnackBar(
                 SnackBar(
                   content: Text(AppStrings.requestApproved),
-                  backgroundColor: AppColors.success,
+                  backgroundColor: AppColorTokens.of(context).success,
                 ),
               );
             }
@@ -216,7 +216,7 @@ class _LiveRejectExtensionDialogState
               ScaffoldMessenger.of(widget.parentContext).showSnackBar(
                 SnackBar(
                   content: Text(AppStrings.requestRejected),
-                  backgroundColor: AppColors.danger,
+                  backgroundColor: AppColorTokens.of(context).danger,
                 ),
               );
             }

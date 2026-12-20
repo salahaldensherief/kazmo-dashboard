@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/shimmer_loading.dart';
 import 'system_settings_cubit.dart';
@@ -40,7 +40,7 @@ class _SystemSettingsScreenState extends State<SystemSettingsScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(state.errorMessage!),
-              backgroundColor: AppColors.danger,
+              backgroundColor: AppColorTokens.of(context).danger,
             ),
           );
           context.read<SystemSettingsCubit>().clearMessages();
@@ -49,7 +49,7 @@ class _SystemSettingsScreenState extends State<SystemSettingsScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(state.successMessage!),
-              backgroundColor: AppColors.success,
+              backgroundColor: AppColorTokens.of(context).success,
             ),
           );
           context.read<SystemSettingsCubit>().clearMessages();
@@ -154,7 +154,7 @@ class _SystemSettingsScreenState extends State<SystemSettingsScreen> {
             Text(
               AppStrings.systemSettingsAndAnnouncements,
               style: TextStyle(
-                color: AppColors.textPrimary,
+                color: AppColorTokens.of(context).ink,
                 fontSize: 24.sp,
                 fontWeight: FontWeight.bold,
                 fontFamily: 'Orbitron',
@@ -164,7 +164,7 @@ class _SystemSettingsScreenState extends State<SystemSettingsScreen> {
             SizedBox(height: 4.h),
             Text(
               AppStrings.systemSettingsDesc,
-              style: TextStyle(color: AppColors.textSecondary, fontSize: 14.sp),
+              style: TextStyle(color: AppColorTokens.of(context).ink2, fontSize: 14.sp),
             ),
           ],
         ),
@@ -195,11 +195,11 @@ class _SystemSettingsScreenState extends State<SystemSettingsScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.error_outline, color: AppColors.danger, size: 48.r),
+          Icon(Icons.error_outline, color: AppColorTokens.of(context).danger, size: 48.r),
           SizedBox(height: 16.h),
           Text(
             message ?? AppStrings.error,
-            style: TextStyle(color: AppColors.textPrimary, fontSize: 16.sp),
+            style: TextStyle(color: AppColorTokens.of(context).ink, fontSize: 16.sp),
           ),
           SizedBox(height: 16.h),
           AppButton(

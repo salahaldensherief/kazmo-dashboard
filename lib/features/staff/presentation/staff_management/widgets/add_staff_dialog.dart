@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
@@ -79,7 +79,7 @@ class _AddStaffDialogState extends State<AddStaffDialog> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(state.errorMessage ?? AppStrings.error),
-              backgroundColor: AppColors.danger,
+              backgroundColor: AppColorTokens.of(context).danger,
             ),
           );
         }
@@ -145,7 +145,7 @@ class _AddStaffDialogState extends State<AddStaffDialog> {
               Text(
                 AppStrings.roleLabel,
                 style: TextStyle(
-                  color: AppColors.textPrimary,
+                  color: AppColorTokens.of(context).ink,
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w500,
                 ),

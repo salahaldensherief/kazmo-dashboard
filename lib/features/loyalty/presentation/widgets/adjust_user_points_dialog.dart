@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../../../../art_core/widgets/app_dialog.dart';
 import '../../../../art_core/widgets/app_text.dart';
@@ -70,7 +70,7 @@ class _AdjustUserPointsDialogState extends State<AdjustUserPointsDialog> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(AppStrings.selectUser),
-          backgroundColor: AppColors.danger,
+          backgroundColor: AppColorTokens.of(context).danger,
         ),
       );
       return;
@@ -86,7 +86,7 @@ class _AdjustUserPointsDialogState extends State<AdjustUserPointsDialog> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(AppStrings.pointsUpdatedSuccess),
-          backgroundColor: AppColors.success,
+          backgroundColor: AppColorTokens.of(context).success,
         ),
       );
     }
@@ -132,14 +132,14 @@ class _AdjustUserPointsDialogState extends State<AdjustUserPointsDialog> {
             AppText.body(
               AppStrings.superAdminOnlyPoints,
               fontSize: 12.sp,
-              color: AppColors.warning,
+              color: AppColorTokens.of(context).warning,
             ),
             SizedBox(height: 16.h),
 
             // User Selector
             if (_isLoadingUsers)
-              const Center(
-                child: CircularProgressIndicator(color: AppColors.neonBlue),
+              Center(
+                child: CircularProgressIndicator(color: AppColorTokens.of(context).accentInk),
               )
             else
               CustomDropdown<String>(
@@ -167,7 +167,7 @@ class _AdjustUserPointsDialogState extends State<AdjustUserPointsDialog> {
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                 decoration: BoxDecoration(
-                  color: AppColors.neonBlue.withValues(alpha: 0.1),
+                  color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(8.r),
                 ),
                 child: Row(
@@ -176,12 +176,12 @@ class _AdjustUserPointsDialogState extends State<AdjustUserPointsDialog> {
                     AppText.body(
                       AppStrings.pointsBalance,
                       fontSize: 12.sp,
-                      color: AppColors.textSecondary,
+                      color: AppColorTokens.of(context).ink2,
                     ),
                     AppText.body(
                       '$currentPoints ${AppStrings.pointsUnit}',
                       fontWeight: FontWeight.bold,
-                      color: AppColors.neonBlue,
+                      color: AppColorTokens.of(context).accentInk,
                     ),
                   ],
                 ),

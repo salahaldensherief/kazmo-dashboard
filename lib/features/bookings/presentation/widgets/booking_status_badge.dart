@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/status_badge.dart';
 import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
 
@@ -32,16 +32,16 @@ class BookingStatusBadge extends StatelessWidget {
       return Container(
         padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
         decoration: BoxDecoration(
-          color: AppColors.danger.withValues(alpha: 0.15),
+          color: AppColorTokens.of(context).danger.withValues(alpha: 0.15),
           borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(color: AppColors.danger.withValues(alpha: 0.6)),
+          border: Border.all(color: AppColorTokens.of(context).danger.withValues(alpha: 0.6)),
         ),
         child: Text(
           AppStrings.cancelledByClientAfterApproval.toUpperCase(),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
-            color: AppColors.danger,
+            color: AppColorTokens.of(context).danger,
             fontSize: 10.sp,
             fontWeight: FontWeight.bold,
             letterSpacing: 0.4,

@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/widgets/customer_visit_badge.dart';
@@ -36,8 +36,8 @@ class BookingCardCustomerRow extends StatelessWidget {
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
               colors: [
-                AppColors.neonBlue.withValues(alpha: 0.75),
-                AppColors.neonPurple.withValues(alpha: 0.75),
+                AppColorTokens.of(context).accentInk.withValues(alpha: 0.75),
+                AppColorTokens.of(context).accentInk.withValues(alpha: 0.75),
               ],
             ),
           ),
@@ -45,7 +45,7 @@ class BookingCardCustomerRow extends StatelessWidget {
           child: Text(
             _getInitials(booking.userName),
             style: TextStyle(
-              color: AppColors.textPrimary,
+              color: AppColorTokens.of(context).ink,
               fontWeight: FontWeight.bold,
               fontSize: 14.sp,
             ),
@@ -62,7 +62,7 @@ class BookingCardCustomerRow extends StatelessWidget {
                     child: AppText.subHeading(
                       booking.userName ?? AppStrings.anonymous,
                       fontSize: 14.sp,
-                      color: AppColors.textPrimary,
+                      color: AppColorTokens.of(context).ink,
                       maxLines: 1,
                     ),
                   ),
@@ -74,7 +74,7 @@ class BookingCardCustomerRow extends StatelessWidget {
               AppText.body(
                 booking.userPhone ?? booking.userEmail ?? AppStrings.anonymous,
                 fontSize: 11.sp,
-                color: AppColors.neonBlue,
+                color: AppColorTokens.of(context).accentInk,
                 maxLines: 1,
               ),
             ],

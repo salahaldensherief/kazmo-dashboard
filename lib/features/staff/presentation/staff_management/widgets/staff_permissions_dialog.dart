@@ -1,6 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:play_spot_dashboard/features/permissions/domain/entities/permission_item_entity.dart';
 import 'package:play_spot_dashboard/features/permissions/domain/repositories/permissions_repository.dart';
@@ -87,7 +87,7 @@ class _StaffPermissionsDialogState extends State<StaffPermissionsDialog> {
                 padding: const EdgeInsets.only(bottom: 12),
                 child: Text(
                   _error!,
-                  style: const TextStyle(color: AppColors.danger),
+                  style: TextStyle(color: AppColorTokens.of(context).danger),
                 ),
               ),
             if (_loading)

@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
@@ -219,7 +219,7 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
           Expanded(
             child: OutlinedButton.icon(
               onPressed: () => _selectValidityDate(start: start),
-              icon: const Icon(Icons.event_outlined),
+              icon: Icon(Icons.event_outlined),
               label: Text(
                 '$label: ${_dateLabel(selected)}',
                 maxLines: 1,
@@ -237,7 +237,7 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
                   _validTo = null;
                 }
               }),
-              icon: const Icon(Icons.close_rounded),
+              icon: Icon(Icons.close_rounded),
             ),
         ],
       ),
@@ -250,7 +250,7 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(AppStrings.comboItemsSelector),
-          backgroundColor: AppColors.error,
+          backgroundColor: AppColorTokens.of(context).danger,
         ),
       );
       return;
@@ -260,7 +260,7 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('combo_select_day_error'.tr()),
-          backgroundColor: AppColors.error,
+          backgroundColor: AppColorTokens.of(context).danger,
         ),
       );
       return;
@@ -272,7 +272,7 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('combo_time_pair_required'.tr()),
-          backgroundColor: AppColors.error,
+          backgroundColor: AppColorTokens.of(context).danger,
         ),
       );
       return;
@@ -283,7 +283,7 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('combo_invalid_time_format'.tr()),
-          backgroundColor: AppColors.error,
+          backgroundColor: AppColorTokens.of(context).danger,
         ),
       );
       return;
@@ -294,7 +294,7 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(AppStrings.bundlePrice),
-          backgroundColor: AppColors.error,
+          backgroundColor: AppColorTokens.of(context).danger,
         ),
       );
       return;
@@ -306,7 +306,7 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('combo_invalid_date_range'.tr()),
-          backgroundColor: AppColors.error,
+          backgroundColor: AppColorTokens.of(context).danger,
         ),
       );
       return;
@@ -478,7 +478,7 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
                 AppText.subHeading(
                   AppStrings.comboItemsSelector,
                   fontSize: 16.sp,
-                  color: AppColors.textPrimary,
+                  color: AppColorTokens.of(context).ink,
                   fontWeight: FontWeight.bold,
                 ),
                 AppButton(
@@ -495,15 +495,15 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
                 width: double.infinity,
                 padding: EdgeInsets.all(20.r),
                 decoration: BoxDecoration(
-                  color: AppColors.mutedBackground,
+                  color: AppColorTokens.of(context).surfaceSubtle,
                   borderRadius: BorderRadius.circular(10.r),
-                  border: Border.all(color: AppColors.borderDefault),
+                  border: Border.all(color: AppColorTokens.of(context).border),
                 ),
                 child: Center(
                   child: AppText.body(
                     AppStrings.addItemToCombo,
                     fontSize: 13.sp,
-                    color: AppColors.textMuted,
+                    color: AppColorTokens.of(context).inkMuted,
                   ),
                 ),
               )
@@ -523,9 +523,9 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
                       vertical: 8.h,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.mutedBackground,
+                      color: AppColorTokens.of(context).surfaceSubtle,
                       borderRadius: BorderRadius.circular(10.r),
-                      border: Border.all(color: AppColors.borderDefault),
+                      border: Border.all(color: AppColorTokens.of(context).border),
                     ),
                     child: Row(
                       children: [
@@ -539,9 +539,9 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
                                     )
                                 ? itemDraft.extraId
                                 : null,
-                            dropdownColor: AppColors.cardBackground,
+                            dropdownColor: AppColorTokens.of(context).surface,
                             style: TextStyle(
-                              color: AppColors.textPrimary,
+                              color: AppColorTokens.of(context).ink,
                               fontSize: 13.sp,
                             ),
                             decoration: InputDecoration(
@@ -552,7 +552,7 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(8.r),
                                 borderSide: BorderSide(
-                                  color: AppColors.borderDefault,
+                                  color: AppColorTokens.of(context).border,
                                 ),
                               ),
                             ),
@@ -580,9 +580,9 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
                         Row(
                           children: [
                             IconButton(
-                              icon: const Icon(
+                              icon: Icon(
                                 Icons.remove_circle_outline,
-                                color: AppColors.textSecondary,
+                                color: AppColorTokens.of(context).ink2,
                               ),
                               onPressed: itemDraft.quantity > 1
                                   ? () => setState(() => itemDraft.quantity--)
@@ -591,13 +591,13 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
                             AppText.body(
                               '${itemDraft.quantity}',
                               fontSize: 14.sp,
-                              color: AppColors.textPrimary,
+                              color: AppColorTokens.of(context).ink,
                               fontWeight: FontWeight.bold,
                             ),
                             IconButton(
-                              icon: const Icon(
+                              icon: Icon(
                                 Icons.add_circle_outline,
-                                color: AppColors.primary,
+                                color: AppColorTokens.of(context).accent,
                               ),
                               onPressed: () =>
                                   setState(() => itemDraft.quantity++),
@@ -611,16 +611,16 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
                           AppText.body(
                             '${(currentExtra.price * itemDraft.quantity).toStringAsFixed(0)} ${AppStrings.egp}',
                             fontSize: 12.sp,
-                            color: AppColors.textSecondary,
+                            color: AppColorTokens.of(context).ink2,
                             fontWeight: FontWeight.w600,
                           ),
 
                         const Spacer(),
 
                         IconButton(
-                          icon: const Icon(
+                          icon: Icon(
                             Icons.delete_outline,
-                            color: AppColors.error,
+                            color: AppColorTokens.of(context).danger,
                           ),
                           onPressed: () => _removeItem(index),
                         ),
@@ -635,10 +635,10 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
             Container(
               padding: EdgeInsets.all(14.r),
               decoration: BoxDecoration(
-                color: AppColors.primary.withValues(alpha: 0.06),
+                color: AppColorTokens.of(context).accent.withValues(alpha: 0.06),
                 borderRadius: BorderRadius.circular(12.r),
                 border: Border.all(
-                  color: AppColors.primary.withValues(alpha: 0.2),
+                  color: AppColorTokens.of(context).accent.withValues(alpha: 0.2),
                 ),
               ),
               child: Column(
@@ -649,12 +649,12 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
                       AppText.body(
                         AppStrings.separateItemsTotal,
                         fontSize: 13.sp,
-                        color: AppColors.textSecondary,
+                        color: AppColorTokens.of(context).ink2,
                       ),
                       AppText.body(
                         '${_separateItemsTotal.toStringAsFixed(0)} ${AppStrings.egp}',
                         fontSize: 14.sp,
-                        color: AppColors.textPrimary,
+                        color: AppColorTokens.of(context).ink,
                         fontWeight: FontWeight.bold,
                       ),
                     ],
@@ -666,12 +666,12 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
                       AppText.body(
                         AppStrings.bundlePrice,
                         fontSize: 13.sp,
-                        color: AppColors.textSecondary,
+                        color: AppColorTokens.of(context).ink2,
                       ),
                       AppText.body(
                         '${_bundlePrice.toStringAsFixed(0)} ${AppStrings.egp}',
                         fontSize: 14.sp,
-                        color: AppColors.primary,
+                        color: AppColorTokens.of(context).accent,
                         fontWeight: FontWeight.bold,
                       ),
                     ],
@@ -683,7 +683,7 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
                       AppText.body(
                         AppStrings.savingsBadge,
                         fontSize: 13.sp,
-                        color: AppColors.success,
+                        color: AppColorTokens.of(context).success,
                         fontWeight: FontWeight.w600,
                       ),
                       Container(
@@ -692,13 +692,13 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
                           vertical: 2.h,
                         ),
                         decoration: BoxDecoration(
-                          color: AppColors.success.withValues(alpha: 0.15),
+                          color: AppColorTokens.of(context).success.withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(6.r),
                         ),
                         child: AppText.body(
                           '${_savings.toStringAsFixed(0)} ${AppStrings.egp}',
                           fontSize: 12.sp,
-                          color: AppColors.success,
+                          color: AppColorTokens.of(context).success,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -706,7 +706,7 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
                   ),
                   if (_estimatedCostTotal > 0) ...[
                     SizedBox(height: 6.h),
-                    Divider(color: AppColors.borderDefault, height: 1.h),
+                    Divider(color: AppColorTokens.of(context).border, height: 1.h),
                     SizedBox(height: 6.h),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -714,12 +714,12 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
                         AppText.body(
                           AppStrings.profitMargin,
                           fontSize: 13.sp,
-                          color: AppColors.warning,
+                          color: AppColorTokens.of(context).warning,
                         ),
                         AppText.body(
                           '${(_profitMargin ?? 0).toStringAsFixed(0)} ${AppStrings.egp} (${(_profitMarginPercent ?? 0).toStringAsFixed(1)}%)',
                           fontSize: 13.sp,
-                          color: AppColors.warning,
+                          color: AppColorTokens.of(context).warning,
                           fontWeight: FontWeight.bold,
                         ),
                       ],
@@ -734,7 +734,7 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
             AppText.subHeading(
               AppStrings.availableDays,
               fontSize: 14.sp,
-              color: AppColors.textPrimary,
+              color: AppColorTokens.of(context).ink,
               fontWeight: FontWeight.bold,
             ),
             SizedBox(height: 8.h),
@@ -746,12 +746,12 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
                 return FilterChip(
                   label: Text(_dayLabels[i]),
                   selected: isSelected,
-                  selectedColor: AppColors.primary.withValues(alpha: 0.25),
-                  checkmarkColor: AppColors.primary,
+                  selectedColor: AppColorTokens.of(context).accent.withValues(alpha: 0.25),
+                  checkmarkColor: AppColorTokens.of(context).accent,
                   labelStyle: TextStyle(
                     color: isSelected
-                        ? AppColors.primary
-                        : AppColors.textSecondary,
+                        ? AppColorTokens.of(context).accent
+                        : AppColorTokens.of(context).ink2,
                     fontSize: 12.sp,
                   ),
                   onSelected: (selected) {
@@ -772,7 +772,7 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
             AppText.subHeading(
               'validity_period'.tr(),
               fontSize: 14.sp,
-              color: AppColors.textPrimary,
+              color: AppColorTokens.of(context).ink,
               fontWeight: FontWeight.bold,
             ),
             SizedBox(height: 8.h),
@@ -811,11 +811,11 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
               title: AppText.body(
                 AppStrings.activeStatus,
                 fontSize: 14.sp,
-                color: AppColors.textPrimary,
+                color: AppColorTokens.of(context).ink,
                 fontWeight: FontWeight.w600,
               ),
               value: _isActive,
-              activeThumbColor: AppColors.primary,
+              activeThumbColor: AppColorTokens.of(context).accent,
               onChanged: (val) => setState(() => _isActive = val),
             ),
           ],

@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
 
@@ -24,8 +24,8 @@ class PayoutDetailsDialog extends StatelessWidget {
       actions: [
         AppButton(
           text: AppStrings.close,
-          backgroundColor: AppColors.mutedBackground,
-          foregroundColor: AppColors.textPrimary,
+          backgroundColor: AppColorTokens.of(context).surfaceSubtle,
+          foregroundColor: AppColorTokens.of(context).ink,
           onPressed: () => Navigator.pop(context),
         ),
       ],
@@ -35,48 +35,48 @@ class PayoutDetailsDialog extends StatelessWidget {
         children: [
           Text(
             '${AppStrings.status}: ${payout['status'] ?? '-'}',
-            style: const TextStyle(
-              color: AppColors.textPrimary,
+            style: TextStyle(
+              color: AppColorTokens.of(context).ink,
               fontWeight: FontWeight.bold,
             ),
           ),
           Text(
             '${AppStrings.totalAmount}: \$${payout['total_amount'] ?? payout['amount'] ?? '0.00'}',
-            style: const TextStyle(color: AppColors.neonGreen),
+            style: TextStyle(color: AppColorTokens.of(context).success),
           ),
           Text(
             '${AppStrings.period}: ${payout['period_start'] ?? '-'} to ${payout['period_end'] ?? '-'}',
-            style: const TextStyle(color: AppColors.textSecondary),
+            style: TextStyle(color: AppColorTokens.of(context).ink2),
           ),
           if (payout['transfer_reference'] != null)
             Text(
               '${AppStrings.transferRef}: ${payout['transfer_reference']} (${payout['transfer_method'] ?? '-'})',
-              style: const TextStyle(color: AppColors.textSecondary),
+              style: TextStyle(color: AppColorTokens.of(context).ink2),
             ),
           SizedBox(height: 16.h),
           Text(
             AppStrings.reconciliationSummary,
-            style: const TextStyle(
+            style: TextStyle(
               fontWeight: FontWeight.bold,
-              color: AppColors.textPrimary,
+              color: AppColorTokens.of(context).ink,
             ),
           ),
           SizedBox(height: 8.h),
           Text(
             '${AppStrings.totalPayments} ${reconciliation['payment_count'] ?? 0}',
-            style: const TextStyle(color: AppColors.textSecondary),
+            style: TextStyle(color: AppColorTokens.of(context).ink2),
           ),
           Text(
             '${AppStrings.completedCount} ${reconciliation['completed_count'] ?? 0}',
-            style: const TextStyle(color: AppColors.textSecondary),
+            style: TextStyle(color: AppColorTokens.of(context).ink2),
           ),
           Text(
             '${AppStrings.calculatedNet} \$${reconciliation['calculated_net'] ?? 0}',
-            style: const TextStyle(color: AppColors.textSecondary),
+            style: TextStyle(color: AppColorTokens.of(context).ink2),
           ),
           Text(
             '${AppStrings.difference} \$${reconciliation['difference'] ?? 0}',
-            style: const TextStyle(color: AppColors.textSecondary),
+            style: TextStyle(color: AppColorTokens.of(context).ink2),
           ),
         ],
       ),

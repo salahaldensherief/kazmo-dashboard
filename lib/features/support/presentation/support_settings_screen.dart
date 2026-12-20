@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../art_core/app_strings.dart';
-import '../../../art_core/theme/app_colors.dart';
+import '../../../art_core/theme/app_color_tokens.dart';
 import '../../../art_core/widgets/app_button.dart';
 import '../../../art_core/widgets/app_text_field.dart';
 import '../../../art_core/widgets/section_container.dart';
@@ -80,7 +80,7 @@ class _SupportSettingsScreenState extends State<SupportSettingsScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(state.successMessage!),
-              backgroundColor: AppColors.success,
+              backgroundColor: AppColorTokens.of(context).success,
             ),
           );
         } else if (state.actionStatus == SupportStatus.failure &&
@@ -88,7 +88,7 @@ class _SupportSettingsScreenState extends State<SupportSettingsScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(state.errorMessage!),
-              backgroundColor: AppColors.danger,
+              backgroundColor: AppColorTokens.of(context).danger,
             ),
           );
         }
@@ -105,14 +105,14 @@ class _SupportSettingsScreenState extends State<SupportSettingsScreen> {
                   children: [
                     Icon(
                       Icons.contact_support_outlined,
-                      color: AppColors.neonBlue,
+                      color: AppColorTokens.of(context).accentInk,
                       size: 28.r,
                     ),
                     SizedBox(width: 12.w),
                     Text(
                       AppStrings.supportAndPaymentSettings,
                       style: TextStyle(
-                        color: AppColors.textPrimary,
+                        color: AppColorTokens.of(context).ink,
                         fontSize: 22.sp,
                         fontWeight: FontWeight.bold,
                       ),
@@ -123,15 +123,15 @@ class _SupportSettingsScreenState extends State<SupportSettingsScreen> {
                 Text(
                   AppStrings.supportPaymentSettingsSubtitle,
                   style: TextStyle(
-                    color: AppColors.textSecondary,
+                    color: AppColorTokens.of(context).ink2,
                     fontSize: 14.sp,
                   ),
                 ),
                 SizedBox(height: 24.h),
                 if (state.status == SupportStatus.loading &&
                     state.settings == null)
-                  const Center(
-                    child: CircularProgressIndicator(color: AppColors.neonBlue),
+                  Center(
+                    child: CircularProgressIndicator(color: AppColorTokens.of(context).accentInk),
                   )
                 else
                   SectionContainer(

@@ -21,8 +21,8 @@ extension _LoungeSetupSections on _LoungeSetupViewState {
             margin: EdgeInsets.symmetric(horizontal: 2.w),
             decoration: BoxDecoration(
               color: index <= currentStep
-                  ? AppColors.neonBlue
-                  : AppColors.divider,
+                  ? AppColorTokens.of(context).accentInk
+                  : AppColorTokens.of(context).border,
               borderRadius: BorderRadius.circular(2.r),
             ),
           ),

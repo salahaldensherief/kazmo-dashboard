@@ -117,8 +117,8 @@ class _SessionControlActionsState extends State<SessionControlActions> {
     isLoading: _busy,
     icon: Icons.payments_rounded,
     variant: AppButtonVariant.primary,
-    backgroundColor: AppColors.primary,
-    foregroundColor: AppColors.onPrimary,
+    backgroundColor: AppColorTokens.of(context).accent,
+    foregroundColor: AppColorTokens.of(context).onAccent,
     onPressed: !_busy && _allowed('billing_checkout') ? _collect : null,
   );
   Widget _swapButton(Booking booking) => AppButton(
@@ -193,7 +193,7 @@ class _SessionControlActionsState extends State<SessionControlActions> {
           _swapButton(booking),
         ],
         if (canCollectCash) ...[
-          const Divider(height: OperationsTokens.padding * 2),
+          Divider(height: OperationsTokens.padding * 2),
           Text('cashier.collectionSection'.tr(), style: OperationsTokens.value),
           const SizedBox(height: OperationsTokens.gap),
           _collectButton(),

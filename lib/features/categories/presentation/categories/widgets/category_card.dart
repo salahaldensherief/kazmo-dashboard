@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import '../../../domain/entities/category_entity.dart';
 
 class CategoryCard extends StatelessWidget {
@@ -21,9 +21,9 @@ class CategoryCard extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: AppColors.cardBackground,
+        color: AppColorTokens.of(context).surface,
         borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: AppColors.borderDefault),
+        border: Border.all(color: AppColorTokens.of(context).border),
       ),
       child: Row(
         children: [
@@ -35,9 +35,9 @@ class CategoryCard extends StatelessWidget {
                     width: 52.r,
                     height: 52.r,
                     fit: BoxFit.cover,
-                    errorBuilder: (_, _, _) => _fallbackIcon(),
+                    errorBuilder: (_, _, _) => _fallbackIcon(context),
                   )
-                : _fallbackIcon(),
+                : _fallbackIcon(context),
           ),
           SizedBox(width: 14.w),
           Expanded(
@@ -48,7 +48,7 @@ class CategoryCard extends StatelessWidget {
                 Text(
                   category.nameEn,
                   style: TextStyle(
-                    color: AppColors.textPrimary,
+                    color: AppColorTokens.of(context).ink,
                     fontSize: 15.sp,
                     fontWeight: FontWeight.bold,
                   ),
@@ -59,7 +59,7 @@ class CategoryCard extends StatelessWidget {
                 Text(
                   category.nameAr,
                   style: TextStyle(
-                    color: AppColors.textSecondary,
+                    color: AppColorTokens.of(context).ink2,
                     fontSize: 13.sp,
                   ),
                   maxLines: 1,
@@ -71,14 +71,14 @@ class CategoryCard extends StatelessWidget {
           Row(
             children: [
               IconButton(
-                icon: const Icon(
+                icon: Icon(
                   Icons.edit_outlined,
-                  color: AppColors.textSecondary,
+                  color: AppColorTokens.of(context).ink2,
                 ),
                 onPressed: onEdit,
               ),
               IconButton(
-                icon: const Icon(Icons.delete_outline, color: AppColors.danger),
+                icon: Icon(Icons.delete_outline, color: AppColorTokens.of(context).danger),
                 onPressed: onDelete,
               ),
             ],
@@ -88,15 +88,15 @@ class CategoryCard extends StatelessWidget {
     );
   }
 
-  Widget _fallbackIcon() {
+  Widget _fallbackIcon(BuildContext context) {
     return Container(
       width: 52.r,
       height: 52.r,
       decoration: BoxDecoration(
-        color: AppColors.neonBlue.withValues(alpha: 0.1),
+        color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(12.r),
       ),
-      child: Icon(Icons.category, color: AppColors.neonBlue, size: 24.r),
+      child: Icon(Icons.category, color: AppColorTokens.of(context).accentInk, size: 24.r),
     );
   }
 }

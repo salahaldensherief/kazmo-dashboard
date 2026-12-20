@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import 'package:play_spot_dashboard/features/rooms/domain/entities/room_entity.dart';
 import 'package:play_spot_dashboard/features/rooms/presentation/cubit/room_cubit.dart';
@@ -34,17 +34,17 @@ class AddBookingRoomSelector extends StatelessWidget {
             width: double.infinity,
             padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
             decoration: BoxDecoration(
-              color: AppColors.cardBackground,
+              color: AppColorTokens.of(context).surface,
               borderRadius: BorderRadius.circular(8.r),
               border: Border.all(
-                color: AppColors.neonBlue.withValues(alpha: 0.5),
+                color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.5),
               ),
             ),
             child: Row(
               children: [
                 Icon(
                   Icons.sports_esports_rounded,
-                  color: AppColors.neonBlue,
+                  color: AppColorTokens.of(context).accentInk,
                   size: 20.r,
                 ),
                 SizedBox(width: 10.w),
@@ -54,7 +54,7 @@ class AddBookingRoomSelector extends StatelessWidget {
                         ? initialRoom!.nameAr
                         : initialRoom!.nameEn,
                     style: TextStyle(
-                      color: AppColors.textPrimary,
+                      color: AppColorTokens.of(context).ink,
                       fontWeight: FontWeight.bold,
                       fontSize: 14.sp,
                     ),
@@ -67,13 +67,13 @@ class AddBookingRoomSelector extends StatelessWidget {
                       vertical: 4.h,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.neonBlue.withValues(alpha: 0.15),
+                      color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(6.r),
                     ),
                     child: Text(
                       initialRoom!.activityNames.first,
                       style: TextStyle(
-                        color: AppColors.neonBlue,
+                        color: AppColorTokens.of(context).accentInk,
                         fontSize: 11.sp,
                         fontWeight: FontWeight.w600,
                       ),
@@ -101,19 +101,19 @@ class AddBookingRoomSelector extends StatelessWidget {
               return Container(
                 padding: EdgeInsets.symmetric(horizontal: 12.w),
                 decoration: BoxDecoration(
-                  color: AppColors.cardBackground,
+                  color: AppColorTokens.of(context).surface,
                   borderRadius: BorderRadius.circular(8.r),
-                  border: Border.all(color: AppColors.borderDefault),
+                  border: Border.all(color: AppColorTokens.of(context).border),
                 ),
                 child: DropdownButtonHideUnderline(
                   child: DropdownButton<RoomEntity>(
                     value: selectedRoomInList,
                     hint: AppText.body(
                       AppStrings.roomLabel,
-                      color: AppColors.textSecondary,
+                      color: AppColorTokens.of(context).ink2,
                     ),
                     isExpanded: true,
-                    dropdownColor: AppColors.cardBackground,
+                    dropdownColor: AppColorTokens.of(context).surface,
                     items: rooms
                         .map(
                           (room) => DropdownMenuItem<RoomEntity>(

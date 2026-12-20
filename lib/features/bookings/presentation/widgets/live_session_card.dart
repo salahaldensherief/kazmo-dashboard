@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/features/analytics/presentation/dashboard_cubit.dart';
 import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
@@ -104,7 +104,7 @@ class _LiveSessionCardState extends State<LiveSessionCard> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(AppStrings.timeExtendedSuccess),
-          backgroundColor: AppColors.success,
+          backgroundColor: AppColorTokens.of(context).success,
           duration: const Duration(seconds: 3),
         ),
       );
@@ -114,7 +114,7 @@ class _LiveSessionCardState extends State<LiveSessionCard> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(errorMsg),
-          backgroundColor: AppColors.danger,
+          backgroundColor: AppColorTokens.of(context).danger,
           duration: const Duration(seconds: 4),
         ),
       );
@@ -142,13 +142,13 @@ class _LiveSessionCardState extends State<LiveSessionCard> {
     final isExpired = phase == 2;
 
     final Color accent = isExpired
-        ? AppColors.danger
-        : (phase == 1 ? AppColors.warning : AppColors.neonBlue);
+        ? AppColorTokens.of(context).danger
+        : (phase == 1 ? AppColorTokens.of(context).warning : AppColorTokens.of(context).accentInk);
 
     final Color borderColor = _isHovered
         ? accent.withValues(alpha: 0.9)
         : (isExpired
-              ? AppColors.danger.withValues(alpha: 0.7)
+              ? AppColorTokens.of(context).danger.withValues(alpha: 0.7)
               : accent.withValues(alpha: 0.3));
 
     return MouseRegion(
@@ -172,7 +172,7 @@ class _LiveSessionCardState extends State<LiveSessionCard> {
         width: widget.width ?? 320.w,
         transform: Matrix4.translationValues(0, _isHovered ? -2 : 0, 0),
         decoration: BoxDecoration(
-          color: AppColors.cardBackground,
+          color: AppColorTokens.of(context).surface,
           borderRadius: BorderRadius.circular(16.r),
           border: Border.all(
             color: borderColor,
@@ -181,7 +181,7 @@ class _LiveSessionCardState extends State<LiveSessionCard> {
           boxShadow: [
             BoxShadow(
               color: isExpired
-                  ? AppColors.danger.withValues(alpha: _isHovered ? 0.22 : 0.12)
+                  ? AppColorTokens.of(context).danger.withValues(alpha: _isHovered ? 0.22 : 0.12)
                   : accent.withValues(alpha: _isHovered ? 0.18 : 0.08),
               blurRadius: _isHovered ? 14 : 6,
               offset: const Offset(0, 4),
@@ -233,7 +233,7 @@ class _LiveSessionCardState extends State<LiveSessionCard> {
                             SizedBox(height: 12.h),
                             Container(
                               height: 1,
-                              color: AppColors.borderDefault.withValues(
+                              color: AppColorTokens.of(context).border.withValues(
                                 alpha: 0.6,
                               ),
                             ),

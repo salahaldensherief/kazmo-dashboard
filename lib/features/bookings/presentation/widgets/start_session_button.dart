@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../cubit/booking_cubit.dart';
 import '../../domain/services/booking_schedule.dart';
@@ -111,7 +111,7 @@ class _StartSessionButtonState extends State<StartSessionButton> {
         messenger.showSnackBar(
           SnackBar(
             content: Text(AppStrings.sessionStartedSuccess),
-            backgroundColor: AppColors.success,
+            backgroundColor: AppColorTokens.of(context).success,
             duration: const Duration(seconds: 3),
           ),
         );
@@ -122,7 +122,7 @@ class _StartSessionButtonState extends State<StartSessionButton> {
         messenger.showSnackBar(
           SnackBar(
             content: Text(errorMsg),
-            backgroundColor: AppColors.danger,
+            backgroundColor: AppColorTokens.of(context).danger,
             duration: const Duration(seconds: 3),
           ),
         );
@@ -136,7 +136,7 @@ class _StartSessionButtonState extends State<StartSessionButton> {
       messenger.showSnackBar(
         SnackBar(
           content: Text(errorMsg),
-          backgroundColor: AppColors.danger,
+          backgroundColor: AppColorTokens.of(context).danger,
           duration: const Duration(seconds: 3),
         ),
       );
@@ -168,10 +168,10 @@ class _StartSessionButtonState extends State<StartSessionButton> {
       isLoading: _isLoading,
       width: widget.width,
       height: widget.height ?? 32.h,
-      backgroundColor: AppColors.success,
-      foregroundColor: AppColors.textPrimary,
-      disabledBackgroundColor: AppColors.cardBackground,
-      disabledForegroundColor: AppColors.textMuted,
+      backgroundColor: AppColorTokens.of(context).success,
+      foregroundColor: AppColorTokens.of(context).ink,
+      disabledBackgroundColor: AppColorTokens.of(context).surface,
+      disabledForegroundColor: AppColorTokens.of(context).inkMuted,
       onPressed: (!permitted || !widget.enabled || _isLoading)
           ? null
           : () => _handleStartSession(context),

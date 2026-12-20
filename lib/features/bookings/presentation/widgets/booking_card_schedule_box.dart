@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/widgets/booking_info_chip.dart';
@@ -48,7 +48,7 @@ class BookingCardScheduleBox extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
       decoration: BoxDecoration(
-        color: AppColors.mutedBackground.withValues(alpha: 0.35),
+        color: AppColorTokens.of(context).surfaceSubtle.withValues(alpha: 0.35),
         borderRadius: BorderRadius.circular(12.r),
       ),
       child: IntrinsicHeight(
@@ -68,7 +68,7 @@ class BookingCardScheduleBox extends StatelessWidget {
                           ? Icons.warning_amber_rounded
                           : Icons.schedule_rounded,
                       size: 15.r,
-                      color: isOverdue ? AppColors.danger : accent,
+                      color: isOverdue ? AppColorTokens.of(context).danger : accent,
                     ),
                     SizedBox(width: 4.w),
                     AppText.subHeading(
@@ -76,8 +76,8 @@ class BookingCardScheduleBox extends StatelessWidget {
                       fontSize: 17.sp,
                       fontWeight: FontWeight.bold,
                       color: isOverdue
-                          ? AppColors.danger
-                          : AppColors.textPrimary,
+                          ? AppColorTokens.of(context).danger
+                          : AppColorTokens.of(context).ink,
                     ),
                   ],
                 ),
@@ -88,18 +88,18 @@ class BookingCardScheduleBox extends StatelessWidget {
                     Icon(
                       Icons.calendar_today_outlined,
                       size: 11.r,
-                      color: AppColors.textMuted,
+                      color: AppColorTokens.of(context).inkMuted,
                     ),
                     SizedBox(width: 4.w),
                     AppText.body(
                       formattedDate,
                       fontSize: 11.sp,
-                      color: AppColors.textMuted,
+                      color: AppColorTokens.of(context).inkMuted,
                     ),
                     SizedBox(width: 6.w),
                     BookingInfoChip(
                       label: '$durationHrsStr ${AppStrings.hours}',
-                      color: AppColors.neonPurple,
+                      color: AppColorTokens.of(context).accentInk,
                     ),
                   ],
                 ),
@@ -109,7 +109,7 @@ class BookingCardScheduleBox extends StatelessWidget {
             Container(
               width: 1,
               margin: EdgeInsets.symmetric(horizontal: 10.w),
-              color: AppColors.borderDefault,
+              color: AppColorTokens.of(context).border,
             ),
 
             // Room column
@@ -122,7 +122,7 @@ class BookingCardScheduleBox extends StatelessWidget {
                     children: [
                       Icon(
                         Icons.sports_esports_outlined,
-                        color: AppColors.neonPurple,
+                        color: AppColorTokens.of(context).accentInk,
                         size: 15.r,
                       ),
                       SizedBox(width: 4.w),
@@ -132,7 +132,7 @@ class BookingCardScheduleBox extends StatelessWidget {
                               ? booking.roomName
                               : AppStrings.roomLabel,
                           fontSize: 12.5.sp,
-                          color: AppColors.textPrimary,
+                          color: AppColorTokens.of(context).ink,
                           maxLines: 1,
                         ),
                       ),
@@ -149,20 +149,20 @@ class BookingCardScheduleBox extends StatelessWidget {
                         if (hasPlayMode)
                           BookingInfoChip(
                             label: playMode,
-                            color: AppColors.neonBlue,
+                            color: AppColorTokens.of(context).accentInk,
                           ),
                         if (booking.controllersCount > 0)
                           BookingInfoChip(
                             label:
                                 '${booking.controllersCount} ${AppStrings.controllersLabel}',
                             icon: Icons.gamepad_outlined,
-                            color: AppColors.textSecondary,
+                            color: AppColorTokens.of(context).ink2,
                           ),
                         if (booking.screenSize.isNotEmpty)
                           BookingInfoChip(
                             label: booking.screenSize,
                             icon: Icons.tv_outlined,
-                            color: AppColors.textSecondary,
+                            color: AppColorTokens.of(context).ink2,
                           ),
                       ],
                     ),

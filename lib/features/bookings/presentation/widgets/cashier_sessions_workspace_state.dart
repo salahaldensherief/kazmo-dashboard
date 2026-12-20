@@ -148,9 +148,9 @@ class _CashierSessionsWorkspaceState extends State<CashierSessionsWorkspace> {
       return Container(
         padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 16),
         decoration: BoxDecoration(
-          color: AppColors.cardBackground,
+          color: AppColorTokens.of(context).surface,
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: AppColors.borderDefault),
+          border: Border.all(color: AppColorTokens.of(context).border),
         ),
         child: AppEmptyStateWidget(
           icon: Icons.sports_esports_outlined,

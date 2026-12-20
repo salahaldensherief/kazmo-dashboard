@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_avatar.dart';
 
 class RequestUserAvatar extends StatelessWidget {
@@ -20,7 +20,7 @@ class RequestUserAvatar extends StatelessWidget {
       fallback: Text(
         initial,
         style: TextStyle(
-          color: AppColors.textPrimary,
+          color: AppColorTokens.of(context).ink,
           fontWeight: FontWeight.bold,
           fontSize: 12.sp,
         ),

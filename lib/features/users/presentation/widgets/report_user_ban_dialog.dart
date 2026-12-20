@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
@@ -62,7 +62,7 @@ class _ReportUserBanDialogState extends State<ReportUserBanDialog> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(state.successMessage?.tr() ?? ''),
-              backgroundColor: AppColors.success,
+              backgroundColor: AppColorTokens.of(context).success,
             ),
           );
           Navigator.of(context).pop(true);
@@ -70,7 +70,7 @@ class _ReportUserBanDialogState extends State<ReportUserBanDialog> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(state.errorMessage?.tr() ?? ''),
-              backgroundColor: AppColors.danger,
+              backgroundColor: AppColorTokens.of(context).danger,
             ),
           );
         }
@@ -90,7 +90,7 @@ class _ReportUserBanDialogState extends State<ReportUserBanDialog> {
               text: state.isSubmitting
                   ? AppStrings.sending
                   : AppStrings.sendBanReport,
-              backgroundColor: AppColors.danger,
+              backgroundColor: AppColorTokens.of(context).danger,
               onPressed: state.isSubmitting
                   ? null
                   : () {
@@ -117,7 +117,7 @@ class _ReportUserBanDialogState extends State<ReportUserBanDialog> {
                   Text(
                     AppStrings.customerLabel(widget.userName ?? ''),
                     style: TextStyle(
-                      color: AppColors.textSecondary,
+                      color: AppColorTokens.of(context).ink2,
                       fontSize: 13.sp,
                     ),
                   ),
@@ -126,7 +126,7 @@ class _ReportUserBanDialogState extends State<ReportUserBanDialog> {
                 Text(
                   AppStrings.mainBanReason,
                   style: TextStyle(
-                    color: AppColors.textPrimary,
+                    color: AppColorTokens.of(context).ink,
                     fontSize: 13.sp,
                     fontWeight: FontWeight.bold,
                   ),
@@ -134,24 +134,24 @@ class _ReportUserBanDialogState extends State<ReportUserBanDialog> {
                 SizedBox(height: 8.h),
                 DropdownButtonFormField<String>(
                   initialValue: _selectedReason,
-                  dropdownColor: AppColors.cardBackground,
+                  dropdownColor: AppColorTokens.of(context).surface,
                   style: TextStyle(
-                    color: AppColors.textPrimary,
+                    color: AppColorTokens.of(context).ink,
                     fontSize: 13.sp,
                   ),
                   decoration: InputDecoration(
                     filled: true,
-                    fillColor: AppColors.mutedBackground,
+                    fillColor: AppColorTokens.of(context).surfaceSubtle,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(8.r),
-                      borderSide: const BorderSide(
-                        color: AppColors.borderDefault,
+                      borderSide: BorderSide(
+                        color: AppColorTokens.of(context).border,
                       ),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(8.r),
-                      borderSide: const BorderSide(
-                        color: AppColors.borderDefault,
+                      borderSide: BorderSide(
+                        color: AppColorTokens.of(context).border,
                       ),
                     ),
                   ),

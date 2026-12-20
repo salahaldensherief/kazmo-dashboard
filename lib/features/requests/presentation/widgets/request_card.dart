@@ -5,7 +5,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
 import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
 import 'package:play_spot_dashboard/art_core/theme/app_radius_tokens.dart';
 import 'package:play_spot_dashboard/art_core/theme/app_spacing_tokens.dart';
 import 'package:play_spot_dashboard/art_core/theme/app_typography_tokens.dart';
@@ -113,7 +112,7 @@ class RequestCard extends StatelessWidget {
                       showDot: !request.isAttended,
                     ),
                   ),
-                  const SizedBox(width: AppSpacingTokens.s8),
+                  SizedBox(width: AppSpacingTokens.s8),
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -122,7 +121,7 @@ class RequestCard extends StatelessWidget {
                         size: 13,
                         color: tokens.inkMuted,
                       ),
-                      const SizedBox(width: AppSpacingTokens.s4),
+                      SizedBox(width: AppSpacingTokens.s4),
                       KazmoNumText(
                         timeFormatted,
                         size: 11,
@@ -133,7 +132,7 @@ class RequestCard extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: AppSpacingTokens.s8),
+              SizedBox(height: AppSpacingTokens.s8),
               Text(
                 roomDisplayName,
                 maxLines: 1,
@@ -143,13 +142,13 @@ class RequestCard extends StatelessWidget {
                   isArabic: isArabic,
                 ),
               ),
-              const SizedBox(height: AppSpacingTokens.s8),
+              SizedBox(height: AppSpacingTokens.s8),
               RequestCustomerTile(
                 userName: userDisplayName,
                 userPhone: request.userPhone,
                 userAvatarUrl: request.userAvatarUrl,
               ),
-              const SizedBox(height: AppSpacingTokens.s8),
+              SizedBox(height: AppSpacingTokens.s8),
               Text(
                 descriptionText,
                 style: AppTypographyTokens.caption(
@@ -158,10 +157,10 @@ class RequestCard extends StatelessWidget {
                 ),
               ),
               if (isExtension) ...[
-                const SizedBox(height: AppSpacingTokens.s8),
+                SizedBox(height: AppSpacingTokens.s8),
                 ExtensionDetailsRow(metadata: request.metadata),
               ] else if (isCanteen && request.canteenItems.isNotEmpty) ...[
-                const SizedBox(height: AppSpacingTokens.s8),
+                SizedBox(height: AppSpacingTokens.s8),
                 CanteenItemsDetailsBox(
                   items: request.canteenItems,
                   totalPrice: request.totalPrice,
@@ -170,7 +169,7 @@ class RequestCard extends StatelessWidget {
               ],
               if (bookingId != null && bookingId.isNotEmpty)
                 _RequestReceiptPreview(bookingId: bookingId),
-              const SizedBox(height: AppSpacingTokens.s12),
+              SizedBox(height: AppSpacingTokens.s12),
               SizedBox(
                 width: double.infinity,
                 child: RequestCardActions(
@@ -279,12 +278,12 @@ class _RequestReceiptPreviewState extends State<_RequestReceiptPreview> {
       return Container(
         height: 40.h,
         alignment: Alignment.center,
-        child: const SizedBox(
+        child: SizedBox(
           width: 16,
           height: 16,
           child: CircularProgressIndicator(
             strokeWidth: 2,
-            color: AppColors.neonBlue,
+            color: AppColorTokens.of(context).accentInk,
           ),
         ),
       );
@@ -301,7 +300,7 @@ class _RequestReceiptPreviewState extends State<_RequestReceiptPreview> {
         AppText.body(
           AppStrings.attachedPaymentReceiptLabel,
           fontSize: 11.sp,
-          color: AppColors.neonBlue,
+          color: AppColorTokens.of(context).accentInk,
           fontWeight: FontWeight.bold,
         ),
         SizedBox(height: 6.h),
@@ -310,7 +309,7 @@ class _RequestReceiptPreviewState extends State<_RequestReceiptPreview> {
             showDialog(
               context: context,
               builder: (_) => Dialog(
-                backgroundColor: AppColors.cardBackground,
+                backgroundColor: AppColorTokens.of(context).surface,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16.r),
                 ),
@@ -328,9 +327,9 @@ class _RequestReceiptPreviewState extends State<_RequestReceiptPreview> {
                             color: Colors.white,
                           ),
                           IconButton(
-                            icon: const Icon(
+                            icon: Icon(
                               Icons.close,
-                              color: AppColors.textSecondary,
+                              color: AppColorTokens.of(context).ink2,
                             ),
                             onPressed: () => Navigator.pop(context),
                           ),
@@ -343,7 +342,7 @@ class _RequestReceiptPreviewState extends State<_RequestReceiptPreview> {
                           _receiptUrl!,
                           fit: BoxFit.contain,
                           errorBuilder: (_, _, _) =>
-                              const Icon(Icons.broken_image, color: Colors.red),
+                              Icon(Icons.broken_image, color: Colors.red),
                         ),
                       ),
                     ],
@@ -358,7 +357,7 @@ class _RequestReceiptPreviewState extends State<_RequestReceiptPreview> {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10.r),
               border: Border.all(
-                color: AppColors.neonBlue.withValues(alpha: 0.4),
+                color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.4),
               ),
             ),
             child: ClipRRect(
@@ -369,7 +368,7 @@ class _RequestReceiptPreviewState extends State<_RequestReceiptPreview> {
                     child: Image.network(
                       _receiptUrl!,
                       fit: BoxFit.cover,
-                      errorBuilder: (_, _, _) => const Center(
+                      errorBuilder: (_, _, _) => Center(
                         child: Icon(Icons.broken_image, color: Colors.red),
                       ),
                     ),
@@ -390,7 +389,7 @@ class _RequestReceiptPreviewState extends State<_RequestReceiptPreview> {
                         children: [
                           Icon(
                             Icons.zoom_in_rounded,
-                            color: AppColors.neonBlue,
+                            color: AppColorTokens.of(context).accentInk,
                             size: 14.sp,
                           ),
                           SizedBox(width: 4.w),

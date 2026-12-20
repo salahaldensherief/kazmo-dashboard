@@ -1,6 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/theme/operations_tokens.dart';
 import '../../../../art_core/widgets/app_text.dart';
 import '../cubit/onboarding_state.dart';
@@ -70,7 +70,7 @@ class OnboardingReviewSummary extends StatelessWidget {
           'onboarding_review.hours'.tr(args: [draft.opensAt, draft.closesAt]),
           fontSize: OperationsTokens.label.fontSize,
         ),
-        const Divider(color: AppColors.borderDefault),
+        Divider(color: AppColorTokens.of(context).border),
         if (draft.walletPhone.isNotEmpty)
           AppText.body(
             '${'onboarding_payment.wallet'.tr()}: ${draft.walletPhone}',
@@ -102,7 +102,7 @@ class OnboardingReviewSummary extends StatelessWidget {
               fontSize: OperationsTokens.label.fontSize,
             ),
           ),
-        const Divider(color: AppColors.borderDefault),
+        Divider(color: AppColorTokens.of(context).border),
         AppText.body(
           'onboarding_review.products'.tr(
             args: [state.extras.length.toString()],

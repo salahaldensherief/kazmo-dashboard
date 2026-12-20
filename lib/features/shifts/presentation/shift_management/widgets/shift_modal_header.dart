@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import 'package:play_spot_dashboard/art_core/widgets/status_badge.dart';
 import '../../../domain/entities/shift_entity.dart';
@@ -27,12 +27,12 @@ class ShiftModalHeader extends StatelessWidget {
         Container(
           padding: EdgeInsets.all(10.r),
           decoration: BoxDecoration(
-            color: AppColors.neonBlue.withValues(alpha: 0.15),
+            color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.15),
             shape: BoxShape.circle,
           ),
           child: Icon(
             Icons.query_stats_rounded,
-            color: AppColors.neonBlue,
+            color: AppColorTokens.of(context).accentInk,
             size: 24.r,
           ),
         ),
@@ -62,7 +62,7 @@ class ShiftModalHeader extends StatelessWidget {
                   formattedStart,
                   formattedEnd,
                 ),
-                color: AppColors.textSecondary,
+                color: AppColorTokens.of(context).ink2,
                 fontSize: 12.sp,
               ),
             ],
@@ -70,7 +70,7 @@ class ShiftModalHeader extends StatelessWidget {
         ),
         IconButton(
           onPressed: () => Navigator.pop(context),
-          icon: const Icon(Icons.close, color: AppColors.textSecondary),
+          icon: Icon(Icons.close, color: AppColorTokens.of(context).ink2),
         ),
       ],
     );

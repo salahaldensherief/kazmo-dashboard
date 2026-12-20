@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
 import 'package:play_spot_dashboard/art_core/layouts/dashboard_layout.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_adaptive_page_header.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/shimmer_loading.dart';
@@ -265,8 +265,8 @@ class _SuperAdminPayoutsPageState extends State<SuperAdminPayoutsPage>
           SizedBox(height: 16.h),
           TabBar(
             controller: _tabController,
-            labelColor: AppColors.neonCyan,
-            unselectedLabelColor: AppColors.textSecondary,
+            labelColor: AppColorTokens.of(context).accentInk,
+            unselectedLabelColor: AppColorTokens.of(context).ink2,
             tabs: [
               Tab(text: AppStrings.pendingOverview),
               Tab(text: AppStrings.allPayoutsHistory),

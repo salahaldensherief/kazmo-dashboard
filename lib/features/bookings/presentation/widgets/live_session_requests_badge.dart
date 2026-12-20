@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import 'package:play_spot_dashboard/core/utils/item_name_resolver.dart';
 import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
@@ -40,9 +40,9 @@ class LiveSessionRequestsBadge extends StatelessWidget {
           margin: EdgeInsets.only(top: 8.h),
           padding: EdgeInsets.all(8.r),
           decoration: BoxDecoration(
-            color: AppColors.warning.withValues(alpha: 0.12),
+            color: AppColorTokens.of(context).warning.withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(10.r),
-            border: Border.all(color: AppColors.warning.withValues(alpha: 0.5)),
+            border: Border.all(color: AppColorTokens.of(context).warning.withValues(alpha: 0.5)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -51,14 +51,14 @@ class LiveSessionRequestsBadge extends StatelessWidget {
                 children: [
                   Icon(
                     Icons.notifications_active_rounded,
-                    color: AppColors.warning,
+                    color: AppColorTokens.of(context).warning,
                     size: 14.r,
                   ),
                   SizedBox(width: 4.w),
                   AppText.body(
                     '${AppStrings.sessionRequests} (${sessionRequests.length})',
                     fontSize: 11.sp,
-                    color: AppColors.warning,
+                    color: AppColorTokens.of(context).warning,
                     fontWeight: FontWeight.bold,
                   ),
                 ],
@@ -96,7 +96,7 @@ class LiveSessionRequestsBadge extends StatelessWidget {
                         child: AppText.body(
                           '• $displayText',
                           fontSize: 11.sp,
-                          color: AppColors.textPrimary,
+                          color: AppColorTokens.of(context).ink,
                           fontWeight: FontWeight.w500,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -117,7 +117,7 @@ class LiveSessionRequestsBadge extends StatelessWidget {
                             vertical: 4.h,
                           ),
                           decoration: BoxDecoration(
-                            color: AppColors.success,
+                            color: AppColorTokens.of(context).success,
                             borderRadius: BorderRadius.circular(6.r),
                           ),
                           child: Text(

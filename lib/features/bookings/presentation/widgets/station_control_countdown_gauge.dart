@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/widgets/radial_countdown_ring.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/widgets/session_ticker.dart';
@@ -44,7 +44,7 @@ class StationControlCountdownGauge extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(14.r),
       decoration: BoxDecoration(
-        color: AppColors.mutedBackground.withValues(alpha: 0.4),
+        color: AppColorTokens.of(context).surfaceSubtle.withValues(alpha: 0.4),
         borderRadius: BorderRadius.circular(14.r),
         border: Border.all(color: accent.withValues(alpha: 0.35)),
       ),
@@ -69,8 +69,8 @@ class StationControlCountdownGauge extends StatelessWidget {
                       : AppStrings.remainingTime,
                   style: TextStyle(
                     color: currentExpired
-                        ? AppColors.danger
-                        : AppColors.textSecondary,
+                        ? AppColorTokens.of(context).danger
+                        : AppColorTokens.of(context).ink2,
                     fontSize: 12.sp,
                     fontWeight: FontWeight.bold,
                   ),
@@ -82,8 +82,8 @@ class StationControlCountdownGauge extends StatelessWidget {
                       : _formatDuration(currentRemaining),
                   style: TextStyle(
                     color: currentExpired
-                        ? AppColors.danger
-                        : AppColors.neonBlue,
+                        ? AppColorTokens.of(context).danger
+                        : AppColorTokens.of(context).accentInk,
                     fontSize: 20.sp,
                     fontWeight: FontWeight.bold,
                     fontFamily: 'SpaceGrotesk',
@@ -96,7 +96,7 @@ class StationControlCountdownGauge extends StatelessWidget {
                       args: [(booking.durationMinutes).toString()],
                     ),
                   ),
-                  style: TextStyle(color: AppColors.textMuted, fontSize: 11.sp),
+                  style: TextStyle(color: AppColorTokens.of(context).inkMuted, fontSize: 11.sp),
                 ),
               ],
             ),

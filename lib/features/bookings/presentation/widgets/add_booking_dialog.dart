@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import 'package:play_spot_dashboard/core/utils/operational_branch.dart';
@@ -257,7 +257,7 @@ class _AddBookingDialogState extends State<AddBookingDialog> {
     final dialogWidth = math.min(560.0, screenSize.width - 32);
 
     return Dialog(
-      backgroundColor: AppColors.scaffoldBackground,
+      backgroundColor: AppColorTokens.of(context).canvas,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
       child: Container(
         width: dialogWidth,
@@ -287,9 +287,9 @@ class _AddBookingDialogState extends State<AddBookingDialog> {
                   ),
                   IconButton(
                     onPressed: () => Navigator.pop(context),
-                    icon: const Icon(
+                    icon: Icon(
                       Icons.close,
-                      color: AppColors.textSecondary,
+                      color: AppColorTokens.of(context).ink2,
                     ),
                     padding: EdgeInsets.zero,
                     constraints: const BoxConstraints(),
@@ -297,7 +297,7 @@ class _AddBookingDialogState extends State<AddBookingDialog> {
                 ],
               ),
             ),
-            const Divider(height: 1, color: AppColors.borderDefault),
+            Divider(height: 1, color: AppColorTokens.of(context).border),
             if (!_canCreate || _submitError != null)
               Padding(
                 padding: EdgeInsets.fromLTRB(20.r, 12.r, 20.r, 0),
@@ -307,7 +307,7 @@ class _AddBookingDialogState extends State<AddBookingDialog> {
                     !_canCreate
                         ? AppStrings.bookingCreateAccessRequired
                         : _submitError!,
-                    color: AppColors.danger,
+                    color: AppColorTokens.of(context).danger,
                   ),
                 ),
               ),
@@ -394,7 +394,7 @@ class _AddBookingDialogState extends State<AddBookingDialog> {
                 ),
               ),
             ),
-            const Divider(height: 1, color: AppColors.borderDefault),
+            Divider(height: 1, color: AppColorTokens.of(context).border),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 20.r, vertical: 16.r),
               child: Row(

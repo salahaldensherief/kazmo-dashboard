@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import 'package:play_spot_dashboard/features/marketing/presentation/cubit/marketing_cubit.dart';
@@ -37,8 +37,8 @@ class _PromoDialogState extends State<PromoDialog> {
   late TextEditingController _expirationDateController;
   late TextEditingController _discountValueController;
 
-  final List<List<Color>> _colorTemplates = [
-    [AppColors.neonPurple, AppColors.neonBlue],
+  static const List<List<Color>> _colorTemplates = [
+    [Color(0xFF4338CA), Color(0xFF6265F1)],
     [Colors.orange, Colors.red],
     [Colors.green, Colors.teal],
     [Colors.blue, Colors.indigo],
@@ -177,7 +177,7 @@ class _PromoDialogState extends State<PromoDialog> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(AppStrings.operationError(e.toString())),
-              backgroundColor: AppColors.danger,
+              backgroundColor: AppColorTokens.of(context).danger,
             ),
           );
         }
@@ -211,7 +211,7 @@ class _PromoDialogState extends State<PromoDialog> {
     return BlocBuilder<RoomCubit, RoomState>(
       builder: (context, roomState) {
         return Dialog(
-          backgroundColor: AppColors.cardBackground,
+          backgroundColor: AppColorTokens.of(context).surface,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16.r),
           ),
@@ -239,15 +239,15 @@ class _PromoDialogState extends State<PromoDialog> {
                       ),
                       IconButton(
                         onPressed: () => Navigator.pop(context),
-                        icon: const Icon(
+                        icon: Icon(
                           Icons.close,
-                          color: AppColors.textSecondary,
+                          color: AppColorTokens.of(context).ink2,
                         ),
                       ),
                     ],
                   ),
                 ),
-                const Divider(height: 1, color: AppColors.divider),
+                Divider(height: 1, color: AppColorTokens.of(context).border),
                 Flexible(
                   child: Scrollbar(
                     thumbVisibility: true,
@@ -326,7 +326,7 @@ class _PromoDialogState extends State<PromoDialog> {
                                       Text(
                                         AppStrings.promoPoster,
                                         style: TextStyle(
-                                          color: AppColors.textPrimary,
+                                          color: AppColorTokens.of(context).ink,
                                           fontSize: 16.sp,
                                           fontWeight: FontWeight.bold,
                                         ),
@@ -338,12 +338,12 @@ class _PromoDialogState extends State<PromoDialog> {
                                           height: 300.h,
                                           width: double.infinity,
                                           decoration: BoxDecoration(
-                                            color: AppColors.mutedBackground,
+                                            color: AppColorTokens.of(context).surfaceSubtle,
                                             borderRadius: BorderRadius.circular(
                                               12.r,
                                             ),
                                             border: Border.all(
-                                              color: AppColors.borderDefault,
+                                              color: AppColorTokens.of(context).border,
                                             ),
                                             image: (_selectedImageBytes != null)
                                                 ? DecorationImage(
@@ -381,15 +381,13 @@ class _PromoDialogState extends State<PromoDialog> {
                                                       Icons
                                                           .add_photo_alternate_outlined,
                                                       size: 48.r,
-                                                      color: AppColors
-                                                          .textSecondary,
+                                                      color: AppColorTokens.of(context).ink2,
                                                     ),
                                                     SizedBox(height: 8.h),
                                                     Text(
                                                       AppStrings.uploadPoster,
                                                       style: TextStyle(
-                                                        color: AppColors
-                                                            .textSecondary,
+                                                        color: AppColorTokens.of(context).ink2,
                                                         fontSize: 12.sp,
                                                       ),
                                                     ),
@@ -410,16 +408,15 @@ class _PromoDialogState extends State<PromoDialog> {
                                                         4.r,
                                                       ),
                                                       decoration:
-                                                          const BoxDecoration(
+                                                          BoxDecoration(
                                                             color:
                                                                 Colors.black54,
                                                             shape:
                                                                 BoxShape.circle,
                                                           ),
-                                                      child: const Icon(
+                                                      child: Icon(
                                                         Icons.close,
-                                                        color: AppColors
-                                                            .textPrimary,
+                                                        color: AppColorTokens.of(context).ink,
                                                         size: 16,
                                                       ),
                                                     ),
@@ -458,7 +455,7 @@ class _PromoDialogState extends State<PromoDialog> {
                     ),
                   ),
                 ),
-                const Divider(height: 1, color: AppColors.divider),
+                Divider(height: 1, color: AppColorTokens.of(context).border),
                 Padding(
                   padding: EdgeInsets.symmetric(
                     horizontal: 24.w,

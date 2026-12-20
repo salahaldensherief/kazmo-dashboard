@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import 'kyc_document_preview.dart';
 import '../../../../art_core/widgets/app_text.dart';
 import '../../domain/entities/kyc_request.dart';
@@ -39,7 +39,7 @@ class _KycInspectionDialogState extends State<KycInspectionDialog> {
     EasyLocalization.of(context);
     final size = MediaQuery.sizeOf(context);
     return Dialog(
-      backgroundColor: AppColors.cardBackground,
+      backgroundColor: AppColorTokens.of(context).surface,
       insetPadding: const EdgeInsets.all(16),
       child: SizedBox(
         width: math.min(1000, size.width - 32),
@@ -58,11 +58,11 @@ class _KycInspectionDialogState extends State<KycInspectionDialog> {
                   ),
                   IconButton(
                     onPressed: () => Navigator.pop(context),
-                    icon: const Icon(Icons.close),
+                    icon: Icon(Icons.close),
                   ),
                 ],
               ),
-              const Divider(),
+              Divider(),
               Expanded(
                 child: Scrollbar(
                   thumbVisibility: true,
@@ -98,7 +98,7 @@ class _KycInspectionDialogState extends State<KycInspectionDialog> {
                   ),
                 ),
               ),
-              const Divider(),
+              Divider(),
               _actions(context),
             ],
           ),
@@ -141,7 +141,7 @@ class _KycInspectionDialogState extends State<KycInspectionDialog> {
               padding: const EdgeInsets.only(bottom: 8),
               child: Text(
                 state.errorMessage ?? AppStrings.actionFailed,
-                style: const TextStyle(color: AppColors.danger),
+                style: TextStyle(color: AppColorTokens.of(context).danger),
               ),
             ),
           OverflowBar(

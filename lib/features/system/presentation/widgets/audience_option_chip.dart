@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 
 class AudienceOptionChip extends StatelessWidget {
   final String label;
@@ -25,11 +25,11 @@ class AudienceOptionChip extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
         decoration: BoxDecoration(
           color: isSelected
-              ? AppColors.neonBlue.withAlpha(25)
-              : AppColors.mutedBackground,
+              ? AppColorTokens.of(context).accentInk.withAlpha(25)
+              : AppColorTokens.of(context).surfaceSubtle,
           borderRadius: BorderRadius.circular(10.r),
           border: Border.all(
-            color: isSelected ? AppColors.neonBlue : AppColors.borderDefault,
+            color: isSelected ? AppColorTokens.of(context).accentInk : AppColorTokens.of(context).border,
             width: isSelected ? 1.5 : 1,
           ),
         ),
@@ -39,7 +39,7 @@ class AudienceOptionChip extends StatelessWidget {
             Icon(
               icon,
               size: 20.r,
-              color: isSelected ? AppColors.neonBlue : AppColors.textSecondary,
+              color: isSelected ? AppColorTokens.of(context).accentInk : AppColorTokens.of(context).ink2,
             ),
             SizedBox(width: 8.w),
             Flexible(
@@ -47,8 +47,8 @@ class AudienceOptionChip extends StatelessWidget {
                 label,
                 style: TextStyle(
                   color: isSelected
-                      ? AppColors.neonBlue
-                      : AppColors.textPrimary,
+                      ? AppColorTokens.of(context).accentInk
+                      : AppColorTokens.of(context).ink,
                   fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
                   fontSize: 13.sp,
                 ),

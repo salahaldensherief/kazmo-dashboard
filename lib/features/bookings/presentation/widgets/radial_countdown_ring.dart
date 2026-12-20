@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 
 /// Reusable animated radial progress ring widget for active gaming session timers.
 /// Displays dynamic real-time progress & color-coded status feedback.
@@ -67,19 +67,19 @@ class _RadialCountdownRingState extends State<RadialCountdownRing>
 
   Color get _statusColor {
     if (widget.isExpired) {
-      return AppColors.danger;
+      return AppColorTokens.of(context).danger;
     }
     if (widget.isOpenEnded) {
-      return AppColors.neonPurple;
+      return AppColorTokens.of(context).accentInk;
     }
     final remainingMinutes = widget.remainingDuration.inMinutes;
     if (remainingMinutes <= 10) {
-      return AppColors.warning;
+      return AppColorTokens.of(context).warning;
     }
     if (remainingMinutes <= 30) {
-      return AppColors.neonBlue;
+      return AppColorTokens.of(context).accentInk;
     }
-    return AppColors.success;
+    return AppColorTokens.of(context).success;
   }
 
   double get _progress {
@@ -142,7 +142,7 @@ class _RadialCountdownRingState extends State<RadialCountdownRing>
                     painter: _RingPainter(
                       progress: progress,
                       ringColor: ringColor,
-                      trackColor: AppColors.mutedBackground,
+                      trackColor: AppColorTokens.of(context).surfaceSubtle,
                       strokeWidth: widget.strokeWidth.r,
                     ),
                   ),

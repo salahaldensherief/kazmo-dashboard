@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
@@ -87,7 +87,7 @@ class _AddLoungeDialogState extends State<AddLoungeDialog> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(AppStrings.operationError(e.toString())),
-              backgroundColor: AppColors.danger,
+              backgroundColor: AppColorTokens.of(context).danger,
             ),
           );
         }
@@ -125,7 +125,7 @@ class _AddLoungeDialogState extends State<AddLoungeDialog> {
             AppText.subHeading(
               "1. ${AppStrings.loungeDetails}",
               fontSize: 16.sp,
-              color: AppColors.neonPurple,
+              color: AppColorTokens.of(context).accentInk,
             ),
             SizedBox(height: 16.h),
             Row(
@@ -157,14 +157,14 @@ class _AddLoungeDialogState extends State<AddLoungeDialog> {
               controller: _addressController,
             ),
             SizedBox(height: 28.h),
-            const Divider(color: AppColors.divider),
+            Divider(color: AppColorTokens.of(context).border),
             SizedBox(height: 20.h),
 
             // --- Section 2: Owner Details ---
             AppText.subHeading(
               "2. ${AppStrings.ownerDetails}",
               fontSize: 16.sp,
-              color: AppColors.neonBlue,
+              color: AppColorTokens.of(context).accentInk,
             ),
             SizedBox(height: 16.h),
             Row(

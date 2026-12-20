@@ -4,7 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
 import 'package:play_spot_dashboard/art_core/layouts/dashboard_layout.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/data_table_widget.dart';
 import 'package:play_spot_dashboard/art_core/widgets/shimmer_loading.dart';
@@ -56,7 +56,7 @@ class _LoungeAdminPayoutsPageState extends State<LoungeAdminPayoutsPage> {
       default:
         return StatusBadge(
           text: status.toUpperCase(),
-          color: AppColors.textPrimary,
+          color: AppColorTokens.of(context).ink,
         );
     }
   }
@@ -65,9 +65,9 @@ class _LoungeAdminPayoutsPageState extends State<LoungeAdminPayoutsPage> {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: AppColors.cardBackground,
+        color: AppColorTokens.of(context).surface,
         borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: AppColors.borderDefault),
+        border: Border.all(color: AppColorTokens.of(context).border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -78,7 +78,7 @@ class _LoungeAdminPayoutsPageState extends State<LoungeAdminPayoutsPage> {
               Text(
                 '${p.amount.toStringAsFixed(2)} ${AppStrings.egp}',
                 style: TextStyle(
-                  color: AppColors.neonGreen,
+                  color: AppColorTokens.of(context).success,
                   fontSize: 18.sp,
                   fontWeight: FontWeight.bold,
                 ),
@@ -93,13 +93,13 @@ class _LoungeAdminPayoutsPageState extends State<LoungeAdminPayoutsPage> {
               Text(
                 '${p.periodStart} ${AppStrings.to} ${p.periodEnd}',
                 style: TextStyle(
-                  color: AppColors.textSecondary,
+                  color: AppColorTokens.of(context).ink2,
                   fontSize: 12.sp,
                 ),
               ),
               Text(
                 DateFormat('yyyy-MM-dd').format(p.createdAt),
-                style: TextStyle(color: AppColors.textMuted, fontSize: 11.sp),
+                style: TextStyle(color: AppColorTokens.of(context).inkMuted, fontSize: 11.sp),
               ),
             ],
           ),
@@ -108,14 +108,14 @@ class _LoungeAdminPayoutsPageState extends State<LoungeAdminPayoutsPage> {
             Text(
               '${p.transferMethod ?? ''} ${p.transferReference != null ? '(#${p.transferReference})' : ''}'
                   .trim(),
-              style: TextStyle(color: AppColors.textSecondary, fontSize: 11.sp),
+              style: TextStyle(color: AppColorTokens.of(context).ink2, fontSize: 11.sp),
             ),
           ],
           if (p.notes != null && (p.notes?.isNotEmpty ?? false)) ...[
             SizedBox(height: 6.h),
             Text(
               p.notes ?? '',
-              style: TextStyle(color: AppColors.textMuted, fontSize: 11.sp),
+              style: TextStyle(color: AppColorTokens.of(context).inkMuted, fontSize: 11.sp),
             ),
           ],
         ],
@@ -132,7 +132,7 @@ class _LoungeAdminPayoutsPageState extends State<LoungeAdminPayoutsPage> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(state.errorMessage ?? ''),
-              backgroundColor: AppColors.danger,
+              backgroundColor: AppColorTokens.of(context).danger,
             ),
           );
         }
@@ -153,7 +153,7 @@ class _LoungeAdminPayoutsPageState extends State<LoungeAdminPayoutsPage> {
               Text(
                 AppStrings.myPayoutsHistory,
                 style: TextStyle(
-                  color: AppColors.textPrimary,
+                  color: AppColorTokens.of(context).ink,
                   fontSize: 28.sp,
                   fontWeight: FontWeight.bold,
                   fontFamily: 'Orbitron',
@@ -170,12 +170,12 @@ class _LoungeAdminPayoutsPageState extends State<LoungeAdminPayoutsPage> {
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.warning, color: Colors.orange),
+                      Icon(Icons.warning, color: Colors.orange),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(
                           AppStrings.payoutReconciliationWarning,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: Colors.orangeAccent,
                             fontWeight: FontWeight.bold,
                           ),
@@ -197,12 +197,12 @@ class _LoungeAdminPayoutsPageState extends State<LoungeAdminPayoutsPage> {
                       Icon(
                         Icons.error_outline_rounded,
                         size: 48.r,
-                        color: AppColors.danger,
+                        color: AppColorTokens.of(context).danger,
                       ),
                       SizedBox(height: 12.h),
                       Text(
                         state.errorMessage ?? AppStrings.actionFailed,
-                        style: const TextStyle(color: AppColors.textSecondary),
+                        style: TextStyle(color: AppColorTokens.of(context).ink2),
                         textAlign: TextAlign.center,
                       ),
                       SizedBox(height: 16.h),
@@ -218,7 +218,7 @@ class _LoungeAdminPayoutsPageState extends State<LoungeAdminPayoutsPage> {
                 Center(
                   child: Text(
                     AppStrings.noPayoutHistoryFound,
-                    style: const TextStyle(color: AppColors.textSecondary),
+                    style: TextStyle(color: AppColorTokens.of(context).ink2),
                   ),
                 )
               else
@@ -246,16 +246,16 @@ class _LoungeAdminPayoutsPageState extends State<LoungeAdminPayoutsPage> {
                                 DataCell(
                                   Text(
                                     '${p.periodStart} ${AppStrings.to} ${p.periodEnd}',
-                                    style: const TextStyle(
-                                      color: AppColors.textSecondary,
+                                    style: TextStyle(
+                                      color: AppColorTokens.of(context).ink2,
                                     ),
                                   ),
                                 ),
                                 DataCell(
                                   Text(
                                     '${p.amount.toStringAsFixed(2)} ${AppStrings.egp}',
-                                    style: const TextStyle(
-                                      color: AppColors.neonGreen,
+                                    style: TextStyle(
+                                      color: AppColorTokens.of(context).success,
                                       fontWeight: FontWeight.bold,
                                     ),
                                   ),
@@ -263,8 +263,8 @@ class _LoungeAdminPayoutsPageState extends State<LoungeAdminPayoutsPage> {
                                 DataCell(
                                   Text(
                                     (p.paymentCount ?? '-').toString(),
-                                    style: const TextStyle(
-                                      color: AppColors.textSecondary,
+                                    style: TextStyle(
+                                      color: AppColorTokens.of(context).ink2,
                                     ),
                                   ),
                                 ),
@@ -272,16 +272,16 @@ class _LoungeAdminPayoutsPageState extends State<LoungeAdminPayoutsPage> {
                                 DataCell(
                                   Text(
                                     p.transferMethod ?? '-',
-                                    style: const TextStyle(
-                                      color: AppColors.textSecondary,
+                                    style: TextStyle(
+                                      color: AppColorTokens.of(context).ink2,
                                     ),
                                   ),
                                 ),
                                 DataCell(
                                   Text(
                                     p.transferReference ?? '-',
-                                    style: const TextStyle(
-                                      color: AppColors.textSecondary,
+                                    style: TextStyle(
+                                      color: AppColorTokens.of(context).ink2,
                                     ),
                                   ),
                                 ),
@@ -290,8 +290,8 @@ class _LoungeAdminPayoutsPageState extends State<LoungeAdminPayoutsPage> {
                                     DateFormat(
                                       'yyyy-MM-dd',
                                     ).format(p.createdAt),
-                                    style: const TextStyle(
-                                      color: AppColors.textSecondary,
+                                    style: TextStyle(
+                                      color: AppColorTokens.of(context).ink2,
                                     ),
                                   ),
                                 ),
@@ -302,16 +302,16 @@ class _LoungeAdminPayoutsPageState extends State<LoungeAdminPayoutsPage> {
                                             'yyyy-MM-dd hh:mm a',
                                           ).format(p.paidAt!)
                                         : '-',
-                                    style: const TextStyle(
-                                      color: AppColors.textSecondary,
+                                    style: TextStyle(
+                                      color: AppColorTokens.of(context).ink2,
                                     ),
                                   ),
                                 ),
                                 DataCell(
                                   Text(
                                     p.notes ?? '-',
-                                    style: const TextStyle(
-                                      color: AppColors.textMuted,
+                                    style: TextStyle(
+                                      color: AppColorTokens.of(context).inkMuted,
                                     ),
                                   ),
                                 ),

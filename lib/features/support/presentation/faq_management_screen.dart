@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../art_core/app_strings.dart';
-import '../../../art_core/theme/app_colors.dart';
+import '../../../art_core/theme/app_color_tokens.dart';
 import '../../../art_core/widgets/app_adaptive_page_header.dart';
 import '../../../art_core/widgets/app_button.dart';
 import '../../../art_core/widgets/app_dialog.dart';
@@ -48,7 +48,7 @@ class _FaqManagementScreenState extends State<FaqManagementScreen> {
       title: AppStrings.deleteConfirmation,
       message: AppStrings.deleteFaqConfirm,
       confirmText: AppStrings.delete,
-      confirmColor: AppColors.danger,
+      confirmColor: AppColorTokens.of(context).danger,
     );
     if (confirmed == true && mounted) {
       context.read<SupportCubit>().removeFaq(id);
@@ -69,7 +69,7 @@ class _FaqManagementScreenState extends State<FaqManagementScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(state.successMessage ?? ''),
-              backgroundColor: AppColors.success,
+              backgroundColor: AppColorTokens.of(context).success,
             ),
           );
         } else if (state.actionStatus == SupportStatus.failure &&
@@ -77,7 +77,7 @@ class _FaqManagementScreenState extends State<FaqManagementScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(state.errorMessage ?? ''),
-              backgroundColor: AppColors.danger,
+              backgroundColor: AppColorTokens.of(context).danger,
             ),
           );
         }
@@ -102,8 +102,8 @@ class _FaqManagementScreenState extends State<FaqManagementScreen> {
                 ),
                 SizedBox(height: 24.h),
                 if (state.status == SupportStatus.loading && state.faqs.isEmpty)
-                  const Center(
-                    child: CircularProgressIndicator(color: AppColors.neonBlue),
+                  Center(
+                    child: CircularProgressIndicator(color: AppColorTokens.of(context).accentInk),
                   )
                 else if (state.faqs.isEmpty)
                   SectionContainer(
@@ -116,14 +116,14 @@ class _FaqManagementScreenState extends State<FaqManagementScreen> {
                             children: [
                               Icon(
                                 Icons.help_outline,
-                                color: AppColors.textMuted,
+                                color: AppColorTokens.of(context).inkMuted,
                                 size: 48.r,
                               ),
                               SizedBox(height: 12.h),
                               Text(
                                 AppStrings.noDataFound,
                                 style: TextStyle(
-                                  color: AppColors.textSecondary,
+                                  color: AppColorTokens.of(context).ink2,
                                   fontSize: 16.sp,
                                 ),
                               ),
@@ -141,7 +141,7 @@ class _FaqManagementScreenState extends State<FaqManagementScreen> {
                         borderRadius: BorderRadius.circular(8.r),
                         child: Table(
                           border: TableBorder.all(
-                            color: AppColors.borderDefault,
+                            color: AppColorTokens.of(context).border,
                             width: 1,
                           ),
                           columnWidths: const {
@@ -153,8 +153,8 @@ class _FaqManagementScreenState extends State<FaqManagementScreen> {
                           },
                           children: [
                             TableRow(
-                              decoration: const BoxDecoration(
-                                color: AppColors.scaffoldBackground,
+                              decoration: BoxDecoration(
+                                color: AppColorTokens.of(context).canvas,
                               ),
                               children: [
                                 _buildHeaderCell(AppStrings.questionAr),
@@ -192,16 +192,16 @@ class _FaqManagementScreenState extends State<FaqManagementScreen> {
                                           MainAxisAlignment.center,
                                       children: [
                                         IconButton(
-                                          icon: const Icon(
+                                          icon: Icon(
                                             Icons.edit_outlined,
-                                            color: AppColors.neonBlue,
+                                            color: AppColorTokens.of(context).accentInk,
                                           ),
                                           onPressed: () => _openFaqDialog(faq),
                                         ),
                                         IconButton(
-                                          icon: const Icon(
+                                          icon: Icon(
                                             Icons.delete_outline,
-                                            color: AppColors.danger,
+                                            color: AppColorTokens.of(context).danger,
                                           ),
                                           onPressed: () =>
                                               _confirmDelete(faq.id),
@@ -231,7 +231,7 @@ class _FaqManagementScreenState extends State<FaqManagementScreen> {
       child: Text(
         text,
         style: TextStyle(
-          color: AppColors.neonBlue,
+          color: AppColorTokens.of(context).accentInk,
           fontWeight: FontWeight.bold,
           fontSize: 13.sp,
         ),
@@ -244,7 +244,7 @@ class _FaqManagementScreenState extends State<FaqManagementScreen> {
       padding: EdgeInsets.all(12.r),
       child: Text(
         text,
-        style: TextStyle(color: AppColors.textPrimary, fontSize: 13.sp),
+        style: TextStyle(color: AppColorTokens.of(context).ink, fontSize: 13.sp),
       ),
     );
   }

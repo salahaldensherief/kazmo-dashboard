@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_adaptive_page_header.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
@@ -106,7 +106,7 @@ class _LoungePoliciesFormState extends State<LoungePoliciesForm> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(AppStrings.permissionDeniedEditPolicies),
-          backgroundColor: AppColors.danger,
+          backgroundColor: AppColorTokens.of(context).danger,
         ),
       );
       return;
@@ -147,7 +147,7 @@ class _LoungePoliciesFormState extends State<LoungePoliciesForm> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(AppStrings.savePoliciesSuccess),
-          backgroundColor: AppColors.success,
+          backgroundColor: AppColorTokens.of(context).success,
         ),
       );
       context.read<LoginCubit>().refreshUserLounge(
@@ -178,7 +178,7 @@ class _LoungePoliciesFormState extends State<LoungePoliciesForm> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(state.errorMessage!),
-              backgroundColor: AppColors.danger,
+              backgroundColor: AppColorTokens.of(context).danger,
             ),
           );
         }
@@ -188,8 +188,8 @@ class _LoungePoliciesFormState extends State<LoungePoliciesForm> {
         final isSaving = state.status == LoungePaymentSettingsStatus.saving;
 
         if (isLoading && !_isInitialized) {
-          return const Center(
-            child: CircularProgressIndicator(color: AppColors.neonBlue),
+          return Center(
+            child: CircularProgressIndicator(color: AppColorTokens.of(context).accentInk),
           );
         }
 

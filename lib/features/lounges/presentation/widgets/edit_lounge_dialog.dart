@@ -3,7 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
@@ -77,7 +77,7 @@ class _EditLoungeDialogState extends State<EditLoungeDialog> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(AppStrings.paymentMethodsRequiredError),
-          backgroundColor: AppColors.danger,
+          backgroundColor: AppColorTokens.of(context).danger,
         ),
       );
       return;
@@ -123,7 +123,7 @@ class _EditLoungeDialogState extends State<EditLoungeDialog> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text('${AppStrings.error}: $e'),
-              backgroundColor: AppColors.danger,
+              backgroundColor: AppColorTokens.of(context).danger,
             ),
           );
         }
@@ -172,24 +172,24 @@ class _EditLoungeDialogState extends State<EditLoungeDialog> {
             Container(
               padding: EdgeInsets.all(16.r),
               decoration: BoxDecoration(
-                color: AppColors.cardBackground,
+                color: AppColorTokens.of(context).surface,
                 borderRadius: BorderRadius.circular(12.r),
-                border: Border.all(color: AppColors.borderDefault),
+                border: Border.all(color: AppColorTokens.of(context).border),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.payment_rounded,
-                        color: AppColors.neonBlue,
+                        color: AppColorTokens.of(context).accentInk,
                       ),
                       SizedBox(width: 8.w),
                       Text(
                         AppStrings.paymentMethodsTitle,
                         style: TextStyle(
-                          color: AppColors.textPrimary,
+                          color: AppColorTokens.of(context).ink,
                           fontSize: 16.sp,
                           fontWeight: FontWeight.bold,
                         ),
@@ -200,7 +200,7 @@ class _EditLoungeDialogState extends State<EditLoungeDialog> {
                   Text(
                     AppStrings.paymentMethodsHint,
                     style: TextStyle(
-                      color: AppColors.textSecondary,
+                      color: AppColorTokens.of(context).ink2,
                       fontSize: 12.sp,
                     ),
                   ),
@@ -229,15 +229,15 @@ class _EditLoungeDialogState extends State<EditLoungeDialog> {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: AppColors.mutedBackground.withAlpha(128),
+        color: AppColorTokens.of(context).surfaceSubtle.withAlpha(128),
         borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: AppColors.divider),
+        border: Border.all(color: AppColorTokens.of(context).border),
       ),
       child: Row(
         children: [
           Icon(
             _isOpen ? Icons.check_circle_outline : Icons.pause_circle_outline,
-            color: _isOpen ? AppColors.success : AppColors.warning,
+            color: _isOpen ? AppColorTokens.of(context).success : AppColorTokens.of(context).warning,
           ),
           SizedBox(width: 12.w),
           Expanded(
@@ -246,8 +246,8 @@ class _EditLoungeDialogState extends State<EditLoungeDialog> {
               children: [
                 Text(
                   AppStrings.status,
-                  style: const TextStyle(
-                    color: AppColors.textPrimary,
+                  style: TextStyle(
+                    color: AppColorTokens.of(context).ink,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -256,7 +256,7 @@ class _EditLoungeDialogState extends State<EditLoungeDialog> {
                       ? AppStrings.usersCanBookNow
                       : AppStrings.loungeIsClosed,
                   style: TextStyle(
-                    color: AppColors.textSecondary,
+                    color: AppColorTokens.of(context).ink2,
                     fontSize: 12.sp,
                   ),
                 ),
@@ -266,7 +266,7 @@ class _EditLoungeDialogState extends State<EditLoungeDialog> {
           Switch(
             value: _isOpen,
             onChanged: (val) => setState(() => _isOpen = val),
-            activeThumbColor: AppColors.neonBlue,
+            activeThumbColor: AppColorTokens.of(context).accentInk,
           ),
         ],
       ),

@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
 import 'package:play_spot_dashboard/art_core/layouts/dashboard_layout.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_adaptive_page_header.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
@@ -66,7 +66,7 @@ class _KycReviewsPageState extends State<KycReviewsPage> {
                   return Center(
                     child: AppText.body(
                       state.errorMessage ?? AppStrings.error,
-                      color: AppColors.danger,
+                      color: AppColorTokens.of(context).danger,
                     ),
                   );
                 }
@@ -89,7 +89,7 @@ class _KycReviewsPageState extends State<KycReviewsPage> {
         children: [
           Icon(
             Icons.verified_user_outlined,
-            color: AppColors.textSecondary,
+            color: AppColorTokens.of(context).ink2,
             size: 64.r,
           ),
           SizedBox(height: 16.h),
@@ -120,9 +120,9 @@ class _KycDataTable extends StatelessWidget {
         return Container(
           padding: EdgeInsets.all(16.r),
           decoration: BoxDecoration(
-            color: AppColors.cardBackground,
+            color: AppColorTokens.of(context).surface,
             borderRadius: BorderRadius.circular(12.r),
-            border: Border.all(color: AppColors.borderDefault),
+            border: Border.all(color: AppColorTokens.of(context).border),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -134,7 +134,7 @@ class _KycDataTable extends StatelessWidget {
                     child: Text(
                       req.ownerName,
                       style: TextStyle(
-                        color: AppColors.textPrimary,
+                        color: AppColorTokens.of(context).ink,
                         fontWeight: FontWeight.bold,
                         fontSize: 14.sp,
                       ),
@@ -144,7 +144,7 @@ class _KycDataTable extends StatelessWidget {
                   Text(
                     req.loungeName,
                     style: TextStyle(
-                      color: AppColors.neonCyan,
+                      color: AppColorTokens.of(context).accentInk,
                       fontWeight: FontWeight.w500,
                       fontSize: 12.sp,
                     ),
@@ -155,7 +155,7 @@ class _KycDataTable extends StatelessWidget {
               Text(
                 req.ownerEmail,
                 style: TextStyle(
-                  color: AppColors.textSecondary,
+                  color: AppColorTokens.of(context).ink2,
                   fontSize: 12.sp,
                 ),
               ),
@@ -163,7 +163,7 @@ class _KycDataTable extends StatelessWidget {
                 SizedBox(height: 4.h),
                 Text(
                   req.ownerPhone,
-                  style: TextStyle(color: AppColors.neonBlue, fontSize: 12.sp),
+                  style: TextStyle(color: AppColorTokens.of(context).accentInk, fontSize: 12.sp),
                 ),
               ],
               SizedBox(height: 12.h),
@@ -207,18 +207,18 @@ class _KycDataTable extends StatelessWidget {
                     children: [
                       AppText.body(
                         req.ownerName,
-                        color: AppColors.textPrimary,
+                        color: AppColorTokens.of(context).ink,
                         fontWeight: FontWeight.bold,
                       ),
                       AppText.body(
                         req.ownerEmail,
-                        color: AppColors.textSecondary,
+                        color: AppColorTokens.of(context).ink2,
                         fontSize: 11.sp,
                       ),
                       if (req.ownerPhone.isNotEmpty)
                         AppText.body(
                           req.ownerPhone,
-                          color: AppColors.neonBlue,
+                          color: AppColorTokens.of(context).accentInk,
                           fontSize: 11.sp,
                         ),
                     ],

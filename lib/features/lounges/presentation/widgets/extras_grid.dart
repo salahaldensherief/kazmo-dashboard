@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import 'package:play_spot_dashboard/art_core/widgets/shimmer_loading.dart';
 import 'package:play_spot_dashboard/core/responsive/app_breakpoints.dart';
@@ -36,13 +36,13 @@ class ExtrasGrid extends StatelessWidget {
           return Center(
             child: AppText.body(
               state.errorMessage ?? AppStrings.error,
-              color: AppColors.danger,
+              color: AppColorTokens.of(context).danger,
             ),
           );
         }
         if (state.status == ExtrasStatus.success) {
           if (state.extras.isEmpty) {
-            return _buildEmptyState();
+            return _buildEmptyState(context);
           }
           return GridView.builder(
             shrinkWrap: true,
@@ -63,14 +63,14 @@ class ExtrasGrid extends StatelessWidget {
     );
   }
 
-  Widget _buildEmptyState() {
+  Widget _buildEmptyState(BuildContext context) {
     return Center(
       child: Column(
         children: [
           SizedBox(height: 60.h),
           Icon(
             Icons.restaurant_menu,
-            color: AppColors.textSecondary,
+            color: AppColorTokens.of(context).ink2,
             size: 64.r,
           ),
           SizedBox(height: 16.h),

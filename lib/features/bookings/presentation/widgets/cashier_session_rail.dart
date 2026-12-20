@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../domain/entities/live_sessions_operations_groups.dart';
 import '../../domain/entities/booking.dart';
 import 'cashier_session_tile.dart';
@@ -20,10 +20,10 @@ class CashierSessionRail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sections = [
-      (AppStrings.needsAttention, groups.needsAttention, AppColors.warning),
-      (AppStrings.openTimeSessions, groups.openTime, AppColors.neonCyan),
-      (AppStrings.runningSessions, groups.running, AppColors.neonBlue),
-      (AppStrings.upcomingSessions, groups.upcoming, AppColors.textSecondary),
+      (AppStrings.needsAttention, groups.needsAttention, AppColorTokens.of(context).warning),
+      (AppStrings.openTimeSessions, groups.openTime, AppColorTokens.of(context).accentInk),
+      (AppStrings.runningSessions, groups.running, AppColorTokens.of(context).accentInk),
+      (AppStrings.upcomingSessions, groups.upcoming, AppColorTokens.of(context).ink2),
     ];
     return ListView(
       shrinkWrap: isCompact,
@@ -50,7 +50,7 @@ class CashierSessionRail extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        color: AppColors.textSecondary,
+                        color: AppColorTokens.of(context).ink2,
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
                       ),

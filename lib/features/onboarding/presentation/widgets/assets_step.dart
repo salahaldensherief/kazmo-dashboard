@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/features/categories/presentation/categories/category_cubit.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../../../../art_core/widgets/app_text.dart';
 import '../../../rooms/presentation/cubit/room_cubit.dart';
@@ -60,10 +60,10 @@ class AssetsStep extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(32.r),
       decoration: BoxDecoration(
-        color: AppColors.cardBackground.withValues(alpha: 0.5),
+        color: AppColorTokens.of(context).surface.withValues(alpha: 0.5),
         borderRadius: BorderRadius.circular(16.r),
         border: Border.all(
-          color: AppColors.borderDefault,
+          color: AppColorTokens.of(context).border,
           style: BorderStyle.solid,
         ),
       ),
@@ -72,7 +72,7 @@ class AssetsStep extends StatelessWidget {
           children: [
             Icon(
               Icons.meeting_room_outlined,
-              color: AppColors.textSecondary,
+              color: AppColorTokens.of(context).ink2,
               size: 48.r,
             ),
             SizedBox(height: 16.h),
@@ -87,9 +87,9 @@ class AssetsStep extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: AppColors.cardBackground,
+        color: AppColorTokens.of(context).surface,
         borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: AppColors.borderDefault),
+        border: Border.all(color: AppColorTokens.of(context).border),
       ),
       child: Row(
         children: [
@@ -97,10 +97,10 @@ class AssetsStep extends StatelessWidget {
             width: 48.w,
             height: 48.h,
             decoration: BoxDecoration(
-              color: AppColors.neonBlue.withValues(alpha: 0.1),
+              color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(8.r),
             ),
-            child: const Icon(Icons.videogame_asset, color: AppColors.neonBlue),
+            child: Icon(Icons.videogame_asset, color: AppColorTokens.of(context).accentInk),
           ),
           SizedBox(width: 16.w),
           Expanded(
@@ -118,7 +118,7 @@ class AssetsStep extends StatelessWidget {
           IconButton(
             icon: Icon(
               Icons.delete_outline,
-              color: AppColors.danger,
+              color: AppColorTokens.of(context).danger,
               size: 20.r,
             ),
             onPressed: () {

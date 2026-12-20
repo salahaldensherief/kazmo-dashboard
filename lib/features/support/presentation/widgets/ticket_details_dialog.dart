@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../../../../art_core/widgets/app_dialog.dart';
 import '../../domain/entities/support_ticket_entity.dart';
@@ -107,12 +107,12 @@ class _TicketDetailsDialogState extends State<TicketDetailsDialog> {
               Icons.check_circle_outline,
             ),
           SizedBox(height: 16.h),
-          const Divider(color: AppColors.borderDefault),
+          Divider(color: AppColorTokens.of(context).border),
           SizedBox(height: 12.h),
           Text(
             AppStrings.ticketMessageText,
             style: TextStyle(
-              color: AppColors.neonBlue,
+              color: AppColorTokens.of(context).accentInk,
               fontWeight: FontWeight.bold,
               fontSize: 14.sp,
             ),
@@ -122,26 +122,26 @@ class _TicketDetailsDialogState extends State<TicketDetailsDialog> {
             width: double.infinity,
             padding: EdgeInsets.all(12.r),
             decoration: BoxDecoration(
-              color: AppColors.mutedBackground,
+              color: AppColorTokens.of(context).surfaceSubtle,
               borderRadius: BorderRadius.circular(8.r),
-              border: Border.all(color: AppColors.borderDefault),
+              border: Border.all(color: AppColorTokens.of(context).border),
             ),
             child: Text(
               widget.ticket.message,
               style: TextStyle(
-                color: AppColors.textPrimary,
+                color: AppColorTokens.of(context).ink,
                 fontSize: 13.sp,
                 height: 1.4,
               ),
             ),
           ),
           SizedBox(height: 20.h),
-          const Divider(color: AppColors.borderDefault),
+          Divider(color: AppColorTokens.of(context).border),
           SizedBox(height: 12.h),
           Text(
             AppStrings.updateTicketStatus,
             style: TextStyle(
-              color: AppColors.textPrimary,
+              color: AppColorTokens.of(context).ink,
               fontWeight: FontWeight.bold,
               fontSize: 14.sp,
             ),
@@ -150,16 +150,16 @@ class _TicketDetailsDialogState extends State<TicketDetailsDialog> {
           Container(
             padding: EdgeInsets.symmetric(horizontal: 12.w),
             decoration: BoxDecoration(
-              color: AppColors.mutedBackground,
+              color: AppColorTokens.of(context).surfaceSubtle,
               borderRadius: BorderRadius.circular(8.r),
-              border: Border.all(color: AppColors.borderDefault),
+              border: Border.all(color: AppColorTokens.of(context).border),
             ),
             child: DropdownButtonHideUnderline(
               child: DropdownButton<String>(
                 value: _selectedStatus,
-                dropdownColor: AppColors.cardBackground,
+                dropdownColor: AppColorTokens.of(context).surface,
                 isExpanded: true,
-                style: TextStyle(color: AppColors.textPrimary, fontSize: 14.sp),
+                style: TextStyle(color: AppColorTokens.of(context).ink, fontSize: 14.sp),
                 items: _statusOptions.map((s) {
                   return DropdownMenuItem<String>(
                     value: s['key'],
@@ -179,18 +179,18 @@ class _TicketDetailsDialogState extends State<TicketDetailsDialog> {
           SizedBox(height: 16.h),
           Text(
             AppStrings.adminNotes,
-            style: TextStyle(color: AppColors.textSecondary, fontSize: 13.sp),
+            style: TextStyle(color: AppColorTokens.of(context).ink2, fontSize: 13.sp),
           ),
           SizedBox(height: 6.h),
           TextField(
             controller: _notesController,
             maxLines: 3,
-            style: TextStyle(color: AppColors.textPrimary, fontSize: 13.sp),
+            style: TextStyle(color: AppColorTokens.of(context).ink, fontSize: 13.sp),
             decoration: InputDecoration(
               hintText: AppStrings.adminNotesHint,
-              hintStyle: TextStyle(color: AppColors.textMuted, fontSize: 12.sp),
+              hintStyle: TextStyle(color: AppColorTokens.of(context).inkMuted, fontSize: 12.sp),
               filled: true,
-              fillColor: AppColors.mutedBackground,
+              fillColor: AppColorTokens.of(context).surfaceSubtle,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(8.r),
               ),
@@ -206,17 +206,17 @@ class _TicketDetailsDialogState extends State<TicketDetailsDialog> {
       padding: EdgeInsets.symmetric(vertical: 4.h),
       child: Row(
         children: [
-          Icon(icon, color: AppColors.textSecondary, size: 16.r),
+          Icon(icon, color: AppColorTokens.of(context).ink2, size: 16.r),
           SizedBox(width: 8.w),
           Text(
             '$label:',
-            style: TextStyle(color: AppColors.textSecondary, fontSize: 13.sp),
+            style: TextStyle(color: AppColorTokens.of(context).ink2, fontSize: 13.sp),
           ),
           SizedBox(width: 4.w),
           Text(
             value,
             style: TextStyle(
-              color: AppColors.textPrimary,
+              color: AppColorTokens.of(context).ink,
               fontWeight: FontWeight.bold,
               fontSize: 13.sp,
             ),

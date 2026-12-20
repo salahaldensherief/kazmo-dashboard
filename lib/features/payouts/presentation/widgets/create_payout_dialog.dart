@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
@@ -92,8 +92,8 @@ class _CreatePayoutDialogState extends State<CreatePayoutDialog> {
       actions: [
         AppButton(
           text: AppStrings.cancel,
-          backgroundColor: AppColors.mutedBackground,
-          foregroundColor: AppColors.textPrimary,
+          backgroundColor: AppColorTokens.of(context).surfaceSubtle,
+          foregroundColor: AppColorTokens.of(context).ink,
           onPressed: _isSubmitting ? null : () => Navigator.pop(context),
         ),
         AppButton(
@@ -116,7 +116,7 @@ class _CreatePayoutDialogState extends State<CreatePayoutDialog> {
             SizedBox(height: 12.h),
             Text(
               _errorMessage ?? '',
-              style: const TextStyle(color: AppColors.danger, fontSize: 13),
+              style: TextStyle(color: AppColorTokens.of(context).danger, fontSize: 13),
             ),
           ],
         ],

@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_empty_state_widget.dart';
 import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/widgets/booking_card.dart';
@@ -34,9 +34,9 @@ class BookingsActiveGrid extends StatelessWidget {
     if (bookings.isEmpty) {
       return Container(
         decoration: BoxDecoration(
-          color: AppColors.cardBackground,
+          color: AppColorTokens.of(context).surface,
           borderRadius: BorderRadius.circular(12.r),
-          border: Border.all(color: AppColors.borderDefault),
+          border: Border.all(color: AppColorTokens.of(context).border),
         ),
         child: AppEmptyStateWidget(
           icon: Icons.inbox_rounded,

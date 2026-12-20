@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 
 class CanteenItemsDetailsBox extends StatelessWidget {
@@ -47,10 +47,10 @@ class CanteenItemsDetailsBox extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.all(10.r),
       decoration: BoxDecoration(
-        color: AppColors.mutedBackground,
+        color: AppColorTokens.of(context).surfaceSubtle,
         borderRadius: BorderRadius.circular(10.r),
         border: Border.all(
-          color: AppColors.borderDefault.withValues(alpha: 0.8),
+          color: AppColorTokens.of(context).border.withValues(alpha: 0.8),
         ),
       ),
       child: Column(
@@ -61,13 +61,13 @@ class CanteenItemsDetailsBox extends StatelessWidget {
               Icon(
                 Icons.restaurant_menu_rounded,
                 size: 14.r,
-                color: AppColors.success,
+                color: AppColorTokens.of(context).success,
               ),
               SizedBox(width: 6.w),
               AppText.subHeading(
                 AppStrings.canteenOrderDetails,
                 fontSize: 12.sp,
-                color: AppColors.textPrimary,
+                color: AppColorTokens.of(context).ink,
                 fontWeight: FontWeight.bold,
               ),
             ],
@@ -77,10 +77,10 @@ class CanteenItemsDetailsBox extends StatelessWidget {
             Container(
               padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 4.h),
               decoration: BoxDecoration(
-                color: AppColors.warning.withValues(alpha: 0.1),
+                color: AppColorTokens.of(context).warning.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(4.r),
                 border: Border.all(
-                  color: AppColors.warning.withValues(alpha: 0.3),
+                  color: AppColorTokens.of(context).warning.withValues(alpha: 0.3),
                 ),
               ),
               child: Row(
@@ -88,14 +88,14 @@ class CanteenItemsDetailsBox extends StatelessWidget {
                   Icon(
                     Icons.note_alt_rounded,
                     size: 12.r,
-                    color: AppColors.warning,
+                    color: AppColorTokens.of(context).warning,
                   ),
                   SizedBox(width: 4.w),
                   Expanded(
                     child: AppText.body(
                       'customer_note_label'.tr(args: [(note ?? '').toString()]),
                       fontSize: 10.sp,
-                      color: AppColors.warning,
+                      color: AppColorTokens.of(context).warning,
                     ),
                   ),
                 ],
@@ -144,13 +144,13 @@ class CanteenItemsDetailsBox extends StatelessWidget {
                             vertical: 2.h,
                           ),
                           decoration: BoxDecoration(
-                            color: AppColors.success.withValues(alpha: 0.15),
+                            color: AppColorTokens.of(context).success.withValues(alpha: 0.15),
                             borderRadius: BorderRadius.circular(4.r),
                           ),
                           child: AppText.body(
                             '${qty}x',
                             fontSize: 11.sp,
-                            color: AppColors.success,
+                            color: AppColorTokens.of(context).success,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -159,13 +159,13 @@ class CanteenItemsDetailsBox extends StatelessWidget {
                           child: AppText.body(
                             name,
                             fontSize: 12.sp,
-                            color: AppColors.textPrimary,
+                            color: AppColorTokens.of(context).ink,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
                         if (isLowStock) ...[
                           SizedBox(width: 6.w),
-                          _buildLowStockBadge(),
+                          _buildLowStockBadge(context),
                         ],
                       ],
                     ),
@@ -174,7 +174,7 @@ class CanteenItemsDetailsBox extends StatelessWidget {
                     AppText.body(
                       '${(price * (qty as num)).toStringAsFixed(0)} ${AppStrings.egp}',
                       fontSize: 12.sp,
-                      color: AppColors.textSecondary,
+                      color: AppColorTokens.of(context).ink2,
                       fontWeight: FontWeight.bold,
                     ),
                 ],
@@ -186,7 +186,7 @@ class CanteenItemsDetailsBox extends StatelessWidget {
           if (totalPrice != null && (totalPrice ?? 0) > 0) ...[
             Padding(
               padding: EdgeInsets.symmetric(vertical: 6.h),
-              child: Divider(color: AppColors.borderDefault, height: 1.h),
+              child: Divider(color: AppColorTokens.of(context).border, height: 1.h),
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -194,19 +194,19 @@ class CanteenItemsDetailsBox extends StatelessWidget {
                 AppText.body(
                   AppStrings.extrasTotal,
                   fontSize: 11.sp,
-                  color: AppColors.textMuted,
+                  color: AppColorTokens.of(context).inkMuted,
                   fontWeight: FontWeight.w600,
                 ),
                 Container(
                   padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
                   decoration: BoxDecoration(
-                    color: AppColors.success.withValues(alpha: 0.12),
+                    color: AppColorTokens.of(context).success.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(6.r),
                   ),
                   child: AppText.subHeading(
                     '${(totalPrice ?? 0).toStringAsFixed(0)} ${AppStrings.egp}',
                     fontSize: 12.sp,
-                    color: AppColors.success,
+                    color: AppColorTokens.of(context).success,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -218,23 +218,23 @@ class CanteenItemsDetailsBox extends StatelessWidget {
     );
   }
 
-  static Widget _buildLowStockBadge() {
+  static Widget _buildLowStockBadge(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 2.h),
       decoration: BoxDecoration(
-        color: AppColors.error.withValues(alpha: 0.12),
+        color: AppColorTokens.of(context).danger.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(4.r),
-        border: Border.all(color: AppColors.error.withValues(alpha: 0.3)),
+        border: Border.all(color: AppColorTokens.of(context).danger.withValues(alpha: 0.3)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.warning_amber_rounded, size: 10.r, color: AppColors.error),
+          Icon(Icons.warning_amber_rounded, size: 10.r, color: AppColorTokens.of(context).danger),
           SizedBox(width: 3.w),
           AppText.body(
             AppStrings.lowStockWarning,
             fontSize: 9.sp,
-            color: AppColors.error,
+            color: AppColorTokens.of(context).danger,
             fontWeight: FontWeight.bold,
           ),
         ],
@@ -277,9 +277,9 @@ class _ExpandableComboRowState extends State<_ExpandableComboRow> {
     return Container(
       margin: EdgeInsets.symmetric(vertical: 4.h),
       decoration: BoxDecoration(
-        color: AppColors.primary.withValues(alpha: 0.04),
+        color: AppColorTokens.of(context).accent.withValues(alpha: 0.04),
         borderRadius: BorderRadius.circular(8.r),
-        border: Border.all(color: AppColors.primary.withValues(alpha: 0.15)),
+        border: Border.all(color: AppColorTokens.of(context).accent.withValues(alpha: 0.15)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -300,13 +300,13 @@ class _ExpandableComboRowState extends State<_ExpandableComboRow> {
                       vertical: 2.h,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.primary.withValues(alpha: 0.18),
+                      color: AppColorTokens.of(context).accent.withValues(alpha: 0.18),
                       borderRadius: BorderRadius.circular(4.r),
                     ),
                     child: AppText.body(
                       '${parentQty}x',
                       fontSize: 11.sp,
-                      color: AppColors.primary,
+                      color: AppColorTokens.of(context).accent,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -314,26 +314,26 @@ class _ExpandableComboRowState extends State<_ExpandableComboRow> {
                   Icon(
                     Icons.fastfood_rounded,
                     size: 14.r,
-                    color: AppColors.primary,
+                    color: AppColorTokens.of(context).accent,
                   ),
                   SizedBox(width: 6.w),
                   Expanded(
                     child: AppText.body(
                       parentName,
                       fontSize: 12.sp,
-                      color: AppColors.textPrimary,
+                      color: AppColorTokens.of(context).ink,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                   if (hasAnyLowStock) ...[
-                    CanteenItemsDetailsBox._buildLowStockBadge(),
+                    CanteenItemsDetailsBox._buildLowStockBadge(context),
                     SizedBox(width: 8.w),
                   ],
                   if (parentPrice > 0)
                     AppText.body(
                       '${(parentPrice * (parentQty as num)).toStringAsFixed(0)} ${AppStrings.egp}',
                       fontSize: 12.sp,
-                      color: AppColors.textPrimary,
+                      color: AppColorTokens.of(context).ink,
                       fontWeight: FontWeight.bold,
                     ),
                   if (widget.children.isNotEmpty) ...[
@@ -343,7 +343,7 @@ class _ExpandableComboRowState extends State<_ExpandableComboRow> {
                           ? Icons.keyboard_arrow_up_rounded
                           : Icons.keyboard_arrow_down_rounded,
                       size: 16.r,
-                      color: AppColors.textSecondary,
+                      color: AppColorTokens.of(context).ink2,
                     ),
                   ],
                 ],
@@ -353,7 +353,7 @@ class _ExpandableComboRowState extends State<_ExpandableComboRow> {
 
           // Nested Components (Indented)
           if (_isExpanded && widget.children.isNotEmpty) ...[
-            Divider(color: AppColors.borderDefault, height: 1.h),
+            Divider(color: AppColorTokens.of(context).border, height: 1.h),
             Padding(
               padding: EdgeInsetsDirectional.only(
                 start: 24.w,
@@ -379,18 +379,18 @@ class _ExpandableComboRowState extends State<_ExpandableComboRow> {
                         Icon(
                           Icons.subdirectory_arrow_left_rounded,
                           size: 12.r,
-                          color: AppColors.textMuted,
+                          color: AppColorTokens.of(context).inkMuted,
                         ),
                         SizedBox(width: 4.w),
                         AppText.body(
                           '${cQty}x $cName',
                           fontSize: 11.sp,
-                          color: AppColors.textSecondary,
+                          color: AppColorTokens.of(context).ink2,
                           fontWeight: FontWeight.w500,
                         ),
                         if (isChildLow) ...[
                           SizedBox(width: 6.w),
-                          CanteenItemsDetailsBox._buildLowStockBadge(),
+                          CanteenItemsDetailsBox._buildLowStockBadge(context),
                         ],
                       ],
                     ),

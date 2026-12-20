@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 
 class BookingFinancialsCanteenOrders extends StatelessWidget {
@@ -56,7 +56,7 @@ class BookingFinancialsCanteenOrders extends StatelessWidget {
             decoration: BoxDecoration(
               color: Colors.black.withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(8.r),
-              border: Border.all(color: AppColors.borderDefault),
+              border: Border.all(color: AppColorTokens.of(context).border),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -75,14 +75,14 @@ class BookingFinancialsCanteenOrders extends StatelessWidget {
                           ],
                         ),
                         fontSize: 11.sp,
-                        color: AppColors.neonBlue,
+                        color: AppColorTokens.of(context).accentInk,
                         fontWeight: FontWeight.bold,
                       ),
                       if (timeFormatted.isNotEmpty)
                         AppText.body(
                           timeFormatted,
                           fontSize: 11.sp,
-                          color: AppColors.textMuted,
+                          color: AppColorTokens.of(context).inkMuted,
                         ),
                     ],
                   ),
@@ -121,13 +121,13 @@ class BookingFinancialsCanteenOrders extends StatelessWidget {
                         AppText.body(
                           '${quantity}x $name',
                           fontSize: 12.sp,
-                          color: AppColors.textPrimary,
+                          color: AppColorTokens.of(context).ink,
                         ),
                         if (itemTotal > 0)
                           AppText.body(
                             '${itemTotal.toStringAsFixed(2)} ${AppStrings.egp}',
                             fontSize: 12.sp,
-                            color: AppColors.textSecondary,
+                            color: AppColorTokens.of(context).ink2,
                           ),
                       ],
                     ),
@@ -138,7 +138,7 @@ class BookingFinancialsCanteenOrders extends StatelessWidget {
                   AppText.body(
                     'customer_note_label'.tr(args: [(note).toString()]),
                     fontSize: 11.sp,
-                    color: AppColors.warning,
+                    color: AppColorTokens.of(context).warning,
                   ),
                 ],
                 if (orderTotal > 0) ...[
@@ -153,7 +153,7 @@ class BookingFinancialsCanteenOrders extends StatelessWidget {
                         ],
                       ),
                       fontSize: 11.sp,
-                      color: AppColors.success,
+                      color: AppColorTokens.of(context).success,
                       fontWeight: FontWeight.bold,
                     ),
                   ),

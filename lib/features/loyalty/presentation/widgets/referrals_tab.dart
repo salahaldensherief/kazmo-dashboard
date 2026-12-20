@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/data_table_widget.dart';
 import '../../../../art_core/widgets/app_text.dart';
 import '../../../../art_core/widgets/status_badge.dart';
@@ -18,7 +18,7 @@ class ReferralsTab extends StatelessWidget {
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
     if (referrals.isEmpty) {
-      return _buildEmptyState();
+      return _buildEmptyState(context);
     }
 
     return SingleChildScrollView(
@@ -50,7 +50,7 @@ class ReferralsTab extends StatelessWidget {
                     AppText.body(
                       ref.inviterEmail,
                       fontSize: 12.sp,
-                      color: AppColors.textSecondary,
+                      color: AppColorTokens.of(context).ink2,
                     ),
                   ],
                 ),
@@ -64,7 +64,7 @@ class ReferralsTab extends StatelessWidget {
                     AppText.body(
                       ref.inviteeEmail,
                       fontSize: 12.sp,
-                      color: AppColors.textSecondary,
+                      color: AppColorTokens.of(context).ink2,
                     ),
                   ],
                 ),
@@ -73,7 +73,7 @@ class ReferralsTab extends StatelessWidget {
               DataCell(
                 StatusBadge(
                   text: isCompleted ? AppStrings.completed : AppStrings.pending,
-                  color: isCompleted ? AppColors.success : AppColors.warning,
+                  color: isCompleted ? AppColorTokens.of(context).success : AppColorTokens.of(context).warning,
                 ),
               ),
               DataCell(
@@ -82,8 +82,8 @@ class ReferralsTab extends StatelessWidget {
                       ? AppStrings.rewardIssuedYes
                       : AppStrings.rewardIssuedNo,
                   color: ref.rewardIssued
-                      ? AppColors.neonBlue
-                      : AppColors.textSecondary,
+                      ? AppColorTokens.of(context).accentInk
+                      : AppColorTokens.of(context).ink2,
                 ),
               ),
               DataCell(
@@ -91,7 +91,7 @@ class ReferralsTab extends StatelessWidget {
                   ref.inviterPoints == null
                       ? '—'
                       : '+${ref.inviterPoints} ${AppStrings.pointsUnit}',
-                  color: AppColors.success,
+                  color: AppColorTokens.of(context).success,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -100,7 +100,7 @@ class ReferralsTab extends StatelessWidget {
                   ref.inviteePoints == null
                       ? '—'
                       : '+${ref.inviteePoints} ${AppStrings.pointsUnit}',
-                  color: AppColors.neonBlue,
+                  color: AppColorTokens.of(context).accentInk,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -111,14 +111,14 @@ class ReferralsTab extends StatelessWidget {
     );
   }
 
-  Widget _buildEmptyState() {
+  Widget _buildEmptyState(BuildContext context) {
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Icon(
             Icons.people_outline,
-            color: AppColors.textSecondary,
+            color: AppColorTokens.of(context).ink2,
             size: 64.r,
           ),
           SizedBox(height: 16.h),

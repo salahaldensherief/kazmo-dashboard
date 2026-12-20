@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/app_strings.dart';
 import '../../../../art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_text.dart';
 import '../../../../art_core/widgets/stat_card.dart';
 import '../../data/models/loyalty_stats_model.dart';
@@ -40,21 +41,21 @@ class LoyaltyStatsTab extends StatelessWidget {
                     title: AppStrings.totalAddedPoints,
                     value: '${stats.totalAddedPoints} ${AppStrings.pointsUnit}',
                     icon: Icons.stars_rounded,
-                    iconColor: AppColors.neonBlue,
+                    iconColor: AppColorTokens.of(context).accentInk,
                     trendValue: 0.0,
                   ),
                   StatCard(
                     title: AppStrings.totalReferrals,
                     value: '${stats.totalReferrals}',
                     icon: Icons.people_outline,
-                    iconColor: AppColors.neonPurple,
+                    iconColor: AppColorTokens.of(context).accentInk,
                     trendValue: 0.0,
                   ),
                   StatCard(
                     title: AppStrings.completedReferrals,
                     value: '${stats.completedReferrals}',
                     icon: Icons.task_alt_rounded,
-                    iconColor: AppColors.success,
+                    iconColor: AppColorTokens.of(context).success,
                     trendValue: 0.0,
                   ),
                   StatCard(
@@ -62,14 +63,14 @@ class LoyaltyStatsTab extends StatelessWidget {
                     value:
                         '${stats.totalReferralPoints} ${AppStrings.pointsUnit}',
                     icon: Icons.card_giftcard,
-                    iconColor: AppColors.warning,
+                    iconColor: AppColorTokens.of(context).warning,
                     trendValue: 0.0,
                   ),
                   StatCard(
                     title: AppStrings.totalVouchersIssued,
                     value: '${stats.totalVouchersIssued}',
                     icon: Icons.confirmation_number_outlined,
-                    iconColor: AppColors.neonCyan,
+                    iconColor: AppColorTokens.of(context).accentInk,
                     trendValue: 0.0,
                   ),
                 ],
@@ -82,9 +83,9 @@ class LoyaltyStatsTab extends StatelessWidget {
           Container(
             padding: EdgeInsets.all(24.r),
             decoration: BoxDecoration(
-              color: AppColors.cardBackground,
+              color: AppColorTokens.of(context).surface,
               borderRadius: BorderRadius.circular(16.r),
-              border: Border.all(color: AppColors.borderDefault),
+              border: Border.all(color: AppColorTokens.of(context).border),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -97,7 +98,7 @@ class LoyaltyStatsTab extends StatelessWidget {
                       padding: EdgeInsets.symmetric(vertical: 24.h),
                       child: AppText.body(
                         AppStrings.noResultsMatching,
-                        color: AppColors.textSecondary,
+                        color: AppColorTokens.of(context).ink2,
                       ),
                     ),
                   )
@@ -106,7 +107,7 @@ class LoyaltyStatsTab extends StatelessWidget {
                     spacing: 24.w,
                     runSpacing: 16.h,
                     children: stats.userCountByLevel.entries.map((entry) {
-                      return _buildLevelBadge(entry.key, entry.value);
+                      return _buildLevelBadge(context, entry.key, entry.value);
                     }).toList(),
                   ),
               ],
@@ -117,8 +118,8 @@ class LoyaltyStatsTab extends StatelessWidget {
     );
   }
 
-  Widget _buildLevelBadge(String levelName, int userCount) {
-    Color badgeColor = AppColors.neonBlue;
+  Widget _buildLevelBadge(BuildContext context, String levelName, int userCount) {
+    Color badgeColor = AppColorTokens.of(context).accentInk;
     String localizedName = levelName;
 
     if (levelName.contains('برونزي') ||
@@ -170,7 +171,7 @@ class LoyaltyStatsTab extends StatelessWidget {
           AppText.body(
             AppStrings.usersInLevel,
             fontSize: 12.sp,
-            color: AppColors.textSecondary,
+            color: AppColorTokens.of(context).ink2,
           ),
         ],
       ),

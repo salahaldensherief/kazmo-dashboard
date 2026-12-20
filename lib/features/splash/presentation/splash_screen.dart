@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/assets_manager.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/logo/logo_widget.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -59,10 +59,10 @@ class _SplashScreenState extends State<SplashScreen>
               decoration: BoxDecoration(
                 color: Colors.black,
                 borderRadius: BorderRadius.circular(24.r),
-                border: Border.all(color: AppColors.neonBlue, width: 2.5),
+                border: Border.all(color: AppColorTokens.of(context).accentInk, width: 2.5),
                 boxShadow: [
                   BoxShadow(
-                    color: AppColors.neonBlue.withValues(alpha: 0.35),
+                    color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.35),
                     blurRadius: 30,
                     spreadRadius: 2,
                   ),
@@ -76,7 +76,7 @@ class _SplashScreenState extends State<SplashScreen>
                   height: 150.r,
                   fit: BoxFit.contain,
                   errorBuilder: (context, error, stackTrace) => LogoWidget(
-                    color: AppColors.neonBlue,
+                    color: AppColorTokens.of(context).accentInk,
                     fontSize: 40.sp,
                     width: 36.w,
                     height: 36.h,

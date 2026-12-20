@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:play_spot_dashboard/features/analytics/presentation/dashboard_cubit.dart';
 import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
@@ -46,15 +46,15 @@ class _StationControlActionsBarState extends State<StationControlActionsBar> {
       child: Container(
         padding: EdgeInsets.symmetric(vertical: 9.h),
         decoration: BoxDecoration(
-          color: AppColors.mutedBackground,
+          color: AppColorTokens.of(context).surfaceSubtle,
           borderRadius: BorderRadius.circular(10.r),
-          border: Border.all(color: AppColors.neonBlue.withValues(alpha: 0.3)),
+          border: Border.all(color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.3)),
         ),
         child: Center(
           child: Text(
             label,
             style: TextStyle(
-              color: AppColors.neonBlue,
+              color: AppColorTokens.of(context).accentInk,
               fontSize: 12.sp,
               fontWeight: FontWeight.bold,
             ),
@@ -75,7 +75,7 @@ class _StationControlActionsBarState extends State<StationControlActionsBar> {
         message: AppStrings.confirmEndSessionMessage,
         confirmText: AppStrings.endSession,
         cancelText: AppStrings.cancel,
-        confirmColor: AppColors.danger,
+        confirmColor: AppColorTokens.of(context).danger,
       );
       if (confirmed != true || !context.mounted) return;
       final bookingCubit = context.read<BookingCubit>();
@@ -91,7 +91,7 @@ class _StationControlActionsBarState extends State<StationControlActionsBar> {
             bookingCubit.state.errorMessage ??
             AppStrings.failedToCompleteOpenTime;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(message), backgroundColor: AppColors.danger),
+          SnackBar(content: Text(message), backgroundColor: AppColorTokens.of(context).danger),
         );
         return;
       }
@@ -109,7 +109,7 @@ class _StationControlActionsBarState extends State<StationControlActionsBar> {
                 ? AppStrings.openTimeCompletedSuccess
                 : '${AppStrings.openTimeCompletedSuccess}. ${AppStrings.totalPrice}: $total ${AppStrings.egp}',
           ),
-          backgroundColor: AppColors.success,
+          backgroundColor: AppColorTokens.of(context).success,
         ),
       );
     } finally {
@@ -131,10 +131,10 @@ class _StationControlActionsBarState extends State<StationControlActionsBar> {
           Container(
             padding: EdgeInsets.all(12.r),
             decoration: BoxDecoration(
-              color: AppColors.neonCyan.withValues(alpha: 0.08),
+              color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.08),
               borderRadius: BorderRadius.circular(10.r),
               border: Border.all(
-                color: AppColors.neonCyan.withValues(alpha: 0.3),
+                color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.3),
               ),
             ),
             child: Column(
@@ -144,7 +144,7 @@ class _StationControlActionsBarState extends State<StationControlActionsBar> {
                   children: [
                     Icon(
                       Icons.all_inclusive_rounded,
-                      color: AppColors.neonCyan,
+                      color: AppColorTokens.of(context).accentInk,
                       size: 18.r,
                     ),
                     SizedBox(width: 8.w),
@@ -152,7 +152,7 @@ class _StationControlActionsBarState extends State<StationControlActionsBar> {
                       child: Text(
                         AppStrings.openTimeSessionActive,
                         style: TextStyle(
-                          color: AppColors.neonCyan,
+                          color: AppColorTokens.of(context).accentInk,
                           fontWeight: FontWeight.bold,
                           fontSize: 12.5.sp,
                         ),
@@ -179,7 +179,7 @@ class _StationControlActionsBarState extends State<StationControlActionsBar> {
           Text(
             AppStrings.extendTime,
             style: TextStyle(
-              color: AppColors.textPrimary,
+              color: AppColorTokens.of(context).ink,
               fontSize: 13.sp,
               fontWeight: FontWeight.bold,
             ),
@@ -228,19 +228,19 @@ class _StationControlActionsBarState extends State<StationControlActionsBar> {
                 icon: Icon(
                   Icons.fastfood_rounded,
                   size: 16.sp,
-                  color: AppColors.neonPurple,
+                  color: AppColorTokens.of(context).accentInk,
                 ),
                 label: Text(
                   AppStrings.addExtrasToSession,
                   style: TextStyle(
-                    color: AppColors.neonPurple,
+                    color: AppColorTokens.of(context).accentInk,
                     fontSize: 12.sp,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
                 style: OutlinedButton.styleFrom(
                   side: BorderSide(
-                    color: AppColors.neonPurple.withValues(alpha: 0.4),
+                    color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.4),
                   ),
                   padding: EdgeInsets.symmetric(vertical: 11.h),
                   shape: RoundedRectangleBorder(
@@ -264,18 +264,18 @@ class _StationControlActionsBarState extends State<StationControlActionsBar> {
                 icon: Icon(
                   Icons.swap_horiz_rounded,
                   size: 16.sp,
-                  color: AppColors.textPrimary,
+                  color: AppColorTokens.of(context).ink,
                 ),
                 label: Text(
                   AppStrings.swapRoom,
                   style: TextStyle(
-                    color: AppColors.textPrimary,
+                    color: AppColorTokens.of(context).ink,
                     fontSize: 12.sp,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
                 style: OutlinedButton.styleFrom(
-                  side: const BorderSide(color: AppColors.borderDefault),
+                  side: BorderSide(color: AppColorTokens.of(context).border),
                   padding: EdgeInsets.symmetric(vertical: 11.h),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10.r),

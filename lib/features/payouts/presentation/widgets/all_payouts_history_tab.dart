@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/data_table_widget.dart';
 import 'payout_status_badge.dart';
@@ -42,7 +42,7 @@ class AllPayoutsHistoryTab extends StatelessWidget {
       return Center(
         child: Text(
           AppStrings.noPayoutHistoryFound,
-          style: const TextStyle(color: AppColors.textSecondary),
+          style: TextStyle(color: AppColorTokens.of(context).ink2),
         ),
       );
     }
@@ -80,15 +80,15 @@ class AllPayoutsHistoryTab extends StatelessWidget {
                     ).format(DateTime.parse(p['paid_at']))
                   : '-';
 
-              final actionButtons = _buildActions(status, payoutId);
+              final actionButtons = _buildActions(context, status, payoutId);
 
               return DataRow(
                 cells: [
                   DataCell(
                     Text(
                       p['lounges']?['name'] ?? '-',
-                      style: const TextStyle(
-                        color: AppColors.textPrimary,
+                      style: TextStyle(
+                        color: AppColorTokens.of(context).ink,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -96,50 +96,50 @@ class AllPayoutsHistoryTab extends StatelessWidget {
                   DataCell(
                     Text(
                       p['period_start'] ?? '',
-                      style: const TextStyle(color: AppColors.textSecondary),
+                      style: TextStyle(color: AppColorTokens.of(context).ink2),
                     ),
                   ),
                   DataCell(
                     Text(
                       p['period_end'] ?? '',
-                      style: const TextStyle(color: AppColors.textSecondary),
+                      style: TextStyle(color: AppColorTokens.of(context).ink2),
                     ),
                   ),
                   DataCell(
                     Text(
                       '\$${((p['total_amount'] as num?) ?? (p['amount'] as num?) ?? 0).toStringAsFixed(2)}',
-                      style: const TextStyle(color: AppColors.neonGreen),
+                      style: TextStyle(color: AppColorTokens.of(context).success),
                     ),
                   ),
                   DataCell(
                     Text(
                       (p['payment_count'] ?? '-').toString(),
-                      style: const TextStyle(color: AppColors.textSecondary),
+                      style: TextStyle(color: AppColorTokens.of(context).ink2),
                     ),
                   ),
                   DataCell(PayoutStatusBadge(status: status)),
                   DataCell(
                     Text(
                       createdAt,
-                      style: const TextStyle(color: AppColors.textSecondary),
+                      style: TextStyle(color: AppColorTokens.of(context).ink2),
                     ),
                   ),
                   DataCell(
                     Text(
                       paidAt,
-                      style: const TextStyle(color: AppColors.textSecondary),
+                      style: TextStyle(color: AppColorTokens.of(context).ink2),
                     ),
                   ),
                   DataCell(
                     Text(
                       p['transfer_reference'] ?? '-',
-                      style: const TextStyle(color: AppColors.textSecondary),
+                      style: TextStyle(color: AppColorTokens.of(context).ink2),
                     ),
                   ),
                   DataCell(
                     Text(
                       p['transfer_method'] ?? '-',
-                      style: const TextStyle(color: AppColors.textSecondary),
+                      style: TextStyle(color: AppColorTokens.of(context).ink2),
                     ),
                   ),
                   DataCell(Wrap(spacing: 8.w, children: actionButtons)),
@@ -173,14 +173,14 @@ class AllPayoutsHistoryTab extends StatelessWidget {
     final amount = ((p['total_amount'] as num?) ?? (p['amount'] as num?) ?? 0)
         .toStringAsFixed(2);
     final loungeName = p['lounges']?['name']?.toString() ?? '-';
-    final actionButtons = _buildActions(status, payoutId);
+    final actionButtons = _buildActions(context, status, payoutId);
 
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: AppColors.cardBackground,
+        color: AppColorTokens.of(context).surface,
         borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: AppColors.borderDefault),
+        border: Border.all(color: AppColorTokens.of(context).border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -192,7 +192,7 @@ class AllPayoutsHistoryTab extends StatelessWidget {
                 child: Text(
                   loungeName,
                   style: TextStyle(
-                    color: AppColors.textPrimary,
+                    color: AppColorTokens.of(context).ink,
                     fontWeight: FontWeight.bold,
                     fontSize: 14.sp,
                   ),
@@ -209,14 +209,14 @@ class AllPayoutsHistoryTab extends StatelessWidget {
               Text(
                 '${AppStrings.periodStart}: ${p['period_start'] ?? '-'}',
                 style: TextStyle(
-                  color: AppColors.textSecondary,
+                  color: AppColorTokens.of(context).ink2,
                   fontSize: 12.sp,
                 ),
               ),
               Text(
                 '${AppStrings.periodEnd}: ${p['period_end'] ?? '-'}',
                 style: TextStyle(
-                  color: AppColors.textSecondary,
+                  color: AppColorTokens.of(context).ink2,
                   fontSize: 12.sp,
                 ),
               ),
@@ -229,7 +229,7 @@ class AllPayoutsHistoryTab extends StatelessWidget {
               Text(
                 '\$$amount',
                 style: TextStyle(
-                  color: AppColors.neonGreen,
+                  color: AppColorTokens.of(context).success,
                   fontWeight: FontWeight.bold,
                   fontSize: 16.sp,
                 ),
@@ -237,7 +237,7 @@ class AllPayoutsHistoryTab extends StatelessWidget {
               Text(
                 '${AppStrings.count}: ${p['payment_count'] ?? '-'}',
                 style: TextStyle(
-                  color: AppColors.textSecondary,
+                  color: AppColorTokens.of(context).ink2,
                   fontSize: 12.sp,
                 ),
               ),
@@ -253,7 +253,7 @@ class AllPayoutsHistoryTab extends StatelessWidget {
                   Text(
                     '${AppStrings.method}: ${p['transfer_method']}',
                     style: TextStyle(
-                      color: AppColors.textMuted,
+                      color: AppColorTokens.of(context).inkMuted,
                       fontSize: 11.sp,
                     ),
                   ),
@@ -261,7 +261,7 @@ class AllPayoutsHistoryTab extends StatelessWidget {
                   Text(
                     '${AppStrings.transferRef}: ${p['transfer_reference']}',
                     style: TextStyle(
-                      color: AppColors.textMuted,
+                      color: AppColorTokens.of(context).inkMuted,
                       fontSize: 11.sp,
                     ),
                   ),
@@ -274,12 +274,12 @@ class AllPayoutsHistoryTab extends StatelessWidget {
             children: [
               Text(
                 '${AppStrings.createdAt}: $createdAt',
-                style: TextStyle(color: AppColors.textMuted, fontSize: 11.sp),
+                style: TextStyle(color: AppColorTokens.of(context).inkMuted, fontSize: 11.sp),
               ),
               if (paidAt != '-')
                 Text(
                   '${AppStrings.paidAt}: $paidAt',
-                  style: TextStyle(color: AppColors.textMuted, fontSize: 11.sp),
+                  style: TextStyle(color: AppColorTokens.of(context).inkMuted, fontSize: 11.sp),
                 ),
             ],
           ),
@@ -292,7 +292,11 @@ class AllPayoutsHistoryTab extends StatelessWidget {
     );
   }
 
-  List<Widget> _buildActions(String status, String payoutId) {
+  List<Widget> _buildActions(
+    BuildContext context,
+    String status,
+    String payoutId,
+  ) {
     final List<Widget> actionButtons = [];
 
     if (status == 'pending') {
@@ -308,7 +312,7 @@ class AllPayoutsHistoryTab extends StatelessWidget {
         AppButton(
           text: AppStrings.cancel,
           variant: AppButtonVariant.text,
-          foregroundColor: AppColors.danger,
+          foregroundColor: AppColorTokens.of(context).danger,
           padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
           fontSize: 12.sp,
           onPressed: () => onCancel(payoutId),
@@ -327,7 +331,7 @@ class AllPayoutsHistoryTab extends StatelessWidget {
         AppButton(
           text: AppStrings.pay,
           variant: AppButtonVariant.text,
-          foregroundColor: AppColors.neonGreen,
+          foregroundColor: AppColorTokens.of(context).success,
           padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
           fontSize: 12.sp,
           onPressed: () => onPay(payoutId),
@@ -346,7 +350,7 @@ class AllPayoutsHistoryTab extends StatelessWidget {
         AppButton(
           text: AppStrings.pay,
           variant: AppButtonVariant.text,
-          foregroundColor: AppColors.neonGreen,
+          foregroundColor: AppColorTokens.of(context).success,
           padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
           fontSize: 12.sp,
           onPressed: () => onPay(payoutId),
@@ -377,7 +381,7 @@ class AllPayoutsHistoryTab extends StatelessWidget {
       AppButton(
         text: AppStrings.details,
         variant: AppButtonVariant.text,
-        foregroundColor: AppColors.neonCyan,
+        foregroundColor: AppColorTokens.of(context).accentInk,
         padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
         fontSize: 12.sp,
         onPressed: () => onViewDetails(payoutId),

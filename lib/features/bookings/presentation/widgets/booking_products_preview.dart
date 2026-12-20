@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
 import 'package:play_spot_dashboard/features/lounges/domain/entities/extra_entity.dart';
@@ -164,9 +164,9 @@ class BookingProductsPreview extends StatelessWidget {
       margin: EdgeInsets.only(top: 4.h, bottom: 2.h),
       padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
       decoration: BoxDecoration(
-        color: AppColors.mutedBackground.withValues(alpha: 0.5),
+        color: AppColorTokens.of(context).surfaceSubtle.withValues(alpha: 0.5),
         borderRadius: BorderRadius.circular(8.r),
-        border: Border.all(color: AppColors.neonPurple.withValues(alpha: 0.3)),
+        border: Border.all(color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -179,7 +179,7 @@ class BookingProductsPreview extends StatelessWidget {
                   Icon(
                     Icons.restaurant_menu_rounded,
                     size: 12.r,
-                    color: AppColors.neonPurple,
+                    color: AppColorTokens.of(context).accentInk,
                   ),
                   SizedBox(width: 4.w),
                   AppText.body(
@@ -187,7 +187,7 @@ class BookingProductsPreview extends StatelessWidget {
                       args: [(allItems.length).toString()],
                     ),
                     fontSize: 9.5.sp,
-                    color: AppColors.neonPurple,
+                    color: AppColorTokens.of(context).accentInk,
                     fontWeight: FontWeight.bold,
                   ),
                 ],
@@ -220,14 +220,14 @@ class BookingProductsPreview extends StatelessWidget {
                               Icon(
                                 itemIcon,
                                 size: 10.r,
-                                color: AppColors.neonCyan,
+                                color: AppColorTokens.of(context).accentInk,
                               ),
                               SizedBox(width: 4.w),
                               Expanded(
                                 child: Text(
                                   '${qty}x $name',
                                   style: TextStyle(
-                                    color: AppColors.textPrimary,
+                                    color: AppColorTokens.of(context).ink,
                                     fontSize: 9.5.sp,
                                     fontWeight: FontWeight.w500,
                                   ),
@@ -244,7 +244,7 @@ class BookingProductsPreview extends StatelessWidget {
                               args: [(itemTotal.toStringAsFixed(0)).toString()],
                             ),
                             style: TextStyle(
-                              color: AppColors.neonGreen,
+                              color: AppColorTokens.of(context).success,
                               fontSize: 9.sp,
                               fontWeight: FontWeight.bold,
                             ),
@@ -261,7 +261,7 @@ class BookingProductsPreview extends StatelessWidget {
             Text(
               '+ $overflowCount ${AppStrings.moreItemsTapToView}',
               style: TextStyle(
-                color: AppColors.textSecondary,
+                color: AppColorTokens.of(context).ink2,
                 fontSize: 8.5.sp,
                 fontStyle: FontStyle.italic,
               ),

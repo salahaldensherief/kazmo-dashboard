@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/widgets/add_extras_dialog.dart';
 
@@ -52,7 +52,7 @@ class AddBookingExtrasSection extends StatelessWidget {
                 Icon(
                   Icons.restaurant_menu_rounded,
                   size: 18.r,
-                  color: AppColors.neonBlue,
+                  color: AppColorTokens.of(context).accentInk,
                 ),
                 SizedBox(width: 6.w),
                 Flexible(
@@ -74,14 +74,14 @@ class AddBookingExtrasSection extends StatelessWidget {
                     Icon(
                       Icons.add_circle_outline,
                       size: 16.r,
-                      color: AppColors.neonBlue,
+                      color: AppColorTokens.of(context).accentInk,
                     ),
                     SizedBox(width: 4.w),
                     Flexible(
                       child: AppText.body(
                         AppStrings.addExtrasToSession,
                         fontSize: 12.sp,
-                        color: AppColors.neonBlue,
+                        color: AppColorTokens.of(context).accentInk,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -96,23 +96,23 @@ class AddBookingExtrasSection extends StatelessWidget {
           Container(
             padding: EdgeInsets.all(12.r),
             decoration: BoxDecoration(
-              color: AppColors.cardBackground,
+              color: AppColorTokens.of(context).surface,
               borderRadius: BorderRadius.circular(8.r),
-              border: Border.all(color: AppColors.borderDefault),
+              border: Border.all(color: AppColorTokens.of(context).border),
             ),
             child: Row(
               children: [
                 Icon(
                   Icons.info_outline,
                   size: 16.r,
-                  color: AppColors.textMuted,
+                  color: AppColorTokens.of(context).inkMuted,
                 ),
                 SizedBox(width: 8.w),
                 Expanded(
                   child: AppText.body(
                     AppStrings.noBookingExtras,
                     fontSize: 12.sp,
-                    color: AppColors.textMuted,
+                    color: AppColorTokens.of(context).inkMuted,
                   ),
                 ),
               ],
@@ -129,10 +129,10 @@ class AddBookingExtrasSection extends StatelessWidget {
               final price = (item['price'] ?? item['unit_price'] ?? 0.0) * qty;
 
               return Chip(
-                backgroundColor: AppColors.neonBlue.withValues(alpha: 0.1),
-                side: const BorderSide(color: AppColors.neonBlue),
+                backgroundColor: AppColorTokens.of(context).accentInk.withValues(alpha: 0.1),
+                side: BorderSide(color: AppColorTokens.of(context).accentInk),
                 avatar: CircleAvatar(
-                  backgroundColor: AppColors.neonBlue,
+                  backgroundColor: AppColorTokens.of(context).accentInk,
                   child: Text(
                     '$qty',
                     style: TextStyle(
@@ -145,12 +145,12 @@ class AddBookingExtrasSection extends StatelessWidget {
                 label: Text(
                   '$name (${price.toStringAsFixed(0)} ${AppStrings.egp})',
                   style: TextStyle(
-                    color: AppColors.textPrimary,
+                    color: AppColorTokens.of(context).ink,
                     fontSize: 11.sp,
                   ),
                 ),
-                deleteIcon: const Icon(Icons.close, size: 14),
-                deleteIconColor: AppColors.danger,
+                deleteIcon: Icon(Icons.close, size: 14),
+                deleteIconColor: AppColorTokens.of(context).danger,
                 onDeleted: () => _removeExtra(index),
               );
             }),

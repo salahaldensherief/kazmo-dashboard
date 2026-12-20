@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import 'package:play_spot_dashboard/features/lounges/domain/entities/lounge.dart';
 
@@ -72,18 +72,18 @@ class LoungeDiscountBanner extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            AppColors.warning.withValues(alpha: 0.2),
-            AppColors.neonPurple.withValues(alpha: 0.2),
+            AppColorTokens.of(context).warning.withValues(alpha: 0.2),
+            AppColorTokens.of(context).accentInk.withValues(alpha: 0.2),
           ],
         ),
         borderRadius: BorderRadius.circular(12.r),
         border: Border.all(
-          color: AppColors.warning.withValues(alpha: 0.5),
+          color: AppColorTokens.of(context).warning.withValues(alpha: 0.5),
           width: 1.2,
         ),
         boxShadow: [
           BoxShadow(
-            color: AppColors.warning.withValues(alpha: 0.15),
+            color: AppColorTokens.of(context).warning.withValues(alpha: 0.15),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -97,8 +97,8 @@ class LoungeDiscountBanner extends StatelessWidget {
               children: [
                 Container(
                   padding: EdgeInsets.all(6.r),
-                  decoration: const BoxDecoration(
-                    color: AppColors.warning,
+                  decoration: BoxDecoration(
+                    color: AppColorTokens.of(context).warning,
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
@@ -117,7 +117,7 @@ class LoungeDiscountBanner extends StatelessWidget {
                           AppText.subHeading(
                             '🎉 $promoTitle',
                             fontSize: 13.sp,
-                            color: AppColors.textPrimary,
+                            color: AppColorTokens.of(context).ink,
                             fontWeight: FontWeight.bold,
                           ),
                           SizedBox(width: 8.w),
@@ -127,7 +127,7 @@ class LoungeDiscountBanner extends StatelessWidget {
                               vertical: 2.h,
                             ),
                             decoration: BoxDecoration(
-                              color: AppColors.warning,
+                              color: AppColorTokens.of(context).warning,
                               borderRadius: BorderRadius.circular(10.r),
                             ),
                             child: Text(
@@ -154,7 +154,7 @@ class LoungeDiscountBanner extends StatelessWidget {
                             args: [(expiration).toString()],
                           ),
                           fontSize: 10.sp,
-                          color: AppColors.textSecondary,
+                          color: AppColorTokens.of(context).ink2,
                         ),
                       ],
                     ],
@@ -169,12 +169,12 @@ class LoungeDiscountBanner extends StatelessWidget {
               icon: Icon(
                 Icons.tune_rounded,
                 size: 14.r,
-                color: AppColors.warning,
+                color: AppColorTokens.of(context).warning,
               ),
               label: Text(
                 'manage_lounge_discount'.tr(),
                 style: TextStyle(
-                  color: AppColors.warning,
+                  color: AppColorTokens.of(context).warning,
                   fontSize: 11.sp,
                   fontWeight: FontWeight.bold,
                 ),

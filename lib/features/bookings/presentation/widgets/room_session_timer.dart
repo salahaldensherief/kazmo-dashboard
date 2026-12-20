@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import '../../domain/services/session_timer_reading.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import '../../domain/entities/booking.dart';
 import 'session_time_builder.dart';
 
@@ -40,14 +40,14 @@ class RoomSessionTimer extends StatelessWidget {
                   height: 1.15,
                   fontWeight: FontWeight.w800,
                   fontFeatures: const [FontFeature.tabularFigures()],
-                  color: expired ? AppColors.warning : Colors.white,
+                  color: expired ? AppColorTokens.of(context).warning : Colors.white,
                 ),
               ),
               const SizedBox(height: 3),
               Text(
                 label,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 11,
                   height: 1.3,
                   color: Color(0xffc8d8ee),

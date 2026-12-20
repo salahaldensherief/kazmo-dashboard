@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import 'package:play_spot_dashboard/art_core/widgets/data_table_widget.dart';
@@ -44,12 +44,12 @@ class LoyaltyDataTable extends StatelessWidget {
                     children: [
                       AppText.body(
                         opt.titleEn,
-                        color: AppColors.textPrimary,
+                        color: AppColorTokens.of(context).ink,
                         fontWeight: FontWeight.bold,
                       ),
                       AppText.body(
                         opt.titleAr,
-                        color: AppColors.textSecondary,
+                        color: AppColorTokens.of(context).ink2,
                         fontSize: 11.sp,
                       ),
                     ],
@@ -61,7 +61,7 @@ class LoyaltyDataTable extends StatelessWidget {
                     opt.rewardType == 'discount_fixed'
                         ? "${opt.rewardValue.toStringAsFixed(0)} ${AppStrings.egp} Off"
                         : "Free Hour",
-                    color: AppColors.neonBlue,
+                    color: AppColorTokens.of(context).accentInk,
                   ),
                 ),
                 DataCell(
@@ -73,9 +73,9 @@ class LoyaltyDataTable extends StatelessWidget {
                   Row(
                     children: [
                       IconButton(
-                        icon: const Icon(
+                        icon: Icon(
                           Icons.edit_outlined,
-                          color: AppColors.textSecondary,
+                          color: AppColorTokens.of(context).ink2,
                           size: 20,
                         ),
                         onPressed: () => onEdit(opt),
@@ -86,17 +86,17 @@ class LoyaltyDataTable extends StatelessWidget {
                               ? Icons.visibility_off_outlined
                               : Icons.visibility_outlined,
                           color: opt.isActive
-                              ? AppColors.warning
-                              : AppColors.success,
+                              ? AppColorTokens.of(context).warning
+                              : AppColorTokens.of(context).success,
                           size: 20,
                         ),
                         onPressed: () =>
                             cubit.toggleOptionStatus(opt.id, !opt.isActive),
                       ),
                       IconButton(
-                        icon: const Icon(
+                        icon: Icon(
                           Icons.delete_outline,
-                          color: AppColors.danger,
+                          color: AppColorTokens.of(context).danger,
                           size: 20,
                         ),
                         onPressed: () => _confirmDelete(context, opt),
@@ -115,10 +115,10 @@ class LoyaltyDataTable extends StatelessWidget {
     showDialog(
       context: context,
       builder: (diagContext) => AlertDialog(
-        backgroundColor: AppColors.cardBackground,
+        backgroundColor: AppColorTokens.of(context).surface,
         title: Text(
           AppStrings.deleteConfirmation,
-          style: const TextStyle(color: AppColors.textPrimary),
+          style: TextStyle(color: AppColorTokens.of(context).ink),
         ),
         content: Text('${AppStrings.deleteWarning} "${option.titleEn}"?'),
         actions: [

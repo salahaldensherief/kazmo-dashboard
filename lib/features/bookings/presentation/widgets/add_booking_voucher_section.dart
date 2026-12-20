@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
@@ -117,10 +117,10 @@ class _AddBookingVoucherSectionState extends State<AddBookingVoucherSection> {
                 hintText: AppStrings.enterVoucherCodeHint,
                 suffix: _appliedCode != null
                     ? IconButton(
-                        icon: const Icon(
+                        icon: Icon(
                           Icons.clear,
                           size: 18,
-                          color: AppColors.textMuted,
+                          color: AppColorTokens.of(context).inkMuted,
                         ),
                         onPressed: _clearVoucher,
                       )
@@ -152,16 +152,16 @@ class _AddBookingVoucherSectionState extends State<AddBookingVoucherSection> {
           SizedBox(height: 6.h),
           Text(
             _errorMessage!,
-            style: TextStyle(color: AppColors.danger, fontSize: 12.sp),
+            style: TextStyle(color: AppColorTokens.of(context).danger, fontSize: 12.sp),
           ),
         ],
         if (_appliedCode != null) ...[
           SizedBox(height: 6.h),
           Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.check_circle,
-                color: AppColors.success,
+                color: AppColorTokens.of(context).success,
                 size: 16,
               ),
               SizedBox(width: 4.w),
@@ -175,7 +175,7 @@ class _AddBookingVoucherSectionState extends State<AddBookingVoucherSection> {
                     },
                   ),
                   style: TextStyle(
-                    color: AppColors.success,
+                    color: AppColorTokens.of(context).success,
                     fontSize: 12.sp,
                     fontWeight: FontWeight.bold,
                   ),

@@ -3,7 +3,7 @@ part of 'lounge_setup_view.dart';
 extension _LoungeSetupContent on _LoungeSetupViewState {
   Widget _buildScaffold(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.scaffoldBackground,
+      backgroundColor: AppColorTokens.of(context).canvas,
       body: MultiBlocListener(
         listeners: [
           BlocListener<OnboardingCubit, OnboardingState>(
@@ -22,9 +22,9 @@ extension _LoungeSetupContent on _LoungeSetupViewState {
                   SnackBar(
                     content: AppText.body(
                       state.errorMessage ?? AppStrings.actionFailed,
-                      color: AppColors.textPrimary,
+                      color: AppColorTokens.of(context).ink,
                     ),
-                    backgroundColor: AppColors.danger,
+                    backgroundColor: AppColorTokens.of(context).danger,
                   ),
                 );
               }
@@ -39,9 +39,9 @@ extension _LoungeSetupContent on _LoungeSetupViewState {
                   SnackBar(
                     content: AppText.body(
                       '${AppStrings.error}: ${state.errorMessage ?? AppStrings.actionFailed}',
-                      color: AppColors.textPrimary,
+                      color: AppColorTokens.of(context).ink,
                     ),
-                    backgroundColor: AppColors.danger,
+                    backgroundColor: AppColorTokens.of(context).danger,
                   ),
                 );
               }
@@ -63,9 +63,9 @@ extension _LoungeSetupContent on _LoungeSetupViewState {
               margin: const EdgeInsets.all(16),
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: AppColors.cardBackground,
+                color: AppColorTokens.of(context).surface,
                 borderRadius: BorderRadius.circular(24.r),
-                border: Border.all(color: AppColors.borderDefault),
+                border: Border.all(color: AppColorTokens.of(context).border),
               ),
               child: BlocBuilder<OnboardingCubit, OnboardingState>(
                 buildWhen: (previous, current) =>
@@ -92,7 +92,7 @@ extension _LoungeSetupContent on _LoungeSetupViewState {
                                     child: AppText.body(
                                       state.reviewNotes ?? '',
                                       fontSize: 16,
-                                      color: AppColors.warning,
+                                      color: AppColorTokens.of(context).warning,
                                     ),
                                   ),
                                 const SizedBox(height: 20),

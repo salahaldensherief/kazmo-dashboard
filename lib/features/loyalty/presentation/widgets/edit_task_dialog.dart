@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../../../../art_core/widgets/app_dialog.dart';
 import '../../../../art_core/widgets/app_text.dart';
@@ -151,12 +151,12 @@ class _EditTaskDialogState extends State<EditTaskDialog> {
             // Active status toggle
             SwitchListTile(
               value: _isActive,
-              activeThumbColor: AppColors.neonBlue,
+              activeThumbColor: AppColorTokens.of(context).accentInk,
               title: AppText.body(AppStrings.taskStatus),
               subtitle: AppText.body(
                 _isActive ? AppStrings.active : AppStrings.inactive,
                 fontSize: 12.sp,
-                color: AppColors.textSecondary,
+                color: AppColorTokens.of(context).ink2,
               ),
               onChanged: (val) => setState(() => _isActive = val),
             ),

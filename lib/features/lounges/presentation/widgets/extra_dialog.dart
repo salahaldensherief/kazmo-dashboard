@@ -3,7 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_image_picker.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
@@ -112,7 +112,7 @@ class _ExtraDialogState extends State<ExtraDialog> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(AppStrings.imageUploadError(e.toString())),
-              backgroundColor: AppColors.danger,
+              backgroundColor: AppColorTokens.of(context).danger,
             ),
           );
           setState(() {
@@ -153,7 +153,7 @@ class _ExtraDialogState extends State<ExtraDialog> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('${AppStrings.error}: $error'),
-            backgroundColor: AppColors.danger,
+            backgroundColor: AppColorTokens.of(context).danger,
           ),
         );
       }
@@ -168,7 +168,7 @@ class _ExtraDialogState extends State<ExtraDialog> {
     final bool canEditPrice = context.hasPermission('menu_edit_prices');
 
     return Dialog(
-      backgroundColor: AppColors.cardBackground,
+      backgroundColor: AppColorTokens.of(context).surface,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
       child: Container(
         width: 480.w,
@@ -192,9 +192,9 @@ class _ExtraDialogState extends State<ExtraDialog> {
                   ),
                   IconButton(
                     onPressed: () => Navigator.pop(context),
-                    icon: const Icon(
+                    icon: Icon(
                       Icons.close,
-                      color: AppColors.textSecondary,
+                      color: AppColorTokens.of(context).ink2,
                     ),
                     padding: EdgeInsets.zero,
                     constraints: const BoxConstraints(),
@@ -202,7 +202,7 @@ class _ExtraDialogState extends State<ExtraDialog> {
                 ],
               ),
             ),
-            const Divider(height: 1, color: AppColors.divider),
+            Divider(height: 1, color: AppColorTokens.of(context).border),
             Flexible(
               child: Scrollbar(
                 controller: _scrollController,
@@ -285,13 +285,13 @@ class _ExtraDialogState extends State<ExtraDialog> {
                           },
                         ),
                         SizedBox(height: 20.h),
-                        const Divider(color: AppColors.divider),
+                        Divider(color: AppColorTokens.of(context).border),
                         SizedBox(height: 12.h),
                         SwitchListTile(
                           contentPadding: EdgeInsets.zero,
                           title: AppText.body(AppStrings.trackStock),
                           value: _trackStock,
-                          activeThumbColor: AppColors.neonBlue,
+                          activeThumbColor: AppColorTokens.of(context).accentInk,
                           onChanged: (val) => setState(() => _trackStock = val),
                         ),
                         if (_trackStock) ...[
@@ -324,7 +324,7 @@ class _ExtraDialogState extends State<ExtraDialog> {
                 ),
               ),
             ),
-            const Divider(height: 1, color: AppColors.divider),
+            Divider(height: 1, color: AppColorTokens.of(context).border),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 28.r, vertical: 16.r),
               child: Row(

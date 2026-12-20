@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import 'package:play_spot_dashboard/art_core/widgets/shimmer_loading.dart';
@@ -51,12 +51,12 @@ class UtilizationChart extends StatelessWidget {
                       Icon(
                         Icons.pie_chart_outline,
                         size: 36.r,
-                        color: AppColors.textMuted,
+                        color: AppColorTokens.of(context).inkMuted,
                       ),
                       SizedBox(height: 6.h),
                       AppText.body(
                         AppStrings.noRoomsAdded,
-                        color: AppColors.textSecondary,
+                        color: AppColorTokens.of(context).ink2,
                         fontSize: 12.sp,
                       ),
                       SizedBox(height: 8.h),
@@ -86,11 +86,11 @@ class UtilizationChart extends StatelessWidget {
                 .toSet();
 
             final colors = [
-              AppColors.neonBlue,
-              AppColors.neonPurple,
-              AppColors.neonCyan,
-              AppColors.neonGreen,
-              AppColors.warning,
+              AppColorTokens.of(context).accentInk,
+              AppColorTokens.of(context).accentInk,
+              AppColorTokens.of(context).accentInk,
+              AppColorTokens.of(context).success,
+              AppColorTokens.of(context).warning,
             ];
 
             final barGroups = <BarChartGroupData>[];
@@ -126,7 +126,7 @@ class UtilizationChart extends StatelessWidget {
                               child: Text(
                                 roomNames[index],
                                 style: TextStyle(
-                                  color: AppColors.textSecondary,
+                                  color: AppColorTokens.of(context).ink2,
                                   fontSize: 10.sp,
                                 ),
                                 maxLines: 1,
@@ -145,7 +145,7 @@ class UtilizationChart extends StatelessWidget {
                         getTitlesWidget: (value, meta) => Text(
                           '${value.toInt()}%',
                           style: TextStyle(
-                            color: AppColors.textSecondary,
+                            color: AppColorTokens.of(context).ink2,
                             fontSize: 10.sp,
                           ),
                         ),

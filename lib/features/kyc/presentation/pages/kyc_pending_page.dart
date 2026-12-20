@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_text.dart';
 import '../../../auth/presentation/login/login_cubit.dart';
 import '../../../auth/presentation/login/login_state.dart';
@@ -19,7 +19,7 @@ class KycPendingPage extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 600),
           child: Card(
-            color: AppColors.cardBackground,
+            color: AppColorTokens.of(context).surface,
             child: Padding(
               padding: const EdgeInsets.all(24),
               child: BlocBuilder<LoginCubit, LoginState>(
@@ -43,10 +43,10 @@ class KycPendingPage extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Icon(
+        Icon(
           Icons.pending_actions_outlined,
           size: 56,
-          color: AppColors.warning,
+          color: AppColorTokens.of(context).warning,
         ),
         const SizedBox(height: 20),
         AppText.heading(
@@ -83,7 +83,7 @@ class KycPendingPage extends StatelessWidget {
                       height: 18,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
-                  : const Icon(Icons.refresh),
+                  : Icon(Icons.refresh),
               label: Text('kyc_pending.refresh'.tr()),
             ),
             OutlinedButton(

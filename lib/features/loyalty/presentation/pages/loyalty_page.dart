@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_adaptive_page_header.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../../../../art_core/widgets/app_text.dart';
@@ -126,15 +126,15 @@ class _LoyaltyPageState extends State<LoyaltyPage>
           // Custom Styled TabBar
           Container(
             decoration: BoxDecoration(
-              color: AppColors.cardBackground,
+              color: AppColorTokens.of(context).surface,
               borderRadius: BorderRadius.circular(12.r),
-              border: Border.all(color: AppColors.borderDefault),
+              border: Border.all(color: AppColorTokens.of(context).border),
             ),
             child: TabBar(
               controller: _tabController,
-              indicatorColor: AppColors.neonBlue,
-              labelColor: AppColors.neonBlue,
-              unselectedLabelColor: AppColors.textSecondary,
+              indicatorColor: AppColorTokens.of(context).accentInk,
+              labelColor: AppColorTokens.of(context).accentInk,
+              unselectedLabelColor: AppColorTokens.of(context).ink2,
               labelStyle: TextStyle(
                 fontSize: 14.sp,
                 fontWeight: FontWeight.bold,
@@ -142,23 +142,23 @@ class _LoyaltyPageState extends State<LoyaltyPage>
               tabs: [
                 Tab(
                   text: AppStrings.loyaltyStatsTab,
-                  icon: const Icon(Icons.insights_rounded),
+                  icon: Icon(Icons.insights_rounded),
                 ),
                 Tab(
                   text: AppStrings.referralsTab,
-                  icon: const Icon(Icons.people_alt_outlined),
+                  icon: Icon(Icons.people_alt_outlined),
                 ),
                 Tab(
                   text: AppStrings.tasksTab,
-                  icon: const Icon(Icons.assignment_turned_in_outlined),
+                  icon: Icon(Icons.assignment_turned_in_outlined),
                 ),
                 Tab(
                   text: AppStrings.levelsTab,
-                  icon: const Icon(Icons.workspace_premium_outlined),
+                  icon: Icon(Icons.workspace_premium_outlined),
                 ),
                 Tab(
                   text: AppStrings.redemptionsTab,
-                  icon: const Icon(Icons.card_giftcard_outlined),
+                  icon: Icon(Icons.card_giftcard_outlined),
                 ),
               ],
             ),
@@ -171,8 +171,8 @@ class _LoyaltyPageState extends State<LoyaltyPage>
               builder: (context, state) {
                 if (state.status == LoyaltyStatus.loading &&
                     state.stats == null) {
-                  return const Center(
-                    child: CircularProgressIndicator(color: AppColors.neonBlue),
+                  return Center(
+                    child: CircularProgressIndicator(color: AppColorTokens.of(context).accentInk),
                   );
                 }
 
@@ -183,7 +183,7 @@ class _LoyaltyPageState extends State<LoyaltyPage>
                       children: [
                         AppText.body(
                           state.errorMessage ?? AppStrings.error,
-                          color: AppColors.danger,
+                          color: AppColorTokens.of(context).danger,
                           fontSize: 16.sp,
                         ),
                         SizedBox(height: 16.h),

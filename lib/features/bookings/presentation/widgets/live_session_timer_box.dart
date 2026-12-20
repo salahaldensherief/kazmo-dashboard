@@ -4,7 +4,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/widgets/radial_countdown_ring.dart';
@@ -101,8 +101,8 @@ class LiveSessionTimerBox extends StatelessWidget {
                         timerHeaderTitle,
                         fontSize: 11.5.sp,
                         color: isExpired
-                            ? AppColors.danger
-                            : AppColors.textSecondary,
+                            ? AppColorTokens.of(context).danger
+                            : AppColorTokens.of(context).ink2,
                         fontWeight: FontWeight.bold,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -111,7 +111,7 @@ class LiveSessionTimerBox extends StatelessWidget {
                       AppText.body(
                         subtitleText,
                         fontSize: 10.5.sp,
-                        color: AppColors.textMuted,
+                        color: AppColorTokens.of(context).inkMuted,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -140,21 +140,21 @@ class LiveSessionTimerBox extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: _buildExtendChip(
+                child: _buildExtendChip(context, 
                   label: 'extend_15_minutes_short'.tr(),
                   minutes: 15,
                 ),
               ),
               SizedBox(width: 6.w),
               Expanded(
-                child: _buildExtendChip(
+                child: _buildExtendChip(context, 
                   label: 'extend_30_minutes_short'.tr(),
                   minutes: 30,
                 ),
               ),
               SizedBox(width: 6.w),
               Expanded(
-                child: _buildExtendChip(
+                child: _buildExtendChip(context, 
                   label: 'extend_1_hour_short'.tr(),
                   minutes: 60,
                 ),
@@ -166,27 +166,27 @@ class LiveSessionTimerBox extends StatelessWidget {
     );
   }
 
-  Widget _buildExtendChip({required String label, required int minutes}) {
+  Widget _buildExtendChip(BuildContext context, {required String label, required int minutes}) {
     return InkWell(
       borderRadius: BorderRadius.circular(8.r),
       onTap: () => onExtendMinutes(minutes),
       child: Container(
         padding: EdgeInsets.symmetric(vertical: 6.h),
         decoration: BoxDecoration(
-          color: AppColors.neonBlue.withValues(alpha: 0.08),
+          color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.08),
           borderRadius: BorderRadius.circular(8.r),
-          border: Border.all(color: AppColors.neonBlue.withValues(alpha: 0.25)),
+          border: Border.all(color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.25)),
         ),
         alignment: Alignment.center,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.add_rounded, size: 12.sp, color: AppColors.neonBlue),
+            Icon(Icons.add_rounded, size: 12.sp, color: AppColorTokens.of(context).accentInk),
             SizedBox(width: 2.w),
             Text(
               label,
               style: TextStyle(
-                color: AppColors.neonBlue,
+                color: AppColorTokens.of(context).accentInk,
                 fontSize: 11.sp,
                 fontWeight: FontWeight.w600,
               ),

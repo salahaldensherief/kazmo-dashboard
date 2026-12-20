@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
 import 'package:play_spot_dashboard/art_core/widgets/section_container.dart';
@@ -155,13 +155,13 @@ class _MaintenanceModeCardState extends State<MaintenanceModeCard> {
           padding: EdgeInsets.all(16.r),
           decoration: BoxDecoration(
             color: _isMaintenanceMode
-                ? AppColors.danger.withAlpha(20)
-                : AppColors.mutedBackground,
+                ? AppColorTokens.of(context).danger.withAlpha(20)
+                : AppColorTokens.of(context).surfaceSubtle,
             borderRadius: BorderRadius.circular(12.r),
             border: Border.all(
               color: _isMaintenanceMode
-                  ? AppColors.danger
-                  : AppColors.borderDefault,
+                  ? AppColorTokens.of(context).danger
+                  : AppColorTokens.of(context).border,
             ),
           ),
           child: Row(
@@ -174,8 +174,8 @@ class _MaintenanceModeCardState extends State<MaintenanceModeCard> {
                         ? Icons.build_circle
                         : Icons.check_circle_outline,
                     color: _isMaintenanceMode
-                        ? AppColors.danger
-                        : AppColors.success,
+                        ? AppColorTokens.of(context).danger
+                        : AppColorTokens.of(context).success,
                     size: 28.r,
                   ),
                   SizedBox(width: 12.w),
@@ -185,7 +185,7 @@ class _MaintenanceModeCardState extends State<MaintenanceModeCard> {
                       Text(
                         AppStrings.maintenanceModeSystem,
                         style: TextStyle(
-                          color: AppColors.textPrimary,
+                          color: AppColorTokens.of(context).ink,
                           fontSize: 16.sp,
                           fontWeight: FontWeight.bold,
                         ),
@@ -196,7 +196,7 @@ class _MaintenanceModeCardState extends State<MaintenanceModeCard> {
                             ? AppStrings.maintenanceModeActiveDesc
                             : AppStrings.maintenanceModeInactiveDesc,
                         style: TextStyle(
-                          color: AppColors.textSecondary,
+                          color: AppColorTokens.of(context).ink2,
                           fontSize: 12.sp,
                         ),
                       ),
@@ -211,13 +211,13 @@ class _MaintenanceModeCardState extends State<MaintenanceModeCard> {
                         ? AppStrings.active
                         : AppStrings.inactive,
                     color: _isMaintenanceMode
-                        ? AppColors.danger
-                        : AppColors.success,
+                        ? AppColorTokens.of(context).danger
+                        : AppColorTokens.of(context).success,
                   ),
                   SizedBox(width: 16.w),
                   Switch.adaptive(
                     value: _isMaintenanceMode,
-                    activeTrackColor: AppColors.danger,
+                    activeTrackColor: AppColorTokens.of(context).danger,
                     onChanged: _handleToggle,
                   ),
                 ],
@@ -260,7 +260,7 @@ class _MaintenanceModeCardState extends State<MaintenanceModeCard> {
                   Text(
                     AppStrings.expectedEndTime,
                     style: TextStyle(
-                      color: AppColors.textPrimary,
+                      color: AppColorTokens.of(context).ink,
                       fontSize: 14.sp,
                       fontWeight: FontWeight.w500,
                     ),
@@ -275,22 +275,22 @@ class _MaintenanceModeCardState extends State<MaintenanceModeCard> {
                         vertical: 12.h,
                       ),
                       decoration: BoxDecoration(
-                        color: AppColors.mutedBackground,
+                        color: AppColorTokens.of(context).surfaceSubtle,
                         borderRadius: BorderRadius.circular(8.r),
-                        border: Border.all(color: AppColors.borderDefault),
+                        border: Border.all(color: AppColorTokens.of(context).border),
                       ),
                       child: Row(
                         children: [
                           Icon(
                             Icons.calendar_today,
-                            color: AppColors.neonBlue,
+                            color: AppColorTokens.of(context).accentInk,
                             size: 20.r,
                           ),
                           SizedBox(width: 12.w),
                           Text(
                             formattedDate,
                             style: TextStyle(
-                              color: AppColors.textPrimary,
+                              color: AppColorTokens.of(context).ink,
                               fontSize: 14.sp,
                             ),
                           ),
@@ -299,7 +299,7 @@ class _MaintenanceModeCardState extends State<MaintenanceModeCard> {
                             IconButton(
                               icon: Icon(
                                 Icons.clear,
-                                color: AppColors.textSecondary,
+                                color: AppColorTokens.of(context).ink2,
                                 size: 18.r,
                               ),
                               onPressed: () =>
@@ -321,8 +321,8 @@ class _MaintenanceModeCardState extends State<MaintenanceModeCard> {
                   icon: Icons.save_outlined,
                   isLoading: widget.isLoading,
                   backgroundColor: _isMaintenanceMode
-                      ? AppColors.danger
-                      : AppColors.neonBlue,
+                      ? AppColorTokens.of(context).danger
+                      : AppColorTokens.of(context).accentInk,
                   onPressed: _submit,
                 ),
               ),

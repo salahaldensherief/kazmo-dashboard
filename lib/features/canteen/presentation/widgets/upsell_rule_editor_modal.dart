@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
@@ -169,7 +169,7 @@ class _UpsellRuleEditorModalState extends State<UpsellRuleEditorModal> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(AppStrings.selectExtra),
-          backgroundColor: AppColors.error,
+          backgroundColor: AppColorTokens.of(context).danger,
         ),
       );
       return;
@@ -180,7 +180,7 @@ class _UpsellRuleEditorModalState extends State<UpsellRuleEditorModal> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(AppStrings.noCombosFound),
-          backgroundColor: AppColors.error,
+          backgroundColor: AppColorTokens.of(context).danger,
         ),
       );
       return;
@@ -246,14 +246,14 @@ class _UpsellRuleEditorModalState extends State<UpsellRuleEditorModal> {
             AppText.subHeading(
               AppStrings.triggerTemplate,
               fontSize: 14.sp,
-              color: AppColors.textPrimary,
+              color: AppColorTokens.of(context).ink,
               fontWeight: FontWeight.bold,
             ),
             SizedBox(height: 8.h),
             DropdownButtonFormField<String>(
               initialValue: _selectedTrigger,
-              dropdownColor: AppColors.cardBackground,
-              style: TextStyle(color: AppColors.textPrimary, fontSize: 14.sp),
+              dropdownColor: AppColorTokens.of(context).surface,
+              style: TextStyle(color: AppColorTokens.of(context).ink, fontSize: 14.sp),
               decoration: InputDecoration(
                 contentPadding: EdgeInsets.symmetric(
                   horizontal: 14.w,
@@ -261,7 +261,7 @@ class _UpsellRuleEditorModalState extends State<UpsellRuleEditorModal> {
                 ),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(10.r),
-                  borderSide: BorderSide(color: AppColors.borderDefault),
+                  borderSide: BorderSide(color: AppColorTokens.of(context).border),
                 ),
               ),
               items: _templates.map((tpl) {
@@ -323,7 +323,7 @@ class _UpsellRuleEditorModalState extends State<UpsellRuleEditorModal> {
             AppText.subHeading(
               AppStrings.suggestedItemOrCombo,
               fontSize: 14.sp,
-              color: AppColors.textPrimary,
+              color: AppColorTokens.of(context).ink,
               fontWeight: FontWeight.bold,
             ),
             SizedBox(height: 8.h),
@@ -332,7 +332,7 @@ class _UpsellRuleEditorModalState extends State<UpsellRuleEditorModal> {
                 ChoiceChip(
                   label: Text(AppStrings.singleItemsTab),
                   selected: !_isSuggestingCombo,
-                  selectedColor: AppColors.primary.withValues(alpha: 0.25),
+                  selectedColor: AppColorTokens.of(context).accent.withValues(alpha: 0.25),
                   onSelected: (val) {
                     if (val) setState(() => _isSuggestingCombo = false);
                   },
@@ -341,7 +341,7 @@ class _UpsellRuleEditorModalState extends State<UpsellRuleEditorModal> {
                 ChoiceChip(
                   label: Text(AppStrings.combosTab),
                   selected: _isSuggestingCombo,
-                  selectedColor: AppColors.primary.withValues(alpha: 0.25),
+                  selectedColor: AppColorTokens.of(context).accent.withValues(alpha: 0.25),
                   onSelected: (val) {
                     if (val) setState(() => _isSuggestingCombo = true);
                   },
@@ -360,8 +360,8 @@ class _UpsellRuleEditorModalState extends State<UpsellRuleEditorModal> {
                         )
                     ? _selectedExtraId
                     : null,
-                dropdownColor: AppColors.cardBackground,
-                style: TextStyle(color: AppColors.textPrimary, fontSize: 13.sp),
+                dropdownColor: AppColorTokens.of(context).surface,
+                style: TextStyle(color: AppColorTokens.of(context).ink, fontSize: 13.sp),
                 decoration: InputDecoration(
                   contentPadding: EdgeInsets.symmetric(
                     horizontal: 14.w,
@@ -369,7 +369,7 @@ class _UpsellRuleEditorModalState extends State<UpsellRuleEditorModal> {
                   ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10.r),
-                    borderSide: BorderSide(color: AppColors.borderDefault),
+                    borderSide: BorderSide(color: AppColorTokens.of(context).border),
                   ),
                 ),
                 items: widget.availableExtras.map((e) {
@@ -391,8 +391,8 @@ class _UpsellRuleEditorModalState extends State<UpsellRuleEditorModal> {
                         )
                     ? _selectedComboId
                     : null,
-                dropdownColor: AppColors.cardBackground,
-                style: TextStyle(color: AppColors.textPrimary, fontSize: 13.sp),
+                dropdownColor: AppColorTokens.of(context).surface,
+                style: TextStyle(color: AppColorTokens.of(context).ink, fontSize: 13.sp),
                 decoration: InputDecoration(
                   contentPadding: EdgeInsets.symmetric(
                     horizontal: 14.w,
@@ -400,7 +400,7 @@ class _UpsellRuleEditorModalState extends State<UpsellRuleEditorModal> {
                   ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10.r),
-                    borderSide: BorderSide(color: AppColors.borderDefault),
+                    borderSide: BorderSide(color: AppColorTokens.of(context).border),
                   ),
                 ),
                 items: widget.availableCombos.map((c) {
@@ -454,11 +454,11 @@ class _UpsellRuleEditorModalState extends State<UpsellRuleEditorModal> {
               title: AppText.body(
                 AppStrings.activeStatus,
                 fontSize: 14.sp,
-                color: AppColors.textPrimary,
+                color: AppColorTokens.of(context).ink,
                 fontWeight: FontWeight.w600,
               ),
               value: _isActive,
-              activeThumbColor: AppColors.primary,
+              activeThumbColor: AppColorTokens.of(context).accent,
               onChanged: (val) => setState(() => _isActive = val),
             ),
           ],

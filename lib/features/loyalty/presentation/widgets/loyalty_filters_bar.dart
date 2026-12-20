@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../../../../art_core/widgets/app_text_field.dart';
 import '../../../../art_core/widgets/custom_dropdown.dart';
@@ -42,11 +42,11 @@ class _LoyaltyFiltersBarState extends State<LoyaltyFiltersBar> {
       builder: (context, child) {
         return Theme(
           data: ThemeData.dark().copyWith(
-            colorScheme: const ColorScheme.dark(
-              primary: AppColors.neonBlue,
-              onPrimary: AppColors.onPrimary,
-              surface: AppColors.cardBackground,
-              onSurface: AppColors.textPrimary,
+            colorScheme: ColorScheme.dark(
+              primary: AppColorTokens.of(context).accentInk,
+              onPrimary: AppColorTokens.of(context).onAccent,
+              surface: AppColorTokens.of(context).surface,
+              onSurface: AppColorTokens.of(context).ink,
             ),
           ),
           child: child!,
@@ -108,9 +108,9 @@ class _LoyaltyFiltersBarState extends State<LoyaltyFiltersBar> {
         return Container(
           padding: EdgeInsets.all(16.r),
           decoration: BoxDecoration(
-            color: AppColors.cardBackground,
+            color: AppColorTokens.of(context).surface,
             borderRadius: BorderRadius.circular(16.r),
-            border: Border.all(color: AppColors.borderDefault),
+            border: Border.all(color: AppColorTokens.of(context).border),
           ),
           child: Wrap(
             spacing: 16.w,
@@ -125,7 +125,7 @@ class _LoyaltyFiltersBarState extends State<LoyaltyFiltersBar> {
                   Text(
                     AppStrings.filterByDate,
                     style: TextStyle(
-                      color: AppColors.textPrimary,
+                      color: AppColorTokens.of(context).ink,
                       fontSize: 14.sp,
                       fontWeight: FontWeight.w500,
                     ),
@@ -205,9 +205,9 @@ class _LoyaltyFiltersBarState extends State<LoyaltyFiltersBar> {
                   _userSearchController.clear();
                   loyaltyCubit.clearFilters();
                 },
-                icon: const Icon(
+                icon: Icon(
                   Icons.filter_alt_off_outlined,
-                  color: AppColors.danger,
+                  color: AppColorTokens.of(context).danger,
                 ),
                 tooltip: AppStrings.resetFilters,
               ),

@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import '../../data/models/loyalty_stats_model.dart';
 
@@ -20,7 +20,7 @@ class LoyaltyStatsGrid extends StatelessWidget {
             title: AppStrings.totalVouchersIssued,
             value: stats.totalVouchersIssued.toString(),
             icon: Icons.confirmation_number_outlined,
-            color: AppColors.neonBlue,
+            color: AppColorTokens.of(context).accentInk,
           ),
         ),
         SizedBox(width: 24.w),
@@ -29,7 +29,7 @@ class LoyaltyStatsGrid extends StatelessWidget {
             title: AppStrings.totalVouchersUsed,
             value: stats.totalVouchersUsed.toString(),
             icon: Icons.check_circle_outline,
-            color: AppColors.success,
+            color: AppColorTokens.of(context).success,
           ),
         ),
         SizedBox(width: 24.w),
@@ -38,7 +38,7 @@ class LoyaltyStatsGrid extends StatelessWidget {
             title: AppStrings.totalVouchersActive,
             value: stats.totalVouchersActive.toString(),
             icon: Icons.timer_outlined,
-            color: AppColors.warning,
+            color: AppColorTokens.of(context).warning,
           ),
         ),
         SizedBox(width: 24.w),
@@ -48,7 +48,7 @@ class LoyaltyStatsGrid extends StatelessWidget {
             value:
                 "${stats.totalDiscountValueUsed.toStringAsFixed(0)} ${AppStrings.egp}",
             icon: Icons.account_balance_wallet_outlined,
-            color: AppColors.neonPurple,
+            color: AppColorTokens.of(context).accentInk,
           ),
         ),
       ],
@@ -75,9 +75,9 @@ class _StatCard extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(24.r),
       decoration: BoxDecoration(
-        color: AppColors.cardBackground,
+        color: AppColorTokens.of(context).surface,
         borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: AppColors.borderDefault),
+        border: Border.all(color: AppColorTokens.of(context).border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -91,7 +91,7 @@ class _StatCard extends StatelessWidget {
             child: Icon(icon, color: color, size: 24.r),
           ),
           SizedBox(height: 16.h),
-          AppText.body(title, color: AppColors.textSecondary, fontSize: 14.sp),
+          AppText.body(title, color: AppColorTokens.of(context).ink2, fontSize: 14.sp),
           SizedBox(height: 8.h),
           AppText.heading(value, fontSize: 24.sp),
         ],

@@ -3,7 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_state.dart';
@@ -46,7 +46,7 @@ class AddBookingSchedulePicker extends StatelessWidget {
     if (time != null) onStartTimeChanged(time);
   }
 
-  Widget _buildPickerField({
+  Widget _buildPickerField(BuildContext context, {
     required String label,
     required String value,
     required IconData icon,
@@ -63,13 +63,13 @@ class AddBookingSchedulePicker extends StatelessWidget {
           child: Container(
             padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
             decoration: BoxDecoration(
-              color: AppColors.cardBackground,
+              color: AppColorTokens.of(context).surface,
               borderRadius: BorderRadius.circular(8.r),
-              border: Border.all(color: AppColors.borderDefault),
+              border: Border.all(color: AppColorTokens.of(context).border),
             ),
             child: Row(
               children: [
-                Icon(icon, size: 18, color: AppColors.neonBlue),
+                Icon(icon, size: 18, color: AppColorTokens.of(context).accentInk),
                 SizedBox(width: 8.w),
                 Expanded(
                   child: AppText.body(
@@ -106,7 +106,7 @@ class AddBookingSchedulePicker extends StatelessWidget {
                 if (!quickMode)
                   SizedBox(
                     width: fieldWidth,
-                    child: _buildPickerField(
+                    child: _buildPickerField(context, 
                       label: AppStrings.date,
                       value: DateFormat('yyyy-MM-dd').format(selectedDate),
                       icon: Icons.calendar_today,
@@ -116,7 +116,7 @@ class AddBookingSchedulePicker extends StatelessWidget {
                 if (!quickMode)
                   SizedBox(
                     width: fieldWidth,
-                    child: _buildPickerField(
+                    child: _buildPickerField(context, 
                       label: AppStrings.opensAt,
                       value: startTime.format(context),
                       icon: Icons.access_time,
@@ -140,19 +140,19 @@ class AddBookingSchedulePicker extends StatelessWidget {
                           Container(
                             padding: EdgeInsets.symmetric(horizontal: 8.w),
                             decoration: BoxDecoration(
-                              color: AppColors.cardBackground,
+                              color: AppColorTokens.of(context).surface,
                               borderRadius: BorderRadius.circular(8.r),
                               border: Border.all(
-                                color: AppColors.borderDefault,
+                                color: AppColorTokens.of(context).border,
                               ),
                             ),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 IconButton(
-                                  icon: const Icon(
+                                  icon: Icon(
                                     Icons.remove,
-                                    color: AppColors.neonBlue,
+                                    color: AppColorTokens.of(context).accentInk,
                                     size: 20,
                                   ),
                                   onPressed: state.selectedDurationMinutes > 15
@@ -173,9 +173,9 @@ class AddBookingSchedulePicker extends StatelessWidget {
                                   ),
                                 ),
                                 IconButton(
-                                  icon: const Icon(
+                                  icon: Icon(
                                     Icons.add,
-                                    color: AppColors.neonBlue,
+                                    color: AppColorTokens.of(context).accentInk,
                                     size: 20,
                                   ),
                                   onPressed: () => context
@@ -214,7 +214,7 @@ class AddBookingSchedulePicker extends StatelessWidget {
                         .toStringAsFixed(2),
                   },
                 ),
-                color: AppColors.textSecondary,
+                color: AppColorTokens.of(context).ink2,
                 fontSize: 12.sp,
               );
             },

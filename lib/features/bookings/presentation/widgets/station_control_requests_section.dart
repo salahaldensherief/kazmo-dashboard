@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
 import 'package:play_spot_dashboard/features/requests/presentation/client_requests_cubit.dart';
@@ -52,9 +52,9 @@ class StationControlRequestsSection extends StatelessWidget {
           margin: EdgeInsets.only(bottom: 14.h),
           padding: EdgeInsets.all(12.r),
           decoration: BoxDecoration(
-            color: AppColors.warning.withValues(alpha: 0.12),
+            color: AppColorTokens.of(context).warning.withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(12.r),
-            border: Border.all(color: AppColors.warning.withValues(alpha: 0.5)),
+            border: Border.all(color: AppColorTokens.of(context).warning.withValues(alpha: 0.5)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -63,14 +63,14 @@ class StationControlRequestsSection extends StatelessWidget {
                 children: [
                   Icon(
                     Icons.notifications_active_rounded,
-                    color: AppColors.warning,
+                    color: AppColorTokens.of(context).warning,
                     size: 16.r,
                   ),
                   SizedBox(width: 6.w),
                   Text(
                     '${AppStrings.sessionRequests} (${sessionRequests.length})',
                     style: TextStyle(
-                      color: AppColors.warning,
+                      color: AppColorTokens.of(context).warning,
                       fontSize: 12.sp,
                       fontWeight: FontWeight.bold,
                     ),
@@ -87,9 +87,9 @@ class StationControlRequestsSection extends StatelessWidget {
                   margin: EdgeInsets.only(bottom: 6.h),
                   padding: EdgeInsets.all(10.r),
                   decoration: BoxDecoration(
-                    color: AppColors.cardBackground,
+                    color: AppColorTokens.of(context).surface,
                     borderRadius: BorderRadius.circular(8.r),
-                    border: Border.all(color: AppColors.borderDefault),
+                    border: Border.all(color: AppColorTokens.of(context).border),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -101,7 +101,7 @@ class StationControlRequestsSection extends StatelessWidget {
                             Text(
                               title,
                               style: TextStyle(
-                                color: AppColors.textPrimary,
+                                color: AppColorTokens.of(context).ink,
                                 fontSize: 12.sp,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -111,7 +111,7 @@ class StationControlRequestsSection extends StatelessWidget {
                               Text(
                                 body,
                                 style: TextStyle(
-                                  color: AppColors.textSecondary,
+                                  color: AppColorTokens.of(context).ink2,
                                   fontSize: 11.sp,
                                 ),
                               ),
@@ -123,7 +123,7 @@ class StationControlRequestsSection extends StatelessWidget {
                       AppButton(
                         text: AppStrings.done,
                         variant: AppButtonVariant.primary,
-                        backgroundColor: AppColors.success,
+                        backgroundColor: AppColorTokens.of(context).success,
                         foregroundColor: Colors.black,
                         height: 32.h,
                         padding: EdgeInsets.symmetric(

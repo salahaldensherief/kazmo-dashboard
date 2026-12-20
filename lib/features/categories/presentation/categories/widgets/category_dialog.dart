@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
@@ -139,20 +139,20 @@ class _CategoryDialogState extends State<CategoryDialog> {
                           errorBuilder: (_, _, _) => Container(
                             width: 48.r,
                             height: 48.r,
-                            color: AppColors.mutedBackground,
-                            child: const Icon(
+                            color: AppColorTokens.of(context).surfaceSubtle,
+                            child: Icon(
                               Icons.image_not_supported_outlined,
-                              color: AppColors.textMuted,
+                              color: AppColorTokens.of(context).inkMuted,
                             ),
                           ),
                         )
                       : Container(
                           width: 48.r,
                           height: 48.r,
-                          color: AppColors.mutedBackground,
-                          child: const Icon(
+                          color: AppColorTokens.of(context).surfaceSubtle,
+                          child: Icon(
                             Icons.image_outlined,
-                            color: AppColors.textMuted,
+                            color: AppColorTokens.of(context).inkMuted,
                           ),
                         ),
                 ),
@@ -162,7 +162,7 @@ class _CategoryDialogState extends State<CategoryDialog> {
             Text(
               AppStrings.promoIcon,
               style: TextStyle(
-                color: AppColors.textPrimary,
+                color: AppColorTokens.of(context).ink,
                 fontSize: 14.sp,
                 fontWeight: FontWeight.w500,
               ),
@@ -171,9 +171,9 @@ class _CategoryDialogState extends State<CategoryDialog> {
             Container(
               padding: EdgeInsets.all(12.r),
               decoration: BoxDecoration(
-                color: AppColors.mutedBackground,
+                color: AppColorTokens.of(context).surfaceSubtle,
                 borderRadius: BorderRadius.circular(8.r),
-                border: Border.all(color: AppColors.borderDefault),
+                border: Border.all(color: AppColorTokens.of(context).border),
               ),
               child: Wrap(
                 spacing: 16.r,
@@ -186,12 +186,12 @@ class _CategoryDialogState extends State<CategoryDialog> {
                       padding: EdgeInsets.all(10.r),
                       decoration: BoxDecoration(
                         color: isSelected
-                            ? AppColors.neonBlue.withValues(alpha: 0.1)
+                            ? AppColorTokens.of(context).accentInk.withValues(alpha: 0.1)
                             : Colors.transparent,
                         borderRadius: BorderRadius.circular(8.r),
                         border: Border.all(
                           color: isSelected
-                              ? AppColors.neonBlue
+                              ? AppColorTokens.of(context).accentInk
                               : Colors.transparent,
                           width: 2,
                         ),
@@ -199,8 +199,8 @@ class _CategoryDialogState extends State<CategoryDialog> {
                       child: Icon(
                         item['icon'],
                         color: isSelected
-                            ? AppColors.neonBlue
-                            : AppColors.textSecondary,
+                            ? AppColorTokens.of(context).accentInk
+                            : AppColorTokens.of(context).ink2,
                         size: 24.r,
                       ),
                     ),

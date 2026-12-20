@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import '../../domain/entities/booking.dart';
 
@@ -40,10 +40,10 @@ class BookingStatusActions extends StatelessWidget {
     final isCancelled = booking.status == BookingStatus.cancelled;
 
     if (isLoading) {
-      return const Center(
+      return Center(
         child: Padding(
           padding: EdgeInsets.all(12),
-          child: CircularProgressIndicator(color: AppColors.neonBlue),
+          child: CircularProgressIndicator(color: AppColorTokens.of(context).accentInk),
         ),
       );
     }
@@ -59,7 +59,7 @@ class BookingStatusActions extends StatelessWidget {
           AppButton(
             text: AppStrings.reviewReceipt,
             variant: AppButtonVariant.primary,
-            backgroundColor: AppColors.neonBlue,
+            backgroundColor: AppColorTokens.of(context).accentInk,
             onPressed: onReviewReceipt,
           ),
 

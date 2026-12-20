@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import 'package:play_spot_dashboard/art_core/widgets/status_badge.dart';
@@ -65,10 +65,10 @@ class StaffDetailsDialog extends StatelessWidget {
               AppAvatar(
                 radius: 24.r,
                 imageUrl: staff.avatarUrl,
-                backgroundColor: AppColors.neonBlue.withValues(alpha: 0.1),
+                backgroundColor: AppColorTokens.of(context).accentInk.withValues(alpha: 0.1),
                 fallback: Icon(
                   Icons.person,
-                  color: AppColors.neonBlue,
+                  color: AppColorTokens.of(context).accentInk,
                   size: 24.r,
                 ),
               ),
@@ -83,37 +83,37 @@ class StaffDetailsDialog extends StatelessWidget {
                       maxLines: 1,
                     ),
                     SizedBox(height: 4.h),
-                    _buildRoleBadge(staff.role),
+                    _buildRoleBadge(context, staff.role),
                   ],
                 ),
               ),
             ],
           ),
           SizedBox(height: 16.h),
-          const Divider(color: AppColors.borderDefault),
+          Divider(color: AppColorTokens.of(context).border),
           SizedBox(height: 12.h),
 
-          _buildSectionTitle(
+          _buildSectionTitle(context, 
             Icons.contact_mail_outlined,
             AppStrings.contactLabel,
           ),
           SizedBox(height: 12.h),
-          _buildInfoRow(Icons.email_outlined, AppStrings.email, staff.email),
-          _buildInfoRow(
+          _buildInfoRow(context, Icons.email_outlined, AppStrings.email, staff.email),
+          _buildInfoRow(context, 
             Icons.phone_android_outlined,
             AppStrings.staffPhone,
             staff.phone ?? 'N/A',
           ),
 
-          const Divider(color: AppColors.borderDefault),
+          Divider(color: AppColorTokens.of(context).border),
           SizedBox(height: 8.h),
 
-          _buildSectionTitle(
+          _buildSectionTitle(context, 
             Icons.badge_outlined,
             AppStrings.nationalIdentityDetails,
           ),
           SizedBox(height: 12.h),
-          _buildInfoRow(
+          _buildInfoRow(context, 
             Icons.numbers_outlined,
             AppStrings.nationalIdNumber,
             staff.nationalIdNumber ?? 'N/A',
@@ -141,46 +141,46 @@ class StaffDetailsDialog extends StatelessWidget {
           ),
 
           SizedBox(height: 24.h),
-          const Divider(color: AppColors.borderDefault),
+          Divider(color: AppColorTokens.of(context).border),
           SizedBox(height: 8.h),
 
-          _buildSectionTitle(Icons.history_outlined, AppStrings.shiftHistory),
+          _buildSectionTitle(context, Icons.history_outlined, AppStrings.shiftHistory),
           SizedBox(height: 8.h),
           AppText.body(
             '${AppStrings.memberSince} ${DateFormat('MMM yyyy').format(staff.createdAt)}',
-            color: AppColors.textSecondary,
+            color: AppColorTokens.of(context).ink2,
           ),
         ],
       ),
     );
   }
 
-  Widget _buildSectionTitle(IconData icon, String title) {
+  Widget _buildSectionTitle(BuildContext context, IconData icon, String title) {
     return Row(
       children: [
-        Icon(icon, size: 18.r, color: AppColors.neonBlue),
+        Icon(icon, size: 18.r, color: AppColorTokens.of(context).accentInk),
         SizedBox(width: 8.w),
         AppText.subHeading(
           title,
           fontSize: 14.sp,
-          color: AppColors.textPrimary,
+          color: AppColorTokens.of(context).ink,
         ),
       ],
     );
   }
 
-  Widget _buildInfoRow(IconData icon, String label, String value) {
+  Widget _buildInfoRow(BuildContext context, IconData icon, String label, String value) {
     return Padding(
       padding: EdgeInsets.only(bottom: 8.h),
       child: Row(
         children: [
-          Icon(icon, size: 14.r, color: AppColors.textSecondary),
+          Icon(icon, size: 14.r, color: AppColorTokens.of(context).ink2),
           SizedBox(width: 8.w),
-          AppText.body("$label: ", color: AppColors.textSecondary),
+          AppText.body("$label: ", color: AppColorTokens.of(context).ink2),
           AppText.body(
             value,
             fontWeight: FontWeight.bold,
-            color: AppColors.textPrimary,
+            color: AppColorTokens.of(context).ink,
           ),
         ],
       ),
@@ -191,7 +191,7 @@ class StaffDetailsDialog extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        AppText.body(label, fontSize: 12.sp, color: AppColors.textSecondary),
+        AppText.body(label, fontSize: 12.sp, color: AppColorTokens.of(context).ink2),
         SizedBox(height: 8.h),
         GestureDetector(
           onTap: url != null ? () => _showFullscreenImage(context, url) : null,
@@ -201,15 +201,15 @@ class StaffDetailsDialog extends StatelessWidget {
             decoration: BoxDecoration(
               color: Colors.black12,
               borderRadius: BorderRadius.circular(8.r),
-              border: Border.all(color: AppColors.borderDefault),
+              border: Border.all(color: AppColorTokens.of(context).border),
             ),
             clipBehavior: Clip.antiAlias,
             child: url != null
                 ? AppCachedImage(imageUrl: url, fit: BoxFit.cover)
-                : const Center(
+                : Center(
                     child: Icon(
                       Icons.image_not_supported_outlined,
-                      color: AppColors.textSecondary,
+                      color: AppColorTokens.of(context).ink2,
                     ),
                   ),
           ),
@@ -232,9 +232,9 @@ class StaffDetailsDialog extends StatelessWidget {
               top: 0,
               right: 0,
               child: IconButton(
-                icon: const Icon(
+                icon: Icon(
                   Icons.close,
-                  color: AppColors.textPrimary,
+                  color: AppColorTokens.of(context).ink,
                   size: 30,
                 ),
                 onPressed: () => Navigator.pop(context),
@@ -246,7 +246,7 @@ class StaffDetailsDialog extends StatelessWidget {
     );
   }
 
-  Widget _buildRoleBadge(String role) {
+  Widget _buildRoleBadge(BuildContext context, String role) {
     final cleanRole = role.toLowerCase().trim();
     if (cleanRole == 'owner' ||
         cleanRole == 'lounge_owner' ||

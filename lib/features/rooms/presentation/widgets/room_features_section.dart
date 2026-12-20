@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
 import 'package:play_spot_dashboard/core/utils/app_validator.dart';
 import '../../../categories/domain/entities/activity_type_entity.dart';
@@ -106,7 +106,7 @@ class _RoomFeaturesSectionState extends State<RoomFeaturesSection> {
         Text(
           AppStrings.specs,
           style: TextStyle(
-            color: AppColors.textPrimary,
+            color: AppColorTokens.of(context).ink,
             fontSize: 14.sp,
             fontWeight: FontWeight.w500,
           ),
@@ -115,7 +115,7 @@ class _RoomFeaturesSectionState extends State<RoomFeaturesSection> {
         if (suggestions.isNotEmpty) ...[
           Text(
             'room_suggested_tags'.tr(),
-            style: TextStyle(color: AppColors.textSecondary, fontSize: 11.sp),
+            style: TextStyle(color: AppColorTokens.of(context).ink2, fontSize: 11.sp),
           ),
           SizedBox(height: 8.h),
           Wrap(
@@ -129,13 +129,13 @@ class _RoomFeaturesSectionState extends State<RoomFeaturesSection> {
                   style: TextStyle(
                     fontSize: 10.sp,
                     color: isAdded
-                        ? AppColors.textPrimary
-                        : AppColors.textSecondary,
+                        ? AppColorTokens.of(context).ink
+                        : AppColorTokens.of(context).ink2,
                   ),
                 ),
                 backgroundColor: isAdded
-                    ? AppColors.neonBlue.withValues(alpha: 0.5)
-                    : AppColors.mutedBackground,
+                    ? AppColorTokens.of(context).accentInk.withValues(alpha: 0.5)
+                    : AppColorTokens.of(context).surfaceSubtle,
                 onPressed: () => widget.onToggleTag(s),
               );
             }).toList(),
@@ -187,7 +187,7 @@ class _RoomFeaturesSectionState extends State<RoomFeaturesSection> {
                   _featureEnController.clear();
                 }
               },
-              icon: const Icon(Icons.add_circle, color: AppColors.neonBlue),
+              icon: Icon(Icons.add_circle, color: AppColorTokens.of(context).accentInk),
             ),
           ],
         ),
@@ -201,16 +201,16 @@ class _RoomFeaturesSectionState extends State<RoomFeaturesSection> {
                 '${widget.featuresEn[index]} | ${widget.featuresAr[index]}',
                 style: TextStyle(fontSize: 11.sp),
               ),
-              backgroundColor: AppColors.mutedBackground,
+              backgroundColor: AppColorTokens.of(context).surfaceSubtle,
               deleteIcon: Icon(
                 Icons.close,
                 size: 14.r,
-                color: AppColors.danger,
+                color: AppColorTokens.of(context).danger,
               ),
               onDeleted: () => widget.onRemoveFeature(index),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(4.r),
-                side: const BorderSide(color: AppColors.borderDefault),
+                side: BorderSide(color: AppColorTokens.of(context).border),
               ),
             );
           }),

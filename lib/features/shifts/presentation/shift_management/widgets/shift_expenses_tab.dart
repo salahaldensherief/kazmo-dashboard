@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import '../shift_cubit.dart';
 import '../shift_state.dart';
@@ -25,12 +25,12 @@ class ShiftExpensesTab extends StatelessWidget {
                 Icon(
                   Icons.receipt_long_outlined,
                   size: 48.r,
-                  color: AppColors.textSecondary,
+                  color: AppColorTokens.of(context).ink2,
                 ),
                 SizedBox(height: 12.h),
                 AppText.body(
                   AppStrings.noExpensesRecorded,
-                  color: AppColors.textSecondary,
+                  color: AppColorTokens.of(context).ink2,
                 ),
               ],
             ),
@@ -40,38 +40,38 @@ class ShiftExpensesTab extends StatelessWidget {
         return ListView.separated(
           itemCount: state.expenses.length,
           separatorBuilder: (context, index) =>
-              Divider(color: AppColors.borderDefault, height: 1.h),
+              Divider(color: AppColorTokens.of(context).border, height: 1.h),
           itemBuilder: (context, index) {
             final item = state.expenses[index];
             final isDrop = item.isCashDrop;
             return ListTile(
               leading: CircleAvatar(
-                backgroundColor: (isDrop ? AppColors.warning : AppColors.danger)
+                backgroundColor: (isDrop ? AppColorTokens.of(context).warning : AppColorTokens.of(context).danger)
                     .withValues(alpha: 0.15),
                 child: Icon(
                   isDrop ? Icons.move_to_inbox : Icons.receipt_long,
-                  color: isDrop ? AppColors.warning : AppColors.danger,
+                  color: isDrop ? AppColorTokens.of(context).warning : AppColorTokens.of(context).danger,
                   size: 20.r,
                 ),
               ),
               title: Text(
                 item.reason,
-                style: const TextStyle(
-                  color: AppColors.textPrimary,
+                style: TextStyle(
+                  color: AppColorTokens.of(context).ink,
                   fontWeight: FontWeight.bold,
                 ),
               ),
               subtitle: Text(
                 '${DateFormat('hh:mm a').format(item.createdAt)} | ${AppStrings.byUser(item.createdByName ?? AppStrings.system)}',
-                style: const TextStyle(
-                  color: AppColors.textSecondary,
+                style: TextStyle(
+                  color: AppColorTokens.of(context).ink2,
                   fontSize: 12,
                 ),
               ),
               trailing: Text(
                 '${item.amount.toStringAsFixed(2)} ${AppStrings.egp}',
                 style: TextStyle(
-                  color: isDrop ? AppColors.warning : AppColors.danger,
+                  color: isDrop ? AppColorTokens.of(context).warning : AppColorTokens.of(context).danger,
                   fontWeight: FontWeight.bold,
                   fontSize: 15.sp,
                 ),

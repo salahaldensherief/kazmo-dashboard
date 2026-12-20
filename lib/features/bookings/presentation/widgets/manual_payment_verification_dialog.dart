@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_cached_image.dart';
@@ -249,7 +249,7 @@ class _ManualPaymentVerificationDialogState
       title: 'approve_manual_booking'.tr(),
       message: AppStrings.confirmApprovePaymentProof,
       confirmText: 'approve_manual_booking'.tr(),
-      confirmColor: AppColors.success,
+      confirmColor: AppColorTokens.of(context).success,
     );
 
     if (confirmed != true || !mounted || !context.mounted) return;
@@ -283,7 +283,7 @@ class _ManualPaymentVerificationDialogState
         messenger.showSnackBar(
           SnackBar(
             content: Text('manual_booking_approved'.tr()),
-            backgroundColor: AppColors.success,
+            backgroundColor: AppColorTokens.of(context).success,
           ),
         );
       } else {
@@ -315,7 +315,7 @@ class _ManualPaymentVerificationDialogState
         args: [amount.toStringAsFixed(2), AppStrings.egp],
       ),
       confirmText: 'verify_final_transfer'.tr(),
-      confirmColor: AppColors.success,
+      confirmColor: AppColorTokens.of(context).success,
     );
     if (confirmed != true || !mounted || !context.mounted) return;
     setState(() {
@@ -346,7 +346,7 @@ class _ManualPaymentVerificationDialogState
       messenger.showSnackBar(
         SnackBar(
           content: Text('final_transfer_verified'.tr()),
-          backgroundColor: AppColors.success,
+          backgroundColor: AppColorTokens.of(context).success,
         ),
       );
     } else {
@@ -379,7 +379,7 @@ class _ManualPaymentVerificationDialogState
         args: [depositAmount.toStringAsFixed(2), AppStrings.egp],
       ),
       confirmText: 'verify_deposit_received'.tr(),
-      confirmColor: AppColors.success,
+      confirmColor: AppColorTokens.of(context).success,
     );
     if (confirmed != true || !mounted || !context.mounted) return;
     setState(() {
@@ -410,7 +410,7 @@ class _ManualPaymentVerificationDialogState
       messenger.showSnackBar(
         SnackBar(
           content: Text('deposit_verified_partial'.tr()),
-          backgroundColor: AppColors.success,
+          backgroundColor: AppColorTokens.of(context).success,
         ),
       );
     } else {
@@ -431,7 +431,7 @@ class _ManualPaymentVerificationDialogState
       title: 'reject_manual_booking'.tr(),
       message: AppStrings.confirmRejectPaymentProof,
       confirmText: 'reject_manual_booking'.tr(),
-      confirmColor: AppColors.danger,
+      confirmColor: AppColorTokens.of(context).danger,
     );
 
     if (confirmed != true || !mounted || !context.mounted) return;
@@ -467,7 +467,7 @@ class _ManualPaymentVerificationDialogState
         messenger.showSnackBar(
           SnackBar(
             content: Text('manual_booking_rejected'.tr()),
-            backgroundColor: AppColors.danger,
+            backgroundColor: AppColorTokens.of(context).danger,
           ),
         );
       } else {
@@ -574,20 +574,20 @@ class _ManualPaymentVerificationDialogState
               Divider(color: colors.border, height: 1),
               Container(
                 key: const Key('manual_payment_inline_error'),
-                color: AppColors.danger.withValues(alpha: 0.10),
+                color: AppColorTokens.of(context).danger.withValues(alpha: 0.10),
                 padding: EdgeInsets.symmetric(horizontal: 24.r, vertical: 10.r),
                 child: Row(
                   children: [
                     Icon(
                       Icons.error_outline_rounded,
-                      color: AppColors.danger,
+                      color: AppColorTokens.of(context).danger,
                       size: 18.r,
                     ),
                     SizedBox(width: 8.w),
                     Expanded(
                       child: AppText.body(
                         _actionError ?? AppStrings.actionFailed,
-                        color: AppColors.danger,
+                        color: AppColorTokens.of(context).danger,
                         fontSize: 13.sp,
                       ),
                     ),
@@ -701,9 +701,9 @@ class _ManualPaymentVerificationDialogState
           ),
         _buildMetaTile('transaction_ref'.tr(), b.id, copyable: true),
         if (_isLoadingContract)
-          const LinearProgressIndicator()
+          LinearProgressIndicator()
         else if (_contractError != null)
-          AppText.body(_contractError!, color: AppColors.danger)
+          AppText.body(_contractError!, color: AppColorTokens.of(context).danger)
         else if (_canSettleFinal) ...[
           Text('final_transfer_no_deposit_notice'.tr()),
           SizedBox(height: 12.h),
@@ -725,7 +725,7 @@ class _ManualPaymentVerificationDialogState
             _depositPaid
                 ? 'deposit_already_verified'.tr()
                 : 'deposit_not_full_payment'.tr(),
-            color: AppColors.warning,
+            color: AppColorTokens.of(context).warning,
           ),
           if (!_depositPaid) ...[
             SizedBox(height: 12.h),

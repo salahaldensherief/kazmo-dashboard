@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
 import 'package:play_spot_dashboard/core/di/di.dart';
@@ -156,9 +156,9 @@ class _LocationStepState extends State<LocationStep> {
         Container(
           padding: EdgeInsets.all(16.r),
           decoration: BoxDecoration(
-            color: AppColors.mutedBackground.withValues(alpha: 0.4),
+            color: AppColorTokens.of(context).surfaceSubtle.withValues(alpha: 0.4),
             borderRadius: BorderRadius.circular(12.r),
-            border: Border.all(color: AppColors.borderDefault),
+            border: Border.all(color: AppColorTokens.of(context).border),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -177,7 +177,7 @@ class _LocationStepState extends State<LocationStep> {
                           )
                         : 'onboarding_location.title'.tr(),
                     style: TextStyle(
-                      color: AppColors.textPrimary,
+                      color: AppColorTokens.of(context).ink,
                       fontSize: 13,
                       fontWeight: FontWeight.bold,
                     ),
@@ -201,8 +201,8 @@ class _LocationStepState extends State<LocationStep> {
                         (_statusMessage == 'onboarding_location.detected' ||
                             _statusMessage ==
                                 'onboarding_location.manual_saved')
-                        ? AppColors.success
-                        : AppColors.warning,
+                        ? AppColorTokens.of(context).success
+                        : AppColorTokens.of(context).warning,
                     fontSize: 12,
                   ),
                 ),

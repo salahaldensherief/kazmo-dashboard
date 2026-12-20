@@ -5,7 +5,7 @@ import 'session_time_builder.dart';
 
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
 
 /// Live Countdown Timer widget for cash bookings
@@ -43,23 +43,23 @@ class BookingCountdownTimer extends StatelessWidget {
       return Container(
         padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
         decoration: BoxDecoration(
-          color: AppColors.warning.withValues(alpha: 0.12),
+          color: AppColorTokens.of(context).warning.withValues(alpha: 0.12),
           borderRadius: BorderRadius.circular(6.r),
-          border: Border.all(color: AppColors.warning.withValues(alpha: 0.3)),
+          border: Border.all(color: AppColorTokens.of(context).warning.withValues(alpha: 0.3)),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
               Icons.hourglass_top_rounded,
-              color: AppColors.warning,
+              color: AppColorTokens.of(context).warning,
               size: 12.r,
             ),
             SizedBox(width: 4.w),
             Text(
               AppStrings.countdownToStart(timeFormatted),
               style: TextStyle(
-                color: AppColors.warning,
+                color: AppColorTokens.of(context).warning,
                 fontSize: 10.sp,
                 fontWeight: FontWeight.bold,
               ),
@@ -79,23 +79,23 @@ class BookingCountdownTimer extends StatelessWidget {
         return Container(
           padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
           decoration: BoxDecoration(
-            color: AppColors.danger.withValues(alpha: 0.15),
+            color: AppColorTokens.of(context).danger.withValues(alpha: 0.15),
             borderRadius: BorderRadius.circular(6.r),
-            border: Border.all(color: AppColors.danger.withValues(alpha: 0.4)),
+            border: Border.all(color: AppColorTokens.of(context).danger.withValues(alpha: 0.4)),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(
                 Icons.error_outline_rounded,
-                color: AppColors.danger,
+                color: AppColorTokens.of(context).danger,
                 size: 12.r,
               ),
               SizedBox(width: 4.w),
               Text(
                 AppStrings.gracePeriodExpired(graceLimit.toString()),
                 style: TextStyle(
-                  color: AppColors.danger,
+                  color: AppColorTokens.of(context).danger,
                   fontSize: 10.sp,
                   fontWeight: FontWeight.bold,
                 ),
@@ -113,16 +113,16 @@ class BookingCountdownTimer extends StatelessWidget {
         return Container(
           padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
           decoration: BoxDecoration(
-            color: AppColors.danger.withValues(alpha: 0.12),
+            color: AppColorTokens.of(context).danger.withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(6.r),
-            border: Border.all(color: AppColors.danger.withValues(alpha: 0.3)),
+            border: Border.all(color: AppColorTokens.of(context).danger.withValues(alpha: 0.3)),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(
                 Icons.timer_off_outlined,
-                color: AppColors.danger,
+                color: AppColorTokens.of(context).danger,
                 size: 12.r,
               ),
               SizedBox(width: 4.w),
@@ -131,7 +131,7 @@ class BookingCountdownTimer extends StatelessWidget {
                   args: [(formattedGrace).toString(), (graceLimit).toString()],
                 ),
                 style: TextStyle(
-                  color: AppColors.danger,
+                  color: AppColorTokens.of(context).danger,
                   fontSize: 10.sp,
                   fontWeight: FontWeight.bold,
                 ),

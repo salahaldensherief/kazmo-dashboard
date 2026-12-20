@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:play_spot_dashboard/art_core/layouts/dashboard_layout.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/core/di/di.dart';
 import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
 import 'package:play_spot_dashboard/features/permissions/presentation/cubit/permissions_cubit.dart';
@@ -36,10 +36,10 @@ class LoungeProfilePage extends StatelessWidget {
             TabBar(
               isScrollable: true,
               tabAlignment: TabAlignment.start,
-              labelColor: AppColors.neonBlue,
-              unselectedLabelColor: AppColors.textSecondary,
-              indicatorColor: AppColors.neonBlue,
-              dividerColor: AppColors.borderDefault,
+              labelColor: AppColorTokens.of(context).accentInk,
+              unselectedLabelColor: AppColorTokens.of(context).ink2,
+              indicatorColor: AppColorTokens.of(context).accentInk,
+              dividerColor: AppColorTokens.of(context).border,
               tabs: [
                 Tab(text: AppStrings.coreInfo),
                 Tab(text: AppStrings.loungePoliciesTitle),

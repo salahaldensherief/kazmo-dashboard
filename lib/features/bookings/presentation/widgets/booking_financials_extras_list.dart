@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 
 class BookingFinancialsExtrasList extends StatelessWidget {
@@ -26,7 +26,7 @@ class BookingFinancialsExtrasList extends StatelessWidget {
           decoration: BoxDecoration(
             color: Colors.black.withValues(alpha: 0.2),
             borderRadius: BorderRadius.circular(8.r),
-            border: Border.all(color: AppColors.borderDefault),
+            border: Border.all(color: AppColorTokens.of(context).border),
           ),
           child: Column(
             children: extras.map((item) {
@@ -63,20 +63,20 @@ class BookingFinancialsExtrasList extends StatelessWidget {
                         Icon(
                           Icons.local_cafe_outlined,
                           size: 14.r,
-                          color: AppColors.neonBlue,
+                          color: AppColorTokens.of(context).accentInk,
                         ),
                         SizedBox(width: 6.w),
                         AppText.body(
                           '${qty}x $name',
                           fontSize: 12.sp,
-                          color: AppColors.textPrimary,
+                          color: AppColorTokens.of(context).ink,
                         ),
                       ],
                     ),
                     AppText.body(
                       '${itemTotal.toStringAsFixed(2)} ${AppStrings.egp}',
                       fontSize: 12.sp,
-                      color: AppColors.neonGreen,
+                      color: AppColorTokens.of(context).success,
                       fontWeight: FontWeight.bold,
                     ),
                   ],

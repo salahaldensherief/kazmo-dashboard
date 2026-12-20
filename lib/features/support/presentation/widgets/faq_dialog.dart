@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../../../../art_core/widgets/app_dialog.dart';
 import '../../../../art_core/widgets/app_text_field.dart';
@@ -157,13 +157,13 @@ class _FaqDialogState extends State<FaqDialog> {
                       Text(
                         AppStrings.activeFaq,
                         style: TextStyle(
-                          color: AppColors.textPrimary,
+                          color: AppColorTokens.of(context).ink,
                           fontSize: 13.sp,
                         ),
                       ),
                       Switch(
                         value: _isActive,
-                        activeTrackColor: AppColors.neonBlue,
+                        activeTrackColor: AppColorTokens.of(context).accentInk,
                         onChanged: (val) {
                           setState(() {
                             _isActive = val;
@@ -185,7 +185,7 @@ class _FaqDialogState extends State<FaqDialog> {
     return Text(
       title,
       style: TextStyle(
-        color: AppColors.neonBlue,
+        color: AppColorTokens.of(context).accentInk,
         fontWeight: FontWeight.bold,
         fontSize: 14.sp,
       ),

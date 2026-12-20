@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import '../../../domain/entities/shift_entity.dart';
 
@@ -11,19 +11,24 @@ class ShiftFinancialSummaryTab extends StatelessWidget {
 
   const ShiftFinancialSummaryTab({super.key, required this.shift});
 
-  Widget _buildSummaryItem(String label, String value, Color color) {
+  Widget _buildSummaryItem(
+    BuildContext context,
+    String label,
+    String value,
+    Color color,
+  ) {
     return Container(
       padding: EdgeInsets.all(10.r),
       decoration: BoxDecoration(
-        color: AppColors.mutedBackground,
+        color: AppColorTokens.of(context).surfaceSubtle,
         borderRadius: BorderRadius.circular(10.r),
-        border: Border.all(color: AppColors.borderDefault),
+        border: Border.all(color: AppColorTokens.of(context).border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          AppText.body(label, color: AppColors.textSecondary, fontSize: 11.sp),
+          AppText.body(label, color: AppColorTokens.of(context).ink2, fontSize: 11.sp),
           SizedBox(height: 4.h),
           AppText.body(
             value,
@@ -57,47 +62,47 @@ class ShiftFinancialSummaryTab extends StatelessWidget {
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             children: [
-              _buildSummaryItem(
+              _buildSummaryItem(context, 
                 AppStrings.startingCash,
                 '${shift.startingCash.toStringAsFixed(2)} ${AppStrings.egp}',
-                AppColors.textPrimary,
+                AppColorTokens.of(context).ink,
               ),
-              _buildSummaryItem(
+              _buildSummaryItem(context, 
                 AppStrings.cashRevenueTitle,
                 '${(shift.cashRevenue ?? 0).toStringAsFixed(2)} ${AppStrings.egp}',
-                AppColors.success,
+                AppColorTokens.of(context).success,
               ),
-              _buildSummaryItem(
+              _buildSummaryItem(context, 
                 AppStrings.digitalRevenueTitle,
                 '${(shift.digitalRevenue ?? 0).toStringAsFixed(2)} ${AppStrings.egp}',
-                AppColors.warning,
+                AppColorTokens.of(context).warning,
               ),
-              _buildSummaryItem(
+              _buildSummaryItem(context, 
                 AppStrings.totalSales,
                 '${shift.totalRevenue.toStringAsFixed(2)} ${AppStrings.egp}',
-                AppColors.neonBlue,
+                AppColorTokens.of(context).accentInk,
               ),
-              _buildSummaryItem(
+              _buildSummaryItem(context, 
                 AppStrings.expensesAndDrops,
                 '${(shift.expensesTotal ?? 0).toStringAsFixed(2)} ${AppStrings.egp}',
-                AppColors.danger,
+                AppColorTokens.of(context).danger,
               ),
-              _buildSummaryItem(
+              _buildSummaryItem(context, 
                 AppStrings.expectedCashDrawer,
                 '${shift.calculatedExpectedCash.toStringAsFixed(2)} ${AppStrings.egp}',
-                AppColors.neonBlue,
+                AppColorTokens.of(context).accentInk,
               ),
-              _buildSummaryItem(
+              _buildSummaryItem(context, 
                 AppStrings.actualCashCounted,
                 shift.actualCash != null
                     ? '${shift.actualCash!.toStringAsFixed(2)} ${AppStrings.egp}'
                     : AppStrings.notClosedYet,
-                AppColors.textPrimary,
+                AppColorTokens.of(context).ink,
               ),
-              _buildSummaryItem(
+              _buildSummaryItem(context, 
                 AppStrings.financialDiscrepancy,
                 '${discrepancy.toStringAsFixed(2)} ${AppStrings.egp}',
-                isHealthy ? AppColors.success : AppColors.danger,
+                isHealthy ? AppColorTokens.of(context).success : AppColorTokens.of(context).danger,
               ),
             ],
           ),
@@ -105,18 +110,18 @@ class ShiftFinancialSummaryTab extends StatelessWidget {
           Container(
             padding: EdgeInsets.all(16.r),
             decoration: BoxDecoration(
-              color: (isHealthy ? AppColors.success : AppColors.danger)
+              color: (isHealthy ? AppColorTokens.of(context).success : AppColorTokens.of(context).danger)
                   .withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(12.r),
               border: Border.all(
-                color: isHealthy ? AppColors.success : AppColors.danger,
+                color: isHealthy ? AppColorTokens.of(context).success : AppColorTokens.of(context).danger,
               ),
             ),
             child: Row(
               children: [
                 Icon(
                   isHealthy ? Icons.check_circle_outline : Icons.error_outline,
-                  color: isHealthy ? AppColors.success : AppColors.danger,
+                  color: isHealthy ? AppColorTokens.of(context).success : AppColorTokens.of(context).danger,
                   size: 28.r,
                 ),
                 SizedBox(width: 12.w),
@@ -129,7 +134,7 @@ class ShiftFinancialSummaryTab extends StatelessWidget {
                             ? AppStrings.healthyFinancialStatus
                             : AppStrings.deficitWarningStatus,
                         fontWeight: FontWeight.bold,
-                        color: isHealthy ? AppColors.success : AppColors.danger,
+                        color: isHealthy ? AppColorTokens.of(context).success : AppColorTokens.of(context).danger,
                       ),
                       SizedBox(height: 2.h),
                       AppText.body(
@@ -137,7 +142,7 @@ class ShiftFinancialSummaryTab extends StatelessWidget {
                           '${discrepancy.toStringAsFixed(2)} ${AppStrings.egp}',
                         ),
                         fontSize: 12.sp,
-                        color: AppColors.textSecondary,
+                        color: AppColorTokens.of(context).ink2,
                       ),
                     ],
                   ),
@@ -156,10 +161,10 @@ class ShiftFinancialSummaryTab extends StatelessWidget {
               width: double.infinity,
               padding: EdgeInsets.all(12.r),
               decoration: BoxDecoration(
-                color: AppColors.mutedBackground,
+                color: AppColorTokens.of(context).surfaceSubtle,
                 borderRadius: BorderRadius.circular(8.r),
               ),
-              child: AppText.body(shift.notes!, color: AppColors.textSecondary),
+              child: AppText.body(shift.notes!, color: AppColorTokens.of(context).ink2),
             ),
             SizedBox(height: 12.h),
           ],
@@ -173,12 +178,12 @@ class ShiftFinancialSummaryTab extends StatelessWidget {
               width: double.infinity,
               padding: EdgeInsets.all(12.r),
               decoration: BoxDecoration(
-                color: AppColors.mutedBackground,
+                color: AppColorTokens.of(context).surfaceSubtle,
                 borderRadius: BorderRadius.circular(8.r),
               ),
               child: AppText.body(
                 shift.managerNotes!,
-                color: AppColors.textSecondary,
+                color: AppColorTokens.of(context).ink2,
               ),
             ),
           ],

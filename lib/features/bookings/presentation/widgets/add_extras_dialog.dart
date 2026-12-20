@@ -6,7 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/core/di/di.dart';
 import '../../../../core/utils/text_field_language.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../../../../art_core/widgets/app_text.dart';
 import '../../../analytics/presentation/dashboard_cubit.dart';
@@ -131,7 +131,7 @@ class _AddExtrasDialogState extends State<AddExtrasDialog> {
     final screenSize = MediaQuery.sizeOf(context);
 
     Widget content = Dialog(
-      backgroundColor: AppColors.cardBackground,
+      backgroundColor: AppColorTokens.of(context).surface,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
       insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
       child: Container(
@@ -144,10 +144,10 @@ class _AddExtrasDialogState extends State<AddExtrasDialog> {
           builder: (context, state) {
             if (state.status == ExtrasStatus.loading ||
                 state.status == ExtrasStatus.initial) {
-              return const Center(
+              return Center(
                 child: Padding(
                   padding: EdgeInsets.all(40),
-                  child: CircularProgressIndicator(color: AppColors.neonBlue),
+                  child: CircularProgressIndicator(color: AppColorTokens.of(context).accentInk),
                 ),
               );
             }
@@ -156,7 +156,7 @@ class _AddExtrasDialogState extends State<AddExtrasDialog> {
               return Center(
                 child: AppText.body(
                   state.errorMessage ?? AppStrings.error,
-                  color: AppColors.danger,
+                  color: AppColorTokens.of(context).danger,
                 ),
               );
             }
@@ -178,7 +178,7 @@ class _AddExtrasDialogState extends State<AddExtrasDialog> {
                       children: [
                         Icon(
                           Icons.restaurant_menu,
-                          color: AppColors.neonBlue,
+                          color: AppColorTokens.of(context).accentInk,
                           size: 22.r,
                         ),
                         SizedBox(width: 8.w),
@@ -189,9 +189,9 @@ class _AddExtrasDialogState extends State<AddExtrasDialog> {
                       ],
                     ),
                     IconButton(
-                      icon: const Icon(
+                      icon: Icon(
                         Icons.close,
-                        color: AppColors.textSecondary,
+                        color: AppColorTokens.of(context).ink2,
                       ),
                       onPressed: () => Navigator.of(context).pop(),
                     ),
@@ -205,7 +205,7 @@ class _AddExtrasDialogState extends State<AddExtrasDialog> {
                     child: Center(
                       child: AppText.body(
                         AppStrings.noExtrasAvailable,
-                        color: AppColors.textMuted,
+                        color: AppColorTokens.of(context).inkMuted,
                       ),
                     ),
                   )
@@ -218,7 +218,7 @@ class _AddExtrasDialogState extends State<AddExtrasDialog> {
                         controller: _scrollController,
                         itemCount: availableExtras.length,
                         separatorBuilder: (_, _) =>
-                            Divider(color: AppColors.divider, height: 16.h),
+                            Divider(color: AppColorTokens.of(context).border, height: 16.h),
                         itemBuilder: (context, index) {
                           final extra = availableExtras[index];
                           final qty = _selectedQuantities[extra.id] ?? 0;
@@ -227,13 +227,13 @@ class _AddExtrasDialogState extends State<AddExtrasDialog> {
                             children: [
                               CircleAvatar(
                                 radius: 16.r,
-                                backgroundColor: AppColors.neonBlue.withValues(
+                                backgroundColor: AppColorTokens.of(context).accentInk.withValues(
                                   alpha: 0.1,
                                 ),
                                 child: Icon(
                                   Icons.local_cafe,
                                   size: 16.r,
-                                  color: AppColors.neonBlue,
+                                  color: AppColorTokens.of(context).accentInk,
                                 ),
                               ),
                               SizedBox(width: 12.w),
@@ -250,7 +250,7 @@ class _AddExtrasDialogState extends State<AddExtrasDialog> {
                                     AppText.body(
                                       '${extra.price.toStringAsFixed(0)} ${AppStrings.egp}',
                                       fontSize: 11.sp,
-                                      color: AppColors.textSecondary,
+                                      color: AppColorTokens.of(context).ink2,
                                     ),
                                   ],
                                 ),
@@ -259,12 +259,12 @@ class _AddExtrasDialogState extends State<AddExtrasDialog> {
                               Row(
                                 children: [
                                   IconButton(
-                                    icon: const Icon(
+                                    icon: Icon(
                                       Icons.remove_circle_outline,
                                     ),
                                     color: qty > 0
-                                        ? AppColors.danger
-                                        : AppColors.textMuted,
+                                        ? AppColorTokens.of(context).danger
+                                        : AppColorTokens.of(context).inkMuted,
                                     iconSize: 22.r,
                                     onPressed: qty > 0
                                         ? () {
@@ -285,8 +285,8 @@ class _AddExtrasDialogState extends State<AddExtrasDialog> {
                                     ),
                                   ),
                                   IconButton(
-                                    icon: const Icon(Icons.add_circle_outline),
-                                    color: AppColors.neonBlue,
+                                    icon: Icon(Icons.add_circle_outline),
+                                    color: AppColorTokens.of(context).accentInk,
                                     iconSize: 22.r,
                                     onPressed: () {
                                       setState(() {
@@ -304,7 +304,7 @@ class _AddExtrasDialogState extends State<AddExtrasDialog> {
                   ),
 
                 SizedBox(height: 16.h),
-                const Divider(color: AppColors.divider),
+                Divider(color: AppColorTokens.of(context).border),
                 SizedBox(height: 8.h),
 
                 // Total Summary & Confirm Actions
@@ -317,12 +317,12 @@ class _AddExtrasDialogState extends State<AddExtrasDialog> {
                         AppText.body(
                           AppStrings.extrasTotal,
                           fontSize: 11.sp,
-                          color: AppColors.textSecondary,
+                          color: AppColorTokens.of(context).ink2,
                         ),
                         AppText.subHeading(
                           '${totalCost.toStringAsFixed(0)} ${AppStrings.egp}',
                           fontSize: 16.sp,
-                          color: AppColors.neonGreen,
+                          color: AppColorTokens.of(context).success,
                           fontWeight: FontWeight.bold,
                         ),
                       ],
