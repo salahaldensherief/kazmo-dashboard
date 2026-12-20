@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
 import 'package:play_spot_dashboard/art_core/layouts/dashboard_layout.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_adaptive_page_header.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/shimmer_loading.dart';
@@ -144,9 +144,9 @@ class _CategoriesScreenState extends State<CategoriesScreen>
           TabBar(
             controller: _tabController,
             isScrollable: true,
-            labelColor: AppColors.neonBlue,
-            unselectedLabelColor: AppColors.textSecondary,
-            indicatorColor: AppColors.neonBlue,
+            labelColor: AppColorTokens.of(context).accentInk,
+            unselectedLabelColor: AppColorTokens.of(context).ink2,
+            indicatorColor: AppColorTokens.of(context).accentInk,
             tabs: [
               Tab(text: AppStrings.categories),
               Tab(text: AppStrings.roomActivities),
@@ -182,7 +182,7 @@ class _CategoriesScreenState extends State<CategoriesScreen>
           return Center(
             child: Text(
               state.errorMessage ?? 'Error',
-              style: const TextStyle(color: AppColors.danger),
+              style: TextStyle(color: AppColorTokens.of(context).danger),
             ),
           );
         }
@@ -190,7 +190,7 @@ class _CategoriesScreenState extends State<CategoriesScreen>
           return Center(
             child: Text(
               AppStrings.noCategoriesFound,
-              style: const TextStyle(color: AppColors.textSecondary),
+              style: TextStyle(color: AppColorTokens.of(context).ink2),
             ),
           );
         }
@@ -238,7 +238,7 @@ class _CategoriesScreenState extends State<CategoriesScreen>
           return Center(
             child: Text(
               state.errorMessage ?? 'Error',
-              style: const TextStyle(color: AppColors.danger),
+              style: TextStyle(color: AppColorTokens.of(context).danger),
             ),
           );
         }
@@ -246,7 +246,7 @@ class _CategoriesScreenState extends State<CategoriesScreen>
           return Center(
             child: Text(
               AppStrings.noCategoriesFound,
-              style: const TextStyle(color: AppColors.textSecondary),
+              style: TextStyle(color: AppColorTokens.of(context).ink2),
             ),
           );
         }
@@ -269,9 +269,9 @@ class _CategoriesScreenState extends State<CategoriesScreen>
             return Container(
               padding: EdgeInsets.all(16.r),
               decoration: BoxDecoration(
-                color: AppColors.cardBackground,
+                color: AppColorTokens.of(context).surface,
                 borderRadius: BorderRadius.circular(12.r),
-                border: Border.all(color: AppColors.borderDefault),
+                border: Border.all(color: AppColorTokens.of(context).border),
               ),
               child: Row(
                 children: [
@@ -287,14 +287,14 @@ class _CategoriesScreenState extends State<CategoriesScreen>
                               width: 52.r,
                               height: 52.r,
                               decoration: BoxDecoration(
-                                color: AppColors.neonBlue.withValues(
+                                color: AppColorTokens.of(context).accentInk.withValues(
                                   alpha: 0.08,
                                 ),
                                 borderRadius: BorderRadius.circular(12.r),
                               ),
-                              child: const Icon(
+                              child: Icon(
                                 Icons.sports_esports_outlined,
-                                color: AppColors.neonBlue,
+                                color: AppColorTokens.of(context).accentInk,
                               ),
                             ),
                           )
@@ -302,12 +302,12 @@ class _CategoriesScreenState extends State<CategoriesScreen>
                             width: 52.r,
                             height: 52.r,
                             decoration: BoxDecoration(
-                              color: AppColors.neonBlue.withValues(alpha: 0.08),
+                              color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.08),
                               borderRadius: BorderRadius.circular(12.r),
                             ),
-                            child: const Icon(
+                            child: Icon(
                               Icons.sports_esports_outlined,
-                              color: AppColors.neonBlue,
+                              color: AppColorTokens.of(context).accentInk,
                             ),
                           ),
                   ),
@@ -319,8 +319,7 @@ class _CategoriesScreenState extends State<CategoriesScreen>
                       children: [
                         Text(
                           activity.label,
-                          style: const TextStyle(
-                            color: AppColors.textPrimary,
+                          style: TextStyle(color: AppColorTokens.of(context).ink,
                             fontWeight: FontWeight.bold,
                           ),
                           maxLines: 1,
@@ -329,8 +328,7 @@ class _CategoriesScreenState extends State<CategoriesScreen>
                         SizedBox(height: 4.h),
                         Text(
                           activity.name,
-                          style: const TextStyle(
-                            color: AppColors.textSecondary,
+                          style: TextStyle(color: AppColorTokens.of(context).ink2,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -338,7 +336,7 @@ class _CategoriesScreenState extends State<CategoriesScreen>
                         SizedBox(height: 4.h),
                         Text(
                           '${activity.category} • ${activity.pricingModel}',
-                          style: const TextStyle(color: AppColors.textMuted),
+                          style: TextStyle(color: AppColorTokens.of(context).inkMuted),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -347,9 +345,9 @@ class _CategoriesScreenState extends State<CategoriesScreen>
                   ),
                   IconButton(
                     tooltip: AppStrings.edit,
-                    icon: const Icon(
+                    icon: Icon(
                       Icons.edit_outlined,
-                      color: AppColors.textSecondary,
+                      color: AppColorTokens.of(context).ink2,
                     ),
                     onPressed: () => _showActivityDialog(
                       context,
@@ -359,9 +357,9 @@ class _CategoriesScreenState extends State<CategoriesScreen>
                   ),
                   IconButton(
                     tooltip: AppStrings.delete,
-                    icon: const Icon(
+                    icon: Icon(
                       Icons.delete_outline,
-                      color: AppColors.danger,
+                      color: AppColorTokens.of(context).danger,
                     ),
                     onPressed: () => _confirmActivityDelete(
                       context,
@@ -386,24 +384,24 @@ class _CategoriesScreenState extends State<CategoriesScreen>
           return Center(
             child: Text(
               AppStrings.noCitiesFound,
-              style: const TextStyle(color: AppColors.textSecondary),
+              style: TextStyle(color: AppColorTokens.of(context).ink2),
             ),
           );
         }
 
         return ListView.separated(
           itemCount: state.cities.length,
-          separatorBuilder: (_, _) => Divider(color: AppColors.borderDefault),
+          separatorBuilder: (_, _) => Divider(color: AppColorTokens.of(context).border),
           itemBuilder: (context, index) {
             final city = state.cities[index];
             return ListTile(
               title: Text(
                 city.nameEn,
-                style: const TextStyle(color: AppColors.textPrimary),
+                style: TextStyle(color: AppColorTokens.of(context).ink),
               ),
               subtitle: Text(
                 city.nameAr,
-                style: const TextStyle(color: AppColors.textSecondary),
+                style: TextStyle(color: AppColorTokens.of(context).ink2),
               ),
               trailing: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -412,18 +410,18 @@ class _CategoriesScreenState extends State<CategoriesScreen>
                     value: city.isActive,
                     onChanged: (val) =>
                         cubit.updateCity(city.copyWith(isActive: val)),
-                    activeThumbColor: AppColors.success,
+                    activeThumbColor: AppColorTokens.of(context).success,
                   ),
                   IconButton(
-                    icon: const Icon(
+                    icon: Icon(
                       Icons.edit,
-                      color: AppColors.textSecondary,
+                      color: AppColorTokens.of(context).ink2,
                     ),
                     onPressed: () =>
                         _showCityDialog(context, cubit, city: city),
                   ),
                   IconButton(
-                    icon: const Icon(Icons.delete, color: AppColors.danger),
+                    icon: Icon(Icons.delete, color: AppColorTokens.of(context).danger),
                     onPressed: () => _confirmCityDelete(context, cubit, city),
                   ),
                 ],
@@ -443,14 +441,14 @@ class _CategoriesScreenState extends State<CategoriesScreen>
     showDialog(
       context: context,
       builder: (diagContext) => AlertDialog(
-        backgroundColor: AppColors.cardBackground,
+        backgroundColor: AppColorTokens.of(context).surface,
         title: Text(
           AppStrings.deleteConfirmation,
-          style: const TextStyle(color: AppColors.textPrimary),
+          style: TextStyle(color: AppColorTokens.of(context).ink),
         ),
         content: Text(
           '${AppStrings.deleteWarning} "${category.nameEn}"?',
-          style: const TextStyle(color: AppColors.textSecondary),
+          style: TextStyle(color: AppColorTokens.of(context).ink2),
         ),
         actions: [
           AppButton(
@@ -479,14 +477,14 @@ class _CategoriesScreenState extends State<CategoriesScreen>
     showDialog(
       context: context,
       builder: (diagContext) => AlertDialog(
-        backgroundColor: AppColors.cardBackground,
+        backgroundColor: AppColorTokens.of(context).surface,
         title: Text(
           AppStrings.deleteConfirmation,
-          style: const TextStyle(color: AppColors.textPrimary),
+          style: TextStyle(color: AppColorTokens.of(context).ink),
         ),
         content: Text(
           '${AppStrings.deleteWarning} "${activity.label}"?',
-          style: const TextStyle(color: AppColors.textSecondary),
+          style: TextStyle(color: AppColorTokens.of(context).ink2),
         ),
         actions: [
           AppButton(
@@ -515,10 +513,10 @@ class _CategoriesScreenState extends State<CategoriesScreen>
     showDialog(
       context: context,
       builder: (diagContext) => AlertDialog(
-        backgroundColor: AppColors.cardBackground,
+        backgroundColor: AppColorTokens.of(context).surface,
         title: Text(
           AppStrings.deleteCity,
-          style: const TextStyle(color: AppColors.textPrimary),
+          style: TextStyle(color: AppColorTokens.of(context).ink),
         ),
         content: Text('${AppStrings.deleteCityWarning} "${city.nameEn}"?'),
         actions: [

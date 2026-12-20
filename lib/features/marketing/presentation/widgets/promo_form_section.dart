@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
 import 'package:play_spot_dashboard/art_core/widgets/custom_dropdown.dart';
@@ -67,7 +67,7 @@ class PromoFormSection extends StatelessWidget {
             AppText.subHeading(
               'promotion_scope_label'.tr(),
               fontSize: 13.sp,
-              color: AppColors.textPrimary,
+              color: AppColorTokens.of(context).ink,
             ),
             SizedBox(height: 8.h),
             Row(
@@ -80,13 +80,13 @@ class PromoFormSection extends StatelessWidget {
                       padding: EdgeInsets.all(12.r),
                       decoration: BoxDecoration(
                         color: !isRoomSpecific
-                            ? AppColors.neonPurple.withValues(alpha: 0.15)
-                            : AppColors.cardBackground,
+                            ? AppColorTokens.of(context).accentInk.withValues(alpha: 0.15)
+                            : AppColorTokens.of(context).surface,
                         borderRadius: BorderRadius.circular(10.r),
                         border: Border.all(
                           color: !isRoomSpecific
-                              ? AppColors.neonPurple
-                              : AppColors.borderDefault,
+                              ? AppColorTokens.of(context).accentInk
+                              : AppColorTokens.of(context).border,
                           width: !isRoomSpecific ? 1.5 : 1.0,
                         ),
                       ),
@@ -97,16 +97,16 @@ class PromoFormSection extends StatelessWidget {
                             Icons.storefront_rounded,
                             size: 18.r,
                             color: !isRoomSpecific
-                                ? AppColors.neonPurple
-                                : AppColors.textMuted,
+                                ? AppColorTokens.of(context).accentInk
+                                : AppColorTokens.of(context).inkMuted,
                           ),
                           SizedBox(width: 8.w),
                           AppText.body(
                             'promotion_whole_lounge'.tr(),
                             fontSize: 12.sp,
                             color: !isRoomSpecific
-                                ? AppColors.textPrimary
-                                : AppColors.textSecondary,
+                                ? AppColorTokens.of(context).ink
+                                : AppColorTokens.of(context).ink2,
                             fontWeight: !isRoomSpecific
                                 ? FontWeight.bold
                                 : FontWeight.normal,
@@ -125,13 +125,13 @@ class PromoFormSection extends StatelessWidget {
                       padding: EdgeInsets.all(12.r),
                       decoration: BoxDecoration(
                         color: isRoomSpecific
-                            ? AppColors.neonBlue.withValues(alpha: 0.15)
-                            : AppColors.cardBackground,
+                            ? AppColorTokens.of(context).accentInk.withValues(alpha: 0.15)
+                            : AppColorTokens.of(context).surface,
                         borderRadius: BorderRadius.circular(10.r),
                         border: Border.all(
                           color: isRoomSpecific
-                              ? AppColors.neonBlue
-                              : AppColors.borderDefault,
+                              ? AppColorTokens.of(context).accentInk
+                              : AppColorTokens.of(context).border,
                           width: isRoomSpecific ? 1.5 : 1.0,
                         ),
                       ),
@@ -142,16 +142,16 @@ class PromoFormSection extends StatelessWidget {
                             Icons.sports_esports_rounded,
                             size: 18.r,
                             color: isRoomSpecific
-                                ? AppColors.neonBlue
-                                : AppColors.textMuted,
+                                ? AppColorTokens.of(context).accentInk
+                                : AppColorTokens.of(context).inkMuted,
                           ),
                           SizedBox(width: 8.w),
                           AppText.body(
                             'promotion_specific_room'.tr(),
                             fontSize: 12.sp,
                             color: isRoomSpecific
-                                ? AppColors.textPrimary
-                                : AppColors.textSecondary,
+                                ? AppColorTokens.of(context).ink
+                                : AppColorTokens.of(context).ink2,
                             fontWeight: isRoomSpecific
                                 ? FontWeight.bold
                                 : FontWeight.normal,
@@ -170,10 +170,10 @@ class PromoFormSection extends StatelessWidget {
               Container(
                 padding: EdgeInsets.all(12.r),
                 decoration: BoxDecoration(
-                  color: AppColors.cardBackground,
+                  color: AppColorTokens.of(context).surface,
                   borderRadius: BorderRadius.circular(10.r),
                   border: Border.all(
-                    color: AppColors.neonBlue.withValues(alpha: 0.4),
+                    color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.4),
                   ),
                 ),
                 child: CustomDropdown<String>(
@@ -340,7 +340,7 @@ class PromoFormSection extends StatelessWidget {
             AppText.subHeading(
               'promotion_audience_label'.tr(),
               fontSize: 13.sp,
-              color: AppColors.textPrimary,
+              color: AppColorTokens.of(context).ink,
             ),
             SizedBox(height: 8.h),
             SegmentedButton<String>(

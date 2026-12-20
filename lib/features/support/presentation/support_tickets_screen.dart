@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../art_core/app_strings.dart';
-import '../../../art_core/theme/app_colors.dart';
+import '../../../art_core/theme/app_color_tokens.dart';
 import '../../../art_core/widgets/section_container.dart';
 import '../../../art_core/widgets/status_badge.dart';
 import '../domain/entities/support_ticket_entity.dart';
@@ -75,7 +75,7 @@ class _SupportTicketsScreenState extends State<SupportTicketsScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(state.successMessage!),
-              backgroundColor: AppColors.success,
+              backgroundColor: AppColorTokens.of(context).success,
             ),
           );
         } else if (state.actionStatus == SupportStatus.failure &&
@@ -83,7 +83,7 @@ class _SupportTicketsScreenState extends State<SupportTicketsScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(state.errorMessage!),
-              backgroundColor: AppColors.danger,
+              backgroundColor: AppColorTokens.of(context).danger,
             ),
           );
         }
@@ -100,7 +100,7 @@ class _SupportTicketsScreenState extends State<SupportTicketsScreen> {
                   children: [
                     Icon(
                       Icons.confirmation_number_outlined,
-                      color: AppColors.neonBlue,
+                      color: AppColorTokens.of(context).accentInk,
                       size: 28.r,
                     ),
                     SizedBox(width: 12.w),
@@ -110,7 +110,7 @@ class _SupportTicketsScreenState extends State<SupportTicketsScreen> {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          color: AppColors.textPrimary,
+                          color: AppColorTokens.of(context).ink,
                           fontSize: 22.sp,
                           fontWeight: FontWeight.bold,
                         ),
@@ -122,7 +122,7 @@ class _SupportTicketsScreenState extends State<SupportTicketsScreen> {
                 Text(
                   AppStrings.supportTicketsSubtitle,
                   style: TextStyle(
-                    color: AppColors.textSecondary,
+                    color: AppColorTokens.of(context).ink2,
                     fontSize: 14.sp,
                   ),
                 ),
@@ -131,8 +131,8 @@ class _SupportTicketsScreenState extends State<SupportTicketsScreen> {
                 SizedBox(height: 24.h),
                 if (state.status == SupportStatus.loading &&
                     state.tickets.isEmpty)
-                  const Center(
-                    child: CircularProgressIndicator(color: AppColors.neonBlue),
+                  Center(
+                    child: CircularProgressIndicator(color: AppColorTokens.of(context).accentInk),
                   )
                 else if (state.status == SupportStatus.failure &&
                     state.tickets.isEmpty)
@@ -142,17 +142,16 @@ class _SupportTicketsScreenState extends State<SupportTicketsScreen> {
                       Center(
                         child: Column(
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.error_outline_rounded,
-                              color: AppColors.danger,
+                              color: AppColorTokens.of(context).danger,
                               size: 48,
                             ),
                             SizedBox(height: 12.h),
                             Text(
                               state.errorMessage ?? AppStrings.actionFailed,
                               textAlign: TextAlign.center,
-                              style: const TextStyle(
-                                color: AppColors.textSecondary,
+                              style: TextStyle(color: AppColorTokens.of(context).ink2,
                               ),
                             ),
                             SizedBox(height: 12.h),
@@ -178,14 +177,14 @@ class _SupportTicketsScreenState extends State<SupportTicketsScreen> {
                             children: [
                               Icon(
                                 Icons.inbox_outlined,
-                                color: AppColors.textMuted,
+                                color: AppColorTokens.of(context).inkMuted,
                                 size: 48.r,
                               ),
                               SizedBox(height: 12.h),
                               Text(
                                 AppStrings.noTicketsInFilter,
                                 style: TextStyle(
-                                  color: AppColors.textSecondary,
+                                  color: AppColorTokens.of(context).ink2,
                                   fontSize: 16.sp,
                                 ),
                               ),
@@ -226,7 +225,7 @@ class _SupportTicketsScreenState extends State<SupportTicketsScreen> {
                                         : 1100,
                                     child: Table(
                                       border: TableBorder.all(
-                                        color: AppColors.borderDefault,
+                                        color: AppColorTokens.of(context).border,
                                         width: 1,
                                       ),
                                       columnWidths: const {
@@ -240,8 +239,8 @@ class _SupportTicketsScreenState extends State<SupportTicketsScreen> {
                                       },
                                       children: [
                                         TableRow(
-                                          decoration: const BoxDecoration(
-                                            color: AppColors.scaffoldBackground,
+                                          decoration: BoxDecoration(
+                                            color: AppColorTokens.of(context).canvas,
                                           ),
                                           children: [
                                             _buildHeaderCell(
@@ -289,9 +288,9 @@ class _SupportTicketsScreenState extends State<SupportTicketsScreen> {
                                                         .middle,
                                                 child: IconButton(
                                                   tooltip: AppStrings.view,
-                                                  icon: const Icon(
+                                                  icon: Icon(
                                                     Icons.visibility_outlined,
-                                                    color: AppColors.neonBlue,
+                                                    color: AppColorTokens.of(context).accentInk,
                                                   ),
                                                   onPressed: () =>
                                                       _openTicketDetails(
@@ -351,7 +350,7 @@ class _SupportTicketsScreenState extends State<SupportTicketsScreen> {
 
   Widget _buildTicketCard(SupportTicketEntity ticket) {
     return Material(
-      color: AppColors.scaffoldBackground,
+      color: AppColorTokens.of(context).canvas,
       borderRadius: BorderRadius.circular(12.r),
       child: InkWell(
         onTap: () => _openTicketDetails(ticket),
@@ -360,7 +359,7 @@ class _SupportTicketsScreenState extends State<SupportTicketsScreen> {
           width: double.infinity,
           padding: EdgeInsets.all(16.r),
           decoration: BoxDecoration(
-            border: Border.all(color: AppColors.borderDefault),
+            border: Border.all(color: AppColorTokens.of(context).border),
             borderRadius: BorderRadius.circular(12.r),
           ),
           child: Column(
@@ -374,7 +373,7 @@ class _SupportTicketsScreenState extends State<SupportTicketsScreen> {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        color: AppColors.textPrimary,
+                        color: AppColorTokens.of(context).ink,
                         fontSize: 16.sp,
                         fontWeight: FontWeight.bold,
                       ),
@@ -390,7 +389,7 @@ class _SupportTicketsScreenState extends State<SupportTicketsScreen> {
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  color: AppColors.textSecondary,
+                  color: AppColorTokens.of(context).ink2,
                   fontSize: 13.sp,
                 ),
               ),
@@ -401,19 +400,18 @@ class _SupportTicketsScreenState extends State<SupportTicketsScreen> {
                 children: [
                   Text(
                     ticket.issueType,
-                    style: const TextStyle(color: AppColors.neonBlue),
+                    style: TextStyle(color: AppColorTokens.of(context).accentInk),
                   ),
                   Text(
                     _formatDate(ticket.createdAt),
-                    style: const TextStyle(color: AppColors.textMuted),
+                    style: TextStyle(color: AppColorTokens.of(context).inkMuted),
                   ),
                 ],
               ),
               SizedBox(height: 8.h),
               Text(
                 AppStrings.view,
-                style: const TextStyle(
-                  color: AppColors.neonBlue,
+                style: TextStyle(color: AppColorTokens.of(context).accentInk,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -438,16 +436,16 @@ class _SupportTicketsScreenState extends State<SupportTicketsScreen> {
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.neonBlue : AppColors.cardBackground,
+          color: isSelected ? AppColorTokens.of(context).accentInk : AppColorTokens.of(context).surface,
           borderRadius: BorderRadius.circular(20.r),
           border: Border.all(
-            color: isSelected ? AppColors.neonBlue : AppColors.borderDefault,
+            color: isSelected ? AppColorTokens.of(context).accentInk : AppColorTokens.of(context).border,
           ),
         ),
         child: Text(
           label,
           style: TextStyle(
-            color: isSelected ? AppColors.onPrimary : AppColors.textSecondary,
+            color: isSelected ? AppColorTokens.of(context).onAccent : AppColorTokens.of(context).ink2,
             fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
             fontSize: 13.sp,
           ),
@@ -462,7 +460,7 @@ class _SupportTicketsScreenState extends State<SupportTicketsScreen> {
       child: Text(
         text,
         style: TextStyle(
-          color: AppColors.neonBlue,
+          color: AppColorTokens.of(context).accentInk,
           fontWeight: FontWeight.bold,
           fontSize: 13.sp,
         ),
@@ -477,7 +475,7 @@ class _SupportTicketsScreenState extends State<SupportTicketsScreen> {
         text,
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
-        style: TextStyle(color: AppColors.textPrimary, fontSize: 13.sp),
+        style: TextStyle(color: AppColorTokens.of(context).ink, fontSize: 13.sp),
       ),
     );
   }

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../art_core/app_strings.dart';
-import '../../../art_core/theme/app_colors.dart';
+import '../../../art_core/theme/app_color_tokens.dart';
 import '../../../art_core/widgets/app_adaptive_page_header.dart';
 import '../../../art_core/widgets/app_button.dart';
 import '../../../art_core/widgets/app_text_field.dart';
@@ -116,7 +116,7 @@ class _PolicyManagementScreenState extends State<PolicyManagementScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(languageError),
-          backgroundColor: AppColors.danger,
+          backgroundColor: AppColorTokens.of(context).danger,
         ),
       );
       return;
@@ -155,7 +155,7 @@ class _PolicyManagementScreenState extends State<PolicyManagementScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(state.successMessage!),
-              backgroundColor: AppColors.success,
+              backgroundColor: AppColorTokens.of(context).success,
             ),
           );
         } else if (state.actionStatus == SupportStatus.failure &&
@@ -163,7 +163,7 @@ class _PolicyManagementScreenState extends State<PolicyManagementScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(state.errorMessage!),
-              backgroundColor: AppColors.danger,
+              backgroundColor: AppColorTokens.of(context).danger,
             ),
           );
         }
@@ -216,8 +216,8 @@ class _PolicyManagementScreenState extends State<PolicyManagementScreen> {
                 SizedBox(height: 24.h),
                 if (state.status == SupportStatus.loading &&
                     state.policies.isEmpty)
-                  const Center(
-                    child: CircularProgressIndicator(color: AppColors.neonBlue),
+                  Center(
+                    child: CircularProgressIndicator(color: AppColorTokens.of(context).accentInk),
                   )
                 else
                   SectionContainer(
@@ -280,11 +280,11 @@ class _PolicyManagementScreenState extends State<PolicyManagementScreen> {
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
         decoration: BoxDecoration(
           color: isSelected
-              ? AppColors.neonBlue.withValues(alpha: 0.15)
-              : AppColors.cardBackground,
+              ? AppColorTokens.of(context).accentInk.withValues(alpha: 0.15)
+              : AppColorTokens.of(context).surface,
           borderRadius: BorderRadius.circular(10.r),
           border: Border.all(
-            color: isSelected ? AppColors.neonBlue : AppColors.borderDefault,
+            color: isSelected ? AppColorTokens.of(context).accentInk : AppColorTokens.of(context).border,
             width: isSelected ? 1.5 : 1.0,
           ),
         ),
@@ -292,14 +292,14 @@ class _PolicyManagementScreenState extends State<PolicyManagementScreen> {
           children: [
             Icon(
               icon,
-              color: isSelected ? AppColors.neonBlue : AppColors.textSecondary,
+              color: isSelected ? AppColorTokens.of(context).accentInk : AppColorTokens.of(context).ink2,
               size: 18.r,
             ),
             SizedBox(width: 8.w),
             Text(
               label,
               style: TextStyle(
-                color: isSelected ? AppColors.neonBlue : AppColors.textPrimary,
+                color: isSelected ? AppColorTokens.of(context).accentInk : AppColorTokens.of(context).ink,
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
                 fontSize: 14.sp,
               ),
@@ -322,14 +322,14 @@ class _PolicyManagementScreenState extends State<PolicyManagementScreen> {
           children: [
             Icon(
               isArabic ? Icons.language : Icons.translate,
-              color: AppColors.neonPurple,
+              color: AppColorTokens.of(context).accentInk,
               size: 20.r,
             ),
             SizedBox(width: 8.w),
             Text(
               isArabic ? AppStrings.arabicLanguage : AppStrings.englishLanguage,
               style: TextStyle(
-                color: AppColors.textPrimary,
+                color: AppColorTokens.of(context).ink,
                 fontSize: 16.sp,
                 fontWeight: FontWeight.bold,
               ),

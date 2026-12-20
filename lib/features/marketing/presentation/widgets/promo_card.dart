@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import '../../domain/entities/promo_entity.dart';
 
 class PromoCard extends StatelessWidget {
@@ -39,14 +39,14 @@ class PromoCard extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.cardBackground,
+        color: AppColorTokens.of(context).surface,
         borderRadius: BorderRadius.circular(16.r),
         border: Border.all(
           color: isArchived
-              ? AppColors.textMuted.withAlpha(128)
+              ? AppColorTokens.of(context).inkMuted.withAlpha(128)
               : isExpired
-              ? AppColors.danger.withAlpha(128)
-              : AppColors.neonBlue.withAlpha(77),
+              ? AppColorTokens.of(context).danger.withAlpha(128)
+              : AppColorTokens.of(context).accentInk.withAlpha(77),
         ),
         image: (promo.imageUrl != null && promo.imageUrl!.trim().isNotEmpty)
             ? DecorationImage(
@@ -76,17 +76,17 @@ class PromoCard extends StatelessWidget {
                       ),
                       decoration: BoxDecoration(
                         color: isArchived
-                            ? AppColors.textMuted.withAlpha(51)
+                            ? AppColorTokens.of(context).inkMuted.withAlpha(51)
                             : isExpired
-                            ? AppColors.danger.withAlpha(51)
-                            : AppColors.success.withAlpha(51),
+                            ? AppColorTokens.of(context).danger.withAlpha(51)
+                            : AppColorTokens.of(context).success.withAlpha(51),
                         borderRadius: BorderRadius.circular(4.r),
                         border: Border.all(
                           color: isArchived
-                              ? AppColors.textMuted
+                              ? AppColorTokens.of(context).inkMuted
                               : isExpired
-                              ? AppColors.danger
-                              : AppColors.success,
+                              ? AppColorTokens.of(context).danger
+                              : AppColorTokens.of(context).success,
                         ),
                       ),
                       child: Text(
@@ -97,10 +97,10 @@ class PromoCard extends StatelessWidget {
                             : AppStrings.active,
                         style: TextStyle(
                           color: isArchived
-                              ? AppColors.textMuted
+                              ? AppColorTokens.of(context).inkMuted
                               : isExpired
-                              ? AppColors.danger
-                              : AppColors.success,
+                              ? AppColorTokens.of(context).danger
+                              : AppColorTokens.of(context).success,
                           fontSize: 11.sp,
                           fontWeight: FontWeight.bold,
                         ),
@@ -114,16 +114,16 @@ class PromoCard extends StatelessWidget {
                           vertical: 4.h,
                         ),
                         decoration: BoxDecoration(
-                          color: AppColors.neonBlue.withAlpha(51),
+                          color: AppColorTokens.of(context).accentInk.withAlpha(51),
                           borderRadius: BorderRadius.circular(4.r),
                           border: Border.all(
-                            color: AppColors.neonBlue.withAlpha(128),
+                            color: AppColorTokens.of(context).accentInk.withAlpha(128),
                           ),
                         ),
                         child: Text(
                           tag.toUpperCase(),
                           style: TextStyle(
-                            color: AppColors.neonBlue,
+                            color: AppColorTokens.of(context).accentInk,
                             fontSize: 10.sp,
                             fontWeight: FontWeight.bold,
                           ),
@@ -136,7 +136,7 @@ class PromoCard extends StatelessWidget {
                 Text(
                   title.isNotEmpty ? title : AppStrings.promotionsMarketing,
                   style: TextStyle(
-                    color: AppColors.textPrimary,
+                    color: AppColorTokens.of(context).ink,
                     fontSize: 18.sp,
                     fontWeight: FontWeight.bold,
                   ),
@@ -169,7 +169,7 @@ class PromoCard extends StatelessWidget {
                   _CircleActionButton(
                     icon: Icons.edit_outlined,
                     onPressed: onEdit,
-                    color: AppColors.textPrimary,
+                    color: AppColorTokens.of(context).ink,
                     tooltip: AppStrings.edit,
                   ),
                 if (!isArchived && onEdit != null && onDelete != null)
@@ -178,7 +178,7 @@ class PromoCard extends StatelessWidget {
                   _CircleActionButton(
                     icon: Icons.archive_outlined,
                     onPressed: onDelete,
-                    color: AppColors.danger,
+                    color: AppColorTokens.of(context).danger,
                     tooltip: AppStrings.archivePromotion,
                   ),
                 if (onReshare != null) ...[
@@ -188,7 +188,7 @@ class PromoCard extends StatelessWidget {
                   _CircleActionButton(
                     icon: Icons.repeat_rounded,
                     onPressed: onReshare,
-                    color: AppColors.neonBlue,
+                    color: AppColorTokens.of(context).accentInk,
                     tooltip: AppStrings.resharePromotion,
                   ),
                 ],
