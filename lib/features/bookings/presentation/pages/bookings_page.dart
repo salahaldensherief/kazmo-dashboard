@@ -15,7 +15,6 @@ import 'package:play_spot_dashboard/art_core/app_strings.dart';
 import 'package:play_spot_dashboard/art_core/layouts/dashboard_layout.dart';
 import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
 import 'package:play_spot_dashboard/art_core/widgets/shimmer_loading.dart';
-import 'package:play_spot_dashboard/core/responsive/app_breakpoints.dart';
 import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_state.dart';
@@ -23,10 +22,9 @@ import 'package:play_spot_dashboard/features/bookings/presentation/widgets/add_b
 import 'package:play_spot_dashboard/features/bookings/presentation/widgets/booking_details_dialog.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/widgets/booking_filter_bar.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/widgets/bookings_active_grid.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/bookings_cockpit_stats_bar.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/widgets/bookings_cockpit_tabs.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/bookings_collapsible_occupancy.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/widgets/bookings_requests_sidebar.dart';
+import 'package:play_spot_dashboard/features/bookings/presentation/widgets/kazmo_live_ops_board.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/widgets/session_clock_host.dart';
 import 'package:play_spot_dashboard/features/lounges/presentation/cubit/extras_cubit.dart';
 import 'package:play_spot_dashboard/features/lounges/presentation/cubit/lounge_cubit.dart';
@@ -190,9 +188,9 @@ class _BookingsPageState extends State<BookingsPage>
     EasyLocalization.of(context);
     final loungeId = context.operationalLoungeId(watch: true) ?? '';
     final userLounge = context.operationalLounge();
-    // Reserve the permanent service feed for wide workstations. On smaller
-    // screens the alerts drawer leaves room for the session and its bill.
-    final showRequestsSidebar = MediaQuery.sizeOf(context).width >= 1920;
+    // Show the permanent service rail alongside the board on desktop (>= 1200px),
+    // matching Figma Counter v3 (`Live-Ops-1440-AR-dark.png`).
+    final showRequestsSidebar = MediaQuery.sizeOf(context).width >= 1200;
 
     final colors = PlaySpotColors.of(context);
     return SessionClockHost(
@@ -272,21 +270,18 @@ class _BookingsPageState extends State<BookingsPage>
                         ),
                         SliverToBoxAdapter(child: SizedBox(height: 12.h)),
                         SliverToBoxAdapter(
-                          child: BookingsCockpitStatsBar(
+                          child: KazmoLiveOpsBoard(
                             loungeId: loungeId,
-                            userLounge: userLounge,
+                            isTableView: _isTableView,
+                            onToggleTableView: () =>
+                                setState(() => _isTableView = !_isTableView),
                             onNewBooking: () =>
                                 _showAddBookingModal(context, loungeId),
+                            onOpenBooking: (b) =>
+                                _showBookingDetails(context, b),
                           ),
                         ),
-                        SliverToBoxAdapter(child: SizedBox(height: 14.h)),
-                        SliverToBoxAdapter(
-                          child: BookingsCollapsibleOccupancy(
-                            loungeId: loungeId,
-                            initialExpanded: !AppBreakpoints.isMobile(context),
-                          ),
-                        ),
-                        SliverToBoxAdapter(child: SizedBox(height: 16.h)),
+                        SliverToBoxAdapter(child: SizedBox(height: 24.h)),
                         SliverToBoxAdapter(
                           child: BookingFilterBar(
                             filterState: _filterState,
@@ -319,10 +314,13 @@ class _BookingsPageState extends State<BookingsPage>
                     ),
                   ),
 
-                  // Desktop Realtime Sidebar
+                  // Desktop Realtime Service Rail (320px matching Counter v3)
                   if (showRequestsSidebar) ...[
-                    SizedBox(width: 16.w),
-                    const Expanded(flex: 3, child: BookingsRequestsSidebar()),
+                    const SizedBox(width: 16),
+                    const SizedBox(
+                      width: 320,
+                      child: BookingsRequestsSidebar(),
+                    ),
                   ],
                 ],
               ),
