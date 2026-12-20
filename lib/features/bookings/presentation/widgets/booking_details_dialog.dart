@@ -4,8 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_typography_tokens.dart';
+import 'package:play_spot_dashboard/art_core/widgets/kazmo/kazmo.dart';
 import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
 import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
@@ -101,11 +104,12 @@ class _BookingDetailsDialogState extends State<BookingDetailsDialog> {
               ? (discount / activeBooking.totalPrice * 100)
               : 0.0);
 
+    final tokens = AppColorTokens.of(context);
     if (isCashier && percent > 10) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(AppStrings.managerOverrideRequired),
-          backgroundColor: AppColors.danger,
+          backgroundColor: tokens.danger,
         ),
       );
       return;
@@ -115,7 +119,7 @@ class _BookingDetailsDialogState extends State<BookingDetailsDialog> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(AppStrings.reasonRequired),
-          backgroundColor: AppColors.danger,
+          backgroundColor: tokens.danger,
         ),
       );
       return;
@@ -148,7 +152,7 @@ class _BookingDetailsDialogState extends State<BookingDetailsDialog> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(cubit.state.errorMessage ?? AppStrings.actionFailed),
-            backgroundColor: AppColors.danger,
+            backgroundColor: tokens.danger,
           ),
         );
       }
@@ -157,7 +161,7 @@ class _BookingDetailsDialogState extends State<BookingDetailsDialog> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(AppStrings.actionFailed),
-            backgroundColor: AppColors.danger,
+            backgroundColor: tokens.danger,
           ),
         );
       }
@@ -167,6 +171,8 @@ class _BookingDetailsDialogState extends State<BookingDetailsDialog> {
   }
 
   Widget _buildHeader(BuildContext context, Booking booking) {
+    final tokens = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -174,41 +180,43 @@ class _BookingDetailsDialogState extends State<BookingDetailsDialog> {
           child: Row(
             children: [
               Container(
-                padding: EdgeInsets.all(8.r),
+                padding: const EdgeInsetsDirectional.all(AppSpacingTokens.s8),
                 decoration: BoxDecoration(
-                  color: AppColors.neonBlue.withAlpha(25),
-                  borderRadius: BorderRadius.circular(10.r),
+                  color: tokens.accentSoft,
+                  borderRadius: AppRadiusTokens.controlBorderRadius,
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.confirmation_number_outlined,
-                  color: AppColors.neonBlue,
+                  color: tokens.accentInk,
+                  size: 20,
                 ),
               ),
-              SizedBox(width: 12.w),
+              const SizedBox(width: AppSpacingTokens.s12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Wrap(
                       crossAxisAlignment: WrapCrossAlignment.center,
-                      spacing: 8.w,
-                      runSpacing: 4.h,
+                      spacing: AppSpacingTokens.s8,
+                      runSpacing: AppSpacingTokens.s4,
                       children: [
-                        AppText.heading(
+                        Text(
                           AppStrings.bookingDetails,
-                          fontSize: 18.sp,
+                          style: AppTypographyTokens.heading(
+                            color: tokens.ink,
+                            isArabic: isArabic,
+                          ),
                         ),
                         BookingStatusBadge.fromBooking(booking),
                       ],
                     ),
-                    SizedBox(height: 2.h),
-                    Text(
+                    const SizedBox(height: 2),
+                    KazmoNumText(
                       '#${booking.id}',
-                      style: TextStyle(
-                        color: AppColors.textSecondary,
-                        fontSize: 12.sp,
-                      ),
-                      overflow: TextOverflow.ellipsis,
+                      size: 12,
+                      weight: FontWeight.w500,
+                      color: tokens.ink2,
                     ),
                   ],
                 ),
@@ -218,7 +226,7 @@ class _BookingDetailsDialogState extends State<BookingDetailsDialog> {
         ),
         IconButton(
           onPressed: () => Navigator.of(context, rootNavigator: false).pop(),
-          icon: const Icon(Icons.close_rounded, color: AppColors.textSecondary),
+          icon: Icon(Icons.close_rounded, color: tokens.ink2),
         ),
       ],
     );
@@ -227,20 +235,29 @@ class _BookingDetailsDialogState extends State<BookingDetailsDialog> {
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
+    final tokens = AppColorTokens.of(context);
     final screenSize = MediaQuery.sizeOf(context);
     final isDesktopOrTablet = screenSize.width >= 850;
 
     return Dialog(
-      backgroundColor: AppColors.cardBackground,
-      insetPadding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 24.h),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
+      backgroundColor: tokens.surface,
+      insetPadding: const EdgeInsets.symmetric(
+        horizontal: 20,
+        vertical: 24,
+      ),
+      shape: RoundedRectangleBorder(
+        borderRadius: AppRadiusTokens.dialogBorderRadius,
+        side: BorderSide(color: tokens.border),
+      ),
       child: Container(
         width: isDesktopOrTablet
-            ? math.min(900.w, screenSize.width - 32)
+            ? math.min(900.0, screenSize.width - 32)
             : double.infinity,
         constraints: BoxConstraints(maxHeight: screenSize.height * 0.9),
-        padding: EdgeInsets.all(20.r),
+        padding: const EdgeInsetsDirectional.all(20),
         child: BlocBuilder<BookingCubit, BookingState>(
+          buildWhen: (prev, curr) =>
+              prev.status != curr.status || prev.bookings != curr.bookings,
           builder: (context, state) {
             final activeBookingList = state.bookings
                 .where((b) => b.id == widget.booking.id)
@@ -254,9 +271,9 @@ class _BookingDetailsDialogState extends State<BookingDetailsDialog> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 _buildHeader(context, currentBooking),
-                SizedBox(height: 16.h),
-                const Divider(color: AppColors.borderDefault, height: 1),
-                SizedBox(height: 16.h),
+                const SizedBox(height: AppSpacingTokens.s16),
+                Divider(color: tokens.border, height: 1),
+                const SizedBox(height: AppSpacingTokens.s16),
                 Expanded(
                   child: isDesktopOrTablet
                       ? Row(
