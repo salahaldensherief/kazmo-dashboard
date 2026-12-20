@@ -1,13 +1,13 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
-
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_typography_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/widgets/booking_details_dialog.dart';
@@ -43,65 +43,74 @@ class _RoomOccupancyActiveSectionState
     final room = widget.room;
     final phone = activeBooking.userPhone;
     final isOpenTime = activeBooking.isOpenEnded;
+    final tokens = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
 
-    final colors = PlaySpotColors.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         // Customer Info Box
         Container(
-          padding: EdgeInsets.all(10.r),
+          padding: const EdgeInsetsDirectional.all(AppSpacingTokens.s12),
           decoration: BoxDecoration(
-            color: colors.surfaceSunken,
-            borderRadius: BorderRadius.circular(10.r),
-            border: Border.all(color: colors.border),
+            color: tokens.surfaceRaised,
+            borderRadius: AppRadiusTokens.controlBorderRadius,
+            border: Border.all(color: tokens.border),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(Icons.person, color: colors.accent, size: 14.r),
-                      SizedBox(width: 6.w),
-                      Flexible(
-                        child: AppText.subHeading(
-                          activeBooking.userName ?? AppStrings.anonymous,
-                          fontSize: 13.sp,
-                          color: colors.ink,
-                        ),
-                      ),
-                    ],
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(top: 2),
+                    child: Icon(
+                      Icons.person_outline_rounded,
+                      color: tokens.accentInk,
+                      size: 16,
+                    ),
                   ),
-                  Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 6.w,
-                      vertical: 2.h,
-                    ),
-                    decoration: BoxDecoration(
-                      color: colors.infoSoft,
-                      borderRadius: BorderRadius.circular(4.r),
-                    ),
-                    child: AppText.body(
-                      isOpenTime
-                          ? 'cashier.awaitingFinal'.tr()
-                          : '${'cashier.serverTotal'.tr()}: ${activeBooking.totalPrice.toStringAsFixed(2)} ${AppStrings.egp}',
-                      fontSize: 11.sp,
-                      color: colors.ink,
-                      fontWeight: FontWeight.bold,
+                  const SizedBox(width: AppSpacingTokens.s8),
+                  Expanded(
+                    child: Text(
+                      activeBooking.userName ?? AppStrings.anonymous,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTypographyTokens.label(
+                        color: tokens.ink,
+                        isArabic: isArabic,
+                      ).copyWith(fontWeight: FontWeight.w600),
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: AppSpacingTokens.s8),
+              Container(
+                padding: const EdgeInsetsDirectional.symmetric(
+                  horizontal: AppSpacingTokens.s8,
+                  vertical: AppSpacingTokens.s4,
+                ),
+                decoration: BoxDecoration(
+                  color: tokens.accentSoft,
+                  borderRadius: AppRadiusTokens.controlBorderRadius,
+                  border: Border.all(color: tokens.accentBorder),
+                ),
+                child: Text(
+                  isOpenTime
+                      ? 'cashier.awaitingFinal'.tr()
+                      : '${'cashier.serverTotal'.tr()}: ${activeBooking.totalPrice.toStringAsFixed(2)} ${AppStrings.egp}',
+                  style: AppTypographyTokens.caption(
+                    color: tokens.ink,
+                    isArabic: isArabic,
+                  ).copyWith(fontWeight: FontWeight.w700),
+                ),
+              ),
+              const SizedBox(height: AppSpacingTokens.s8),
               Wrap(
-                spacing: 10,
-                runSpacing: 4,
+                spacing: AppSpacingTokens.s12,
+                runSpacing: AppSpacingTokens.s4,
                 children: [
                   for (final entry in [
                     MapEntry(
@@ -115,26 +124,31 @@ class _RoomOccupancyActiveSectionState
                   ])
                     Text(
                       '${entry.key}: ${entry.value}',
-                      style: TextStyle(
-                        fontSize: 11,
-                        color: colors.inkSecondary,
-                        fontWeight: FontWeight.w500,
+                      style: AppTypographyTokens.overline(
+                        color: tokens.ink2,
+                        isArabic: isArabic,
                       ),
                     ),
                 ],
               ),
               if (phone != null && phone.isNotEmpty) ...[
-                SizedBox(height: 4.h),
+                const SizedBox(height: AppSpacingTokens.s8),
                 Row(
                   children: [
-                    Icon(Icons.phone, color: colors.accent, size: 12.r),
-                    SizedBox(width: 6.w),
-                    AppText.body(
-                      phone,
-                      fontSize: 11.sp,
-                      color: colors.accent,
+                    Icon(
+                      Icons.phone_outlined,
+                      color: tokens.accentInk,
+                      size: 14,
                     ),
-                    SizedBox(width: 6.w),
+                    const SizedBox(width: AppSpacingTokens.s4),
+                    Text(
+                      phone,
+                      style: AppTypographyTokens.caption(
+                        color: tokens.accentInk,
+                        isArabic: isArabic,
+                      ),
+                    ),
+                    const SizedBox(width: AppSpacingTokens.s4),
                     InkWell(
                       onTap: () {
                         Clipboard.setData(ClipboardData(text: phone));
@@ -145,10 +159,14 @@ class _RoomOccupancyActiveSectionState
                           ),
                         );
                       },
-                      child: Icon(
-                        Icons.copy_rounded,
-                        size: 12.r,
-                        color: colors.inkMuted,
+                      borderRadius: AppRadiusTokens.controlBorderRadius,
+                      child: Padding(
+                        padding: const EdgeInsetsDirectional.all(2),
+                        child: Icon(
+                          Icons.copy_rounded,
+                          size: 14,
+                          color: tokens.inkMuted,
+                        ),
                       ),
                     ),
                   ],
@@ -157,10 +175,10 @@ class _RoomOccupancyActiveSectionState
             ],
           ),
         ),
-        SizedBox(height: 10.h),
+        const SizedBox(height: AppSpacingTokens.s12),
 
         RoomOccupancyRequestsBadge(booking: activeBooking, room: room),
-        SizedBox(height: 10.h),
+        const SizedBox(height: AppSpacingTokens.s12),
 
         // Action Buttons: Details & Extend
         Column(
@@ -175,7 +193,7 @@ class _RoomOccupancyActiveSectionState
                 BookingDetailsDialog.show(context, booking: activeBooking);
               },
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacingTokens.s8),
             AppButton(
               text: isOpenTime
                   ? AppStrings.completeAndCalculate
@@ -219,7 +237,7 @@ class _RoomOccupancyActiveSectionState
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(message),
-            backgroundColor: PlaySpotColors.of(context).danger,
+            backgroundColor: AppColorTokens.of(context).danger,
           ),
         );
         return;
@@ -234,7 +252,7 @@ class _RoomOccupancyActiveSectionState
                 ? AppStrings.openTimeCompletedSuccess
                 : '${AppStrings.openTimeCompletedSuccess}. ${AppStrings.totalPrice}: $total ${AppStrings.egp}',
           ),
-          backgroundColor: PlaySpotColors.of(context).success,
+          backgroundColor: AppColorTokens.of(context).success,
         ),
       );
     } finally {

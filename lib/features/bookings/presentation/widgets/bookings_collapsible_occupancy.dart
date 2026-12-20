@@ -1,9 +1,10 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_typography_tokens.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/widgets/room_occupancy_grid.dart';
 
 class BookingsCollapsibleOccupancy extends StatefulWidget {
@@ -34,90 +35,111 @@ class _BookingsCollapsibleOccupancyState
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
-    final colors = PlaySpotColors.of(context);
+    final tokens = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
+
     return Container(
       decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: colors.border),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: colors.isDark ? 0.12 : 0.04),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        color: tokens.surface,
+        borderRadius: AppRadiusTokens.cardBorderRadius,
+        border: Border.all(color: tokens.border),
       ),
       child: Column(
         children: [
           InkWell(
             onTap: () => setState(() => _isExpanded = !_isExpanded),
-            borderRadius: BorderRadius.circular(16.r),
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Row(
-                    children: [
-                      Container(
-                        padding: EdgeInsets.all(6.r),
-                        decoration: BoxDecoration(
-                          color: colors.purpleSoft,
-                          borderRadius: BorderRadius.circular(8.r),
-                        ),
-                        child: Icon(
-                          Icons.dashboard_customize_outlined,
-                          color: colors.purple,
-                          size: 18,
-                        ),
+            borderRadius: AppRadiusTokens.cardBorderRadius,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 52),
+              child: Padding(
+                padding: const EdgeInsetsDirectional.symmetric(
+                  horizontal: AppSpacingTokens.s16,
+                  vertical: AppSpacingTokens.s12,
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Flexible(
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            width: 32,
+                            height: 32,
+                            decoration: BoxDecoration(
+                              color: tokens.accentSoft,
+                              borderRadius: AppRadiusTokens.controlBorderRadius,
+                              border: Border.all(color: tokens.accentBorder),
+                            ),
+                            child: Icon(
+                              Icons.dashboard_customize_outlined,
+                              color: tokens.accentInk,
+                              size: 18,
+                            ),
+                          ),
+                          const SizedBox(width: AppSpacingTokens.s12),
+                          Flexible(
+                            child: Text(
+                              AppStrings.devicesAndRoomsMap,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTypographyTokens.title(
+                                color: tokens.ink,
+                                isArabic: isArabic,
+                              ).copyWith(fontSize: 15),
+                            ),
+                          ),
+                        ],
                       ),
-                      SizedBox(width: 10.w),
-                      AppText.subHeading(
-                        AppStrings.devicesAndRoomsMap,
-                        fontSize: 14.sp,
-                      ),
-                    ],
-                  ),
-                  Row(
-                    children: [
-                      Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 8.w,
-                          vertical: 3.h,
-                        ),
-                        decoration: BoxDecoration(
-                          color: colors.infoSoft,
-                          borderRadius: BorderRadius.circular(10.r),
-                        ),
-                        child: Text(
-                          _isExpanded
-                              ? 'hide_occupancy_map'.tr()
-                              : 'show_occupancy_map'.tr(),
-                          style: TextStyle(
-                            color: colors.accent,
-                            fontSize: 11.sp,
-                            fontWeight: FontWeight.w600,
+                    ),
+                    const SizedBox(width: AppSpacingTokens.s12),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Container(
+                          padding: const EdgeInsetsDirectional.symmetric(
+                            horizontal: AppSpacingTokens.s12,
+                            vertical: AppSpacingTokens.s4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: tokens.surfaceSubtle,
+                            borderRadius: AppRadiusTokens.pillBorderRadius,
+                            border: Border.all(color: tokens.border),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                _isExpanded
+                                    ? 'hide_occupancy_map'.tr()
+                                    : 'show_occupancy_map'.tr(),
+                                style: AppTypographyTokens.caption(
+                                  color: tokens.ink2,
+                                  isArabic: isArabic,
+                                ).copyWith(fontWeight: FontWeight.w600),
+                              ),
+                              const SizedBox(width: AppSpacingTokens.s4),
+                              Icon(
+                                _isExpanded
+                                    ? Icons.keyboard_arrow_up_rounded
+                                    : Icons.keyboard_arrow_down_rounded,
+                                size: 18,
+                                color: tokens.ink2,
+                              ),
+                            ],
                           ),
                         ),
-                      ),
-                      SizedBox(width: 6.w),
-                      Icon(
-                        _isExpanded
-                            ? Icons.keyboard_arrow_up_rounded
-                            : Icons.keyboard_arrow_down_rounded,
-                        color: colors.inkSecondary,
-                      ),
-                    ],
-                  ),
-                ],
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
           if (_isExpanded) ...[
-            Divider(color: colors.border, height: 1),
+            Divider(color: tokens.border, height: 1),
             Padding(
-              padding: EdgeInsets.all(14.r),
+              padding: const EdgeInsetsDirectional.all(AppSpacingTokens.s16),
               child: RoomOccupancyGrid(loungeId: widget.loungeId),
             ),
           ],
