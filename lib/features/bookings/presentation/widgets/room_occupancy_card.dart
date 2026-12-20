@@ -1,9 +1,12 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_typography_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
+import 'package:play_spot_dashboard/art_core/widgets/kazmo/kazmo.dart';
 import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/widgets/room_occupancy_active_section.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/widgets/room_occupancy_available_section.dart';
@@ -32,7 +35,8 @@ class RoomOccupancyCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
-    final colors = PlaySpotColors.of(context);
+    final tokens = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
     final activeBooking = this.activeBooking;
     final isOccupiedByApp =
         activeBooking != null && activeBooking.isBookingActive();
@@ -42,41 +46,35 @@ class RoomOccupancyCard extends StatelessWidget {
     final isMaintenance = room.status == RoomStatusEnum.maintenance;
     final unavailable = !room.isAvailable && !isOccupied;
 
-    Color borderColor = colors.border;
-    Color statusColor = colors.success;
-    Color statusBg = colors.successSoft;
+    Color borderColor = tokens.border;
+    Color statusColor = tokens.success;
+    KazmoTone statusTone = KazmoTone.success;
+    IconData statusIcon = Icons.check_circle_outline;
     String statusText = 'room_available'.tr();
 
     if (isMaintenance || unavailable) {
-      borderColor = colors.warning.withValues(alpha: 0.45);
-      statusColor = colors.warning;
-      statusBg = colors.warningSoft;
+      borderColor = tokens.warning.withValues(alpha: 0.45);
+      statusColor = tokens.warning;
+      statusTone = KazmoTone.warning;
+      statusIcon = Icons.build_outlined;
       statusText = isMaintenance
           ? 'room_maintenance'.tr()
           : 'equipment_unavailable'.tr();
     } else if (isOccupied) {
-      borderColor = colors.danger.withValues(alpha: 0.55);
-      statusColor = colors.danger;
-      statusBg = colors.dangerSoft;
+      borderColor = tokens.danger.withValues(alpha: 0.5);
+      statusColor = tokens.danger;
+      statusTone = KazmoTone.danger;
+      statusIcon = Icons.sports_esports;
       statusText = 'room_occupied'.tr();
     }
 
     return Container(
       width: width,
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsetsDirectional.all(AppSpacingTokens.s12),
       decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: BorderRadius.circular(14.r),
+        color: tokens.surface,
+        borderRadius: AppRadiusTokens.cardBorderRadius,
         border: Border.all(color: borderColor, width: isOccupied ? 1.5 : 1.0),
-        boxShadow: [
-          BoxShadow(
-            color: isOccupied
-                ? colors.danger.withValues(alpha: 0.1)
-                : Colors.black.withValues(alpha: colors.isDark ? 0.15 : 0.04),
-            blurRadius: 8,
-            offset: const Offset(0, 3),
-          ),
-        ],
       ),
       child: ExcludeFocus(
         excluding: isStale || isRefreshing,
@@ -94,13 +92,17 @@ class RoomOccupancyCard extends StatelessWidget {
                   if (isRefreshing) const LinearProgressIndicator(minHeight: 2),
                   if (isStale)
                     Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
+                      padding: const EdgeInsetsDirectional.only(
+                        bottom: AppSpacingTokens.s8,
+                      ),
                       child: Text(
                         'cashier.loadFailed'.tr(),
-                        style: TextStyle(color: colors.warning),
+                        style: AppTypographyTokens.caption(
+                          color: tokens.warning,
+                          isArabic: isArabic,
+                        ),
                       ),
                     ),
-                  // Header Row: Room Name & Status Badge
                   ConstrainedBox(
                     constraints: const BoxConstraints(minHeight: 40),
                     child: Row(
@@ -115,12 +117,12 @@ class RoomOccupancyCard extends StatelessWidget {
                                     : Icons.sports_esports_rounded,
                                 size: 18,
                                 color: isOccupied
-                                    ? colors.danger
-                                    : colors.accent,
+                                    ? tokens.danger
+                                    : tokens.accentInk,
                               ),
                               const SizedBox(width: 6),
                               Expanded(
-                                child: AppText.subHeading(
+                                child: Text(
                                   context.locale.languageCode == 'ar'
                                       ? (room.nameAr.isNotEmpty
                                             ? room.nameAr
@@ -128,102 +130,84 @@ class RoomOccupancyCard extends StatelessWidget {
                                       : (room.nameEn.isNotEmpty
                                             ? room.nameEn
                                             : room.nameAr),
-                                  fontSize: 15,
-                                  color: colors.ink,
                                   maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: AppTypographyTokens.title(
+                                    color: tokens.ink,
+                                    isArabic: isArabic,
+                                  ).copyWith(fontSize: 15),
                                 ),
                               ),
                             ],
                           ),
                         ),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 6,
-                            vertical: 4,
-                          ),
-                          decoration: BoxDecoration(
-                            color: statusBg,
-                            borderRadius: BorderRadius.circular(20.r),
-                            border: Border.all(
-                              color: statusColor.withValues(alpha: 0.4),
-                            ),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(
-                                isMaintenance || unavailable
-                                    ? Icons.build_outlined
-                                    : isOccupied
-                                    ? Icons.sports_esports
-                                    : Icons.check_circle_outline,
-                                size: 14,
-                                color: statusColor,
-                              ),
-                              SizedBox(width: 4.w),
-                              Text(
-                                statusText,
-                                style: TextStyle(
-                                  color: statusColor,
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ],
-                          ),
+                        const SizedBox(width: AppSpacingTokens.s8),
+                        KazmoTag(
+                          label: statusText,
+                          tone: statusTone,
+                          icon: statusIcon,
+                          showDot: isOccupied,
                         ),
                       ],
                     ),
                   ),
-                  const SizedBox(height: 8),
-
+                  const SizedBox(height: AppSpacingTokens.s8),
                   RoomEquipmentHero(
                     room: room,
                     accent: statusColor,
                     booking: isOccupiedByApp ? activeBooking : null,
                   ),
-                  const SizedBox(height: 8),
-
-                  // Specs Subtitle Bar
+                  const SizedBox(height: AppSpacingTokens.s8),
                   Wrap(
                     spacing: 6,
                     runSpacing: 4,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
-                      AppText.body(
+                      if (room.isOpenArea)
+                        KazmoTag(
+                          label: isArabic ? 'منطقة مفتوحة' : 'Open Area',
+                          tone: KazmoTone.neutral,
+                        ),
+                      Text(
                         '${room.capacity} ${AppStrings.persons}',
-                        fontSize: 10.sp,
-                        color: colors.inkMuted,
+                        style: AppTypographyTokens.overline(
+                          color: tokens.inkMuted,
+                          isArabic: isArabic,
+                        ),
                       ),
                       if (room.requiresControllers)
-                        AppText.body(
+                        Text(
                           '${room.controllersCount} ${AppStrings.controllers}',
-                          fontSize: 10.sp,
-                          color: colors.inkMuted,
+                          style: AppTypographyTokens.overline(
+                            color: tokens.inkMuted,
+                            isArabic: isArabic,
+                          ),
                         ),
                       if (room.requiresScreen &&
                           room.screenSize.isNotEmpty) ...[
-                        SizedBox(width: 8.w),
-                        AppText.body(
+                        Text(
                           '•',
-                          fontSize: 10.sp,
-                          color: colors.inkMuted,
+                          style: AppTypographyTokens.overline(
+                            color: tokens.inkMuted,
+                            isArabic: isArabic,
+                          ),
                         ),
-                        SizedBox(width: 8.w),
-                        AppText.body(
+                        Text(
                           room.screenSize,
-                          fontSize: 10.sp,
-                          color: colors.accent,
+                          style: AppTypographyTokens.overline(
+                            color: tokens.accentInk,
+                            isArabic: isArabic,
+                          ),
                         ),
                       ],
                     ],
                   ),
-                  const SizedBox(height: 8),
-
-                  // Body Content: App Booking vs Walk-In vs Maintenance vs Available
+                  const SizedBox(height: AppSpacingTokens.s8),
                 ],
               ),
               _body(
                 context,
+                activeBooking,
                 isOccupiedByApp,
                 isOccupiedByWalkIn,
                 isMaintenance,
@@ -238,14 +222,15 @@ class RoomOccupancyCard extends StatelessWidget {
 
   Widget _body(
     BuildContext context,
+    Booking? activeBooking,
     bool isOccupiedByApp,
     bool isOccupiedByWalkIn,
     bool isMaintenance,
     bool unavailable,
   ) {
-    if (isOccupiedByApp) {
+    if (isOccupiedByApp && activeBooking != null) {
       return RoomOccupancyActiveSection(
-        activeBooking: activeBooking!,
+        activeBooking: activeBooking,
         room: room,
       );
     }
@@ -268,22 +253,22 @@ class RoomOccupancyCard extends StatelessWidget {
   }
 
   Widget _buildMaintenanceContent(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final tokens = AppColorTokens.of(context);
     return Container(
-      padding: EdgeInsets.all(12.r),
+      padding: const EdgeInsetsDirectional.all(AppSpacingTokens.s12),
       decoration: BoxDecoration(
-        color: colors.warningSoft,
-        borderRadius: BorderRadius.circular(8.r),
+        color: tokens.warningSoft,
+        borderRadius: AppRadiusTokens.controlBorderRadius,
       ),
       child: Row(
         children: [
-          Icon(Icons.build_outlined, color: colors.warning, size: 16.r),
-          SizedBox(width: 8.w),
+          Icon(Icons.build_outlined, color: tokens.warning, size: 16),
+          const SizedBox(width: AppSpacingTokens.s8),
           Expanded(
             child: AppText.body(
               'station_under_maintenance'.tr(),
-              fontSize: 11.sp,
-              color: colors.warning,
+              fontSize: 12,
+              color: tokens.warning,
             ),
           ),
         ],
