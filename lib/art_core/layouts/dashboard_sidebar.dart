@@ -132,24 +132,17 @@ class DashboardSidebar extends StatelessWidget {
         textDirection: ui.TextDirection.ltr,
         child: Row(
           children: [
-            Container(
-              padding: const EdgeInsets.all(AppSpacingTokens.s4),
-              decoration: BoxDecoration(
-                color: colors.accentSoft,
-                borderRadius: AppRadiusTokens.controlBorderRadius,
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(6),
-                child: Image.asset(
-                  AssetsManager.logo,
-                  width: 32,
-                  height: 32,
-                  fit: BoxFit.contain,
-                  errorBuilder: (context, error, stackTrace) => Icon(
-                    Icons.sports_esports,
-                    color: colors.accent,
-                    size: 24,
-                  ),
+            ClipRRect(
+              borderRadius: AppRadiusTokens.controlBorderRadius,
+              child: Image.asset(
+                AssetsManager.logo,
+                width: 48,
+                height: 48,
+                fit: BoxFit.contain,
+                errorBuilder: (context, error, stackTrace) => Icon(
+                  Icons.sports_esports,
+                  color: colors.accent,
+                  size: 32,
                 ),
               ),
             ),
