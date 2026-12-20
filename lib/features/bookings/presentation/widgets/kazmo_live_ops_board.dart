@@ -445,7 +445,7 @@ class _AttentionGrid extends StatelessWidget {
             for (var i = 0; i < bookings.length; i++)
               SizedBox(
                 width: cardWidth,
-                child: _buildCard(context, bookings[i], i == 0),
+                child: _buildCard(context, bookings[i]),
               ),
           ],
         );
@@ -453,7 +453,7 @@ class _AttentionGrid extends StatelessWidget {
     );
   }
 
-  Widget _buildCard(BuildContext context, Booking booking, bool isPrimary) {
+  Widget _buildCard(BuildContext context, Booking booking) {
     final room = _findRoom(rooms, booking.roomId);
     final isOver = _isOvertime(booking);
     final isOpen = booking.isOpenEnded;
@@ -497,7 +497,7 @@ class _AttentionGrid extends StatelessWidget {
       currency: AppStrings.egp,
       manageLabel: isArabic ? 'إدارة الجلسة' : 'Manage session',
       collectLabel: isArabic ? 'تحصيل $amountText' : 'Collect $amountText',
-      isPrimaryCollect: isPrimary,
+      isPrimaryCollect: true,
       collectDisabledReason: hasOpenShift
           ? null
           : (isArabic

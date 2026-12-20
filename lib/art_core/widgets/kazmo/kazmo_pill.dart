@@ -26,9 +26,9 @@ class KazmoPill extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
     final isArabic = Directionality.of(context) == TextDirection.rtl;
-    final foreground = selected ? tokens.accentInk : tokens.ink2;
-    final background = selected ? tokens.accentSoft : tokens.surface;
-    final border = selected ? tokens.accentBorder : tokens.border;
+    final foreground = selected ? tokens.onAccent : tokens.ink2;
+    final background = selected ? tokens.accent : tokens.surface;
+    final border = selected ? tokens.accent : tokens.border;
 
     return Semantics(
       button: true,
@@ -86,7 +86,7 @@ class KazmoPill extends StatelessWidget {
                       ),
                       decoration: BoxDecoration(
                         color: selected
-                            ? tokens.accent.withValues(alpha: 0.14)
+                            ? tokens.onAccent.withValues(alpha: 0.22)
                             : tokens.surfaceSubtle,
                         borderRadius: AppRadiusTokens.pillBorderRadius,
                       ),
@@ -94,7 +94,7 @@ class KazmoPill extends StatelessWidget {
                         '$count',
                         size: 11,
                         weight: FontWeight.w700,
-                        color: selected ? tokens.accentInk : tokens.ink2,
+                        color: selected ? tokens.onAccent : tokens.ink2,
                       ),
                     ),
                   ],
