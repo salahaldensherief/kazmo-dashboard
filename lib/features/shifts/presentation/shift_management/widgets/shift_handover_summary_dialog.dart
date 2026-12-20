@@ -21,7 +21,7 @@ class ShiftHandoverSummaryDialog extends StatelessWidget {
     final isArabic = Directionality.of(context) == TextDirection.rtl;
     final actual = shift.actualCash ?? 0.0;
     final expected = shift.expectedCash ?? 0.0;
-    final diff = actual - expected;
+    final diff = shift.calculatedDiscrepancy;
     final hasVarianceData =
         shift.financialsVisible &&
         shift.expectedCash != null &&
@@ -68,16 +68,9 @@ class ShiftHandoverSummaryDialog extends StatelessWidget {
       actions: [
         AppButton(
           text: AppStrings.printHandoverSummary,
-          icon: Icons.print_rounded,
+          icon: Icons.lock_outline_rounded,
           variant: AppButtonVariant.outlined,
-          onPressed: () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(AppStrings.printingTriggered),
-                backgroundColor: tokens.accent,
-              ),
-            );
-          },
+          onPressed: null,
         ),
         AppButton(
           text: AppStrings.done,
@@ -89,6 +82,12 @@ class ShiftHandoverSummaryDialog extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          KazmoReasonLine(
+            message: isArabic
+                ? 'طباعة ملخص التسليم غير مفعّلة حاليًا لحين ربط خدمة الطباعة'
+                : 'Handover printing is disabled until printing service is connected',
+          ),
+          const SizedBox(height: AppSpacingTokens.s12),
           Center(
             child: KazmoNumText(
               formattedDate,

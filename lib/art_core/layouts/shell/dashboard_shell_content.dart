@@ -23,6 +23,7 @@ import 'package:play_spot_dashboard/features/system/presentation/cubit/app_statu
 import 'package:play_spot_dashboard/features/system/presentation/widgets/maintenance_overlay.dart';
 import '../dashboard_sidebar.dart';
 import '../dashboard_top_bar.dart';
+import 'kazmo_icon_rail.dart';
 import 'kazmo_mobile_bottom_nav.dart';
 
 class DashboardShellContent extends StatefulWidget {
@@ -264,6 +265,7 @@ class _DashboardShellContentState extends State<DashboardShellContent> {
           final colors = PlaySpotColors.of(context);
           final width = MediaQuery.sizeOf(context).width;
           final showSidebar = width >= 1200;
+          final showRail = width >= 601 && width < 1200;
           final showBottomNav = width <= 600;
 
           return Scaffold(
@@ -287,7 +289,16 @@ class _DashboardShellContentState extends State<DashboardShellContent> {
                 Row(
                   children: [
                     if (showSidebar)
-                      DashboardSidebar(activeRoute: widget.activeRoute),
+                      DashboardSidebar(activeRoute: widget.activeRoute)
+                    else if (showRail)
+                      Builder(
+                        builder: (railContext) => KazmoIconRail(
+                          activeRoute: widget.activeRoute,
+                          isSuperAdmin: widget.isSuperAdmin,
+                          onOpenDrawer: () =>
+                              Scaffold.of(railContext).openDrawer(),
+                        ),
+                      ),
                     Expanded(
                       child: Column(
                         children: [

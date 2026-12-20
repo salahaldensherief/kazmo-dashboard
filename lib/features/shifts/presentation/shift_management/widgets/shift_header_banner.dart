@@ -207,8 +207,10 @@ class ShiftHeaderBanner extends StatelessWidget {
   }) {
     final tokens = AppColorTokens.of(context);
     final isArabic = Directionality.of(context) == TextDirection.rtl;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
+    return Wrap(
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: AppSpacingTokens.s4,
+      runSpacing: 2,
       children: [
         Text(
           '$label:',
@@ -217,12 +219,13 @@ class ShiftHeaderBanner extends StatelessWidget {
             isArabic: isArabic,
           ),
         ),
-        const SizedBox(width: AppSpacingTokens.s4),
         if (isNumeric)
           KazmoNumText(value, size: 13, weight: FontWeight.w600)
         else
           Text(
             value,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
             style: AppTypographyTokens.label(
               color: tokens.ink,
               isArabic: isArabic,

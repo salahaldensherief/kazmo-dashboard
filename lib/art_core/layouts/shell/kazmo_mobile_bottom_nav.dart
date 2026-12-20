@@ -5,8 +5,9 @@ import 'package:play_spot_dashboard/art_core/app_strings.dart';
 import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/theme/app_typography_tokens.dart';
 import 'package:play_spot_dashboard/core/router/router_keys.dart';
+import 'package:play_spot_dashboard/core/utils/permission_extension.dart';
 
-/// 64 px mobile bottom navigation bar shown at viewport width <= 600 px.
+/// Permission-aware 64 px mobile bottom navigation bar shown at width <= 600 px.
 class KazmoMobileBottomNav extends StatelessWidget {
   const KazmoMobileBottomNav({
     super.key,
@@ -24,6 +25,11 @@ class KazmoMobileBottomNav extends StatelessWidget {
     EasyLocalization.of(context);
     final tokens = AppColorTokens.of(context);
     final isArabic = Directionality.of(context) == TextDirection.rtl;
+
+    final canViewBookings =
+        context.hasPermission('bookings_view') ||
+        context.hasPermission('pos_view_menu');
+    final canViewShiftHistory = context.hasPermission('shifts_view');
 
     final items = isSuperAdmin
         ? [
@@ -49,16 +55,18 @@ class KazmoMobileBottomNav extends StatelessWidget {
               label: AppStrings.dashboard,
               route: RouterKeys.loungeAdminDashboard,
             ),
-            _NavTarget(
-              icon: Icons.sensors,
-              label: AppStrings.bookings,
-              route: RouterKeys.loungeAdminLiveOps,
-            ),
-            _NavTarget(
-              icon: Icons.history_outlined,
-              label: AppStrings.shiftHistory,
-              route: RouterKeys.loungeAdminShifts,
-            ),
+            if (canViewBookings)
+              _NavTarget(
+                icon: Icons.sensors,
+                label: AppStrings.bookings,
+                route: RouterKeys.loungeAdminLiveOps,
+              ),
+            if (canViewShiftHistory)
+              _NavTarget(
+                icon: Icons.history_outlined,
+                label: AppStrings.shiftHistory,
+                route: RouterKeys.loungeAdminShifts,
+              ),
           ];
 
     return SafeArea(

@@ -73,7 +73,6 @@ class LiveRequestsFeed extends StatelessWidget {
                               spacing: 14.w,
                               runSpacing: 14.h,
                               children: requests
-                                  .take(15)
                                   .toList()
                                   .asMap()
                                   .entries
