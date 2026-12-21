@@ -1,8 +1,10 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
 import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_typography_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
 import 'package:play_spot_dashboard/core/di/di.dart';
@@ -107,9 +109,7 @@ class _LocationStepState extends State<LocationStep> {
           widget.cityController.text = city.trim();
         }
 
-        if (widget.onCoordinatesDetected != null) {
-          widget.onCoordinatesDetected!(pos.latitude, pos.longitude);
-        }
+        widget.onCoordinatesDetected?.call(pos.latitude, pos.longitude);
 
         setState(() {
           _statusMessage = 'onboarding_location.detected';
@@ -119,7 +119,7 @@ class _LocationStepState extends State<LocationStep> {
           _statusMessage = 'onboarding_location.unavailable';
         });
       }
-    } catch (e) {
+    } catch (_) {
       if (!mounted || revision != _revision) return;
       setState(() {
         _statusMessage = 'onboarding_location.unavailable';
@@ -136,36 +136,44 @@ class _LocationStepState extends State<LocationStep> {
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
+    final tokens = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
+    final statusMessage = _statusMessage;
+    final isGoodStatus =
+        statusMessage == 'onboarding_location.detected' ||
+        statusMessage == 'onboarding_location.manual_saved';
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         AppTextField(
-          fontSize: 16,
+          fontSize: 15,
           label: AppStrings.city,
           hintText: AppStrings.cityHint,
           controller: widget.cityController,
         ),
-        SizedBox(height: 20.h),
+        const SizedBox(height: AppSpacingTokens.s16),
         AppTextField(
-          fontSize: 16,
+          fontSize: 15,
           label: AppStrings.address,
           hintText: AppStrings.addressHint,
           controller: widget.addressController,
         ),
-        SizedBox(height: 24.h),
+        const SizedBox(height: AppSpacingTokens.s24),
         Container(
-          padding: EdgeInsets.all(16.r),
+          padding: const EdgeInsetsDirectional.all(AppSpacingTokens.s16),
           decoration: BoxDecoration(
-            color: AppColorTokens.of(context).surfaceSubtle.withValues(alpha: 0.4),
-            borderRadius: BorderRadius.circular(12.r),
-            border: Border.all(color: AppColorTokens.of(context).border),
+            color: tokens.surfaceSubtle,
+            borderRadius: AppRadiusTokens.controlBorderRadius,
+            border: Border.all(color: tokens.border),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Wrap(
-                spacing: 16,
-                runSpacing: 12,
+                spacing: AppSpacingTokens.s16,
+                runSpacing: AppSpacingTokens.s12,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   Text(
                     _lat != null && _lng != null
@@ -176,14 +184,12 @@ class _LocationStepState extends State<LocationStep> {
                             },
                           )
                         : 'onboarding_location.title'.tr(),
-                    style: TextStyle(
-                      color: AppColorTokens.of(context).ink,
-                      fontSize: 13,
-                      fontWeight: FontWeight.bold,
+                    style: AppTypographyTokens.label(
+                      color: tokens.ink,
+                      isArabic: isArabic,
                     ),
                   ),
                   AppButton(
-                    fontSize: 16,
                     text: 'onboarding_location.detect'.tr(),
                     icon: Icons.gps_fixed_rounded,
                     variant: AppButtonVariant.primary,
@@ -192,24 +198,25 @@ class _LocationStepState extends State<LocationStep> {
                   ),
                 ],
               ),
-              if (_statusMessage != null) ...[
-                SizedBox(height: 10.h),
+              if (statusMessage != null) ...[
+                const SizedBox(height: AppSpacingTokens.s8),
                 Text(
-                  _statusMessage?.tr() ?? '',
-                  style: TextStyle(
-                    color:
-                        (_statusMessage == 'onboarding_location.detected' ||
-                            _statusMessage ==
-                                'onboarding_location.manual_saved')
-                        ? AppColorTokens.of(context).success
-                        : AppColorTokens.of(context).warning,
-                    fontSize: 12,
+                  statusMessage.tr(),
+                  style: AppTypographyTokens.caption(
+                    color: isGoodStatus ? tokens.success : tokens.warning,
+                    isArabic: isArabic,
                   ),
                 ),
               ],
-              const SizedBox(height: 12),
-              Text('onboarding_location.help'.tr()),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacingTokens.s12),
+              Text(
+                'onboarding_location.help'.tr(),
+                style: AppTypographyTokens.caption(
+                  color: tokens.ink2,
+                  isArabic: isArabic,
+                ),
+              ),
+              const SizedBox(height: AppSpacingTokens.s12),
               AppTextField(
                 key: const ValueKey('venue-latitude'),
                 label: 'onboarding_location.latitude'.tr(),
@@ -220,7 +227,7 @@ class _LocationStepState extends State<LocationStep> {
                   signed: true,
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacingTokens.s12),
               AppTextField(
                 key: const ValueKey('venue-longitude'),
                 label: 'onboarding_location.longitude'.tr(),

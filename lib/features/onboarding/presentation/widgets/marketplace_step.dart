@@ -1,14 +1,16 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_color_tokens.dart';
-import '../../../../art_core/widgets/app_button.dart';
-import '../../../../art_core/widgets/app_text.dart';
+import 'package:play_spot_dashboard/art_core/app_strings.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_typography_tokens.dart';
+import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
-import '../../../lounges/presentation/widgets/extra_dialog.dart';
-import '../../../permissions/presentation/cubit/permissions_cubit.dart';
+import 'package:play_spot_dashboard/features/lounges/presentation/widgets/extra_dialog.dart';
+import 'package:play_spot_dashboard/features/permissions/presentation/cubit/permissions_cubit.dart';
+
 import '../cubit/onboarding_cubit.dart';
 import '../cubit/onboarding_state.dart';
 
@@ -20,13 +22,28 @@ class MarketplaceStep extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
+    final tokens = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        AppText.subHeading(AppStrings.marketplace, fontSize: 18),
-        SizedBox(height: 8.h),
-        AppText.body(AppStrings.marketplaceSubtitle),
-        SizedBox(height: 24.h),
+        Text(
+          AppStrings.marketplace,
+          style: AppTypographyTokens.heading(
+            color: tokens.ink,
+            isArabic: isArabic,
+          ),
+        ),
+        const SizedBox(height: AppSpacingTokens.s8),
+        Text(
+          AppStrings.marketplaceSubtitle,
+          style: AppTypographyTokens.body(
+            color: tokens.ink2,
+            isArabic: isArabic,
+          ),
+        ),
+        const SizedBox(height: AppSpacingTokens.s24),
         BlocBuilder<OnboardingCubit, OnboardingState>(
           buildWhen: (previous, current) => previous.extras != current.extras,
           builder: (context, state) {
@@ -37,19 +54,18 @@ class MarketplaceStep extends StatelessWidget {
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: state.extras.length,
-              separatorBuilder: (_, _) => SizedBox(height: 12.h),
-              itemBuilder: (context, index) {
-                final extra = state.extras[index];
-                return _buildExtraItem(context, extra);
-              },
+              separatorBuilder: (_, _) =>
+                  const SizedBox(height: AppSpacingTokens.s12),
+              itemBuilder: (context, index) =>
+                  _buildExtraItem(context, state.extras[index]),
             );
           },
         ),
-        SizedBox(height: 24.h),
+        const SizedBox(height: AppSpacingTokens.s24),
         AppButton(
           text: AppStrings.addExtraItem,
           variant: AppButtonVariant.outlined,
-          icon: Icons.add,
+          icon: Icons.add_rounded,
           onPressed: () => _showAddExtraDialog(context),
         ),
       ],
@@ -57,26 +73,28 @@ class MarketplaceStep extends StatelessWidget {
   }
 
   Widget _buildEmptyState(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
     return Container(
-      padding: EdgeInsets.all(32.r),
+      padding: const EdgeInsetsDirectional.all(AppSpacingTokens.s32),
       decoration: BoxDecoration(
-        color: AppColorTokens.of(context).surface.withValues(alpha: 0.5),
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(
-          color: AppColorTokens.of(context).border,
-          style: BorderStyle.solid,
-        ),
+        color: tokens.surfaceSubtle,
+        borderRadius: AppRadiusTokens.cardBorderRadius,
+        border: Border.all(color: tokens.border),
       ),
       child: Center(
         child: Column(
           children: [
-            Icon(
-              Icons.restaurant_menu,
-              color: AppColorTokens.of(context).ink2,
-              size: 48.r,
+            Icon(Icons.restaurant_menu_rounded, color: tokens.ink2, size: 40),
+            const SizedBox(height: AppSpacingTokens.s12),
+            Text(
+              AppStrings.noItemsAdded,
+              textAlign: TextAlign.center,
+              style: AppTypographyTokens.body(
+                color: tokens.ink2,
+                isArabic: isArabic,
+              ),
             ),
-            SizedBox(height: 16.h),
-            AppText.body(AppStrings.noItemsAdded, fontSize: 16),
           ],
         ),
       ),
@@ -84,33 +102,50 @@ class MarketplaceStep extends StatelessWidget {
   }
 
   Widget _buildExtraItem(BuildContext context, dynamic extra) {
+    final tokens = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
     return Container(
-      padding: EdgeInsets.all(16.r),
+      padding: const EdgeInsetsDirectional.all(AppSpacingTokens.s16),
       decoration: BoxDecoration(
-        color: AppColorTokens.of(context).surface,
-        borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: AppColorTokens.of(context).border),
+        color: tokens.surfaceSubtle,
+        borderRadius: AppRadiusTokens.controlBorderRadius,
+        border: Border.all(color: tokens.border),
       ),
       child: Row(
         children: [
           Container(
-            width: 48.w,
-            height: 48.h,
+            width: 44,
+            height: 44,
             decoration: BoxDecoration(
-              color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(8.r),
+              color: tokens.accentSoft,
+              borderRadius: AppRadiusTokens.controlBorderRadius,
+              border: Border.all(color: tokens.accentBorder),
             ),
-            child: Icon(Icons.fastfood, color: AppColorTokens.of(context).accentInk),
+            child: Icon(
+              Icons.fastfood_outlined,
+              color: tokens.accentInk,
+              size: 22,
+            ),
           ),
-          SizedBox(width: 16.w),
+          const SizedBox(width: AppSpacingTokens.s12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                AppText.subHeading(extra.name),
-                AppText.body(
+                Text(
+                  extra.name,
+                  style: AppTypographyTokens.title(
+                    color: tokens.ink,
+                    isArabic: isArabic,
+                  ),
+                ),
+                const SizedBox(height: AppSpacingTokens.s4),
+                Text(
                   '${extra.category} • ${extra.price} ${AppStrings.priceEgp}',
-                  fontSize: 12,
+                  style: AppTypographyTokens.caption(
+                    color: tokens.ink2,
+                    isArabic: isArabic,
+                  ),
                 ),
               ],
             ),
@@ -126,7 +161,7 @@ class MarketplaceStep extends StatelessWidget {
     final permissionsCubit = context.read<PermissionsCubit>();
     showDialog(
       context: context,
-      builder: (diagContext) => MultiBlocProvider(
+      builder: (_) => MultiBlocProvider(
         providers: [
           BlocProvider<LoginCubit>.value(value: loginCubit),
           BlocProvider<PermissionsCubit>.value(value: permissionsCubit),

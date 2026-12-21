@@ -1,29 +1,72 @@
 part of 'lounge_setup_view.dart';
 
 extension _LoungeSetupSections on _LoungeSetupViewState {
-  Widget _buildHeader() {
-    return Column(
+  Widget _buildHeader(int currentStep) {
+    final tokens = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
+
+    return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        AppText.heading(AppStrings.loungeSetupWelcome, fontSize: 28),
-        SizedBox(height: 8.h),
-        AppText.body(AppStrings.loungeSetupSubtitle, fontSize: 16),
+        ClipRRect(
+          borderRadius: AppRadiusTokens.controlBorderRadius,
+          child: Image.asset(
+            AssetsManager.logo,
+            width: 44,
+            height: 44,
+            fit: BoxFit.contain,
+            errorBuilder: (_, _, _) => Icon(
+              Icons.sports_esports_rounded,
+              color: tokens.accentInk,
+              size: 32,
+            ),
+          ),
+        ),
+        const SizedBox(width: AppSpacingTokens.s12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                AppStrings.loungeSetupWelcome,
+                style: AppTypographyTokens.heading(
+                  color: tokens.ink,
+                  isArabic: isArabic,
+                ).copyWith(fontSize: 22),
+              ),
+              const SizedBox(height: AppSpacingTokens.s4),
+              Text(
+                AppStrings.loungeSetupSubtitle,
+                style: AppTypographyTokens.body(
+                  color: tokens.ink2,
+                  isArabic: isArabic,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(width: AppSpacingTokens.s8),
+        KazmoTag(
+          label: '${currentStep + 1} / $_totalSteps',
+          tone: KazmoTone.accent,
+        ),
       ],
     );
   }
 
   Widget _buildProgressIndicator(int currentStep) {
+    final tokens = AppColorTokens.of(context);
     return Row(
       children: List.generate(_totalSteps, (index) {
+        final isActive = index <= currentStep;
         return Expanded(
-          child: Container(
-            height: 4.h,
-            margin: EdgeInsets.symmetric(horizontal: 2.w),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 220),
+            height: 6,
+            margin: const EdgeInsetsDirectional.symmetric(horizontal: 2),
             decoration: BoxDecoration(
-              color: index <= currentStep
-                  ? AppColorTokens.of(context).accentInk
-                  : AppColorTokens.of(context).border,
-              borderRadius: BorderRadius.circular(2.r),
+              color: isActive ? tokens.accent : tokens.border,
+              borderRadius: AppRadiusTokens.pillBorderRadius,
             ),
           ),
         );
@@ -141,20 +184,22 @@ extension _LoungeSetupSections on _LoungeSetupViewState {
 
             return Wrap(
               alignment: WrapAlignment.spaceBetween,
-              spacing: 12,
-              runSpacing: 12,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: AppSpacingTokens.s12,
+              runSpacing: AppSpacingTokens.s12,
               children: [
                 if (kycState.status == KycStatus.failure)
-                  TextButton(
+                  AppButton(
+                    text: 'kyc_pending.refresh'.tr(),
+                    icon: Icons.refresh_rounded,
+                    variant: AppButtonVariant.text,
                     onPressed: () =>
                         context.read<LoginCubit>().checkInitialAuth(),
-                    child: Text('kyc_pending.refresh'.tr()),
                   ),
                 if (currentStep > 0)
                   AppButton(
                     text: AppStrings.back,
                     variant: AppButtonVariant.outlined,
-                    fontSize: 16,
                     onPressed: _onPrevious,
                   )
                 else
@@ -163,8 +208,11 @@ extension _LoungeSetupSections on _LoungeSetupViewState {
                   text: currentStep == _totalSteps - 1
                       ? 'onboarding_review.submit'.tr()
                       : AppStrings.next,
+                  icon: currentStep == _totalSteps - 1
+                      ? Icons.send_rounded
+                      : Icons.arrow_forward_rounded,
                   isLoading: isLoading,
-                  fontSize: 16,
+                  variant: AppButtonVariant.primary,
                   onPressed: () => _onNext(currentStep),
                 ),
               ],

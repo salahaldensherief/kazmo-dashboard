@@ -1,12 +1,12 @@
+import 'dart:typed_data';
+
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/widgets/app_text_field.dart';
-
-import 'dart:typed_data';
+import 'package:play_spot_dashboard/art_core/app_strings.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_spacing_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_image_picker.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_multi_image_picker.dart';
+import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
 
 class BasicInfoStep extends StatelessWidget {
   final TextEditingController nameController;
@@ -36,48 +36,48 @@ class BasicInfoStep extends StatelessWidget {
     return Column(
       children: [
         AppImagePicker(
-          fontSize: 16,
+          fontSize: 15,
           height: 180,
           initialImageUrl: initialMainImageUrl,
           label: AppStrings.mainImage,
           onImageSelected: onMainImageSelected,
         ),
-        SizedBox(height: 20.h),
+        const SizedBox(height: AppSpacingTokens.s16),
         AppTextField(
-          fontSize: 16,
+          fontSize: 15,
           label: AppStrings.nameAr,
           controller: nameController,
           textLanguage: TextFieldLanguage.arabic,
         ),
-        SizedBox(height: 20.h),
+        const SizedBox(height: AppSpacingTokens.s16),
         AppTextField(
-          fontSize: 16,
+          fontSize: 15,
           label: AppStrings.nameEn,
           controller: nameEnController,
           textLanguage: TextFieldLanguage.english,
         ),
-        SizedBox(height: 20.h),
+        const SizedBox(height: AppSpacingTokens.s16),
         AppTextField(
-          fontSize: 16,
+          fontSize: 15,
           label: AppStrings.descriptionArLabel,
           controller: descriptionController,
           textLanguage: TextFieldLanguage.arabic,
         ),
-        SizedBox(height: 20.h),
+        const SizedBox(height: AppSpacingTokens.s16),
         AppTextField(
-          fontSize: 16,
+          fontSize: 15,
           label: AppStrings.descriptionEnLabel,
           controller: descriptionEnController,
           textLanguage: TextFieldLanguage.english,
         ),
-        SizedBox(height: 20.h),
+        const SizedBox(height: AppSpacingTokens.s16),
         AppTextField(
-          fontSize: 16,
+          fontSize: 15,
           label: AppStrings.phoneNumber,
           controller: contactPhoneController,
           keyboardType: TextInputType.phone,
         ),
-        SizedBox(height: 24.h),
+        const SizedBox(height: AppSpacingTokens.s24),
         AppMultiImagePicker(
           label: AppStrings.galleryImages,
           onImagesSelected: onGallerySelected,
