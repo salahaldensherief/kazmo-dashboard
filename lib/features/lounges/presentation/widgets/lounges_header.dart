@@ -27,7 +27,7 @@ class LoungesHeader extends StatelessWidget {
                 color: AppColorTokens.of(context).ink,
                 fontSize: 32.sp,
                 fontWeight: FontWeight.bold,
-                fontFamily: 'Orbitron',
+                fontFamily: 'IBMPlexSansArabic',
               ),
             ),
             const SizedBox(height: 8),

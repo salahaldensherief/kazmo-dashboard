@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 
 /// Canonical KAZMO Dashboard business typography scale:
-/// `IBMPlexSansArabic` for UI, `IBMPlexMono` for timers/codes/tabular numbers,
-/// and `Orbitron` for the wordmark only.
+/// `IBMPlexSansArabic` for UI and headings, `IBMPlexMono` for timers/codes/tabular numbers.
 abstract final class AppTypographyTokens {
   static const String uiFontFamily = 'IBMPlexSansArabic';
   static const String monoFontFamily = 'IBMPlexMono';
-  static const String wordmarkFontFamily = 'Orbitron';
+  static const String wordmarkFontFamily = 'IBMPlexSansArabic';
 
   static TextStyle display({required Color color, bool isArabic = false}) =>
       _role(28, isArabic ? 38 : 36, FontWeight.w700, color, tabular: true);
