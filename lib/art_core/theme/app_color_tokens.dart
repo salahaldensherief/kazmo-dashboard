@@ -101,23 +101,38 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
     ),
   );
 
+  static const darkCanvas = Color(0xFF0B0F17);
+  static const darkSurface = Color(0xFF121826);
+  static const darkSurfaceSubtle = Color(0xFF1A2233);
+  static const darkInk = Color(0xFFF8FAFC);
+  static const darkInk2 = Color(0xFF94A3B8);
+  static const darkAccent = Color(0xFF6265F1);
+  static const darkAccentPress = Color(0xFF7C7FF5);
+  static const darkOnAccent = Color(0xFFFFFFFF);
+  static const darkSuccess = Color(0xFF34D399);
+  static const Color starRating = Color(0xFFFFB800);
+  static const Color bronzeTier = Color(0xFFCD7F32);
+  static const Color silverTier = Color(0xFFC0C0C0);
+  static const Color goldTier = Color(0xFFFFD700);
+  static const Color platinumTier = Color(0xEFE5E4E2);
+
   static const AppColorTokens dark = AppColorTokens(
-    canvas: Color(0xFF0B0F17),
-    surface: Color(0xFF121826),
-    surfaceSubtle: Color(0xFF1A2233),
+    canvas: darkCanvas,
+    surface: darkSurface,
+    surfaceSubtle: darkSurfaceSubtle,
     surfaceRaised: Color(0xFF202A3D),
     border: Color(0xFF273244),
     borderStrong: Color(0xFF3A4A63),
     borderControl: Color(0xFF626B7B),
-    ink: Color(0xFFF8FAFC),
-    ink2: Color(0xFF94A3B8),
+    ink: darkInk,
+    ink2: darkInk2,
     inkMuted: Color(0xFF64748B),
-    accent: Color(0xFF6265F1),
-    accentPress: Color(0xFF7C7FF5),
+    accent: darkAccent,
+    accentPress: darkAccentPress,
     accentSoft: Color(0x296265F1),
     accentBorder: Color(0x7A6265F1),
-    onAccent: Color(0xFFFFFFFF),
-    success: Color(0xFF34D399),
+    onAccent: darkOnAccent,
+    success: darkSuccess,
     successSoft: Color(0x1F34D399),
     warning: Color(0xFFFBBF24),
     warningSoft: Color(0x1FFBBF24),

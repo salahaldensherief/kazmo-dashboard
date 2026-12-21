@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
-import 'package:play_spot_dashboard/core/responsive/app_breakpoints.dart';
+import '../theme/app_color_tokens.dart';
+import '../theme/app_spacing_tokens.dart';
+import '../theme/app_typography_tokens.dart';
 
 class AppAdaptivePageHeader extends StatelessWidget {
   final String title;
@@ -20,83 +19,62 @@ class AppAdaptivePageHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
-    final isMobile = AppBreakpoints.isMobile(context);
-
-    if (isMobile) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          AppText.heading(title, fontSize: 20.sp),
-          if (subtitle != null && subtitle!.trim().isNotEmpty) ...[
-            SizedBox(height: 4.h),
-            AppText.body(
-              subtitle!,
-              fontSize: 13.sp,
-              color: colors.inkSecondary,
-            ),
-          ],
-          if (primaryAction != null || secondaryAction != null) ...[
-            SizedBox(height: 12.h),
-            Row(
-              children: [
-                if (secondaryAction != null) ...[
-                  Expanded(child: secondaryAction!),
-                  if (primaryAction != null) SizedBox(width: 8.w),
-                ],
-                if (primaryAction != null) Expanded(child: primaryAction!),
-              ],
-            ),
-          ],
-        ],
-      );
-    }
-
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      crossAxisAlignment: CrossAxisAlignment.center,
+    final colors = AppColorTokens.of(context);
+    final ar = Directionality.of(context) == TextDirection.rtl;
+    final detail = subtitle?.trim();
+    final heading = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: TextStyle(
-                  color: colors.ink,
-                  fontSize: 26.sp,
-                  fontWeight: FontWeight.bold,
-                  fontFamily: 'Orbitron',
-                  fontFamilyFallback: const ['Tajawal'],
-                ),
-              ),
-              if (subtitle != null && subtitle!.trim().isNotEmpty) ...[
-                SizedBox(height: 6.h),
-                Text(
-                  subtitle!,
-                  style: TextStyle(
-                    color: colors.inkSecondary,
-                    fontSize: 14.sp,
-                  ),
-                ),
-              ],
-            ],
+        Semantics(
+          header: true,
+          child: Text(
+            title,
+            style: AppTypographyTokens.heading(color: colors.ink, isArabic: ar),
           ),
         ),
-        if (primaryAction != null || secondaryAction != null) ...[
-          SizedBox(width: 16.w),
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (secondaryAction case final secAction?) ...[
-                secAction,
-                if (primaryAction != null) SizedBox(width: 12.w),
-              ],
-              ?primaryAction,
-            ],
+        if (detail != null && detail.isNotEmpty)
+          Padding(
+            padding: const EdgeInsetsDirectional.only(top: AppSpacingTokens.s4),
+            child: Text(
+              detail,
+              style: AppTypographyTokens.body(color: colors.ink2, isArabic: ar),
+            ),
           ),
-        ],
       ],
+    );
+    if (primaryAction == null && secondaryAction == null) return heading;
+    final actions = Wrap(
+      spacing: AppSpacingTokens.s8,
+      runSpacing: AppSpacingTokens.s8,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [?secondaryAction, ?primaryAction],
+    );
+    return LayoutBuilder(
+      builder: (context, box) {
+        if (!box.hasBoundedWidth ||
+            box.maxWidth < 760 ||
+            MediaQuery.textScalerOf(context).scale(16) > 20) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            spacing: AppSpacingTokens.s12,
+            children: [heading, actions],
+          );
+        }
+        return Row(
+          spacing: AppSpacingTokens.s16,
+          children: [
+            Expanded(child: heading),
+            Flexible(
+              child: Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: actions,
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }

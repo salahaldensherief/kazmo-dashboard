@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'app_colors.dart';
+import 'app_color_tokens.dart';
 
 class OperationsTokens {
   // Quiet operations palette, scoped to the cashier workspace.
-  static const accent = AppColors.primary;
+  static const accent = AppColorTokens.darkAccent;
   static const surface = Color(0xFF171C26);
   static const surfaceRaised = Color(0xFF202734);
   static const selected = Color(0xFF25354A);
@@ -27,13 +27,13 @@ class OperationsTokens {
   static const title = TextStyle(
     fontSize: 20,
     fontWeight: FontWeight.bold,
-    color: AppColors.textPrimary,
+    color: AppColorTokens.darkInk,
   );
-  static const label = TextStyle(fontSize: 14, color: AppColors.textSecondary);
+  static const label = TextStyle(fontSize: 14, color: AppColorTokens.darkInk2);
   static const value = TextStyle(
     fontSize: valueFontSize,
     fontWeight: FontWeight.w600,
-    color: AppColors.textPrimary,
+    color: AppColorTokens.darkInk,
   );
   static const panel = BoxDecoration(
     color: surface,

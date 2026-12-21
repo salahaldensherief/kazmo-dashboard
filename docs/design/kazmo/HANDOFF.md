@@ -45,3 +45,10 @@ No push, no PR, no deploy, no backend (`supabase/`) or mobile (`playspot_V2`) ed
 
 1. Visually smoke-test the running Flutter Web app (`flutter run -d chrome`) against staging/local Supabase in Light/Dark × AR/EN, focusing on `/lounge-admin/live-operations` (Figma frame `3:696`), `/lounge-admin/shifts`, `/super-admin/users`, and 404/loading states.
 2. Run a full `flutter test` pass before merging `feat/kazmo-dashboard-redesign` into your target branch.
+
+## 21 December 2026 — Counter UI, local working tree
+
+- Reworked the live operations board, reusable device art, session timing, responsive headers and navigation branding. Removed 28 superseded source files. The shift banner now hides shifts belonging to another lounge. Financial displays consume supplied amounts without changing collection APIs.
+- Verified on the local working tree including pre-existing typography, top bar and lounge header edits. Flutter tests passed 1,512 with 6 skipped. Web JS release build passed without hosted configuration. Wasm dry run flagged audioplayers_web and get_storage. Analyzer reported info-only findings. The board test passed standalone analysis after loop formatting.
+- The 12 fixture captures cover AR/EN, light/dark at 390, 1024 and 1440. Reproduce by setting KAZMO_CAPTURE to an existing output directory and running flutter test --no-pub test/features/bookings/counter_board_test.dart. The fixture composes production widgets with synthetic state. It does not verify authentication, live collection, or every admin route against Figma.
+- No push or deployment. Next review remaining Lounge Admin and Super Admin screens, login and profile at route level against the reference.

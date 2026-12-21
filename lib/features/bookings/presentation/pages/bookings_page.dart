@@ -10,9 +10,8 @@ import '../widgets/online_booking_status.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/layouts/dashboard_layout.dart';
 import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
 import 'package:play_spot_dashboard/art_core/widgets/shimmer_loading.dart';
 import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
@@ -202,10 +201,11 @@ class _BookingsPageState extends State<BookingsPage>
                 onCloseDrawer: () => Navigator.of(context).pop(),
               )
             : null,
-        body: DashboardLayout(
-          title: AppStrings.bookings,
-          activeRoute: 'Bookings',
-          isScrollable: false,
+        body: Padding(
+          padding: EdgeInsetsDirectional.symmetric(
+            horizontal: showRequestsSidebar ? 0 : 16,
+            vertical: 0,
+          ),
           child: MultiBlocListener(
             listeners: [
               BlocListener<PermissionsCubit, PermissionsState>(
@@ -243,82 +243,88 @@ class _BookingsPageState extends State<BookingsPage>
                   // Main Operations Workspace
                   Expanded(
                     flex: 7,
-                    child: CustomScrollView(
-                      controller: _mainScrollController,
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      slivers: [
-                        SliverToBoxAdapter(
-                          child: Align(
-                            alignment: AlignmentDirectional.centerStart,
-                            child: AppButton(
-                              text: 'offline_workspace.title'.tr(),
-                              icon: Icons.cloud_off,
-                              onPressed: loungeId.isEmpty
-                                  ? null
-                                  : () => context.push(
-                                      RouterKeys.loungeAdminOffline,
-                                    ),
-                            ),
-                          ),
-                        ),
-
-                        SliverToBoxAdapter(
-                          child: OnlineBookingStatus(loungeId: loungeId),
-                        ),
-                        SliverToBoxAdapter(
-                          child: LoungeDiscountBanner(lounge: userLounge),
-                        ),
-                        SliverToBoxAdapter(child: SizedBox(height: 12.h)),
-                        SliverToBoxAdapter(
-                          child: KazmoLiveOpsBoard(
-                            loungeId: loungeId,
-                            isTableView: _isTableView,
-                            onToggleTableView: () =>
-                                setState(() => _isTableView = !_isTableView),
-                            onNewBooking: () =>
-                                _showAddBookingModal(context, loungeId),
-                            onOpenBooking: (b) =>
-                                _showBookingDetails(context, b),
-                          ),
-                        ),
-                        SliverToBoxAdapter(child: SizedBox(height: 24.h)),
-                        SliverToBoxAdapter(
-                          child: BookingFilterBar(
-                            filterState: _filterState,
-                            onFilterChanged: (newState) =>
-                                setState(() => _filterState = newState),
-                            onResetFilters: () => setState(
-                              () => _filterState = const BookingFilterState(),
-                            ),
-                          ),
-                        ),
-                        SliverToBoxAdapter(child: SizedBox(height: 14.h)),
-                        SliverToBoxAdapter(
-                          child: Container(
-                            color: colors.canvas,
-                            padding: EdgeInsets.symmetric(vertical: 4.h),
-                            child: BookingsCockpitTabs(
-                              tabController: _tabController,
-                              userLounge: userLounge,
-                              isDesktop: showRequestsSidebar,
+                    child: Padding(
+                      padding: EdgeInsetsDirectional.only(
+                        end: showRequestsSidebar ? 40 : 0,
+                      ),
+                      child: CustomScrollView(
+                        controller: _mainScrollController,
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        slivers: [
+                          const SliverToBoxAdapter(child: SizedBox(height: 16)),
+                          SliverToBoxAdapter(
+                            child: KazmoLiveOpsBoard(
+                              loungeId: loungeId,
                               isTableView: _isTableView,
                               onToggleTableView: () =>
                                   setState(() => _isTableView = !_isTableView),
+                              onNewBooking: () =>
+                                  _showAddBookingModal(context, loungeId),
+                              onOpenBooking: (b) =>
+                                  _showBookingDetails(context, b),
                             ),
                           ),
-                        ),
-                        SliverToBoxAdapter(child: SizedBox(height: 14.h)),
-                        ..._buildActiveBookingsView(context, userLounge),
-                        SliverToBoxAdapter(child: SizedBox(height: 40.h)),
-                      ],
+                          const SliverToBoxAdapter(child: SizedBox(height: 24)),
+                          SliverToBoxAdapter(
+                            child: Align(
+                              alignment: AlignmentDirectional.centerStart,
+                              child: AppButton(
+                                text: 'offline_workspace.title'.tr(),
+                                icon: Icons.cloud_off,
+                                onPressed: loungeId.isEmpty
+                                    ? null
+                                    : () => context.push(
+                                        RouterKeys.loungeAdminOffline,
+                                      ),
+                              ),
+                            ),
+                          ),
+
+                          SliverToBoxAdapter(
+                            child: OnlineBookingStatus(loungeId: loungeId),
+                          ),
+                          SliverToBoxAdapter(
+                            child: LoungeDiscountBanner(lounge: userLounge),
+                          ),
+                          SliverToBoxAdapter(child: SizedBox(height: 12)),
+
+                          SliverToBoxAdapter(
+                            child: BookingFilterBar(
+                              filterState: _filterState,
+                              onFilterChanged: (newState) =>
+                                  setState(() => _filterState = newState),
+                              onResetFilters: () => setState(
+                                () => _filterState = const BookingFilterState(),
+                              ),
+                            ),
+                          ),
+                          SliverToBoxAdapter(child: SizedBox(height: 14)),
+                          SliverToBoxAdapter(
+                            child: Container(
+                              color: colors.canvas,
+                              padding: EdgeInsets.symmetric(vertical: 4),
+                              child: BookingsCockpitTabs(
+                                tabController: _tabController,
+                                userLounge: userLounge,
+                                isDesktop: showRequestsSidebar,
+                                isTableView: _isTableView,
+                                onToggleTableView: () => setState(
+                                  () => _isTableView = !_isTableView,
+                                ),
+                              ),
+                            ),
+                          ),
+                          SliverToBoxAdapter(child: SizedBox(height: 14)),
+                          ..._buildActiveBookingsView(context, userLounge),
+                          SliverToBoxAdapter(child: SizedBox(height: 40)),
+                        ],
+                      ),
                     ),
                   ),
 
-                  // Desktop Realtime Service Rail (320px matching Counter v3)
                   if (showRequestsSidebar) ...[
-                    const SizedBox(width: 16),
                     const SizedBox(
-                      width: 320,
+                      width: 328,
                       child: BookingsRequestsSidebar(),
                     ),
                   ],

@@ -1,3 +1,7 @@
+import 'room_equipment_artwork.dart';
+import '../../domain/services/session_timer_reading.dart';
+import 'session_time_builder.dart';
+import 'session_ticker.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -63,9 +67,18 @@ class _KazmoLiveOpsBoardState extends State<KazmoLiveOpsBoard> {
             return BlocBuilder<ShiftCubit, ShiftState>(
               buildWhen: (prev, curr) => prev.activeShift != curr.activeShift,
               builder: (context, shiftState) {
-                final hasOpenShift = shiftState.activeShift != null;
-                final rooms = roomState.rooms;
-                final activeBookings = bookingState.activeBookings;
+                final shift = shiftState.activeShift;
+                final hasOpenShift =
+                    shift != null &&
+                    shift.status == "open" &&
+                    shift.loungeId == widget.loungeId &&
+                    widget.loungeId.isNotEmpty;
+                final rooms = roomState.rooms
+                    .where((room) => room.loungeId == widget.loungeId)
+                    .toList();
+                final activeBookings = bookingState.activeBookings.where(
+                  (booking) => booking.loungeId == widget.loungeId,
+                );
 
                 final attention = <Booking>[];
                 final running = <Booking>[];
@@ -73,7 +86,8 @@ class _KazmoLiveOpsBoardState extends State<KazmoLiveOpsBoard> {
 
                 for (final b in activeBookings) {
                   if (b.status == BookingStatus.inProgress) {
-                    if (b.paymentStatus != PaymentStatus.paid) {
+                    if (b.paymentStatus == PaymentStatus.unpaid ||
+                        b.paymentStatus == PaymentStatus.partial) {
                       attention.add(b);
                     } else {
                       running.add(b);
@@ -84,14 +98,8 @@ class _KazmoLiveOpsBoardState extends State<KazmoLiveOpsBoard> {
                   }
                 }
 
-                // Sort attention: overdue/overtime first, then open time.
-                attention.sort((a, b) {
-                  final aOver = _isOvertime(a);
-                  final bOver = _isOvertime(b);
-                  if (aOver != bOver) return aOver ? -1 : 1;
-                  return a.isOpenEnded ? 1 : -1;
-                });
-
+                final now = SessionTickerScope.clockOf(context)();
+                attention.sort((a, b) => compareStationPriority(a, b, now));
                 final occupiedRoomIds = {
                   for (final b in activeBookings)
                     if (b.status == BookingStatus.inProgress) b.roomId,
@@ -100,7 +108,7 @@ class _KazmoLiveOpsBoardState extends State<KazmoLiveOpsBoard> {
                     .where(
                       (r) =>
                           r.isAvailable &&
-                          r.status != RoomStatusEnum.maintenance &&
+                          r.status == RoomStatusEnum.available &&
                           !occupiedRoomIds.contains(r.id),
                     )
                     .toList();
@@ -137,13 +145,27 @@ class _KazmoLiveOpsBoardState extends State<KazmoLiveOpsBoard> {
                         toneColor: AppColorTokens.of(context).warning,
                       ),
                       const SizedBox(height: AppSpacingTokens.s12),
-                      _AttentionGrid(
-                        bookings: attention,
-                        rooms: rooms,
-                        hasOpenShift: hasOpenShift,
-                        isArabic: isArabic,
-                        onOpenBooking: widget.onOpenBooking,
-                      ),
+                      if (widget.isTableView)
+                        for (final item in attention)
+                          Padding(
+                            padding: const EdgeInsetsDirectional.only(
+                              bottom: AppSpacingTokens.s8,
+                            ),
+                            child: _bookingToRow(
+                              context,
+                              item,
+                              _findRoom(rooms, item.roomId),
+                              isArabic,
+                            ),
+                          )
+                      else
+                        _AttentionGrid(
+                          bookings: attention,
+                          rooms: rooms,
+                          hasOpenShift: hasOpenShift,
+                          isArabic: isArabic,
+                          onOpenBooking: widget.onOpenBooking,
+                        ),
                       const SizedBox(height: AppSpacingTokens.s24),
                     ],
                     if ((_filter == _BoardFilter.all ||
@@ -204,7 +226,13 @@ class _KazmoLiveOpsBoardState extends State<KazmoLiveOpsBoard> {
                         isArabic: isArabic,
                       ),
                     ],
-                    if (totalCount == 0)
+                    if (switch (_filter) {
+                      _BoardFilter.all => totalCount == 0,
+                      _BoardFilter.attention => attention.isEmpty,
+                      _BoardFilter.running => running.isEmpty,
+                      _BoardFilter.available => availableRooms.isEmpty,
+                      _BoardFilter.upcoming => upcoming.isEmpty,
+                    })
                       Padding(
                         padding: const EdgeInsetsDirectional.symmetric(
                           vertical: AppSpacingTokens.s32,
@@ -236,7 +264,7 @@ class _KazmoLiveOpsBoardState extends State<KazmoLiveOpsBoard> {
     bool isArabic,
   ) {
     final isRunning = booking.status == BookingStatus.inProgress;
-    return KazmoStationRow(
+    Widget row(String time) => KazmoStationRow(
       title: _roomTitle(booking, room, isArabic),
       kind: _deviceKindFor(room),
       platformLabel: _platformLabel(room),
@@ -244,12 +272,24 @@ class _KazmoLiveOpsBoardState extends State<KazmoLiveOpsBoard> {
       stateLabel: isRunning ? AppStrings.liveOpsRunning : AppStrings.upcoming,
       stateTone: isRunning ? KazmoTone.success : KazmoTone.accent,
       customerName: booking.userName ?? AppStrings.anonymous,
-      timeText: booking.startTime.isNotEmpty ? booking.startTime : '--:--',
-      amount: booking.totalPrice.toStringAsFixed(2),
-      currency: AppStrings.egp,
+      timeText: time,
+      amount: isRunning && booking.isOpenEnded
+          ? "—"
+          : booking.confirmedBalanceDueAmount?.toStringAsFixed(2) ?? "—",
+      currency:
+          (isRunning && booking.isOpenEnded) ||
+              booking.confirmedBalanceDueAmount == null
+          ? ""
+          : AppStrings.egp,
       manageLabel: AppStrings.liveOpsManageShort,
       onManage: () => widget.onOpenBooking(booking),
     );
+    return isRunning
+        ? SessionTimeBuilder(
+            builder: (_, now) =>
+                row(stationTime(SessionTimerReading.at(booking, now))),
+          )
+        : row(booking.startTime.isEmpty ? "—" : booking.startTime);
   }
 }
 
@@ -281,6 +321,7 @@ class _BoardHead extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
+    final phone = MediaQuery.sizeOf(context).width <= 600;
     return Wrap(
       spacing: AppSpacingTokens.s8,
       runSpacing: AppSpacingTokens.s8,
@@ -332,18 +373,20 @@ class _BoardHead extends StatelessWidget {
           runSpacing: AppSpacingTokens.s8,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
+            if (!phone)
+              AppButton(
+                text: isTableView
+                    ? AppStrings.liveOpsViewGrid
+                    : AppStrings.liveOpsViewTable,
+                icon: isTableView
+                    ? Icons.grid_view_rounded
+                    : Icons.view_list_rounded,
+                variant: AppButtonVariant.outlined,
+                height: 40,
+                onPressed: onToggleTableView,
+              ),
             AppButton(
-              text: isTableView
-                  ? AppStrings.liveOpsViewGrid
-                  : AppStrings.liveOpsViewTable,
-              icon: isTableView
-                  ? Icons.grid_view_rounded
-                  : Icons.view_list_rounded,
-              variant: AppButtonVariant.outlined,
-              height: 40,
-              onPressed: onToggleTableView,
-            ),
-            AppButton(
+              width: phone ? double.infinity : null,
               text: AppStrings.newBooking,
               icon: Icons.add_rounded,
               variant: AppButtonVariant.primary,
@@ -416,17 +459,20 @@ class _AttentionGrid extends StatelessWidget {
       builder: (context, constraints) {
         final twoCols = constraints.maxWidth >= 680;
         final cardWidth = twoCols
-            ? (constraints.maxWidth - AppSpacingTokens.s16) / 2
+            ? (constraints.maxWidth - AppSpacingTokens.s12) / 2
             : constraints.maxWidth;
 
         return Wrap(
-          spacing: AppSpacingTokens.s16,
-          runSpacing: AppSpacingTokens.s16,
+          spacing: AppSpacingTokens.s12,
+          runSpacing: AppSpacingTokens.s12,
           children: [
             for (var i = 0; i < bookings.length; i++)
               SizedBox(
                 width: cardWidth,
-                child: _buildCard(context, bookings[i]),
+                child: SessionTimeBuilder(
+                  builder: (context, now) =>
+                      _buildCard(context, bookings[i], now),
+                ),
               ),
           ],
         );
@@ -434,9 +480,10 @@ class _AttentionGrid extends StatelessWidget {
     );
   }
 
-  Widget _buildCard(BuildContext context, Booking booking) {
+  Widget _buildCard(BuildContext context, Booking booking, DateTime now) {
     final room = _findRoom(rooms, booking.roomId);
-    final isOver = _isOvertime(booking);
+    final reading = SessionTimerReading.at(booking, now);
+    final isOver = reading.kind == SessionTimerKind.overtime;
     final isOpen = booking.isOpenEnded;
     final stateTone = isOver
         ? KazmoTone.danger
@@ -448,7 +495,9 @@ class _AttentionGrid extends StatelessWidget {
         ? AppStrings.liveOpsOvertimeLabel
         : (isOpen ? AppStrings.liveOpsElapsed : AppStrings.liveOpsTimeLeft);
 
-    final amountText = booking.totalPrice.toStringAsFixed(2);
+    final amountText = isOpen
+        ? null
+        : booking.confirmedBalanceDueAmount?.toStringAsFixed(2);
     return KazmoStationCard(
       title: _roomTitle(booking, room, isArabic),
       stateLabel: stateLabel,
@@ -457,17 +506,19 @@ class _AttentionGrid extends StatelessWidget {
       platformLabel: _platformLabel(room),
       openAreaLabel: (room?.isOpenArea ?? false) ? AppStrings.openArea : null,
       counterLabel: counterLabel,
-      counterValue: _counterValue(booking),
-      counterSub: booking.endTime.isNotEmpty
+      counterValue: stationTime(reading),
+      counterSub: !isOpen && !isOver && booking.endTime.isNotEmpty
           ? AppStrings.liveOpsEndsAt(booking.endTime)
           : null,
       customerName: booking.userName ?? AppStrings.anonymous,
       customerMeta: booking.userPhone ?? AppStrings.unspecified,
-      dueLabel: isOpen ? AppStrings.liveOpsEstimated : AppStrings.liveOpsDue,
-      amount: amountText,
-      currency: AppStrings.egp,
+      dueLabel: isOpen ? "cashier.awaitingFinal".tr() : AppStrings.liveOpsDue,
+      amount: amountText ?? "—",
+      currency: amountText == null ? "" : AppStrings.egp,
       manageLabel: AppStrings.liveOpsManageSession,
-      collectLabel: AppStrings.liveOpsCollectAmount(amountText),
+      collectLabel: amountText == null
+          ? AppStrings.payment
+          : AppStrings.liveOpsCollectAmount(amountText),
       isPrimaryCollect: true,
       collectDisabledReason: hasOpenShift
           ? null
@@ -495,8 +546,8 @@ class _AvailableGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final cols = constraints.maxWidth >= 900
-            ? 4
+        final cols = constraints.maxWidth >= 780
+            ? 3
             : (constraints.maxWidth >= 560 ? 2 : 1);
         final tileWidth =
             (constraints.maxWidth - (cols - 1) * AppSpacingTokens.s12) / cols;
@@ -552,19 +603,14 @@ String _roomTitle(Booking booking, RoomEntity? room, bool isArabic) {
 }
 
 KazmoDeviceKind _deviceKindFor(RoomEntity? room) {
-  if (room == null) return KazmoDeviceKind.console;
-  final name = '${room.nameEn} ${room.nameAr}'.toLowerCase();
-  if (name.contains('pc') || name.contains('كمبيوتر') || name.contains('مكتبي')) {
-    return KazmoDeviceKind.pc;
-  }
-  if (name.contains('billiard') || name.contains('بلياردو')) {
-    return KazmoDeviceKind.billiard;
-  }
-  if (name.contains('vr')) return KazmoDeviceKind.vr;
-  if (name.contains('room') || name.contains('غرفة')) {
-    return KazmoDeviceKind.room;
-  }
-  return KazmoDeviceKind.console;
+  if (room == null) return KazmoDeviceKind.room;
+  return switch (equipmentArtworkKey(room)) {
+    'pc' => KazmoDeviceKind.pc,
+    'console' => KazmoDeviceKind.console,
+    'billiards' => KazmoDeviceKind.billiard,
+    'vr' => KazmoDeviceKind.vr,
+    _ => KazmoDeviceKind.room,
+  };
 }
 
 String _platformLabel(RoomEntity? room) {
@@ -578,28 +624,23 @@ String _platformLabel(RoomEntity? room) {
   };
 }
 
-bool _isOvertime(Booking booking) {
-  if (booking.isOpenEnded || booking.endTime.trim().isEmpty) return false;
-  final parts = booking.endTime.trim().split(':');
-  if (parts.length < 2) return false;
-  final h = int.tryParse(parts[0]) ?? 0;
-  final m = int.tryParse(parts[1]) ?? 0;
-  final endDt = DateTime(
-    booking.date.year,
-    booking.date.month,
-    booking.date.day,
-    h,
-    m,
-  );
-  return DateTime.now().isAfter(endDt);
+String stationTime(SessionTimerReading reading) {
+  if (reading.kind == SessionTimerKind.unavailable) return '—';
+  return reading.duration.inHours == 0 ? '00:${reading.text}' : reading.text;
 }
 
-String _counterValue(Booking booking) {
-  if (booking.startTime.isNotEmpty) {
-    final parts = booking.startTime.split(':');
-    if (parts.length >= 2) {
-      return '${parts[0].padLeft(2, '0')}:${parts[1].padLeft(2, '0')}:00';
-    }
-  }
-  return '00:00:00';
+int compareStationPriority(Booking a, Booking b, DateTime now) {
+  int rank(Booking item) => switch (SessionTimerReading.at(item, now).kind) {
+    SessionTimerKind.overtime => 0,
+    SessionTimerKind.remaining => 1,
+    SessionTimerKind.elapsed => 2,
+    SessionTimerKind.unavailable => 3,
+  };
+  final byKind = rank(a).compareTo(rank(b));
+  if (byKind != 0) return byKind;
+  final first = a.endDateTime, second = b.endDateTime;
+  final byEnd = first == null
+      ? (second == null ? 0 : 1)
+      : (second == null ? -1 : first.compareTo(second));
+  return byEnd != 0 ? byEnd : a.id.compareTo(b.id);
 }

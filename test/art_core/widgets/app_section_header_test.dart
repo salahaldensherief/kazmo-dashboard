@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_icon_badge.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_section_header.dart';
 
@@ -19,7 +19,7 @@ void main() {
       buildTestableWidget(
         AppIconBadge(
           icon: Icons.sports_esports_outlined,
-          color: AppColors.neonGreen,
+          color: AppColorTokens.darkSuccess,
           onTap: () => tapped = true,
         ),
       ),
@@ -39,7 +39,7 @@ void main() {
             title: 'Running Sessions',
             subtitle: 'Active now',
             icon: Icons.sports_esports_outlined,
-            iconColor: AppColors.neonGreen,
+            iconColor: AppColorTokens.darkSuccess,
             badgeCount: 5,
           ),
         ),

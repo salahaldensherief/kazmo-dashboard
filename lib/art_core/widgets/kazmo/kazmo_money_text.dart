@@ -29,7 +29,8 @@ class KazmoMoneyText extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
     final effectiveColor = color ?? tokens.ink;
-    final resolvedCurrencySize = currencySize ?? (size * 0.56).clamp(11.0, 14.0);
+    final resolvedCurrencySize =
+        currencySize ?? (size * 0.56).clamp(11.0, 14.0);
 
     return Directionality(
       textDirection: TextDirection.ltr,
@@ -44,29 +45,32 @@ class KazmoMoneyText extends StatelessWidget {
               maxLines: 1,
               softWrap: false,
               overflow: TextOverflow.ellipsis,
-              style: AppTypographyTokens.price(
-                color: effectiveColor,
-                isArabic: false,
-              ).copyWith(
-                fontSize: size,
-                fontWeight: weight,
-                height: 1.05,
-                letterSpacing: -0.3,
-                decoration: struck ? TextDecoration.lineThrough : null,
-                decorationColor: effectiveColor,
-              ),
+              style:
+                  AppTypographyTokens.price(
+                    color: effectiveColor,
+                    isArabic: false,
+                  ).copyWith(
+                    fontSize: size,
+                    fontWeight: weight,
+                    height: 1.05,
+                    letterSpacing: -0.3,
+                    decoration: struck ? TextDecoration.lineThrough : null,
+                    decorationColor: effectiveColor,
+                  ),
             ),
           ),
-          const SizedBox(width: AppSpacingTokens.s4),
-          Text(
-            currency,
-            maxLines: 1,
-            softWrap: false,
-            style: AppTypographyTokens.label(
-              color: struck ? tokens.inkMuted : tokens.ink2,
-              isArabic: currency.contains('ج'),
-            ).copyWith(fontSize: resolvedCurrencySize, height: 1.0),
-          ),
+          if (currency.isNotEmpty) ...[
+            const SizedBox(width: AppSpacingTokens.s4),
+            Text(
+              currency,
+              maxLines: 1,
+              softWrap: false,
+              style: AppTypographyTokens.label(
+                color: struck ? tokens.inkMuted : tokens.ink2,
+                isArabic: currency.contains('ج'),
+              ).copyWith(fontSize: resolvedCurrencySize, height: 1.0),
+            ),
+          ],
         ],
       ),
     );

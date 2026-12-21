@@ -78,8 +78,6 @@ class _SplashScreenState extends State<SplashScreen>
                   errorBuilder: (context, error, stackTrace) => LogoWidget(
                     color: AppColorTokens.of(context).accentInk,
                     fontSize: 40.sp,
-                    width: 36.w,
-                    height: 36.h,
                   ),
                 ),
               ),

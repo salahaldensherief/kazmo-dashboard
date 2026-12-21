@@ -148,8 +148,6 @@ class _LoginScreenState extends State<LoginScreen> {
             fit: BoxFit.contain,
             errorBuilder: (context, error, stackTrace) => LogoWidget(
               fontSize: 40.sp,
-              width: 44.w,
-              height: 44.h,
               color: colors.accent,
             ),
           ),

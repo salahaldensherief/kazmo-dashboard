@@ -2,7 +2,6 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
 import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_text.dart';
 import '../../../../art_core/widgets/stat_card.dart';
@@ -118,25 +117,29 @@ class LoyaltyStatsTab extends StatelessWidget {
     );
   }
 
-  Widget _buildLevelBadge(BuildContext context, String levelName, int userCount) {
+  Widget _buildLevelBadge(
+    BuildContext context,
+    String levelName,
+    int userCount,
+  ) {
     Color badgeColor = AppColorTokens.of(context).accentInk;
     String localizedName = levelName;
 
     if (levelName.contains('برونزي') ||
         levelName.toLowerCase().contains('bronze')) {
-      badgeColor = AppColors.bronzeTier;
+      badgeColor = AppColorTokens.bronzeTier;
       localizedName = AppStrings.levelBronze;
     } else if (levelName.contains('فضي') ||
         levelName.toLowerCase().contains('silver')) {
-      badgeColor = AppColors.silverTier;
+      badgeColor = AppColorTokens.silverTier;
       localizedName = AppStrings.levelSilver;
     } else if (levelName.contains('ذهبي') ||
         levelName.toLowerCase().contains('gold')) {
-      badgeColor = AppColors.goldTier;
+      badgeColor = AppColorTokens.goldTier;
       localizedName = AppStrings.levelGold;
     } else if (levelName.contains('بلاتيني') ||
         levelName.toLowerCase().contains('platinum')) {
-      badgeColor = AppColors.platinumTier;
+      badgeColor = AppColorTokens.platinumTier;
       localizedName = AppStrings.levelPlatinum;
     }
 

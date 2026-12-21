@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_cached_image.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
@@ -83,7 +83,9 @@ class ReviewCard extends StatelessWidget {
               AppText.body(
                 review.rating.toStringAsFixed(1),
                 fontSize: 11.sp,
-                color: colors.isDark ? AppColors.starRating : colors.warning,
+                color: colors.isDark
+                    ? AppColorTokens.starRating
+                    : colors.warning,
                 fontWeight: FontWeight.bold,
               ),
             ],

@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import 'package:play_spot_dashboard/core/responsive/responsive.dart';
@@ -25,10 +25,10 @@ class ReviewsRatingOverviewCard extends StatelessWidget {
         Container(
           padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 14.h),
           decoration: BoxDecoration(
-            color: AppColors.starRating.withValues(alpha: 0.12),
+            color: AppColorTokens.starRating.withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(16.r),
             border: Border.all(
-              color: AppColors.starRating.withValues(alpha: 0.3),
+              color: AppColorTokens.starRating.withValues(alpha: 0.3),
             ),
           ),
           child: Column(
@@ -37,7 +37,9 @@ class ReviewsRatingOverviewCard extends StatelessWidget {
               AppText.subHeading(
                 avgRating.toStringAsFixed(1),
                 fontSize: 36.sp,
-                color: colors.isDark ? AppColors.starRating : colors.warning,
+                color: colors.isDark
+                    ? AppColorTokens.starRating
+                    : colors.warning,
                 fontWeight: FontWeight.bold,
               ),
               AppText.body(
@@ -93,7 +95,7 @@ class ReviewsRatingOverviewCard extends StatelessWidget {
                     Icon(
                       Icons.star_rounded,
                       size: 12.r,
-                      color: AppColors.starRating,
+                      color: AppColorTokens.starRating,
                     ),
                   ],
                 ),
@@ -106,7 +108,7 @@ class ReviewsRatingOverviewCard extends StatelessWidget {
                     value: ratio,
                     minHeight: 8.h,
                     backgroundColor: colors.surfaceSunken,
-                    color: AppColors.starRating,
+                    color: AppColorTokens.starRating,
                   ),
                 ),
               ),

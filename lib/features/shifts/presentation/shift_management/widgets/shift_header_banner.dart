@@ -34,7 +34,8 @@ class ShiftHeaderBanner extends StatelessWidget {
 
         return BlocBuilder<ShiftCubit, ShiftState>(
           buildWhen: (prev, curr) =>
-              prev.status != curr.status || prev.activeShift != curr.activeShift,
+              prev.status != curr.status ||
+              prev.activeShift != curr.activeShift,
           builder: (context, state) {
             final activeShift = state.activeShift;
             if (state.status == ShiftStatus.initial && activeShift == null) {
@@ -45,7 +46,7 @@ class ShiftHeaderBanner extends StatelessWidget {
               );
             }
 
-            if (activeShift != null) {
+            if (activeShift != null && activeShift.loungeId == loungeId) {
               return _buildActiveShiftBanner(context, activeShift, loungeId);
             }
 
@@ -73,8 +74,9 @@ class ShiftHeaderBanner extends StatelessWidget {
         color: isMandatory ? tokens.dangerSoft : tokens.warningSoft,
         border: Border(
           bottom: BorderSide(
-            color: (isMandatory ? tokens.danger : tokens.warning)
-                .withValues(alpha: 0.28),
+            color: (isMandatory ? tokens.danger : tokens.warning).withValues(
+              alpha: 0.28,
+            ),
           ),
         ),
       ),
@@ -163,7 +165,11 @@ class ShiftHeaderBanner extends StatelessWidget {
             tone: KazmoTone.success,
             showDot: true,
           ),
-          _buildInfoItem(context, AppStrings.cashier, shift.cashierName ?? 'N/A'),
+          _buildInfoItem(
+            context,
+            AppStrings.cashier,
+            shift.cashierName ?? 'N/A',
+          ),
           _buildInfoItem(
             context,
             AppStrings.startTimeLabel,

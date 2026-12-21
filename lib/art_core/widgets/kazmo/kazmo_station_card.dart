@@ -67,7 +67,10 @@ class KazmoStationCard extends StatelessWidget {
     final canCollect = onCollect != null && reason == null;
 
     return Container(
-      padding: const EdgeInsetsDirectional.all(AppSpacingTokens.s16),
+      padding: const EdgeInsetsDirectional.symmetric(
+        horizontal: AppSpacingTokens.s16,
+        vertical: AppSpacingTokens.s8,
+      ),
       decoration: BoxDecoration(
         color: tokens.surface,
         borderRadius: AppRadiusTokens.cardBorderRadius,
@@ -95,11 +98,7 @@ class KazmoStationCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: AppSpacingTokens.s8),
-              KazmoTag(
-                label: stateLabel,
-                tone: stateTone,
-                showDot: isOvertime,
-              ),
+              KazmoTag(label: stateLabel, tone: stateTone, showDot: isOvertime),
             ],
           ),
           const SizedBox(height: AppSpacingTokens.s4),
@@ -108,7 +107,7 @@ class KazmoStationCard extends StatelessWidget {
             platformLabel: platformLabel,
             openAreaLabel: openAreaLabel,
           ),
-          const SizedBox(height: AppSpacingTokens.s12),
+          const SizedBox(height: AppSpacingTokens.s8),
           KazmoDeviceStage(
             kind: kind,
             tone: stateTone,
@@ -116,7 +115,7 @@ class KazmoStationCard extends StatelessWidget {
             counterValue: counterValue,
             counterSub: counterSub,
           ),
-          const SizedBox(height: AppSpacingTokens.s12),
+          const SizedBox(height: AppSpacingTokens.s8),
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
@@ -156,23 +155,31 @@ class KazmoStationCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: AppSpacingTokens.s8),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Text(
-                    dueLabel,
-                    maxLines: 1,
-                    style: AppTypographyTokens.overline(
-                      color: tokens.warning,
-                      isArabic: isArabic,
+              Flexible(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      dueLabel,
+                      maxLines: 2,
+                      textAlign: TextAlign.end,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTypographyTokens.overline(
+                        color: tokens.warning,
+                        isArabic: isArabic,
+                      ),
                     ),
-                  ),
-                  KazmoMoneyText(amount: amount, currency: currency, size: 22),
-                ],
+                    KazmoMoneyText(
+                      amount: amount,
+                      currency: currency,
+                      size: 22,
+                    ),
+                  ],
+                ),
               ),
             ],
           ),
-          const SizedBox(height: AppSpacingTokens.s12),
+          const SizedBox(height: AppSpacingTokens.s8),
           Row(
             children: [
               Expanded(
@@ -189,7 +196,9 @@ class KazmoStationCard extends StatelessWidget {
                 flex: 3,
                 child: AppButton(
                   text: collectLabel,
-                  icon: canCollect ? null : Icons.lock_outline_rounded,
+                  icon: canCollect
+                      ? Icons.payments_outlined
+                      : Icons.lock_outline_rounded,
                   variant: isPrimaryCollect && canCollect
                       ? AppButtonVariant.primary
                       : AppButtonVariant.outlined,

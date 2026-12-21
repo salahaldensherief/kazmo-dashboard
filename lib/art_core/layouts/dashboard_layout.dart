@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../theme/app_spacing_tokens.dart';
 import 'package:play_spot_dashboard/core/responsive/app_breakpoints.dart';
 
 class DashboardLayout extends StatelessWidget {
@@ -18,18 +18,16 @@ class DashboardLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final double horizontalPadding = AppBreakpoints.isMobile(context)
-        ? 12.w
-        : (AppBreakpoints.isTablet(context) ? 20.w : 28.r);
-
-    final double verticalPadding = AppBreakpoints.isMobile(context)
-        ? 12.h
-        : (AppBreakpoints.isTablet(context) ? 20.h : 28.r);
-
+    final compact = AppBreakpoints.isMobile(context);
+    final gutter = compact
+        ? AppSpacingTokens.s16
+        : AppBreakpoints.isTablet(context)
+        ? AppSpacingTokens.s24
+        : AppSpacingTokens.s32;
     final body = Padding(
-      padding: EdgeInsets.symmetric(
-        horizontal: horizontalPadding,
-        vertical: verticalPadding,
+      padding: EdgeInsetsDirectional.symmetric(
+        horizontal: gutter,
+        vertical: compact ? AppSpacingTokens.s12 : AppSpacingTokens.s16,
       ),
       child: child,
     );

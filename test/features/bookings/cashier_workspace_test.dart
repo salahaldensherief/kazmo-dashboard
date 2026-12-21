@@ -8,7 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
 import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/widgets/cashier_sessions_workspace.dart';
@@ -120,7 +120,7 @@ void main() {
               supportedLocales: context.supportedLocales,
               localizationsDelegates: context.localizationDelegates,
               theme: ThemeData.dark().copyWith(
-                scaffoldBackgroundColor: AppColors.scaffoldBackground,
+                scaffoldBackgroundColor: AppColorTokens.darkCanvas,
                 textTheme: ThemeData.dark().textTheme.apply(
                   fontFamily: 'Tajawal',
                 ),

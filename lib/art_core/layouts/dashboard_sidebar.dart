@@ -6,11 +6,9 @@ import '../../core/responsive/responsive.dart';
 import '../../features/permissions/presentation/cubit/permissions_cubit.dart';
 import '../../features/permissions/presentation/cubit/permissions_state.dart';
 import '../app_strings.dart';
-import '../assets_manager.dart';
+import '../widgets/logo/logo_widget.dart';
 import '../theme/app_color_tokens.dart';
-import '../theme/app_radius_tokens.dart';
 import '../theme/app_spacing_tokens.dart';
-import '../theme/app_typography_tokens.dart';
 import '../theme/play_spot_theme.dart';
 import '../widgets/app_dialog.dart';
 import '../../features/auth/domain/entities/user_entity.dart';
@@ -132,48 +130,16 @@ class DashboardSidebar extends StatelessWidget {
         textDirection: ui.TextDirection.ltr,
         child: Row(
           children: [
-            ClipRRect(
-              borderRadius: AppRadiusTokens.controlBorderRadius,
-              child: Image.asset(
-                AssetsManager.logo,
-                width: 48,
-                height: 48,
-                fit: BoxFit.contain,
-                errorBuilder: (context, error, stackTrace) => Icon(
-                  Icons.sports_esports,
-                  color: colors.accent,
-                  size: 32,
-                ),
-              ),
-            ),
-            const SizedBox(width: AppSpacingTokens.s12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    AppStrings.appName,
-                    overflow: TextOverflow.ellipsis,
-                    maxLines: 1,
-                    style: TextStyle(
-                      color: colors.ink,
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      letterSpacing: 0.5,
-                      fontFamily: AppTypographyTokens.wordmarkFontFamily,
-                      fontFamilyFallback: const [
-                        AppTypographyTokens.uiFontFamily,
-                      ],
-                    ),
-                  ),
+                  LogoWidget(fontSize: 26, color: colors.ink),
                   Text(
                     roleLabel,
                     overflow: TextOverflow.ellipsis,
                     maxLines: 1,
-                    style: TextStyle(
-                      color: colors.inkSecondary,
-                      fontSize: 14,
-                    ),
+                    style: TextStyle(color: colors.inkSecondary, fontSize: 14),
                   ),
                 ],
               ),

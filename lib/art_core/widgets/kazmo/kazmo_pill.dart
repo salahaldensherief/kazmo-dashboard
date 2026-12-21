@@ -45,60 +45,63 @@ class KazmoPill extends StatelessWidget {
               minHeight: AppSpacingTokens.s48,
               minWidth: AppSpacingTokens.s48,
             ),
-            child: Container(
-              padding: const EdgeInsetsDirectional.symmetric(
-                horizontal: AppSpacingTokens.s12,
-                vertical: AppSpacingTokens.s4,
-              ),
-              decoration: BoxDecoration(
-                borderRadius: AppRadiusTokens.pillBorderRadius,
-                border: Border.all(color: border),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (dotColor != null) ...[
-                    Container(
-                      width: 7,
-                      height: 7,
-                      decoration: BoxDecoration(
-                        color: dotColor,
-                        shape: BoxShape.circle,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Container(
+                padding: const EdgeInsetsDirectional.symmetric(
+                  horizontal: AppSpacingTokens.s12,
+                  vertical: AppSpacingTokens.s4,
+                ),
+                decoration: BoxDecoration(
+                  borderRadius: AppRadiusTokens.pillBorderRadius,
+                  border: Border.all(color: border),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (dotColor != null) ...[
+                      Container(
+                        width: 7,
+                        height: 7,
+                        decoration: BoxDecoration(
+                          color: dotColor,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                      const SizedBox(width: AppSpacingTokens.s8),
+                    ],
+                    Text(
+                      label,
+                      maxLines: 1,
+                      softWrap: false,
+                      style: AppTypographyTokens.label(
+                        color: foreground,
+                        isArabic: isArabic,
                       ),
                     ),
-                    const SizedBox(width: AppSpacingTokens.s8),
+                    if (count != null) ...[
+                      const SizedBox(width: AppSpacingTokens.s8),
+                      Container(
+                        padding: const EdgeInsetsDirectional.symmetric(
+                          horizontal: 6,
+                          vertical: 1,
+                        ),
+                        decoration: BoxDecoration(
+                          color: selected
+                              ? tokens.onAccent.withValues(alpha: 0.22)
+                              : tokens.surfaceSubtle,
+                          borderRadius: AppRadiusTokens.pillBorderRadius,
+                        ),
+                        child: KazmoNumText(
+                          '$count',
+                          size: 11,
+                          weight: FontWeight.w700,
+                          color: selected ? tokens.onAccent : tokens.ink2,
+                        ),
+                      ),
+                    ],
                   ],
-                  Text(
-                    label,
-                    maxLines: 1,
-                    softWrap: false,
-                    style: AppTypographyTokens.label(
-                      color: foreground,
-                      isArabic: isArabic,
-                    ),
-                  ),
-                  if (count != null) ...[
-                    const SizedBox(width: AppSpacingTokens.s8),
-                    Container(
-                      padding: const EdgeInsetsDirectional.symmetric(
-                        horizontal: 6,
-                        vertical: 1,
-                      ),
-                      decoration: BoxDecoration(
-                        color: selected
-                            ? tokens.onAccent.withValues(alpha: 0.22)
-                            : tokens.surfaceSubtle,
-                        borderRadius: AppRadiusTokens.pillBorderRadius,
-                      ),
-                      child: KazmoNumText(
-                        '$count',
-                        size: 11,
-                        weight: FontWeight.w700,
-                        color: selected ? tokens.onAccent : tokens.ink2,
-                      ),
-                    ),
-                  ],
-                ],
+                ),
               ),
             ),
           ),

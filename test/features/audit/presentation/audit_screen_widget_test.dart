@@ -7,7 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/features/audit/domain/entities/audit_log_entity.dart';
 import 'package:play_spot_dashboard/features/audit/domain/usecases/export_audit_logs_csv_usecase.dart';
 import 'package:play_spot_dashboard/features/audit/domain/usecases/get_audit_logs_usecase.dart';
@@ -110,7 +110,7 @@ void main() {
                 BlocProvider<PermissionsCubit>.value(value: permissions),
               ],
               child: const Scaffold(
-                backgroundColor: AppColors.scaffoldBackground,
+                backgroundColor: AppColorTokens.darkCanvas,
                 body: AuditScreen(),
               ),
             ),

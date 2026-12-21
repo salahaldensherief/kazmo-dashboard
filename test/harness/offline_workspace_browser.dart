@@ -13,7 +13,7 @@ import 'package:play_spot_dashboard/features/offline_cashier/presentation/offlin
 import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
 import 'package:play_spot_dashboard/features/auth/presentation/login/login_state.dart';
 import 'package:play_spot_dashboard/features/auth/domain/entities/user_entity.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 
 class FixtureLogin extends Cubit<LoginState> implements LoginCubit {
   FixtureLogin(UserEntity user) : super(LoginState(user: user));
@@ -78,7 +78,7 @@ Future<void> main() async {
           supportedLocales: context.supportedLocales,
           localizationsDelegates: context.localizationDelegates,
           theme: ThemeData.dark().copyWith(
-            scaffoldBackgroundColor: AppColors.scaffoldBackground,
+            scaffoldBackgroundColor: AppColorTokens.darkCanvas,
             textTheme: ThemeData.dark().textTheme.apply(fontFamily: 'Tajawal'),
           ),
           home: MultiBlocProvider(

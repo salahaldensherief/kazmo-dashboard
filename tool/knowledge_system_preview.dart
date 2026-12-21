@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/features/auth/domain/entities/user_entity.dart';
 import 'package:play_spot_dashboard/features/knowledge/domain/entities/knowledge_workflow_context.dart';
@@ -78,12 +78,12 @@ class _KnowledgeSystemPreviewAppState extends State<KnowledgeSystemPreviewApp> {
     final openSheetOnStart = Uri.base.queryParameters['sheet'] == 'true';
 
     final darkTheme = ThemeData.dark(useMaterial3: true).copyWith(
-      scaffoldBackgroundColor: AppColors.scaffoldBackground,
+      scaffoldBackgroundColor: AppColorTokens.darkCanvas,
       colorScheme: const ColorScheme.dark(
-        primary: AppColors.primary,
-        onPrimary: AppColors.onPrimary,
-        secondary: AppColors.secondary,
-        surface: AppColors.cardBackground,
+        primary: AppColorTokens.darkAccent,
+        onPrimary: AppColorTokens.darkOnAccent,
+        secondary: AppColorTokens.darkAccentPress,
+        surface: AppColorTokens.darkSurface,
       ),
     );
 

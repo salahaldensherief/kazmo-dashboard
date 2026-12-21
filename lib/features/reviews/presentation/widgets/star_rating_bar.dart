@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import '../../../../art_core/theme/app_colors.dart';
 
 class StarRatingBar extends StatelessWidget {
   final double rating;
@@ -14,14 +13,15 @@ class StarRatingBar extends StatelessWidget {
     super.key,
     required this.rating,
     this.size = 18.0,
-    this.filledColor = AppColors.starRating,
+    this.filledColor = AppColorTokens.starRating,
     this.unfilledColor,
     this.maxRating = 5,
   });
 
   @override
   Widget build(BuildContext context) {
-    final resolvedUnfilled = unfilledColor ?? AppColorTokens.of(context).inkMuted;
+    final resolvedUnfilled =
+        unfilledColor ?? AppColorTokens.of(context).inkMuted;
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: List.generate(maxRating, (index) {

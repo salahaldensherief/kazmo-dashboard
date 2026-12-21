@@ -10,7 +10,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/features/auth/domain/entities/user_entity.dart';
 import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
 import 'package:play_spot_dashboard/features/auth/presentation/login/login_state.dart';
@@ -168,10 +168,7 @@ void main() {
             userRole: 'owner',
             userId: 'fixture-owner',
             loungeId: 'fixture-lounge',
-            userPermissions: {
-              'bookings.manage': true,
-              'bookings_create': true,
-            },
+            userPermissions: {'bookings.manage': true, 'bookings_create': true},
           ),
         );
         when(() => permissions.stream).thenAnswer((_) => const Stream.empty());
@@ -199,7 +196,7 @@ void main() {
                   theme: ThemeData(
                     brightness: Brightness.dark,
                     fontFamily: 'Tajawal',
-                    scaffoldBackgroundColor: AppColors.scaffoldBackground,
+                    scaffoldBackgroundColor: AppColorTokens.darkCanvas,
                   ),
                   home: MediaQuery(
                     data: MediaQuery.of(
@@ -216,7 +213,9 @@ void main() {
                           value: requests,
                         ),
                         BlocProvider<ShiftCubit>.value(value: shifts),
-                        BlocProvider<PermissionsCubit>.value(value: permissions),
+                        BlocProvider<PermissionsCubit>.value(
+                          value: permissions,
+                        ),
                       ],
                       child: RepaintBoundary(
                         key: capture,
@@ -224,7 +223,7 @@ void main() {
                           body: SingleChildScrollView(
                             child: RepaintBoundary(
                               child: ColoredBox(
-                                color: AppColors.scaffoldBackground,
+                                color: AppColorTokens.darkCanvas,
                                 child: Padding(
                                   padding: const EdgeInsets.all(16),
                                   child: LoungeDashboardSections(
@@ -296,5 +295,3 @@ void main() {
     }
   }
 }
-
-

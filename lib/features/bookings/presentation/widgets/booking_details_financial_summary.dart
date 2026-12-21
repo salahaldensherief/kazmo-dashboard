@@ -21,6 +21,7 @@ class BookingDetailsFinancialSummary extends StatelessWidget {
     String label,
     String amount, {
     bool isTotal = false,
+    bool formatted = false,
     Color? color,
   }) {
     final tokens = AppColorTokens.of(context);
@@ -47,11 +48,22 @@ class BookingDetailsFinancialSummary extends StatelessWidget {
             ),
           ),
           const SizedBox(width: AppSpacingTokens.s8),
-          KazmoMoneyText(
-            amount: amount,
-            currency: AppStrings.egp,
-            size: isTotal ? 18 : 13,
-            color: color ?? tokens.ink,
+          Flexible(
+            child: formatted
+                ? Text(
+                    amount,
+                    textDirection: TextDirection.ltr,
+                    style: AppTypographyTokens.bodyStrong(
+                      color: color ?? tokens.ink,
+                      isArabic: isArabic,
+                    ),
+                  )
+                : KazmoMoneyText(
+                    amount: amount,
+                    currency: AppStrings.egp,
+                    size: isTotal ? 18 : 13,
+                    color: color ?? tokens.ink,
+                  ),
           ),
         ],
       ),
@@ -63,22 +75,10 @@ class BookingDetailsFinancialSummary extends StatelessWidget {
     EasyLocalization.of(context);
     final tokens = AppColorTokens.of(context);
     final isArabic = Directionality.of(context) == TextDirection.rtl;
-    double extrasTotal = 0.0;
-    for (final item in booking.extras) {
-      final q = (item['quantity'] ?? item['qty'] ?? 1) as num;
-      final p = (item['price'] ?? item['unit_price'] ?? 0.0) as num;
-      extrasTotal += (q * p).toDouble();
-    }
-    final addonsPrice = booking.addonsPrice;
-    if (extrasTotal == 0.0 && addonsPrice != null && addonsPrice > 0) {
-      extrasTotal = addonsPrice;
-    }
+    final roomBasePrice = booking.roomPrice;
+    final extrasTotal = booking.addonsPrice;
     final discountAmount = booking.discountAmount;
-    final roomBasePrice = (booking.totalPrice - extrasTotal).clamp(
-      0.0,
-      double.infinity,
-    );
-    final hasExtras = extrasTotal > 0 || booking.extras.isNotEmpty;
+    final hasExtras = booking.extras.isNotEmpty;
     final refundedText = SessionFinancialSummary.formatRefunded(booking);
 
     final (statusLabel, statusTone) = switch (booking.paymentStatus) {
@@ -116,16 +116,18 @@ class BookingDetailsFinancialSummary extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacingTokens.s12),
-          _buildBillRow(
-            context,
-            AppStrings.roomBasePrice,
-            roomBasePrice.toStringAsFixed(2),
-          ),
-          _buildBillRow(
-            context,
-            AppStrings.extrasTotal,
-            extrasTotal.toStringAsFixed(2),
-          ),
+          if (roomBasePrice != null)
+            _buildBillRow(
+              context,
+              AppStrings.roomBasePrice,
+              roomBasePrice.toStringAsFixed(2),
+            ),
+          if (extrasTotal != null)
+            _buildBillRow(
+              context,
+              AppStrings.extrasTotal,
+              extrasTotal.toStringAsFixed(2),
+            ),
           if (discountAmount != null && discountAmount > 0)
             _buildBillRow(
               context,
@@ -144,18 +146,21 @@ class BookingDetailsFinancialSummary extends StatelessWidget {
             context,
             'cashier.collected'.tr(),
             SessionFinancialSummary.formatCollected(booking),
+            formatted: true,
           ),
           if (refundedText != null)
             _buildBillRow(
               context,
               'refund_returned'.tr(),
               refundedText,
+              formatted: true,
               color: tokens.danger,
             ),
           _buildBillRow(
             context,
             'cashier.due'.tr(),
             SessionFinancialSummary.formatDue(booking),
+            formatted: true,
           ),
           if (hasExtras) ...[
             const SizedBox(height: AppSpacingTokens.s12),

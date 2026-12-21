@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 
 /// Reusable icon badge widget with tinted background and matching subtle border.
 class AppIconBadge extends StatelessWidget {
   final IconData icon;
-  final Color color;
+  final Color? color;
   final double? size;
   final double? iconSize;
   final double? borderRadius;
@@ -15,7 +15,7 @@ class AppIconBadge extends StatelessWidget {
   const AppIconBadge({
     super.key,
     required this.icon,
-    this.color = AppColors.neonBlue,
+    this.color,
     this.size,
     this.iconSize,
     this.borderRadius,
@@ -25,6 +25,7 @@ class AppIconBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final color = this.color ?? AppColorTokens.of(context).accentInk;
     final double boxSize = size ?? 36.r;
     final double glyphSize = iconSize ?? (boxSize * 0.52);
     final double radius = borderRadius ?? 8.r;
