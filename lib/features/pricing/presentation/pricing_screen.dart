@@ -147,7 +147,9 @@ class _PricingScreenContentState extends State<_PricingScreenContent> {
                 BlocBuilder<PricingCubit, PricingState>(
                   buildWhen: (prev, curr) => prev.groupBy != curr.groupBy,
                   builder: (context, state) {
-                    return Row(
+                    return Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
                       children: [
                         _buildGroupChip(
                           context,
@@ -155,14 +157,12 @@ class _PricingScreenContentState extends State<_PricingScreenContent> {
                           groupBy: PricingGroupBy.lounge,
                           current: state.groupBy,
                         ),
-                        SizedBox(width: 8.w),
                         _buildGroupChip(
                           context,
                           label: AppStrings.groupedBySpaceType,
                           groupBy: PricingGroupBy.spaceType,
                           current: state.groupBy,
                         ),
-                        SizedBox(width: 8.w),
                         _buildGroupChip(
                           context,
                           label: AppStrings.groupedByRoom,
@@ -247,10 +247,12 @@ class _PricingScreenContentState extends State<_PricingScreenContent> {
     return ChoiceChip(
       label: Text(label),
       selected: isSelected,
-      selectedColor: AppColorTokens.of(context).accentInk,
+      selectedColor: AppColorTokens.of(context).accent,
       backgroundColor: AppColorTokens.of(context).surface,
       labelStyle: TextStyle(
-        color: isSelected ? Colors.black : AppColorTokens.of(context).ink,
+        color: isSelected
+            ? AppColorTokens.of(context).onAccent
+            : AppColorTokens.of(context).ink,
         fontWeight: FontWeight.bold,
         fontSize: 12.sp,
       ),

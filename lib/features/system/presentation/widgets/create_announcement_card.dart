@@ -259,7 +259,9 @@ class _CreateAnnouncementCardState extends State<CreateAnnouncementCard> {
                 ),
               ),
               SizedBox(height: 8.h),
-              Row(
+              Wrap(
+                spacing: 12,
+                runSpacing: 8,
                 children: [
                   TypeOptionChip(
                     label: AppStrings.typeInfo,
@@ -267,14 +269,12 @@ class _CreateAnnouncementCardState extends State<CreateAnnouncementCard> {
                     isSelected: _announcementType == 'info',
                     onTap: () => setState(() => _announcementType = 'info'),
                   ),
-                  SizedBox(width: 12.w),
                   TypeOptionChip(
                     label: AppStrings.typeWarning,
                     color: AppColorTokens.of(context).warning,
                     isSelected: _announcementType == 'warning',
                     onTap: () => setState(() => _announcementType = 'warning'),
                   ),
-                  SizedBox(width: 12.w),
                   TypeOptionChip(
                     label: AppStrings.typeUpdate,
                     color: AppColorTokens.of(context).accentInk,

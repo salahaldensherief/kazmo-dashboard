@@ -156,7 +156,6 @@ class _LoungeAdminPayoutsPageState extends State<LoungeAdminPayoutsPage> {
                   color: AppColorTokens.of(context).ink,
                   fontSize: 28.sp,
                   fontWeight: FontWeight.bold,
-                  fontFamily: 'Orbitron',
                 ),
               ),
               if (hasNeedsReview) ...[

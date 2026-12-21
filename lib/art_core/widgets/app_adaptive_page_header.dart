@@ -22,26 +22,44 @@ class AppAdaptivePageHeader extends StatelessWidget {
     final colors = AppColorTokens.of(context);
     final ar = Directionality.of(context) == TextDirection.rtl;
     final detail = subtitle?.trim();
-    final heading = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Semantics(
-          header: true,
-          child: Text(
-            title,
-            style: AppTypographyTokens.heading(color: colors.ink, isArabic: ar),
-          ),
+    final heading = DecoratedBox(
+      decoration: BoxDecoration(
+        border: BorderDirectional(
+          start: BorderSide(color: colors.accent, width: AppSpacingTokens.s4),
         ),
-        if (detail != null && detail.isNotEmpty)
-          Padding(
-            padding: const EdgeInsetsDirectional.only(top: AppSpacingTokens.s4),
-            child: Text(
-              detail,
-              style: AppTypographyTokens.body(color: colors.ink2, isArabic: ar),
+      ),
+      child: Padding(
+        padding: const EdgeInsetsDirectional.only(start: AppSpacingTokens.s12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Semantics(
+              header: true,
+              child: Text(
+                title,
+                style: AppTypographyTokens.heading(
+                  color: colors.ink,
+                  isArabic: ar,
+                ),
+              ),
             ),
-          ),
-      ],
+            if (detail != null && detail.isNotEmpty)
+              Padding(
+                padding: const EdgeInsetsDirectional.only(
+                  top: AppSpacingTokens.s4,
+                ),
+                child: Text(
+                  detail,
+                  style: AppTypographyTokens.body(
+                    color: colors.ink2,
+                    isArabic: ar,
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
     );
     if (primaryAction == null && secondaryAction == null) return heading;
     final actions = Wrap(

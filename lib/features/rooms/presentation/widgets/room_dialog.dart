@@ -560,7 +560,6 @@ class _RoomDialogState extends State<RoomDialog> {
             color: AppColorTokens.of(context).ink,
             fontSize: 24.sp,
             fontWeight: FontWeight.bold,
-            fontFamily: 'Orbitron',
           ),
         ),
         IconButton(

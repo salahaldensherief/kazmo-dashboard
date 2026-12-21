@@ -1,6 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 
 class AppStrings {
+  static String get systemTheme => 'system_theme'.tr();
+  static String get darkTheme => 'dark_theme'.tr();
+  static String get lightTheme => 'light_theme'.tr();
   static String get knowledgeCatalog => 'knowledge_catalog'.tr();
   static String knowledgeText(String key) => key.tr();
   static String get bookingCreateAccessRequired =>

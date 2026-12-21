@@ -164,10 +164,13 @@ class _MaintenanceModeCardState extends State<MaintenanceModeCard> {
                   : AppColorTokens.of(context).border,
             ),
           ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          child: Wrap(
+            runSpacing: 12,
+            spacing: 12,
+            alignment: WrapAlignment.spaceBetween,
             children: [
               Row(
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   Icon(
                     _isMaintenanceMode
@@ -179,32 +182,35 @@ class _MaintenanceModeCardState extends State<MaintenanceModeCard> {
                     size: 28.r,
                   ),
                   SizedBox(width: 12.w),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        AppStrings.maintenanceModeSystem,
-                        style: TextStyle(
-                          color: AppColorTokens.of(context).ink,
-                          fontSize: 16.sp,
-                          fontWeight: FontWeight.bold,
+                  Flexible(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          AppStrings.maintenanceModeSystem,
+                          style: TextStyle(
+                            color: AppColorTokens.of(context).ink,
+                            fontSize: 16.sp,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
-                      ),
-                      SizedBox(height: 4.h),
-                      Text(
-                        _isMaintenanceMode
-                            ? AppStrings.maintenanceModeActiveDesc
-                            : AppStrings.maintenanceModeInactiveDesc,
-                        style: TextStyle(
-                          color: AppColorTokens.of(context).ink2,
-                          fontSize: 12.sp,
+                        SizedBox(height: 4.h),
+                        Text(
+                          _isMaintenanceMode
+                              ? AppStrings.maintenanceModeActiveDesc
+                              : AppStrings.maintenanceModeInactiveDesc,
+                          style: TextStyle(
+                            color: AppColorTokens.of(context).ink2,
+                            fontSize: 12.sp,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ],
               ),
               Row(
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   StatusBadge(
                     text: _isMaintenanceMode
@@ -277,7 +283,9 @@ class _MaintenanceModeCardState extends State<MaintenanceModeCard> {
                       decoration: BoxDecoration(
                         color: AppColorTokens.of(context).surfaceSubtle,
                         borderRadius: BorderRadius.circular(8.r),
-                        border: Border.all(color: AppColorTokens.of(context).border),
+                        border: Border.all(
+                          color: AppColorTokens.of(context).border,
+                        ),
                       ),
                       child: Row(
                         children: [

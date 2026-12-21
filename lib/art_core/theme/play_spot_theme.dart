@@ -294,6 +294,53 @@ class PlaySpotTheme {
       ),
       dividerTheme: DividerThemeData(color: tokens.border, thickness: 1),
       iconTheme: IconThemeData(color: tokens.ink2),
+      dataTableTheme: DataTableThemeData(
+        headingRowColor: WidgetStatePropertyAll(tokens.surfaceSubtle),
+        headingTextStyle: centeredTextTheme.labelLarge?.copyWith(
+          color: tokens.ink2,
+          fontWeight: FontWeight.w600,
+        ),
+        dataTextStyle: centeredTextTheme.bodyMedium?.copyWith(
+          color: tokens.ink,
+        ),
+        dataRowMinHeight: AppComponentTokens.buttonHeight,
+        dataRowMaxHeight: double.infinity,
+        dividerThickness: 1,
+      ),
+      tabBarTheme: TabBarThemeData(
+        labelColor: tokens.accentInk,
+        unselectedLabelColor: tokens.ink2,
+        dividerColor: tokens.border,
+        indicatorColor: tokens.accent,
+        indicatorSize: TabBarIndicatorSize.tab,
+      ),
+      listTileTheme: ListTileThemeData(
+        iconColor: tokens.ink2,
+        textColor: tokens.ink,
+        selectedColor: tokens.accentInk,
+        selectedTileColor: tokens.accentSoft,
+        shape: const RoundedRectangleBorder(
+          borderRadius: AppRadiusTokens.controlBorderRadius,
+        ),
+      ),
+      popupMenuTheme: PopupMenuThemeData(
+        color: tokens.surface,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          side: BorderSide(color: tokens.border),
+          borderRadius: AppRadiusTokens.controlBorderRadius,
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: tokens.ink,
+          side: BorderSide(color: tokens.borderControl),
+          minimumSize: const Size(48, AppComponentTokens.buttonHeight),
+          shape: const RoundedRectangleBorder(
+            borderRadius: AppRadiusTokens.controlBorderRadius,
+          ),
+        ),
+      ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           backgroundColor: tokens.accent,

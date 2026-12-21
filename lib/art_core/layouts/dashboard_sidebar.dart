@@ -1,3 +1,4 @@
+import 'package:play_spot_dashboard/features/auth/presentation/user_role_label.dart';
 import 'dart:ui' as ui;
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -108,18 +109,10 @@ class DashboardSidebar extends StatelessWidget {
     }
   }
 
-  String _getRoleLabel(UserEntity user) {
-    if (user.role == UserRole.superAdmin) return AppStrings.superAdmin;
-    if (user.role == UserRole.owner) return AppStrings.loungeOwnerLabel;
-    if (user.role == UserRole.manager) return AppStrings.loungeManager;
-    if (user.role == UserRole.cashier) return AppStrings.cashierLabel;
-    return AppStrings.roleStaff;
-  }
-
   Widget _buildLogo(BuildContext context, UserEntity? user) {
     final colors = PlaySpotColors.of(context);
     final String roleLabel = user != null
-        ? _getRoleLabel(user)
+        ? userRoleLabel(user)
         : AppStrings.roleStaff;
 
     return Padding(

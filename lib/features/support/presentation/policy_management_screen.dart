@@ -217,31 +217,40 @@ class _PolicyManagementScreenState extends State<PolicyManagementScreen> {
                 if (state.status == SupportStatus.loading &&
                     state.policies.isEmpty)
                   Center(
-                    child: CircularProgressIndicator(color: AppColorTokens.of(context).accentInk),
+                    child: CircularProgressIndicator(
+                      color: AppColorTokens.of(context).accentInk,
+                    ),
                   )
                 else
                   SectionContainer(
                     title: _getDefaultTitleAr(_selectedPolicyType),
                     children: [
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(
-                            child: _buildPolicyColumn(
+                      LayoutBuilder(
+                        builder: (context, constraints) {
+                          final editors = [
+                            _buildPolicyColumn(
                               isArabic: true,
                               titleController: _titleArController,
                               contentController: _contentArController,
                             ),
-                          ),
-                          SizedBox(width: 24.w),
-                          Expanded(
-                            child: _buildPolicyColumn(
+                            _buildPolicyColumn(
                               isArabic: false,
                               titleController: _titleEnController,
                               contentController: _contentEnController,
                             ),
-                          ),
-                        ],
+                          ];
+                          if (constraints.maxWidth < 680) {
+                            return Column(spacing: 24, children: editors);
+                          }
+                          return Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            spacing: 24,
+                            children: [
+                              for (final editor in editors)
+                                Expanded(child: editor),
+                            ],
+                          );
+                        },
                       ),
                       SizedBox(height: 32.h),
                       Align(
@@ -284,7 +293,9 @@ class _PolicyManagementScreenState extends State<PolicyManagementScreen> {
               : AppColorTokens.of(context).surface,
           borderRadius: BorderRadius.circular(10.r),
           border: Border.all(
-            color: isSelected ? AppColorTokens.of(context).accentInk : AppColorTokens.of(context).border,
+            color: isSelected
+                ? AppColorTokens.of(context).accentInk
+                : AppColorTokens.of(context).border,
             width: isSelected ? 1.5 : 1.0,
           ),
         ),
@@ -292,14 +303,18 @@ class _PolicyManagementScreenState extends State<PolicyManagementScreen> {
           children: [
             Icon(
               icon,
-              color: isSelected ? AppColorTokens.of(context).accentInk : AppColorTokens.of(context).ink2,
+              color: isSelected
+                  ? AppColorTokens.of(context).accentInk
+                  : AppColorTokens.of(context).ink2,
               size: 18.r,
             ),
             SizedBox(width: 8.w),
             Text(
               label,
               style: TextStyle(
-                color: isSelected ? AppColorTokens.of(context).accentInk : AppColorTokens.of(context).ink,
+                color: isSelected
+                    ? AppColorTokens.of(context).accentInk
+                    : AppColorTokens.of(context).ink,
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
                 fontSize: 14.sp,
               ),

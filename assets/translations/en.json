@@ -1,4 +1,7 @@
 {
+  "system_theme": "System theme",
+  "dark_theme": "Dark theme",
+  "light_theme": "Light theme",
   "booking_create_access_required": "Booking creation is unavailable for this branch or your access has changed. Close this form and check your permissions.",
   "room_space_types_unavailable": "Room types are unavailable. Reload the catalogue before saving.",
   "pricing_invalid_adjustment": "Use a positive multiplier/fixed rate, or a percentage greater than -100.",
@@ -103,7 +106,7 @@
   "next": "Next",
   "back": "Back",
   "complete_setup": "Complete Setup",
-  "lounge_setup_welcome": "Welcome to PlaySpot!",
+  "lounge_setup_welcome": "Welcome to KAZMO!",
   "lounge_setup_subtitle": "Let's set up your lounge profile to get started.",
   "top_performing_lounges": "Top Performing Lounges",
   "top_performing_lounges_subtitle": "Ranked by bookings and revenue this month",
@@ -1347,13 +1350,13 @@
   "unoccupied_rooms_count": "{} Unoccupied Rooms",
   "capacity_opportunity": "Capacity Opportunity",
   "capacity_opportunity_desc": "Potential to recover off-peak capacity with targeted offers",
-  "lounge_os_modules": "PlaySpot OS Capabilities",
+  "lounge_os_modules": "KAZMO OS Capabilities",
   "lounge_os_modules_subtitle": "Operating system launchpad for core and advanced gaming lounge modules",
   "module_status_active": "Active",
   "module_status_planned": "Planned",
   "module_status_beta": "Beta",
-  "planned_dialog_title": "Upcoming in PlaySpot OS",
-  "planned_dialog_desc": "This capability is part of the PlaySpot Operating System roadmap and will be activated once mobile sync is enabled.",
+  "planned_dialog_title": "Upcoming in KAZMO OS",
+  "planned_dialog_desc": "This capability is part of the KAZMO Operating System roadmap and will be activated once mobile sync is enabled.",
   "planned_dialog_got_it": "Got it",
   "smart_rebook_title": "Smart Rebook",
   "smart_rebook_desc": "Automated prompts and 1-tap rebooking for regular gamers",
@@ -1595,7 +1598,7 @@
     "refresh": "Check status again",
     "pending": {
       "title": "Lounge data is under review",
-      "description": "PlaySpot will review the submitted lounge details and documents. Operations remain unavailable until approval. Approval does not automatically open online bookings."
+      "description": "KAZMO will review the submitted lounge details and documents. Operations remain unavailable until approval. Approval does not automatically open online bookings."
     },
     "rejected": {
       "title": "Lounge details need changes",
@@ -1603,7 +1606,7 @@
     },
     "disabled": {
       "title": "Operations are unavailable for this lounge",
-      "description": "The current lounge status does not permit access to operations. Contact PlaySpot administration to review its status."
+      "description": "The current lounge status does not permit access to operations. Contact KAZMO administration to review its status."
     },
     "unavailable": {
       "title": "Could not verify lounge status",
@@ -2237,7 +2240,7 @@
   "knowledge_rooms_prerequisites": "1. Signed in as Owner or Manager with rooms_manage permission in the active branch.\n2. Correct branch selected in the top bar.\n3. At least one room image ready for upload and an available Space Type (e.g., VIP Room, Standard, Open Area).",
   "knowledge_rooms_steps": "1. Confirm the active branch in the top bar, then open Rooms from the sidebar.\n2. Click Add Room or select Edit on an existing room card/row.\n3. Enter the Arabic and English room names, descriptions, and select the Space Type.\n4. Set maximum capacity, base single hourly rate, multi hourly rate (if applicable), and extra controller rate (e.g., Single 100 EGP/hr, Extra Controller 20 EGP).\n5. Configure equipment: a room supports at most one gaming device (Console or PC with screen size and controller count) or no gaming device for table/board rooms.\n6. Optionally select hosted activities (a room is valid with zero activities) and upload at least one room photo, then click Save Changes.",
   "knowledge_rooms_expected": "The room is saved and immediately refreshed in the branch room list and Live Operations grid while preserving its equipment type and image.",
-  "knowledge_rooms_warnings": "• PlaySpot is ROOM-FIRST: customers book the room itself.\n• A room can have zero activities and at most one gaming device.\n• Assigning or removing activities never overwrites the room's physical equipment type, screen size, or controller count.\n• Room availability (Available vs Maintenance) is distinct from live session occupancy (Occupied).",
+  "knowledge_rooms_warnings": "• KAZMO is ROOM-FIRST: customers book the room itself.\n• A room can have zero activities and at most one gaming device.\n• Assigning or removing activities never overwrites the room's physical equipment type, screen size, or controller count.\n• Room availability (Available vs Maintenance) is distinct from live session occupancy (Occupied).",
   "knowledge_rooms_errors": "• Minimum image error: saving a new room without at least one image is blocked.\n• Space types unavailable: room creation stops until branch space types finish loading.\n• Permission lost or branch switched while dialog is open: submission is blocked by the branch guard.",
   "knowledge_rooms_troubleshooting": "If changes do not appear or save is blocked after switching branches, close the Room dialog, confirm the branch in the top bar, click Refresh on the Rooms page, and reopen the room editor.",
   "knowledge_rooms_shot_caption": "Room Management screen showing branch-scoped rooms, equipment specs, and editor controls.",

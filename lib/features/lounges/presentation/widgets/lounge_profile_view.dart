@@ -233,8 +233,6 @@ class _LoungeProfileViewState extends State<LoungeProfileView> {
                       color: colors.ink,
                       fontSize: 28.sp,
                       fontWeight: FontWeight.bold,
-                      fontFamily: 'Orbitron',
-                      fontFamilyFallback: const ['Tajawal'],
                     ),
                   ),
                   SizedBox(height: 32.h),

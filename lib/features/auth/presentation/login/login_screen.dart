@@ -1,15 +1,13 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
+import 'package:play_spot_dashboard/art_core/theme/app_radius_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/assets_manager.dart';
 import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
 import 'package:play_spot_dashboard/art_core/theme/theme_mode_controller.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/logo/logo_widget.dart';
-import 'package:play_spot_dashboard/core/responsive/responsive.dart';
 import 'package:play_spot_dashboard/core/utils/app_validator.dart';
 import 'login_cubit.dart';
 import 'login_state.dart';
@@ -49,21 +47,16 @@ class _LoginScreenState extends State<LoginScreen> {
         backgroundColor: PlaySpotColors.of(context).canvas,
         body: Stack(
           children: [
-            _buildBackgroundGlows(),
-            Positioned(
-              top: 16,
-              right: 16,
-              child: _buildThemeToggle(),
-            ),
+            PositionedDirectional(top: 16, end: 16, child: _buildThemeToggle()),
             Center(
               child: SingleChildScrollView(
                 child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 24.w),
+                  padding: const EdgeInsetsDirectional.fromSTEB(20, 72, 20, 32),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       _buildLogo(),
-                      SizedBox(height: 48.h),
+                      const SizedBox(height: 24),
                       _buildLoginCard(),
                     ],
                   ),
@@ -83,9 +76,9 @@ class _LoginScreenState extends State<LoginScreen> {
         final mode = ThemeModeController.instance.mode;
         return IconButton(
           tooltip: switch (mode) {
-            ThemeMode.system => 'System theme',
-            ThemeMode.light => 'Light theme',
-            ThemeMode.dark => 'Dark theme',
+            ThemeMode.system => AppStrings.systemTheme,
+            ThemeMode.light => AppStrings.lightTheme,
+            ThemeMode.dark => AppStrings.darkTheme,
           },
           onPressed: () => ThemeModeController.instance.cycle(),
           icon: Icon(switch (mode) {
@@ -98,77 +91,17 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  Widget _buildBackgroundGlows() {
-    final colors = PlaySpotColors.of(context);
-    return Stack(
-      children: [
-        Positioned(
-          top: -100.h,
-          left: -100.w,
-          child: Container(
-            width: 300.r,
-            height: 300.r,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: colors.accent.withValues(alpha: 0.05),
-            ),
-          ),
-        ),
-        Positioned(
-          bottom: -100.h,
-          right: -100.w,
-          child: Container(
-            width: 300.r,
-            height: 300.r,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: colors.danger.withValues(alpha: 0.05),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildLogo() {
-    final colors = PlaySpotColors.of(context);
-    return Column(
-      children: [
-        Container(
-          padding: EdgeInsets.all(10.r),
-          decoration: BoxDecoration(
-            color: const Color(0xFF0A0A0F),
-            borderRadius: BorderRadius.circular(16.r),
-            border: Border.all(color: colors.border),
-          ),
-          child: Image.asset(
-            AssetsManager.logo,
-            width: 70.r,
-            height: 70.r,
-            fit: BoxFit.contain,
-            errorBuilder: (context, error, stackTrace) => LogoWidget(
-              fontSize: 40.sp,
-              color: colors.accent,
-            ),
-          ),
-        ),
-        SizedBox(height: 16.h),
-        Text(
-          AppStrings.appName,
-          style: TextStyle(fontSize: 14.sp, color: colors.inkSecondary),
-        ),
-      ],
-    );
-  }
+  Widget _buildLogo() =>
+      LogoWidget(fontSize: 36, color: PlaySpotColors.of(context).ink);
 
   Widget _buildLoginCard() {
     final colors = PlaySpotColors.of(context);
     return Container(
-      width: Responsive.isMobile(context) ? double.infinity : 450.w,
-      padding: EdgeInsets.all(32.r),
+      constraints: const BoxConstraints(maxWidth: 440),
+      padding: EdgeInsets.all(MediaQuery.sizeOf(context).width < 600 ? 20 : 32),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(16.r),
+        borderRadius: AppRadiusTokens.cardBorderRadius,
         border: Border.all(color: colors.border),
       ),
       child: Form(
@@ -180,23 +113,20 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Text(
                 AppStrings.welcomeBack,
                 style: TextStyle(
-                  fontSize: 24.sp,
+                  fontSize: 24,
                   fontWeight: FontWeight.bold,
                   color: colors.ink,
                 ),
               ),
             ),
-            SizedBox(height: 8.h),
+            const SizedBox(height: 8),
             Center(
               child: Text(
                 AppStrings.signInAccount,
-                style: TextStyle(
-                  fontSize: 14.sp,
-                  color: colors.inkSecondary,
-                ),
+                style: TextStyle(fontSize: 14, color: colors.inkSecondary),
               ),
             ),
-            SizedBox(height: 32.h),
+            const SizedBox(height: 32),
             AppTextField(
               label: AppStrings.email,
               hintText: AppStrings.emailHint,
@@ -204,7 +134,7 @@ class _LoginScreenState extends State<LoginScreen> {
               prefixIcon: Icons.email_outlined,
               validator: AppValidator.validateEmail,
             ),
-            SizedBox(height: 24.h),
+            const SizedBox(height: 24),
             AppTextField(
               label: AppStrings.password,
               hintText: AppStrings.passwordHint,
@@ -213,7 +143,7 @@ class _LoginScreenState extends State<LoginScreen> {
               prefixIcon: Icons.lock_outline,
               validator: AppValidator.validatePassword,
             ),
-            SizedBox(height: 32.h),
+            const SizedBox(height: 32),
             _buildLoginButton(),
           ],
         ),
@@ -227,7 +157,7 @@ class _LoginScreenState extends State<LoginScreen> {
       builder: (context, isLoading) {
         return AppButton(
           text: AppStrings.signIn,
-          variant: AppButtonVariant.gradient,
+          variant: AppButtonVariant.primary,
           width: double.infinity,
           isLoading: isLoading,
           onPressed: () {
@@ -244,5 +174,3 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 }
-
-

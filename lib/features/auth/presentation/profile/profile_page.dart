@@ -1,7 +1,8 @@
+import 'package:play_spot_dashboard/features/auth/presentation/user_role_label.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_radius_tokens.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
 import 'package:play_spot_dashboard/art_core/layouts/dashboard_layout.dart';
 import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
@@ -27,11 +28,13 @@ class ProfilePage extends StatelessWidget {
           activeRoute: AppStrings.myProfile,
           child: Center(
             child: Container(
-              width: 600.w,
-              padding: EdgeInsets.all(32.r),
+              constraints: const BoxConstraints(maxWidth: 640),
+              padding: EdgeInsets.all(
+                MediaQuery.sizeOf(context).width < 600 ? 20 : 32,
+              ),
               decoration: BoxDecoration(
                 color: colors.surface,
-                borderRadius: BorderRadius.circular(16.r),
+                borderRadius: AppRadiusTokens.cardBorderRadius,
                 border: Border.all(color: colors.border),
                 boxShadow: colors.cardShadow,
               ),
@@ -39,29 +42,25 @@ class ProfilePage extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   _buildAvatar(context, user?.avatarUrl, user?.name ?? ''),
-                  SizedBox(height: 32.h),
+                  const SizedBox(height: 32),
                   AppTextField(
                     label: AppStrings.fullNameLabel,
                     initialValue: user?.name,
                     readOnly: true,
                   ),
-                  SizedBox(height: 20.h),
+                  const SizedBox(height: 20),
                   AppTextField(
                     label: AppStrings.emailAddressLabel,
                     initialValue: user?.email,
                     readOnly: true,
                   ),
-                  SizedBox(height: 20.h),
+                  const SizedBox(height: 20),
                   AppTextField(
                     label: AppStrings.roleLabel,
-                    initialValue: user?.role
-                        .toString()
-                        .split('.')
-                        .last
-                        .toUpperCase(),
+                    initialValue: user == null ? null : userRoleLabel(user),
                     readOnly: true,
                   ),
-                  SizedBox(height: 20.h),
+                  const SizedBox(height: 20),
                   AppTextField(
                     label: AppStrings.userCity,
                     initialValue:
@@ -72,17 +71,14 @@ class ProfilePage extends StatelessWidget {
                         AppStrings.notSpecified,
                     readOnly: true,
                   ),
-                  SizedBox(height: 16.h),
+                  const SizedBox(height: 16),
                   if (loginState.locationErrorMessage != null) ...[
                     Text(
                       loginState.locationErrorMessage!,
-                      style: TextStyle(
-                        color: colors.danger,
-                        fontSize: 12.sp,
-                      ),
+                      style: TextStyle(color: colors.danger, fontSize: 12),
                       textAlign: TextAlign.center,
                     ),
-                    SizedBox(height: 12.h),
+                    const SizedBox(height: 12),
                   ],
                   AppButton(
                     text: AppStrings.updateMyLocation,
@@ -91,17 +87,15 @@ class ProfilePage extends StatelessWidget {
                     onPressed: () =>
                         context.read<LoginCubit>().updateUserLocation(),
                   ),
-                  SizedBox(height: 20.h),
-                  AppButton(
-                    text: AppStrings.changePassword,
-                    variant: AppButtonVariant.outlined,
-                    onPressed: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(AppStrings.underConstruction)),
-                      );
-                    },
+                  const SizedBox(height: 20),
+                  Tooltip(
+                    message: AppStrings.underConstruction,
+                    child: AppButton(
+                      text: AppStrings.changePassword,
+                      variant: AppButtonVariant.outlined,
+                    ),
                   ),
-                  SizedBox(height: 16.h),
+                  const SizedBox(height: 16),
                   AppButton(
                     text: AppStrings.logout,
                     variant: AppButtonVariant.primary,
@@ -118,42 +112,15 @@ class ProfilePage extends StatelessWidget {
 
   Widget _buildAvatar(BuildContext context, String? url, String name) {
     final colors = PlaySpotColors.of(context);
-    return Stack(
-      children: [
-        AppAvatar(
-          radius: 60.r,
-          imageUrl: url,
-          backgroundColor: colors.surfaceSunken,
-          fallback: AppText.heading(
-            name.isNotEmpty ? name[0].toUpperCase() : '?',
-            fontSize: 40.sp,
-            color: colors.purple,
-          ),
-        ),
-        Positioned(
-          bottom: 0,
-          right: 0,
-          child: InkWell(
-            onTap: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text(AppStrings.underConstruction)),
-              );
-            },
-            child: Container(
-              padding: EdgeInsets.all(8.r),
-              decoration: BoxDecoration(
-                color: colors.accent,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.camera_alt,
-                color: colors.onAccent,
-                size: 20.r,
-              ),
-            ),
-          ),
-        ),
-      ],
+    return AppAvatar(
+      radius: 44,
+      imageUrl: url,
+      backgroundColor: colors.surfaceSunken,
+      fallback: AppText.heading(
+        name.isNotEmpty ? name[0].toUpperCase() : '?',
+        fontSize: 40,
+        color: colors.accent,
+      ),
     );
   }
 }

@@ -77,7 +77,7 @@ class _LoyaltyPageState extends State<LoyaltyPage>
   }
 
   Widget _sectionUnavailable(LoyaltyCubit cubit) => Center(
-    child: Padding(
+    child: SingleChildScrollView(
       padding: const EdgeInsets.all(24),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -100,145 +100,151 @@ class _LoyaltyPageState extends State<LoyaltyPage>
 
     return Padding(
       padding: EdgeInsets.all(24.r),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          AppAdaptivePageHeader(
-            title: AppStrings.loyaltySystemAndReferrals,
-            primaryAction: AppButton(
-              text: AppStrings.addReward,
-              onPressed: () => _showOptionDialog(context, loyaltyCubit),
-              icon: Icons.add,
-            ),
-            secondaryAction: AppButton(
-              text: AppStrings.refresh,
-              icon: Icons.refresh,
-              variant: AppButtonVariant.outlined,
-              onPressed: () => loyaltyCubit.loadLoyaltyData(),
-            ),
-          ),
-          SizedBox(height: 20.h),
+      child: NestedScrollView(
+        headerSliverBuilder: (context, scrolled) => [
+          SliverToBoxAdapter(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AppAdaptivePageHeader(
+                  title: AppStrings.loyaltySystemAndReferrals,
+                  primaryAction: AppButton(
+                    text: AppStrings.addReward,
+                    onPressed: () => _showOptionDialog(context, loyaltyCubit),
+                    icon: Icons.add,
+                  ),
+                  secondaryAction: AppButton(
+                    text: AppStrings.refresh,
+                    icon: Icons.refresh,
+                    variant: AppButtonVariant.outlined,
+                    onPressed: () => loyaltyCubit.loadLoyaltyData(),
+                  ),
+                ),
+                SizedBox(height: 20.h),
 
-          // Filters Bar
-          const LoyaltyFiltersBar(),
-          SizedBox(height: 20.h),
+                // Filters Bar
+                const LoyaltyFiltersBar(),
+                SizedBox(height: 20.h),
 
-          // Custom Styled TabBar
-          Container(
-            decoration: BoxDecoration(
-              color: AppColorTokens.of(context).surface,
-              borderRadius: BorderRadius.circular(12.r),
-              border: Border.all(color: AppColorTokens.of(context).border),
-            ),
-            child: TabBar(
-              controller: _tabController,
-              indicatorColor: AppColorTokens.of(context).accentInk,
-              labelColor: AppColorTokens.of(context).accentInk,
-              unselectedLabelColor: AppColorTokens.of(context).ink2,
-              labelStyle: TextStyle(
-                fontSize: 14.sp,
-                fontWeight: FontWeight.bold,
-              ),
-              tabs: [
-                Tab(
-                  text: AppStrings.loyaltyStatsTab,
-                  icon: Icon(Icons.insights_rounded),
+                // Custom Styled TabBar
+                Container(
+                  decoration: BoxDecoration(
+                    color: AppColorTokens.of(context).surface,
+                    borderRadius: BorderRadius.circular(12.r),
+                    border: Border.all(
+                      color: AppColorTokens.of(context).border,
+                    ),
+                  ),
+                  child: TabBar(
+                    isScrollable: MediaQuery.sizeOf(context).width < 900,
+                    controller: _tabController,
+                    indicatorColor: AppColorTokens.of(context).accentInk,
+                    labelColor: AppColorTokens.of(context).accentInk,
+                    unselectedLabelColor: AppColorTokens.of(context).ink2,
+                    labelStyle: TextStyle(
+                      fontSize: 14.sp,
+                      fontWeight: FontWeight.bold,
+                    ),
+                    tabs: [
+                      Tab(
+                        text: AppStrings.loyaltyStatsTab,
+                        icon: Icon(Icons.insights_rounded),
+                      ),
+                      Tab(
+                        text: AppStrings.referralsTab,
+                        icon: Icon(Icons.people_alt_outlined),
+                      ),
+                      Tab(
+                        text: AppStrings.tasksTab,
+                        icon: Icon(Icons.assignment_turned_in_outlined),
+                      ),
+                      Tab(
+                        text: AppStrings.levelsTab,
+                        icon: Icon(Icons.workspace_premium_outlined),
+                      ),
+                      Tab(
+                        text: AppStrings.redemptionsTab,
+                        icon: Icon(Icons.card_giftcard_outlined),
+                      ),
+                    ],
+                  ),
                 ),
-                Tab(
-                  text: AppStrings.referralsTab,
-                  icon: Icon(Icons.people_alt_outlined),
-                ),
-                Tab(
-                  text: AppStrings.tasksTab,
-                  icon: Icon(Icons.assignment_turned_in_outlined),
-                ),
-                Tab(
-                  text: AppStrings.levelsTab,
-                  icon: Icon(Icons.workspace_premium_outlined),
-                ),
-                Tab(
-                  text: AppStrings.redemptionsTab,
-                  icon: Icon(Icons.card_giftcard_outlined),
-                ),
+                SizedBox(height: 20.h),
               ],
             ),
           ),
-          SizedBox(height: 20.h),
-
-          // TabBarView Content
-          Expanded(
-            child: BlocBuilder<LoyaltyCubit, LoyaltyState>(
-              builder: (context, state) {
-                if (state.status == LoyaltyStatus.loading &&
-                    state.stats == null) {
-                  return Center(
-                    child: CircularProgressIndicator(color: AppColorTokens.of(context).accentInk),
-                  );
-                }
-
-                if (state.status == LoyaltyStatus.failure) {
-                  return Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        AppText.body(
-                          state.errorMessage ?? AppStrings.error,
-                          color: AppColorTokens.of(context).danger,
-                          fontSize: 16.sp,
-                        ),
-                        SizedBox(height: 16.h),
-                        AppButton(
-                          text: AppStrings.retry,
-                          onPressed: () => loyaltyCubit.loadLoyaltyData(),
-                        ),
-                      ],
-                    ),
-                  );
-                }
-
-                return TabBarView(
-                  controller: _tabController,
-                  children: [
-                    // Tab 0: Stats
-                    state.sectionErrors.containsKey('stats')
-                        ? _sectionUnavailable(loyaltyCubit)
-                        : state.stats != null
-                        ? LoyaltyStatsTab(stats: state.stats!)
-                        : _sectionUnavailable(loyaltyCubit),
-
-                    // Tab 1: Referrals
-                    state.sectionErrors.containsKey('referrals')
-                        ? _sectionUnavailable(loyaltyCubit)
-                        : ReferralsTab(referrals: state.referrals),
-
-                    // Tab 2: Tasks
-                    state.sectionErrors.containsKey('tasks')
-                        ? _sectionUnavailable(loyaltyCubit)
-                        : TasksTab(tasks: state.tasks, cubit: loyaltyCubit),
-
-                    // Tab 3: Levels
-                    state.sectionErrors.containsKey('levels')
-                        ? _sectionUnavailable(loyaltyCubit)
-                        : LevelsTab(levels: state.levels, cubit: loyaltyCubit),
-
-                    // Tab 4: Redemption Options
-                    state.sectionErrors.containsKey('options')
-                        ? _sectionUnavailable(loyaltyCubit)
-                        : LoyaltyDataTable(
-                            options: state.options,
-                            cubit: loyaltyCubit,
-                            onEdit: (opt) => _showOptionDialog(
-                              context,
-                              loyaltyCubit,
-                              option: opt,
-                            ),
-                          ),
-                  ],
-                );
-              },
-            ),
-          ),
         ],
+        body: BlocBuilder<LoyaltyCubit, LoyaltyState>(
+          builder: (context, state) {
+            if (state.status == LoyaltyStatus.loading && state.stats == null) {
+              return Center(
+                child: CircularProgressIndicator(
+                  color: AppColorTokens.of(context).accentInk,
+                ),
+              );
+            }
+
+            if (state.status == LoyaltyStatus.failure) {
+              return Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    AppText.body(
+                      state.errorMessage ?? AppStrings.error,
+                      color: AppColorTokens.of(context).danger,
+                      fontSize: 16.sp,
+                    ),
+                    SizedBox(height: 16.h),
+                    AppButton(
+                      text: AppStrings.retry,
+                      onPressed: () => loyaltyCubit.loadLoyaltyData(),
+                    ),
+                  ],
+                ),
+              );
+            }
+
+            return TabBarView(
+              controller: _tabController,
+              children: [
+                // Tab 0: Stats
+                state.sectionErrors.containsKey('stats')
+                    ? _sectionUnavailable(loyaltyCubit)
+                    : state.stats != null
+                    ? LoyaltyStatsTab(stats: state.stats!)
+                    : _sectionUnavailable(loyaltyCubit),
+
+                // Tab 1: Referrals
+                state.sectionErrors.containsKey('referrals')
+                    ? _sectionUnavailable(loyaltyCubit)
+                    : ReferralsTab(referrals: state.referrals),
+
+                // Tab 2: Tasks
+                state.sectionErrors.containsKey('tasks')
+                    ? _sectionUnavailable(loyaltyCubit)
+                    : TasksTab(tasks: state.tasks, cubit: loyaltyCubit),
+
+                // Tab 3: Levels
+                state.sectionErrors.containsKey('levels')
+                    ? _sectionUnavailable(loyaltyCubit)
+                    : LevelsTab(levels: state.levels, cubit: loyaltyCubit),
+
+                // Tab 4: Redemption Options
+                state.sectionErrors.containsKey('options')
+                    ? _sectionUnavailable(loyaltyCubit)
+                    : LoyaltyDataTable(
+                        options: state.options,
+                        cubit: loyaltyCubit,
+                        onEdit: (opt) => _showOptionDialog(
+                          context,
+                          loyaltyCubit,
+                          option: opt,
+                        ),
+                      ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }
