@@ -11,8 +11,9 @@ class BookingJsonParser {
     final month = int.parse(parts[2]!);
     final day = int.parse(parts[3]!);
     final check = DateTime.utc(year, month, day);
-    if (check.year != year || check.month != month || check.day != day)
+    if (check.year != year || check.month != month || check.day != day) {
       return null;
+    }
     return parsed;
   }
 

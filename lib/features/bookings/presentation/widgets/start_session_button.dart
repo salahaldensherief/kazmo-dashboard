@@ -100,6 +100,7 @@ class _StartSessionButtonState extends State<StartSessionButton> {
     });
 
     final messenger = ScaffoldMessenger.of(context);
+    final tokens = AppColorTokens.of(context);
 
     try {
       final cubit = context.read<BookingCubit>();
@@ -111,7 +112,7 @@ class _StartSessionButtonState extends State<StartSessionButton> {
         messenger.showSnackBar(
           SnackBar(
             content: Text(AppStrings.sessionStartedSuccess),
-            backgroundColor: AppColorTokens.of(context).success,
+            backgroundColor: tokens.success,
             duration: const Duration(seconds: 3),
           ),
         );
@@ -122,7 +123,7 @@ class _StartSessionButtonState extends State<StartSessionButton> {
         messenger.showSnackBar(
           SnackBar(
             content: Text(errorMsg),
-            backgroundColor: AppColorTokens.of(context).danger,
+            backgroundColor: tokens.danger,
             duration: const Duration(seconds: 3),
           ),
         );
