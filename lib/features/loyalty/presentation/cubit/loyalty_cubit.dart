@@ -1,3 +1,4 @@
+import 'dart:async';
 import '../../domain/entities/loyalty_level_entity.dart';
 import '../../domain/entities/loyalty_task_entity.dart';
 import '../../domain/entities/referral_entity.dart';
@@ -240,7 +241,17 @@ class LoyaltyCubit extends Cubit<LoyaltyState> {
     }, (_) => loadLoyaltyData());
   }
 
-  Future<void> adjustUserPoints({
+  Future<List<({String id, String label})>?> adjustmentUsers() async {
+    final result = await _adjustUserPointsUseCase.adjustmentUsers();
+    return result.fold((_) => null, (value) => value);
+  }
+
+  Future<int?> verifiedPoints(String userId) async {
+    final result = await _adjustUserPointsUseCase.verifiedPoints(userId);
+    return result.fold((_) => null, (value) => value);
+  }
+
+  Future<bool> adjustUserPoints({
     required String userId,
     required int pointsDelta,
     required String reason,
@@ -253,15 +264,11 @@ class LoyaltyCubit extends Cubit<LoyaltyState> {
       ),
     );
 
-    result.fold((failure) {
-      AppLogger.error('Adjust user points error: ${failure.message}');
-      emit(
-        state.copyWith(
-          status: LoyaltyStatus.failure,
-          errorMessage: failure.message,
-        ),
-      );
-    }, (_) => loadLoyaltyData());
+    if (result.isLeft()) return false;
+    if (!isClosed) {
+      unawaited(loadLoyaltyData());
+    }
+    return true;
   }
 
   Future<void> createOption(RedemptionOptionEntity option) async {

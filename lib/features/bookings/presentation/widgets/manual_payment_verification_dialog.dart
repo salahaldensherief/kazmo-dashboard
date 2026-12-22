@@ -109,6 +109,14 @@ class _ManualPaymentVerificationDialogState
                 .eq('id', widget.booking.id)
                 .single();
       if (!mounted) return;
+      if (row['deposit_required'] is! bool ||
+          (row['deposit_required'] == true && row['deposit_paid'] is! bool)) {
+        setState(() {
+          _contractError = 'payment_contract_incompatible'.tr();
+          _isLoadingContract = false;
+        });
+        return;
+      }
       setState(() {
         _requiresDeposit = row['deposit_required'] == true;
         _depositPaid = row['deposit_paid'] == true;
@@ -139,7 +147,11 @@ class _ManualPaymentVerificationDialogState
       );
       if (!mounted) return;
       setState(() {
-        _contractError = 'deposit_contract_unavailable'.tr();
+        _contractError =
+            e is PostgrestException &&
+                (e.code == '42703' || e.code == 'PGRST204')
+            ? 'payment_contract_incompatible'.tr()
+            : 'deposit_contract_unavailable'.tr();
         _isLoadingContract = false;
       });
     }
@@ -574,7 +586,9 @@ class _ManualPaymentVerificationDialogState
               Divider(color: colors.border, height: 1),
               Container(
                 key: const Key('manual_payment_inline_error'),
-                color: AppColorTokens.of(context).danger.withValues(alpha: 0.10),
+                color: AppColorTokens.of(
+                  context,
+                ).danger.withValues(alpha: 0.10),
                 padding: EdgeInsets.symmetric(horizontal: 24.r, vertical: 10.r),
                 child: Row(
                   children: [
@@ -703,7 +717,10 @@ class _ManualPaymentVerificationDialogState
         if (_isLoadingContract)
           LinearProgressIndicator()
         else if (_contractError != null)
-          AppText.body(_contractError!, color: AppColorTokens.of(context).danger)
+          AppText.body(
+            _contractError!,
+            color: AppColorTokens.of(context).danger,
+          )
         else if (_canSettleFinal) ...[
           Text('final_transfer_no_deposit_notice'.tr()),
           SizedBox(height: 12.h),

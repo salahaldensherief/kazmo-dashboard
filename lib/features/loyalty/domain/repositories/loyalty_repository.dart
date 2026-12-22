@@ -38,6 +38,10 @@ abstract class LoyaltyRepository {
     Map<String, dynamic> data,
   );
 
+  Future<Either<Failure, List<({String id, String label})>>> adjustmentUsers();
+
+  Future<Either<Failure, int>> verifiedPoints(String userId);
+
   Future<Either<Failure, void>> adjustUserPoints({
     required String userId,
     required int pointsDelta,

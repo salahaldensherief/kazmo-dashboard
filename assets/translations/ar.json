@@ -1223,6 +1223,7 @@
   "approve_manual_booking": "تأكيد الدفع اليدوي",
   "reject_manual_booking": "رفض التحويل",
   "manual_booking_approved": "تم تأكيد الدفع اليدوي بنجاح",
+  "payment_contract_incompatible": "بيانات الدفع غير مكتملة. الموافقة متوقفة لحد ما مسؤول النظام يراجع إعدادات الدفع.",
   "deposit_contract_unavailable": "تعذر تحميل تفاصيل دفع الحجز. حاول تاني.",
   "deposit_verification_requirements": "أكد الحجز وافتح ورديتك واكتب مرجع التحويل قبل توثيق العربون.",
   "verify_deposit_received": "تأكيد استلام العربون",

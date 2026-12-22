@@ -114,6 +114,31 @@ void main() {
       expect((await source.getCurrentUser())?.id, actor);
     },
   );
+  test(
+    'setup completion belongs only to the signed-in profile lounge',
+    () async {
+      await login();
+      var complete = true;
+      respond = (request) async {
+        if (request.url.path.endsWith('/platform_super_admins')) {
+          return json([]);
+        }
+        expect(request.url.path, isNot(endsWith('/lounges')));
+        return json({
+          'id': actor,
+          'role': 'owner',
+          'lounge_id': other,
+          'is_setup_completed': complete,
+        });
+      };
+      final source = AuthRemoteDataSourceImpl(client);
+      expect(await source.checkSetupStatus(other), isTrue);
+      expect(await source.checkSetupStatus(actor), isFalse);
+      expect(await source.checkSetupStatus(''), isFalse);
+      complete = false;
+      expect(await source.checkSetupStatus(other), isFalse);
+    },
+  );
   for (final eligible in [true, false]) {
     test(
       'platform membership only promotes an eligible profile: $eligible',

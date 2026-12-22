@@ -110,6 +110,43 @@ class LoyaltyRemoteDataSourceImpl implements LoyaltyRemoteDataSource {
   }
 
   @override
+  Future<List<({String id, String label})>> adjustmentUsers() async {
+    final users = await client
+        .from("profiles")
+        .select("id,full_name,email")
+        .order("full_name")
+        .limit(100);
+    return [
+      for (final u in users)
+        if (u["id"] case final String id)
+          (
+            id: id,
+            label: [
+              u["full_name"],
+              u["email"],
+            ].whereType<String>().where((v) => v.isNotEmpty).join(" · "),
+          ),
+    ];
+  }
+
+  @override
+  Future<int> verifiedPoints(String userId) async {
+    final profile = await client
+        .from("profiles")
+        .select("points")
+        .eq("id", userId)
+        .single();
+    final balance = await client.rpc(
+      "get_user_points_balance",
+      params: {"p_user_id": userId},
+    );
+    if (balance is! int || profile["points"] != balance || balance < 0) {
+      throw const FormatException("POINTS_BALANCE_UNCONFIRMED");
+    }
+    return balance;
+  }
+
+  @override
   Future<void> adjustUserPoints({
     required String userId,
     required int pointsDelta,

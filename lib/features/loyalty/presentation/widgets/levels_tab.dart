@@ -117,7 +117,10 @@ class LevelsTab extends StatelessWidget {
                         ),
                       ],
                     ),
-                    Divider(color: AppColorTokens.of(context).border, height: 24),
+                    Divider(
+                      color: AppColorTokens.of(context).border,
+                      height: 24,
+                    ),
                     const Spacer(),
 
                     // Min Points
@@ -183,7 +186,9 @@ class LevelsTab extends StatelessWidget {
       } else if (cleanHex.length == 8) {
         return Color(int.parse(cleanHex, radix: 16));
       }
-    } catch (_) {}
+    } on FormatException {
+      return AppColorTokens.dark.accentInk;
+    }
     return AppColorTokens.dark.accentInk;
   }
 

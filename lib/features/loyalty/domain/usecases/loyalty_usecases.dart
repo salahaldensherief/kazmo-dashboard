@@ -180,6 +180,11 @@ class AdjustUserPointsUseCase implements UseCase<void, AdjustUserPointsParams> {
 
   AdjustUserPointsUseCase(this.repository);
 
+  Future<Either<Failure, List<({String id, String label})>>>
+  adjustmentUsers() => repository.adjustmentUsers();
+  Future<Either<Failure, int>> verifiedPoints(String userId) =>
+      repository.verifiedPoints(userId);
+
   @override
   Future<Either<Failure, void>> call(AdjustUserPointsParams params) {
     return repository.adjustUserPoints(

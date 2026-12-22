@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
 import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
 import 'package:play_spot_dashboard/features/auth/domain/entities/user_entity.dart';
@@ -22,9 +23,15 @@ class _MockLoginCubit extends Mock implements LoginCubit {}
 class _MockShiftCubit extends Mock implements ShiftCubit {}
 
 void main() {
-  testWidgets(
-    'M-01: failed manual payment RPC renders inline error inside dialog instead of hiding behind barrier',
-    (tester) async {
+  for (final scenario in [
+    'valid',
+    'missing flag',
+    'missing column',
+    'missing paid',
+  ]) {
+    testWidgets('manual payment approval remains safe with $scenario contract', (
+      tester,
+    ) async {
       tester.view.physicalSize = const Size(1280, 900);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);
@@ -102,18 +109,27 @@ void main() {
                 child: ManualPaymentVerificationDialog(
                   booking: booking,
                   receiptUrlResolver: (_) async => null,
-                  contractLoader: (_) async => {
-                    'deposit_required': false,
-                    'deposit_paid': false,
-                    'deposit_amount': 0,
-                    'confirmation_status': 'pending',
-                    'status': 'pending',
-                    'total_price': 200,
-                    'payment_status': 'unpaid',
-                    'payment_method': 'manual_transfer',
-                    'selected_activity_id': null,
-                    'pricing_snapshot': null,
-                    'transaction_reference': 'TXN-CASHIER-9988',
+                  contractLoader: (_) async {
+                    if (scenario == 'missing column') {
+                      throw const PostgrestException(
+                        message: 'private details',
+                        code: '42703',
+                      );
+                    }
+                    return {
+                      if (scenario != 'missing flag')
+                        'deposit_required': scenario == 'missing paid',
+                      if (scenario != 'missing paid') 'deposit_paid': false,
+                      'deposit_amount': 0,
+                      'confirmation_status': 'pending',
+                      'status': 'pending',
+                      'total_price': 200,
+                      'payment_status': 'unpaid',
+                      'payment_method': 'manual_transfer',
+                      'selected_activity_id': null,
+                      'pricing_snapshot': null,
+                      'transaction_reference': 'TXN-CASHIER-9988',
+                    };
                   },
                 ),
               ),
@@ -123,6 +139,18 @@ void main() {
       );
       await tester.pumpAndSettle();
 
+      if (scenario != 'valid') {
+        expect(find.text('payment_contract_incompatible'), findsOneWidget);
+        expect(find.textContaining('private details'), findsNothing);
+        await tester.tap(
+          find.text('approve_manual_booking'),
+          warnIfMissed: false,
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('approve_manual_booking'), findsOneWidget);
+        verifyNever(() => bookingCubit.approveManualBooking(any(), any()));
+        return;
+      }
       // M-03: Customer's transfer reference is shown alongside sender wallet phone
       expect(find.text('01099887766'), findsOneWidget);
       expect(find.text('TXN-CASHIER-9988'), findsOneWidget);
@@ -145,6 +173,6 @@ void main() {
       verify(
         () => bookingCubit.approveManualBooking('booking-err-1', 'staff-1'),
       ).called(1);
-    },
-  );
+    });
+  }
 }

@@ -1228,6 +1228,7 @@
   "approve_manual_booking": "Approve Manual Payment",
   "reject_manual_booking": "Reject Manual Payment",
   "manual_booking_approved": "Manual payment approved successfully",
+  "payment_contract_incompatible": "Payment details are incomplete. Approval is disabled until an administrator checks the payment setup.",
   "deposit_contract_unavailable": "Could not load the booking payment details. Try again.",
   "deposit_verification_requirements": "Confirm the booking, open your own shift, and enter the bank reference before verifying the deposit.",
   "verify_deposit_received": "Verify deposit received",

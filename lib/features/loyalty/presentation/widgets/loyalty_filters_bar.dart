@@ -63,8 +63,10 @@ class _LoyaltyFiltersBarState extends State<LoyaltyFiltersBar> {
     showDialog(
       context: context,
       builder: (dialogCtx) => AdjustUserPointsDialog(
+        loadUsers: cubit.adjustmentUsers,
+        loadBalance: cubit.verifiedPoints,
         onAdjust: (userId, pointsDelta, reason) {
-          cubit.adjustUserPoints(
+          return cubit.adjustUserPoints(
             userId: userId,
             pointsDelta: pointsDelta,
             reason: reason,

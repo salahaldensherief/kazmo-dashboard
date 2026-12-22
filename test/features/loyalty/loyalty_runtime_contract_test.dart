@@ -34,11 +34,15 @@ void main() {
   late List<http.Request> requests;
   late SupabaseClient client;
   late LoyaltyRemoteDataSourceImpl source;
+  var balance = 120;
+  var rejectUpdate = false;
   var aggregateFails = true;
   var referralsFail = false;
   var referralsEmpty = true;
   setUp(() {
     requests = [];
+    balance = 120;
+    rejectUpdate = false;
     aggregateFails = true;
     referralsFail = false;
     referralsEmpty = true;
@@ -50,7 +54,22 @@ void main() {
         final path = request.url.path;
         var status = 200;
         Object? body = [];
-        if (path.endsWith('/get_loyalty_dashboard_stats')) {
+        if (path.endsWith('/profiles')) {
+          body = request.url.queryParameters['select'] == 'points'
+              ? {'points': 120}
+              : [
+                  {
+                    'id': 'u1',
+                    'full_name': 'Fixture',
+                    'email': 'fixture@example.invalid',
+                  },
+                ];
+        } else if (path.endsWith('/get_user_points_balance')) {
+          body = balance;
+        } else if (path.endsWith('/update_user_points') && rejectUpdate) {
+          status = 403;
+          body = {'code': '42501', 'message': 'Denied'};
+        } else if (path.endsWith('/get_loyalty_dashboard_stats')) {
           if (aggregateFails) {
             status = 404;
             body = {'code': 'PGRST202', 'message': 'Missing aggregate RPC'};
@@ -113,6 +132,42 @@ void main() {
     source = LoyaltyRemoteDataSourceImpl(client);
   });
   tearDown(() async => client.dispose());
+  test(
+    'adjustment reads only existing profile columns and verifies the ledger',
+    () async {
+      final cubit = makeCubit(client);
+      addTearDown(cubit.close);
+      final users = await cubit.adjustmentUsers();
+      expect(users?.single.id, 'u1');
+      expect(
+        requests.single.url.queryParameters['select'],
+        'id,full_name,email',
+      );
+      expect(await cubit.verifiedPoints('u1'), 120);
+      expect(requests[1].url.queryParameters['id'], 'eq.u1');
+      expect(jsonDecode(requests.last.body)['p_user_id'], 'u1');
+      balance = 130;
+      expect(await cubit.verifiedPoints('u1'), isNull);
+      expect(
+        requests.where((r) => r.url.path.endsWith('/update_user_points')),
+        isEmpty,
+      );
+    },
+  );
+  test('denied adjustment cannot be reported as success', () async {
+    final cubit = makeCubit(client);
+    addTearDown(cubit.close);
+    rejectUpdate = true;
+    expect(
+      await cubit.adjustUserPoints(
+        userId: 'u1',
+        pointsDelta: 15,
+        reason: 'fixture',
+      ),
+      isFalse,
+    );
+    expect(requests.single.url.path, endsWith('/update_user_points'));
+  });
 
   test(
     'missing aggregate remains an error without invented table totals',

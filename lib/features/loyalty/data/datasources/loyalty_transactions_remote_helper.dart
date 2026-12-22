@@ -54,7 +54,7 @@ class LoyaltyTransactionsRemoteHelper {
         requestedPage: validPage,
         requestedPageSize: clampedPageSize,
       );
-    } catch (e) {
+    } on Object catch (e) {
       AppLogger.warning(
         'get_points_transactions_page RPC failed ($e), falling back to query',
       );
@@ -91,7 +91,7 @@ class LoyaltyTransactionsRemoteHelper {
           page: validPage,
           pageSize: clampedPageSize,
         );
-      } catch (e2) {
+      } on Object catch (e2) {
         AppLogger.error('Fallback query for points_transactions failed: $e2');
         return PaginatedResult.empty(
           requestedPage: validPage,

@@ -74,7 +74,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
             'AuthRemoteDataSource: User $finalUserId confirmed as Platform Super Admin!',
           );
         }
-      } catch (e) {
+      } on Object catch (e) {
         debugPrint(
           'AuthRemoteDataSource: platform_super_admins query check error: $e',
         );
@@ -135,14 +135,11 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
   @override
   Future<bool> checkSetupStatus(String loungeId) async {
-    // Brief says is_setup_completed is in profile, but kept this for compatibility
-    final response = await supabaseClient
-        .from('lounges')
-        .select('is_setup_completed')
-        .eq('id', loungeId)
-        .maybeSingle();
-
-    return response?['is_setup_completed'] == true;
+    if (loungeId.trim().isEmpty) return false;
+    final profile = await getCurrentUser();
+    return profile != null &&
+        profile.loungeId == loungeId &&
+        profile.isSetupCompleted;
   }
 
   @override
