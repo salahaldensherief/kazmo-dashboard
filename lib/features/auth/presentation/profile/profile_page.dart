@@ -5,7 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:play_spot_dashboard/art_core/theme/app_radius_tokens.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
 import 'package:play_spot_dashboard/art_core/layouts/dashboard_layout.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
@@ -21,7 +21,7 @@ class ProfilePage extends StatelessWidget {
     return BlocBuilder<LoginCubit, LoginState>(
       builder: (context, loginState) {
         final user = loginState.user;
-        final colors = PlaySpotColors.of(context);
+        final colors = AppColorTokens.of(context);
 
         return DashboardLayout(
           title: AppStrings.myProfile,
@@ -111,7 +111,7 @@ class ProfilePage extends StatelessWidget {
   }
 
   Widget _buildAvatar(BuildContext context, String? url, String name) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return AppAvatar(
       radius: 44,
       imageUrl: url,

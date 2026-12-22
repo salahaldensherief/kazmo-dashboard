@@ -4,7 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
 import 'package:play_spot_dashboard/art_core/layouts/dashboard_layout.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_adaptive_page_header.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
@@ -85,7 +85,7 @@ class _LoungeOwnerSupportScreenState extends State<LoungeOwnerSupportScreen> {
   }
 
   Widget _buildSupportSettingsCard(AppSettingsEntity? settings) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Container(
       padding: EdgeInsets.all(20.r),
       decoration: BoxDecoration(
@@ -172,7 +172,7 @@ class _LoungeOwnerSupportScreenState extends State<LoungeOwnerSupportScreen> {
   }
 
   Widget _buildEmptyTicketsCard() {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(32.r),
@@ -200,7 +200,7 @@ class _LoungeOwnerSupportScreenState extends State<LoungeOwnerSupportScreen> {
   }
 
   Widget _buildTicketsTable(List<SupportTicketEntity> tickets) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return DataTableWidget(
       columns: [
         AppStrings.nameAndDetails,
@@ -347,7 +347,7 @@ class _LoungeOwnerSupportScreenState extends State<LoungeOwnerSupportScreen> {
     required String title,
     required String value,
   }) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Container(
       padding: EdgeInsets.all(12.r),
       decoration: BoxDecoration(

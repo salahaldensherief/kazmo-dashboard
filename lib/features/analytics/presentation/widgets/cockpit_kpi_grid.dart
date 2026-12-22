@@ -4,7 +4,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/shimmer_loading.dart';
 import 'package:play_spot_dashboard/art_core/widgets/stat_card.dart';
@@ -65,7 +65,7 @@ class _SuperAdminKpiGrid extends StatelessWidget {
           );
         }
 
-        final colors = PlaySpotColors.of(context);
+        final colors = AppColorTokens.of(context);
         return DashboardKpiLayout(
           children: [
             StatCard(
@@ -163,7 +163,7 @@ class _LoungeOwnerKpiGrid extends StatelessWidget {
                 final unattendedRequestsCount = metrics.unattendedRequestsCount;
                 final cancellationsCount = metrics.cancellationsCount;
 
-                final colors = PlaySpotColors.of(context);
+                final colors = AppColorTokens.of(context);
                 return DashboardKpiLayout(
                   children: isCashier
                       ? [
@@ -368,7 +368,7 @@ class _KpiErrorCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 18.h),
       decoration: BoxDecoration(

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 
 class ActionButton extends StatefulWidget {
   final IconData icon;
@@ -25,7 +25,7 @@ class _ActionButtonState extends State<ActionButton> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final effectiveBg = _isHovered
         ? widget.color.withValues(alpha: colors.isDark ? 0.18 : 0.16)
         : widget.color.withValues(alpha: colors.isDark ? 0.06 : 0.09);

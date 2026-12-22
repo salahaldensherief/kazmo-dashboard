@@ -5,7 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
 import 'package:play_spot_dashboard/art_core/layouts/dashboard_layout.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import 'package:play_spot_dashboard/art_core/widgets/data_table_widget.dart';
@@ -127,7 +127,7 @@ class _BookingHistoryPageState extends State<BookingHistoryPage> {
 
   Widget _buildStatsGrid(int count, double revenue) {
     final isMobile = AppBreakpoints.isMobile(context);
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
 
     if (isMobile) {
       return Column(
@@ -177,7 +177,7 @@ class _BookingHistoryPageState extends State<BookingHistoryPage> {
   }
 
   Widget _buildStatCard(
-    PlaySpotColors colors,
+    AppColorTokens colors,
     String label,
     String value,
     IconData icon,
@@ -221,7 +221,7 @@ class _BookingHistoryPageState extends State<BookingHistoryPage> {
   }
 
   Widget _buildHistoryTable(List<Booking> bookings) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return DataTableWidget(
       mobileCardBuilder: (context, index) {
         final b = bookings[index];

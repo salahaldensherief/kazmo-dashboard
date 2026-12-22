@@ -12,7 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/shimmer_loading.dart';
 import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
@@ -191,7 +191,7 @@ class _BookingsPageState extends State<BookingsPage>
     // matching Figma Counter v3 (`Live-Ops-1440-AR-dark.png`).
     final showRequestsSidebar = MediaQuery.sizeOf(context).width >= 1200;
 
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return SessionClockHost(
       child: Scaffold(
         backgroundColor: colors.canvas,

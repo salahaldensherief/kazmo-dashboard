@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 
 /// Reusable badge displaying payment method with appropriate icon and localized text.
 class PaymentMethodBadge extends StatelessWidget {
@@ -38,7 +38,7 @@ class PaymentMethodBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final clean = (paymentMethod ?? '').trim().toLowerCase();
 
     final Color badgeColor;

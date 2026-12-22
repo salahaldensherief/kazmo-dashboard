@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../theme/play_spot_theme.dart';
+import '../theme/app_color_tokens.dart';
 
 class SectionContainer extends StatelessWidget {
   final String title;
@@ -16,7 +16,7 @@ class SectionContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Container(
       padding: padding ?? EdgeInsets.all(24.r),
       decoration: BoxDecoration(

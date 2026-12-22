@@ -3,7 +3,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/play_spot_theme.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/data_table_widget.dart';
 import '../../domain/entities/audit_log_entity.dart';
 import 'audit_event_details_dialog.dart';
@@ -30,7 +30,7 @@ class AuditTableWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return NotificationListener<ScrollNotification>(
       onNotification: (ScrollNotification scrollInfo) {
         if (scrollInfo.metrics.pixels >=

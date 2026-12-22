@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/features/rooms/domain/entities/room_entity.dart';
 import 'package:play_spot_dashboard/features/rooms/presentation/cubit/room_cubit.dart';
 import 'package:play_spot_dashboard/features/rooms/presentation/cubit/room_state.dart';
@@ -12,7 +12,7 @@ class RoomStatusCard extends StatelessWidget {
   const RoomStatusCard({super.key});
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return BlocBuilder<RoomCubit, RoomState>(
       buildWhen: (previous, current) =>
           previous.rooms != current.rooms || previous.status != current.status,
@@ -66,7 +66,7 @@ class _RoomStatusRow extends StatelessWidget {
   final RoomEntity room;
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final status = room.status == RoomStatusEnum.occupied
         ? RoomStatusEnum.occupied
         : (!room.isAvailable ? RoomStatusEnum.maintenance : room.status);

@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
@@ -53,7 +53,7 @@ class _SwapRoomDialogState extends State<SwapRoomDialog> {
     final bookings = bookingCubit.state.bookings;
     final currentBookingList = bookings.where((b) => b.id == widget.bookingId);
 
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     if (currentBookingList.isNotEmpty) {
       final b = currentBookingList.first;
       if (b.status != BookingStatus.inProgress && b.checkedInAt == null) {
@@ -121,7 +121,7 @@ class _SwapRoomDialogState extends State<SwapRoomDialog> {
               )
               .toList();
 
-          final colors = PlaySpotColors.of(context);
+          final colors = AppColorTokens.of(context);
           if (state.status == RoomStatus.loading && availableRooms.isEmpty) {
             return Padding(
               padding: EdgeInsets.symmetric(vertical: 16.h),
@@ -181,7 +181,7 @@ class _SwapRoomDialogState extends State<SwapRoomDialog> {
     final currentRate = currentRoom.hourlyRateSingle;
     final targetRate = targetRoom.hourlyRateSingle;
     final diff = targetRate - currentRate;
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
 
     return Container(
       padding: EdgeInsets.all(16.r),

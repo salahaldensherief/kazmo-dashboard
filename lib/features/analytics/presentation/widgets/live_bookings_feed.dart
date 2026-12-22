@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../art_core/theme/operations_tokens.dart';
-import '../../../../art_core/theme/play_spot_theme.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../bookings/presentation/cubit/booking_cubit.dart';
 import '../../../bookings/presentation/cubit/booking_state.dart';
 import '../../../bookings/presentation/widgets/live_sessions_operations_board.dart';
@@ -27,7 +27,7 @@ class LiveBookingsFeed extends StatelessWidget {
             previous.status != current.status ||
             previous.errorMessage != current.errorMessage,
         builder: (context, state) {
-          final colors = PlaySpotColors.of(context);
+          final colors = AppColorTokens.of(context);
           final bookings = state.withSupplementalBookings(
             live,
             loungeId: context.read<BookingCubit>().watchedEntityId,

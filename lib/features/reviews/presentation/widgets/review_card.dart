@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
 import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_cached_image.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import '../../domain/entities/lounge_review_entity.dart';
@@ -27,7 +26,7 @@ class ReviewCard extends StatelessWidget {
         ? displayName[0].toUpperCase()
         : 'A';
     final String? avatarUrl = review.userAvatarUrl;
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
 
     return Container(
       padding: EdgeInsets.all(16.r),

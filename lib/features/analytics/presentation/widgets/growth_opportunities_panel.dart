@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_section_header.dart';
 import 'package:play_spot_dashboard/core/router/router_keys.dart';
@@ -23,7 +23,7 @@ class GrowthOpportunitiesPanel extends StatelessWidget {
       buildWhen: (prev, curr) =>
           prev.stats?.occupancyRate != curr.stats?.occupancyRate,
       builder: (context, state) {
-        final colors = PlaySpotColors.of(context);
+        final colors = AppColorTokens.of(context);
         final double occupancyRate = state.stats?.occupancyRate ?? 0.0;
         final bool isHighOccupancy = occupancyRate >= 0.7;
 
@@ -79,7 +79,7 @@ class GrowthOpportunitiesPanel extends StatelessWidget {
     );
   }
 
-  Widget _buildHeader(PlaySpotColors colors) {
+  Widget _buildHeader(AppColorTokens colors) {
     return AppSectionHeader(
       title: AppStrings.growthOpportunities,
       icon: Icons.rocket_launch_outlined,
@@ -108,7 +108,7 @@ class _OpportunityTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
       decoration: BoxDecoration(

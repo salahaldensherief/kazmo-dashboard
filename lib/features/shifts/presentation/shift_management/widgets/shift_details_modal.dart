@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/features/shifts/domain/entities/shift_entity.dart';
 import '../shift_cubit.dart';
 import 'shift_audit_logs_tab.dart';
@@ -46,7 +46,7 @@ class _ShiftDetailsModalState extends State<ShiftDetailsModal>
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
     final screenSize = MediaQuery.sizeOf(context);
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Dialog(
       backgroundColor: colors.surface,
       shape: RoundedRectangleBorder(

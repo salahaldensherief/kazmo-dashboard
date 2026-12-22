@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../theme/play_spot_theme.dart';
+import '../theme/app_color_tokens.dart';
 
 class DataTableWidget extends StatelessWidget {
   final List<String> columns;
@@ -47,7 +47,7 @@ class DataTableWidget extends StatelessWidget {
   }
 
   Widget _buildDefaultCard(BuildContext context, int index) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final row = rows[index];
     final cellCount = row.cells.length < columns.length
         ? row.cells.length
@@ -151,7 +151,7 @@ class _DesktopDataTableState extends State<_DesktopDataTable> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return LayoutBuilder(
       builder: (context, constraints) {
         final availableWidth = constraints.hasBoundedWidth

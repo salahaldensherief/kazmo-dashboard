@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
@@ -59,7 +59,7 @@ class _AddExpenseDialogState extends State<AddExpenseDialog> {
       if (mounted) {
         setState(() => _isSubmitting = false);
         if (success) {
-          final successColor = PlaySpotColors.of(context).success;
+          final successColor = AppColorTokens.of(context).success;
           Navigator.pop(context);
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
@@ -113,20 +113,20 @@ class _AddExpenseDialogState extends State<AddExpenseDialog> {
                       child: AppText.body(
                         AppStrings.operationalExpense,
                         color: _selectedType == 'expense'
-                            ? PlaySpotColors.of(context).onAccent
-                            : PlaySpotColors.of(context).ink,
+                            ? AppColorTokens.of(context).onAccent
+                            : AppColorTokens.of(context).ink,
                         fontSize: 12.sp,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     selected: _selectedType == 'expense',
-                    selectedColor: PlaySpotColors.of(context).accent,
-                    checkmarkColor: PlaySpotColors.of(context).onAccent,
-                    backgroundColor: PlaySpotColors.of(context).surfaceSunken,
+                    selectedColor: AppColorTokens.of(context).accent,
+                    checkmarkColor: AppColorTokens.of(context).onAccent,
+                    backgroundColor: AppColorTokens.of(context).surfaceSunken,
                     side: BorderSide(
                       color: _selectedType == 'expense'
-                          ? PlaySpotColors.of(context).accent
-                          : PlaySpotColors.of(context).border,
+                          ? AppColorTokens.of(context).accent
+                          : AppColorTokens.of(context).border,
                     ),
                     onSelected: (selected) {
                       if (selected) setState(() => _selectedType = 'expense');
@@ -140,20 +140,20 @@ class _AddExpenseDialogState extends State<AddExpenseDialog> {
                       child: AppText.body(
                         AppStrings.cashDrop,
                         color: _selectedType == 'cash_drop'
-                            ? PlaySpotColors.of(context).onAccent
-                            : PlaySpotColors.of(context).ink,
+                            ? AppColorTokens.of(context).onAccent
+                            : AppColorTokens.of(context).ink,
                         fontSize: 12.sp,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     selected: _selectedType == 'cash_drop',
-                    selectedColor: PlaySpotColors.of(context).warning,
-                    checkmarkColor: PlaySpotColors.of(context).onAccent,
-                    backgroundColor: PlaySpotColors.of(context).surfaceSunken,
+                    selectedColor: AppColorTokens.of(context).warning,
+                    checkmarkColor: AppColorTokens.of(context).onAccent,
+                    backgroundColor: AppColorTokens.of(context).surfaceSunken,
                     side: BorderSide(
                       color: _selectedType == 'cash_drop'
-                          ? PlaySpotColors.of(context).warning
-                          : PlaySpotColors.of(context).border,
+                          ? AppColorTokens.of(context).warning
+                          : AppColorTokens.of(context).border,
                     ),
                     onSelected: (selected) {
                       if (selected) setState(() => _selectedType = 'cash_drop');

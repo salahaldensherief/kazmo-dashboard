@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../theme/play_spot_theme.dart';
+import '../theme/app_color_tokens.dart';
 import '../../core/utils/app_validator.dart';
 import '../../core/utils/text_field_language.dart';
 
@@ -73,7 +73,7 @@ class AppTextField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final effectiveLabel = labelText ?? label;
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

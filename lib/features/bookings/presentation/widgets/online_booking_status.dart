@@ -3,7 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import '../../../../art_core/theme/play_spot_theme.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../../../../core/di/di.dart';
 import '../../../../core/router/router_keys.dart';
@@ -70,7 +70,7 @@ class _OnlineBookingStatusState extends State<OnlineBookingStatus> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final available = _status?['can_book_online'] == true;
     final paused = _status?['status'] == 'technical_issue';
     final color = available ? colors.success : colors.warning;

@@ -1,8 +1,8 @@
-﻿import 'package:easy_localization/easy_localization.dart' hide TextDirection;
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import '../theme/play_spot_theme.dart';
+import '../theme/app_color_tokens.dart';
 
 class StatCard extends StatelessWidget {
   final String title;
@@ -27,7 +27,7 @@ class StatCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final bool isPositive = (trendValue ?? 0) >= 0;
     final String trendText =
         '${isPositive ? '+' : ''}${trendValue?.toStringAsFixed(1)}%';

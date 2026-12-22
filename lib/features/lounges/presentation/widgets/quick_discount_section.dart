@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
 import 'package:play_spot_dashboard/core/utils/app_validator.dart';
@@ -122,7 +122,7 @@ class _QuickDiscountSectionState extends State<QuickDiscountSection> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(languageError),
-            backgroundColor: PlaySpotColors.of(context).danger,
+            backgroundColor: AppColorTokens.of(context).danger,
           ),
         );
         return;
@@ -139,7 +139,7 @@ class _QuickDiscountSectionState extends State<QuickDiscountSection> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(AppStrings.paymentMethodsRequiredError),
-          backgroundColor: PlaySpotColors.of(context).danger,
+          backgroundColor: AppColorTokens.of(context).danger,
         ),
       );
       return;
@@ -189,7 +189,7 @@ class _QuickDiscountSectionState extends State<QuickDiscountSection> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(AppStrings.discountUpdatedSuccess),
-            backgroundColor: PlaySpotColors.of(context).success,
+            backgroundColor: AppColorTokens.of(context).success,
           ),
         );
         await context.read<LoginCubit>().refreshUserLounge(
@@ -202,7 +202,7 @@ class _QuickDiscountSectionState extends State<QuickDiscountSection> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(AppStrings.operationError(e.toString())),
-            backgroundColor: PlaySpotColors.of(context).danger,
+            backgroundColor: AppColorTokens.of(context).danger,
           ),
         );
       }
@@ -214,7 +214,7 @@ class _QuickDiscountSectionState extends State<QuickDiscountSection> {
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Container(
       padding: EdgeInsets.all(24.r),
       decoration: BoxDecoration(

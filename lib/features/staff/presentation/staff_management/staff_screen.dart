@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:play_spot_dashboard/art_core/widgets/data_table_widget.dart';
@@ -50,7 +50,7 @@ class _StaffScreenState extends State<StaffScreen> {
     final user = context.read<LoginCubit>().state.user;
     final loungeId = user?.loungeId ?? '';
     final isMobile = AppBreakpoints.isMobile(context);
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
 
     return BlocListener<StaffCubit, StaffState>(
       listenWhen: (previous, current) => previous.status != current.status,
@@ -290,7 +290,7 @@ class _StaffScreenState extends State<StaffScreen> {
   }
 
   Widget _buildActions(StaffEntity staff, String loungeId) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -350,7 +350,7 @@ class _StaffScreenState extends State<StaffScreen> {
   }
 
   void _confirmDelete(dynamic staff, String loungeId) async {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final confirmed = await AppDialog.confirm(
       context: context,
       title: AppStrings.deleteConfirmation,

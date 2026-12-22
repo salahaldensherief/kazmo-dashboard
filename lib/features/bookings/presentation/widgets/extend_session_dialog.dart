@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
@@ -87,13 +87,13 @@ class _ExtendSessionDialogState extends State<ExtendSessionDialog> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('booking_extension_failed'.tr()),
-          backgroundColor: PlaySpotColors.of(context).danger,
+          backgroundColor: AppColorTokens.of(context).danger,
         ),
       );
       return;
     }
 
-    final successColor = PlaySpotColors.of(context).success;
+    final successColor = AppColorTokens.of(context).success;
     Navigator.of(context).pop();
 
     ScaffoldMessenger.of(context).showSnackBar(
@@ -108,7 +108,7 @@ class _ExtendSessionDialogState extends State<ExtendSessionDialog> {
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return AppDialog(
       title: AppStrings.extendTime,
       icon: Icons.add_alarm_rounded,

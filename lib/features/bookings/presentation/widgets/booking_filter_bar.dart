@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
 import 'package:play_spot_dashboard/art_core/widgets/custom_dropdown.dart';
@@ -119,7 +119,7 @@ class _BookingFilterBarState extends State<BookingFilterBar> {
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final isNarrow = MediaQuery.sizeOf(context).width < 800;
 
     final panel = Container(
@@ -207,7 +207,7 @@ class _BookingFilterBarState extends State<BookingFilterBar> {
   }
 
   Widget _buildSearchTextField() {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return AppTextField(
       controller: _searchController,
       hintText: AppStrings.userSearchHint,

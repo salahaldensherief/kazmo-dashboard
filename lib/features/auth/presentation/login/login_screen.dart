@@ -3,7 +3,7 @@ import 'package:play_spot_dashboard/art_core/theme/app_radius_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/theme/theme_mode_controller.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
@@ -44,7 +44,7 @@ class _LoginScreenState extends State<LoginScreen> {
         }
       },
       child: Scaffold(
-        backgroundColor: PlaySpotColors.of(context).canvas,
+        backgroundColor: AppColorTokens.of(context).canvas,
         body: Stack(
           children: [
             PositionedDirectional(top: 16, end: 16, child: _buildThemeToggle()),
@@ -92,10 +92,10 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Widget _buildLogo() =>
-      LogoWidget(fontSize: 36, color: PlaySpotColors.of(context).ink);
+      LogoWidget(fontSize: 36, color: AppColorTokens.of(context).ink);
 
   Widget _buildLoginCard() {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Container(
       constraints: const BoxConstraints(maxWidth: 440),
       padding: EdgeInsets.all(MediaQuery.sizeOf(context).width < 600 ? 20 : 32),

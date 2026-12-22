@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/operations_tokens.dart';
-import '../theme/play_spot_theme.dart';
+import '../theme/app_color_tokens.dart';
 
 class OperationsSection extends StatelessWidget {
   final String title;
@@ -12,7 +12,7 @@ class OperationsSection extends StatelessWidget {
   });
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: OperationsTokens.gap),
       child: Column(

@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../art_core/app_strings.dart';
-import '../../../art_core/theme/play_spot_theme.dart';
+import '../../../art_core/theme/app_color_tokens.dart';
 import '../../../art_core/widgets/app_button.dart';
 import '../../../art_core/widgets/app_section_header.dart';
 import '../../../art_core/widgets/shimmer_loading.dart';
@@ -58,7 +58,7 @@ class _AuditScreenContentState extends State<_AuditScreenContent> {
     final user = context.watch<LoginCubit>().state.user;
     final loungeId = user?.isSuperAdmin == true ? '' : user?.loungeId ?? '';
     final isMobile = AppBreakpoints.isMobile(context);
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
 
     // Permission guard
     final bool canViewAudit =

@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
 import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import 'package:play_spot_dashboard/core/responsive/responsive.dart';
 import '../reviews_state.dart';
@@ -15,7 +14,7 @@ class ReviewsRatingOverviewCard extends StatelessWidget {
   const ReviewsRatingOverviewCard({super.key, required this.state});
 
   Widget _buildScoreHero(
-    PlaySpotColors colors,
+    AppColorTokens colors,
     double avgRating,
     int totalReviews,
   ) {
@@ -68,7 +67,7 @@ class ReviewsRatingOverviewCard extends StatelessWidget {
   }
 
   Widget _buildRatingDistributionBars(
-    PlaySpotColors colors,
+    AppColorTokens colors,
     Map<int, int> counts,
     int totalReviews,
   ) {
@@ -131,7 +130,7 @@ class ReviewsRatingOverviewCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final double avgRating = state.averageRating;
     final int totalReviews = state.reviews.length;
 

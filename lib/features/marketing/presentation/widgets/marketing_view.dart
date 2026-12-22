@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_adaptive_page_header.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
@@ -69,7 +69,7 @@ class _MarketingViewState extends State<MarketingView> {
           previous.status != current.status ||
           previous.errorMessage != current.errorMessage,
       listener: (context, state) {
-        final colors = PlaySpotColors.of(context);
+        final colors = AppColorTokens.of(context);
         if (state.status == MarketingStatus.actionSuccess) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
@@ -155,7 +155,7 @@ class _MarketingViewState extends State<MarketingView> {
           previous.promotions != current.promotions ||
           previous.status != current.status,
       builder: (context, state) {
-        final colors = PlaySpotColors.of(context);
+        final colors = AppColorTokens.of(context);
         if (state.status == MarketingStatus.loading) {
           return Center(
             child: CircularProgressIndicator(color: colors.accent),
@@ -383,7 +383,7 @@ class _MarketingViewState extends State<MarketingView> {
 
   Widget _buildStatusChip(String label, String statusKey) {
     final isSelected = _selectedFilterStatus == statusKey;
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return ChoiceChip(
       label: Text(label),
       selected: isSelected,
@@ -440,7 +440,7 @@ class _MarketingViewState extends State<MarketingView> {
     String? loungeId,
   }) {
     final title = promo.titleAr.isNotEmpty ? promo.titleAr : promo.titleEn;
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     showDialog(
       context: context,
       builder: (diagContext) => AlertDialog(

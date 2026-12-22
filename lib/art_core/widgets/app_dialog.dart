@@ -3,7 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/theme/app_typography_tokens.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'app_button.dart';
 
 class AppDialog extends StatelessWidget {
@@ -29,7 +29,7 @@ class AppDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final screenSize = MediaQuery.sizeOf(context);
     final targetWidth = width ?? 600.w;
     final dialogWidth = math.min(targetWidth, screenSize.width - 32);
@@ -141,7 +141,7 @@ class AppDialog extends StatelessWidget {
     return showDialog<bool>(
       context: context,
       builder: (context) {
-        final colors = PlaySpotColors.of(context);
+        final colors = AppColorTokens.of(context);
         return AlertDialog(
           backgroundColor: colors.surface,
           shape: RoundedRectangleBorder(

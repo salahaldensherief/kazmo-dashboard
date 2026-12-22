@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_adaptive_page_header.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_empty_state_widget.dart';
 import 'package:play_spot_dashboard/art_core/widgets/data_table_widget.dart';
@@ -200,7 +200,7 @@ class _ShiftHistoryScreenState extends State<ShiftHistoryScreen> {
 
   Widget _buildShiftTable(BuildContext context, List<ShiftEntity> shifts) {
     final canApprove = context.hasPermission('shifts_approve');
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return SingleChildScrollView(
       child: DataTableWidget(
         columns: [
@@ -328,7 +328,7 @@ class _ShiftHistoryScreenState extends State<ShiftHistoryScreen> {
   Widget _buildShiftCard(BuildContext context, ShiftEntity shift) {
     final discrepancy = shift.calculatedDiscrepancy;
     final canApprove = context.hasPermission('shifts_approve');
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Container(
       padding: EdgeInsets.all(14.r),
       decoration: BoxDecoration(
@@ -409,7 +409,7 @@ class _ShiftHistoryScreenState extends State<ShiftHistoryScreen> {
   }
 
   Widget _shiftValue(
-    PlaySpotColors colors,
+    AppColorTokens colors,
     String label,
     double? amount, {
     Color? color,
@@ -484,7 +484,7 @@ class _ShiftHistoryScreenState extends State<ShiftHistoryScreen> {
             (scope == null && user?.isSuperAdmin == true));
     if (!canApprove()) return;
 
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     showDialog(
       context: context,
       builder: (dialogContext) => Dialog(

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
 import 'package:play_spot_dashboard/art_core/layouts/dashboard_layout.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_adaptive_page_header.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
@@ -94,7 +94,7 @@ class _ExtrasManagementPageState extends State<ExtrasManagementPage> {
   }
 
   Widget _buildTabBar() {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Container(
       padding: EdgeInsets.all(4.r),
       decoration: BoxDecoration(
@@ -120,7 +120,7 @@ class _ExtrasManagementPageState extends State<ExtrasManagementPage> {
 
   Widget _buildTabItem(int index, String title, IconData icon) {
     final isSelected = _selectedTabIndex == index;
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
 
     return InkWell(
       onTap: () => setState(() => _selectedTabIndex = index),

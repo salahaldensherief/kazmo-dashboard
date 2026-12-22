@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import '../../../../art_core/theme/operations_tokens.dart';
-import '../../../../art_core/theme/play_spot_theme.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/app_strings.dart';
 import '../../../../art_core/widgets/operations_section.dart';
 import '../../../requests/domain/entities/client_request_entity.dart';
@@ -39,7 +39,7 @@ class CashierSessionDetails extends StatelessWidget {
         if (order['note']?.toString().trim().isNotEmpty == true)
           order['note'].toString().trim(),
     };
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final panelDecoration = BoxDecoration(
       color: colors.surface,
       borderRadius: BorderRadius.circular(OperationsTokens.radius),
@@ -186,7 +186,7 @@ class CashierSessionDetails extends StatelessWidget {
   }
 
   Widget _sectionCard(BuildContext context, Widget child) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),

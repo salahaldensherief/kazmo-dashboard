@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'dart:math' as math;
 import '../theme/app_radius_tokens.dart';
 import '../theme/app_spacing_tokens.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 
 enum AppButtonVariant { primary, gradient, outlined, danger, text }
 
@@ -44,7 +44,7 @@ class AppButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final bool isGradient = variant == AppButtonVariant.gradient;
     final bool isPrimary = variant == AppButtonVariant.primary;
     final bool isDanger = variant == AppButtonVariant.danger;

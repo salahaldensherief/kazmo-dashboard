@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import 'package:play_spot_dashboard/art_core/widgets/status_badge.dart';
 import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
@@ -114,7 +114,7 @@ class _BookingFinancialsCardState extends State<BookingFinancialsCard> {
       double.infinity,
     );
 
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
@@ -244,7 +244,7 @@ class _BookingFinancialsCardState extends State<BookingFinancialsCard> {
   }
 
   Widget _buildPriceRow(
-    PlaySpotColors colors,
+    AppColorTokens colors,
     String label,
     String value, {
     Color? color,

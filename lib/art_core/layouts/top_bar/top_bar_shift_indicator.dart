@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
 import 'package:play_spot_dashboard/features/shifts/presentation/shift_management/shift_cubit.dart';
 import 'package:play_spot_dashboard/features/shifts/presentation/shift_management/shift_state.dart';
@@ -13,7 +13,7 @@ class TopBarShiftIndicator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     context.locale; // Localized labels also change without a Cubit emission.
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final user = context.read<LoginCubit>().state.user;
     if (user == null || user.isSuperAdmin) {
       return const SizedBox.shrink();

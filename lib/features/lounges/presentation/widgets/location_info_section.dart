@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
 import 'package:play_spot_dashboard/art_core/widgets/section_container.dart';
@@ -98,7 +98,7 @@ class _LocationInfoSectionState extends State<LocationInfoSection> {
         ? '${widget.lat?.toStringAsFixed(4) ?? ''}, ${widget.lng?.toStringAsFixed(4) ?? ''}'
         : AppStrings.addressHint;
 
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final locationCoordinatesBox = Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(

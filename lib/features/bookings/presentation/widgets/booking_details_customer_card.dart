@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/core/di/di.dart';
 import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
@@ -107,7 +107,7 @@ class _BookingDetailsCustomerCardState
   }
 
   void _showWarningIssueDialog(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     showDialog(
       context: context,
       builder: (diagContext) => AlertDialog(
@@ -174,7 +174,7 @@ class _BookingDetailsCustomerCardState
     final last90DaysCount = _summary?.last90DaysCount ?? 0;
     final bool hasCancellationAlert = afterApprovalCount >= 1;
 
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Container(
       padding: EdgeInsets.all(14.r),
       decoration: BoxDecoration(

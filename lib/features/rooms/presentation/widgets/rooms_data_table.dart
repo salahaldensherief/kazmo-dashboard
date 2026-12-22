@@ -5,7 +5,7 @@ import '../../../permissions/presentation/cubit/permissions_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:play_spot_dashboard/art_core/widgets/data_table_widget.dart';
 import 'package:play_spot_dashboard/art_core/widgets/status_badge.dart';
@@ -23,7 +23,7 @@ class RoomsDataTable extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     context.locale;
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final user = context.watch<LoginCubit>().state.user;
     final permissions = context.watch<PermissionsCubit>();
     final loungeId = context.operationalLoungeId(watch: true) ?? '';
@@ -192,7 +192,7 @@ class RoomsDataTable extends StatelessWidget {
     CategoryCubit categoryCubit,
     String loungeId,
   ) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final isOccupied = room.status == RoomStatusEnum.occupied;
     final isAvailable = room.status == RoomStatusEnum.available;
 
@@ -369,7 +369,7 @@ class RoomsDataTable extends StatelessWidget {
       title: AppStrings.deleteConfirmation,
       message: '${AppStrings.deleteWarning} "${room.nameEn}"?',
       confirmText: AppStrings.delete,
-      confirmColor: PlaySpotColors.of(context).danger,
+      confirmColor: AppColorTokens.of(context).danger,
     );
 
     if (confirmed == true && guard.canManageRooms) {

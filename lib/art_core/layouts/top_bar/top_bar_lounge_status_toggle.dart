@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
 import 'package:play_spot_dashboard/features/auth/presentation/login/login_state.dart';
 import 'package:play_spot_dashboard/features/lounges/domain/entities/lounge.dart';
@@ -60,7 +60,7 @@ class TopBarLoungeStatusToggle extends StatelessWidget {
             final isOpen = currentLounge.isOpen;
             final guard = BranchOperationGuard.capture(context, loungeId);
             final bool isMobile = MediaQuery.sizeOf(context).width < 600;
-            final colors = PlaySpotColors.of(context);
+            final colors = AppColorTokens.of(context);
             final color = isOpen ? colors.success : colors.danger;
             final bg = isOpen ? colors.successSoft : colors.dangerSoft;
 

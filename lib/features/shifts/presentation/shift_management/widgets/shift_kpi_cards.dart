@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import 'package:play_spot_dashboard/features/shifts/domain/entities/shift_entity.dart';
 
@@ -111,7 +111,7 @@ class ShiftKpiCards extends StatelessWidget {
     double totalDiscrepancy,
     bool isHealthy,
   ) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return [
       // 1. Current Active Shift Card
       _buildCard(
@@ -193,7 +193,7 @@ class ShiftKpiCards extends StatelessWidget {
     required IconData icon,
     required Color color,
   }) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(

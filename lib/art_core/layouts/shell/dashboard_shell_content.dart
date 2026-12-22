@@ -3,7 +3,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/core/router/router_keys.dart';
 import 'package:play_spot_dashboard/features/auth/domain/entities/user_entity.dart';
 import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
@@ -136,21 +136,21 @@ class _DashboardShellContentState extends State<DashboardShellContent> {
               children: [
                 Icon(
                   Icons.lock_outline_rounded,
-                  color: PlaySpotColors.of(context).onAccent,
+                  color: AppColorTokens.of(context).onAccent,
                 ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     AppStrings.unauthorizedAccessMsg,
                     style: TextStyle(
-                      color: PlaySpotColors.of(context).onAccent,
+                      color: AppColorTokens.of(context).onAccent,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                 ),
               ],
             ),
-            backgroundColor: PlaySpotColors.of(context).danger,
+            backgroundColor: AppColorTokens.of(context).danger,
             duration: const Duration(seconds: 5),
           ),
         );
@@ -174,7 +174,7 @@ class _DashboardShellContentState extends State<DashboardShellContent> {
                   content: Text(
                     AppStrings.errorCheckingShift(state.errorMessage ?? ''),
                   ),
-                  backgroundColor: PlaySpotColors.of(context).danger,
+                  backgroundColor: AppColorTokens.of(context).danger,
                 ),
               );
             }
@@ -193,7 +193,7 @@ class _DashboardShellContentState extends State<DashboardShellContent> {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: Text(AppStrings.shiftClosedSuccess),
-                    backgroundColor: PlaySpotColors.of(context).success,
+                    backgroundColor: AppColorTokens.of(context).success,
                   ),
                 );
                 context.read<ShiftCubit>().resetToInitial();
@@ -262,7 +262,7 @@ class _DashboardShellContentState extends State<DashboardShellContent> {
               appStatusState.appStatus.isMaintenanceMode &&
               !widget.isSuperAdmin;
 
-          final colors = PlaySpotColors.of(context);
+          final colors = AppColorTokens.of(context);
           final width = MediaQuery.sizeOf(context).width;
           final showSidebar = width >= 1200;
           final showRail = width >= 601 && width < 1200;

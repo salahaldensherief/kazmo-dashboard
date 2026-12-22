@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../art_core/theme/operations_tokens.dart';
-import '../../../../art_core/theme/play_spot_theme.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 
 class SessionFact extends StatelessWidget {
   final String label;
@@ -8,7 +8,7 @@ class SessionFact extends StatelessWidget {
   const SessionFact({super.key, required this.label, required this.value});
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Padding(
       padding: const EdgeInsets.only(bottom: OperationsTokens.gap),
       child: Column(

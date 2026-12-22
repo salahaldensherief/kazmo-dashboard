@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 
 enum DashboardTimeRange { day, week, month }
@@ -20,7 +20,7 @@ class DashboardTimeRangeSelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Container(
       padding: EdgeInsets.all(4.r),
       decoration: BoxDecoration(
@@ -43,7 +43,7 @@ class DashboardTimeRangeSelector extends StatelessWidget {
   }
 
   Widget _buildRangeChip(
-    PlaySpotColors colors,
+    AppColorTokens colors,
     String label,
     DashboardTimeRange range,
   ) {

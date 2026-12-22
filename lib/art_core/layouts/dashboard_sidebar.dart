@@ -10,7 +10,6 @@ import '../app_strings.dart';
 import '../widgets/logo/logo_widget.dart';
 import '../theme/app_color_tokens.dart';
 import '../theme/app_spacing_tokens.dart';
-import '../theme/play_spot_theme.dart';
 import '../widgets/app_dialog.dart';
 import '../../features/auth/domain/entities/user_entity.dart';
 import '../../features/auth/presentation/login/login_cubit.dart';
@@ -101,7 +100,7 @@ class DashboardSidebar extends StatelessWidget {
       title: AppStrings.logoutConfirmation,
       message: AppStrings.logoutWarning,
       confirmText: AppStrings.logout,
-      confirmColor: PlaySpotColors.of(context).danger,
+      confirmColor: AppColorTokens.of(context).danger,
     );
 
     if (confirmed == true && context.mounted) {
@@ -110,7 +109,7 @@ class DashboardSidebar extends StatelessWidget {
   }
 
   Widget _buildLogo(BuildContext context, UserEntity? user) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final String roleLabel = user != null
         ? userRoleLabel(user)
         : AppStrings.roleStaff;

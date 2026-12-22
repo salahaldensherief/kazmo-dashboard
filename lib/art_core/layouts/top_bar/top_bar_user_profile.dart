@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_avatar.dart';
 import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
 import 'package:play_spot_dashboard/features/auth/presentation/login/login_state.dart';
@@ -10,7 +10,7 @@ import 'package:play_spot_dashboard/features/auth/presentation/login/login_state
 class TopBarUserProfile extends StatelessWidget {
   const TopBarUserProfile({super.key});
 
-  Widget _buildAvatar(PlaySpotColors colors, String? url) {
+  Widget _buildAvatar(AppColorTokens colors, String? url) {
     return AppAvatar(
       radius: 18,
       imageUrl: url,
@@ -19,7 +19,7 @@ class TopBarUserProfile extends StatelessWidget {
     );
   }
 
-  Widget _buildDefaultAvatar(PlaySpotColors colors) {
+  Widget _buildDefaultAvatar(AppColorTokens colors) {
     return CircleAvatar(
       radius: 18,
       backgroundColor: colors.purple,
@@ -30,7 +30,7 @@ class TopBarUserProfile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     context.locale; // Localized labels also change without a Cubit emission.
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return BlocBuilder<LoginCubit, LoginState>(
       buildWhen: (prev, curr) => prev.user != curr.user,
       builder: (context, state) {

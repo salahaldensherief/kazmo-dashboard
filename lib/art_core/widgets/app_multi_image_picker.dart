@@ -4,7 +4,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 
 class SelectedImage {
   final Uint8List bytes;
@@ -39,7 +39,7 @@ class _AppMultiImagePickerState extends State<AppMultiImagePicker> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(AppStrings.maxImagesError),
-          backgroundColor: PlaySpotColors.of(context).danger,
+          backgroundColor: AppColorTokens.of(context).danger,
         ),
       );
       return;
@@ -72,7 +72,7 @@ class _AppMultiImagePickerState extends State<AppMultiImagePicker> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(AppStrings.errorPickingImages(e.toString())),
-            backgroundColor: PlaySpotColors.of(context).danger,
+            backgroundColor: AppColorTokens.of(context).danger,
           ),
         );
       }
@@ -89,7 +89,7 @@ class _AppMultiImagePickerState extends State<AppMultiImagePicker> {
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

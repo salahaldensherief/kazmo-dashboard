@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_empty_state_widget.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
@@ -70,7 +70,7 @@ class CanteenUpsellTab extends StatelessWidget {
             ? (totalConversions / totalImpressions) * 100.0
             : 0.0;
 
-        final colors = PlaySpotColors.of(context);
+        final colors = AppColorTokens.of(context);
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -217,7 +217,7 @@ class CanteenUpsellTab extends StatelessWidget {
   }
 
   Widget _buildSummaryItem(
-    PlaySpotColors colors,
+    AppColorTokens colors,
     String title,
     String val,
     Color valColor,

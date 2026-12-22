@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/shimmer_loading.dart';
 import '../cubit/room_cubit.dart';
 import '../cubit/room_state.dart';
@@ -54,7 +54,7 @@ class _RoomTableSectionState extends State<RoomTableSection> {
               return Center(
                 child: Text(
                   state.errorMessage?.tr() ?? AppStrings.error,
-                  style: TextStyle(color: PlaySpotColors.of(context).danger),
+                  style: TextStyle(color: AppColorTokens.of(context).danger),
                 ),
               );
             }
@@ -67,7 +67,7 @@ class _RoomTableSectionState extends State<RoomTableSection> {
   }
 
   Widget _buildFilterChips() {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final filters = {
       'all': AppStrings.all,
       'open_area': AppStrings.openArea,

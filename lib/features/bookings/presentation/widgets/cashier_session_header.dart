@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import '../../../../art_core/theme/operations_tokens.dart';
-import '../../../../art_core/theme/play_spot_theme.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 
 class CashierSessionHeader extends StatelessWidget {
@@ -15,7 +15,7 @@ class CashierSessionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
-      final colors = PlaySpotColors.of(context);
+      final colors = AppColorTokens.of(context);
       final scale =
           (MediaQuery.textScalerOf(
                     context,

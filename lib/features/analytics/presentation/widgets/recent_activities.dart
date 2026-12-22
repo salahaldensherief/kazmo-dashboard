@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import 'package:play_spot_dashboard/core/router/router_keys.dart';
@@ -27,7 +27,7 @@ class RecentActivityCard extends StatelessWidget {
         return BlocBuilder<BookingCubit, BookingState>(
           buildWhen: (prev, curr) => prev.bookings != curr.bookings,
           builder: (context, bookingState) {
-            final colors = PlaySpotColors.of(context);
+            final colors = AppColorTokens.of(context);
             final requests = isSuperAdmin
                 ? requestsState.requests.take(0)
                 : requestsState.requests;

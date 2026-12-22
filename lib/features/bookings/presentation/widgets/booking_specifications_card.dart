@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import '../../domain/entities/booking.dart';
 
@@ -34,7 +34,7 @@ class BookingSpecificationsCard extends StatelessWidget {
         '${booking.controllersCount} ${AppStrings.controllers}',
     ].join(' • ');
 
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
@@ -245,7 +245,7 @@ class BookingSpecificationsCard extends StatelessWidget {
   }
 
   Widget _buildSpecTile({
-    required PlaySpotColors colors,
+    required AppColorTokens colors,
     required double width,
     required IconData icon,
     required String label,

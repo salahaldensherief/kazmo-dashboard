@@ -4,7 +4,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../app_strings.dart';
-import '../theme/play_spot_theme.dart';
+import '../theme/app_color_tokens.dart';
 import 'app_cached_image.dart';
 
 class AppImagePicker extends StatefulWidget {
@@ -59,7 +59,7 @@ class _AppImagePickerState extends State<AppImagePicker> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(AppStrings.errorPickingImage(e.toString())),
-            backgroundColor: PlaySpotColors.of(context).danger,
+            backgroundColor: AppColorTokens.of(context).danger,
           ),
         );
       }
@@ -73,7 +73,7 @@ class _AppImagePickerState extends State<AppImagePicker> {
         widget.initialImageUrl != null &&
         widget.initialImageUrl!.trim().isNotEmpty;
     final hasImage = _selectedBytes != null || hasInitialImage;
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

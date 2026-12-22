@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/play_spot_theme.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_cached_image.dart';
 import '../../../../art_core/widgets/app_text.dart';
 import '../../domain/entities/booking.dart';
@@ -138,7 +138,7 @@ class _BookingReceiptCardState extends State<BookingReceiptCard> {
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
     final b = widget.booking;
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
 
     return Container(
       padding: EdgeInsets.all(16.r),

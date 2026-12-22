@@ -57,7 +57,23 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
 
   Color get surface2 => surfaceSubtle;
   Color get surface3 => surfaceRaised;
+  Color get surfaceSunken => surfaceSubtle;
   Color get inkSecondary => ink2;
+  Color get info => accent;
+  Color get infoSoft => accentSoft;
+  Color get purple =>
+      isDark ? const Color(0xFFA855F7) : const Color(0xFF7C3AED);
+  Color get cyan => isDark ? const Color(0xFF22D3EE) : const Color(0xFF0891B2);
+  Color get purpleSoft =>
+      isDark ? purple.withValues(alpha: 0.16) : const Color(0xFFF5F3FF);
+  LinearGradient get primaryGradient => LinearGradient(
+    colors: isDark
+        ? [accent, const Color(0xFF7C7FF5)]
+        : [accent, const Color(0xFF3730A3)],
+    begin: AlignmentDirectional.centerStart,
+    end: AlignmentDirectional.centerEnd,
+  );
+  List<BoxShadow> get cardShadow => const <BoxShadow>[];
   bool get isDark => canvas.computeLuminance() < 0.2;
 
   /// Accessible indigo for small text/icons (tabs, links, soft buttons).

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/core/router/router_keys.dart';
 import 'planned_module_dialog.dart';
 
@@ -28,7 +28,7 @@ class _ModuleItem {
 class LoungeCapabilitiesGrid extends StatelessWidget {
   const LoungeCapabilitiesGrid({super.key});
 
-  List<_ModuleItem> _getModules(PlaySpotColors colors) {
+  List<_ModuleItem> _getModules(AppColorTokens colors) {
     return [
       _ModuleItem(
         title: AppStrings.tournamentsEngineTitle,
@@ -123,7 +123,7 @@ class LoungeCapabilitiesGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final modules = _getModules(colors);
 
     return Container(
@@ -170,7 +170,7 @@ class LoungeCapabilitiesGrid extends StatelessWidget {
     );
   }
 
-  Widget _buildHeader(PlaySpotColors colors) {
+  Widget _buildHeader(AppColorTokens colors) {
     return Row(
       children: [
         Container(
@@ -214,7 +214,7 @@ class LoungeCapabilitiesGrid extends StatelessWidget {
   }
 
   Widget _buildModuleTile(BuildContext context, _ModuleItem item) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Material(
       color: Colors.transparent,
       child: InkWell(
@@ -279,7 +279,7 @@ class LoungeCapabilitiesGrid extends StatelessWidget {
     );
   }
 
-  Widget _buildStatusChip(PlaySpotColors colors, _ModuleItem item) {
+  Widget _buildStatusChip(AppColorTokens colors, _ModuleItem item) {
     if (item.isActive) {
       return Container(
         padding: EdgeInsetsDirectional.symmetric(

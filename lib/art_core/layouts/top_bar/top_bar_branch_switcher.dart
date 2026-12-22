@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
@@ -47,7 +47,7 @@ class TopBarBranchSwitcher extends StatelessWidget {
           return const SizedBox.shrink();
         }
 
-        final colors = PlaySpotColors.of(context);
+        final colors = AppColorTokens.of(context);
         final selectedLounge = state.selectedLounge ?? lounges.firstOrNull;
         final selectedName = selectedLounge?.name ?? AppStrings.allBranches;
 
@@ -238,7 +238,7 @@ class _BranchPickerDialogState extends State<_BranchPickerDialog> {
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final filtered = widget.lounges.where((l) {
       if (_searchQuery.isEmpty) return true;
       final name = l.name.toLowerCase();

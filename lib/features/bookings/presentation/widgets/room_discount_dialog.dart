@@ -7,7 +7,6 @@ import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/theme/app_radius_tokens.dart';
 import 'package:play_spot_dashboard/art_core/theme/app_spacing_tokens.dart';
 import 'package:play_spot_dashboard/art_core/theme/app_typography_tokens.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
 import 'package:play_spot_dashboard/art_core/widgets/kazmo/kazmo.dart';
@@ -79,7 +78,7 @@ class _RoomDiscountDialogState extends State<RoomDiscountDialog> {
   Future<void> _handleConfirm() async {
     if (_submitting) return;
     final reason = _reasonController.text.trim();
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     if (_inputValue <= 0) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(

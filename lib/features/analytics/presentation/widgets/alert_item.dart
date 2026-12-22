@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 
 class AlertItem extends StatelessWidget {
   final IconData icon;
@@ -35,7 +35,7 @@ class AlertItem extends StatelessWidget {
           child: Text(
             label,
             style: TextStyle(
-              color: PlaySpotColors.of(context).inkSecondary,
+              color: AppColorTokens.of(context).inkSecondary,
               fontSize: 13.sp,
             ),
             maxLines: 1,

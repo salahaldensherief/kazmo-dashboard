@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import '../../domain/entities/booking.dart';
@@ -29,7 +29,7 @@ class NewBookingAlertDialog extends StatelessWidget {
         booking.extras.isNotEmpty ||
         booking.canteenOrders.isNotEmpty;
 
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Dialog(
       backgroundColor: Colors.transparent,
       elevation: 0,
@@ -212,7 +212,7 @@ class NewBookingAlertDialog extends StatelessWidget {
   }
 
   Widget _buildDetailRow({
-    required PlaySpotColors colors,
+    required AppColorTokens colors,
     required IconData icon,
     required String label,
     required String value,

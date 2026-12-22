@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../art_core/app_strings.dart';
 import '../../../art_core/layouts/dashboard_layout.dart';
-import '../../../art_core/theme/play_spot_theme.dart';
+import '../../../art_core/theme/app_color_tokens.dart';
 import '../../../art_core/widgets/app_adaptive_page_header.dart';
 import '../../../art_core/widgets/app_button.dart';
 import '../../../art_core/widgets/app_text.dart';
@@ -151,7 +151,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
   }
 
   Widget _buildErrorWidget(BuildContext context, String? errorMessage) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Container(
       padding: EdgeInsets.all(32.r),
       decoration: BoxDecoration(
@@ -183,7 +183,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
   }
 
   Widget _buildEmptyState() {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Container(
       padding: EdgeInsets.all(48.r),
       width: double.infinity,

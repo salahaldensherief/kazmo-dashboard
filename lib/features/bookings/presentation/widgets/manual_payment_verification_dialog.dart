@@ -6,7 +6,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
 import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_cached_image.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
@@ -496,7 +495,7 @@ class _ManualPaymentVerificationDialogState
     final formattedTime = '${b.startTime} - ${b.endTime}';
     final screenSize = MediaQuery.sizeOf(context);
     final dialogWidth = math.min(800.0, screenSize.width - 32);
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
 
     return Dialog(
       backgroundColor: colors.surface,
@@ -775,7 +774,7 @@ class _ManualPaymentVerificationDialogState
   }
 
   Widget _buildReceiptPreview() {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -826,7 +825,7 @@ class _ManualPaymentVerificationDialogState
   }
 
   Widget _buildSectionHeader(String title, IconData icon) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Row(
       children: [
         Icon(icon, color: colors.accent, size: 18.r),
@@ -837,7 +836,7 @@ class _ManualPaymentVerificationDialogState
   }
 
   Widget _buildMetaTile(String label, String value, {bool copyable = false}) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 3.h),
       child: Row(

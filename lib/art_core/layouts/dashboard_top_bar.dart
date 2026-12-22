@@ -1,8 +1,8 @@
-﻿import '../../features/knowledge/presentation/contextual_knowledge_button.dart';
+import '../../features/knowledge/presentation/contextual_knowledge_button.dart';
 import 'package:flutter/material.dart';
 import 'package:play_spot_dashboard/core/responsive/app_breakpoints.dart';
 import '../theme/app_typography_tokens.dart';
-import '../theme/play_spot_theme.dart';
+import '../theme/app_color_tokens.dart';
 import '../theme/theme_mode_controller.dart';
 import 'top_bar/top_bar_audio_toggle.dart';
 import 'top_bar/top_bar_branch_switcher.dart';
@@ -29,7 +29,7 @@ class DashboardTopBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final isMobile = AppBreakpoints.isMobile(context);
     final isCompact = MediaQuery.sizeOf(context).width < 1024;
     final horizontalPadding = isMobile ? 12.0 : 24.0;

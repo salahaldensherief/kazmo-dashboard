@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_multi_image_picker.dart';
 import 'package:play_spot_dashboard/core/di/di.dart';
@@ -124,7 +124,7 @@ class _LoungeProfileViewState extends State<LoungeProfileView> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(AppStrings.paymentMethodsRequiredError),
-          backgroundColor: PlaySpotColors.of(context).danger,
+          backgroundColor: AppColorTokens.of(context).danger,
         ),
       );
       return;
@@ -181,7 +181,7 @@ class _LoungeProfileViewState extends State<LoungeProfileView> {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(AppStrings.profileUpdatedSuccess),
-                backgroundColor: PlaySpotColors.of(context).success,
+                backgroundColor: AppColorTokens.of(context).success,
               ),
             );
             await context.read<LoginCubit>().refreshUserLounge(
@@ -195,7 +195,7 @@ class _LoungeProfileViewState extends State<LoungeProfileView> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(AppStrings.operationError(e.toString())),
-              backgroundColor: PlaySpotColors.of(context).danger,
+              backgroundColor: AppColorTokens.of(context).danger,
             ),
           );
         }
@@ -218,7 +218,7 @@ class _LoungeProfileViewState extends State<LoungeProfileView> {
         }
       },
       builder: (context, loginState) {
-        final colors = PlaySpotColors.of(context);
+        final colors = AppColorTokens.of(context);
         return Padding(
           padding: EdgeInsets.all(24.r),
           child: SingleChildScrollView(

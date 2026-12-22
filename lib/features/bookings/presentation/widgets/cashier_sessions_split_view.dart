@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../core/responsive/app_breakpoints.dart';
 import '../../../../art_core/theme/operations_tokens.dart';
-import '../../../../art_core/theme/play_spot_theme.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 
 class CashierSessionsSplitView extends StatelessWidget {
   final Widget rail;
@@ -39,10 +39,10 @@ class CashierSessionsSplitView extends StatelessWidget {
               width: railWidth,
               child: Container(
                 decoration: BoxDecoration(
-                  color: PlaySpotColors.of(context).surface,
+                  color: AppColorTokens.of(context).surface,
                   borderRadius: BorderRadius.circular(OperationsTokens.radius),
                   border: Border.all(
-                    color: PlaySpotColors.of(context).border,
+                    color: AppColorTokens.of(context).border,
                   ),
                 ),
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
