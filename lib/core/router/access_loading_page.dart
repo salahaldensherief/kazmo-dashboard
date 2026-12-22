@@ -6,6 +6,7 @@ import '../../features/auth/presentation/login/login_state.dart';
 import '../../features/permissions/presentation/cubit/permissions_cubit.dart';
 import '../../features/permissions/presentation/cubit/permissions_state.dart';
 import '../../art_core/app_strings.dart';
+import '../../art_core/widgets/app_button.dart';
 
 class AccessLoadingPage extends StatefulWidget {
   const AccessLoadingPage({super.key});
@@ -87,7 +88,10 @@ class _AccessLoadingPageState extends State<AccessLoadingPage> {
                   textAlign: TextAlign.center,
                 ),
                 if (failed)
-                  TextButton.icon(
+                  AppButton(
+                    text: AppStrings.retry,
+                    variant: AppButtonVariant.text,
+                    icon: Icons.refresh,
                     onPressed: () {
                       if (profileFailed) {
                         context.read<LoginCubit>().checkInitialAuth();
@@ -98,13 +102,12 @@ class _AccessLoadingPageState extends State<AccessLoadingPage> {
                       }
                       _loadPermissions();
                     },
-                    icon: const Icon(Icons.refresh),
-                    label: Text(AppStrings.retry),
                   ),
                 if (profileFailed)
-                  TextButton(
+                  AppButton(
+                    text: AppStrings.logout,
+                    variant: AppButtonVariant.text,
                     onPressed: () => context.read<LoginCubit>().logout(),
-                    child: Text(AppStrings.logout),
                   ),
               ],
             ),

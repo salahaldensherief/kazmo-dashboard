@@ -61,7 +61,7 @@ class _MyAppState extends State<MyApp> {
             return AnimatedBuilder(
               animation: ThemeModeController.instance,
               builder: (context, _) => MaterialApp.router(
-                title: 'PlaySpot Dashboard',
+                title: 'KAZMO Dashboard',
                 debugShowCheckedModeBanner: false,
                 scrollBehavior: const AppScrollBehavior(),
                 localizationsDelegates: context.localizationDelegates,

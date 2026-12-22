@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/features/users/data/datasources/moderation_remote_data_source.dart';
 import 'package:play_spot_dashboard/features/users/presentation/cubit/moderation_cubit.dart';
 import 'package:play_spot_dashboard/features/users/presentation/widgets/super_admin_ban_queue_section.dart';
@@ -55,7 +56,7 @@ void main() {
       expect(find.text('secret schema'), findsNothing);
       expect(find.text('no_pending_ban_requests'.tr()), findsNothing);
       when(() => source.getPendingBanRequests()).thenAnswer((_) async => []);
-      await tester.tap(find.widgetWithText(TextButton, 'retry'.tr()));
+      await tester.tap(find.widgetWithText(AppButton, 'retry'.tr()));
       await tester.pumpAndSettle();
       expect(find.text('moderation_service_unavailable'.tr()), findsNothing);
       expect(find.text('no_pending_ban_requests'.tr()), findsOneWidget);

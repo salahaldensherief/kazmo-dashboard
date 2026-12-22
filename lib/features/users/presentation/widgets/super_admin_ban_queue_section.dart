@@ -143,12 +143,13 @@ class _SuperAdminBanQueueSectionState extends State<SuperAdminBanQueueSection> {
                             .tr(),
                       ),
                       const SizedBox(height: 12),
-                      TextButton.icon(
+                      AppButton(
+                        text: 'retry'.tr(),
+                        variant: AppButtonVariant.text,
+                        icon: Icons.refresh,
                         onPressed: () => context
                             .read<ModerationCubit>()
                             .loadPendingBanRequests(),
-                        icon: Icon(Icons.refresh),
-                        label: Text('retry'.tr()),
                       ),
                     ],
                   ),

@@ -156,6 +156,16 @@ class ShellRouteResolver {
           activeRoute: RouterKeys.loungeAdminReports,
           title: AppStrings.monthlyReports,
         );
+      } else if (location.startsWith(RouterKeys.loungeAdminAudit)) {
+        return ShellRouteInfo(
+          activeRoute: RouterKeys.loungeAdminAudit,
+          title: AppStrings.auditLogs,
+        );
+      } else if (location.startsWith(RouterKeys.loungeAdminPricing)) {
+        return ShellRouteInfo(
+          activeRoute: RouterKeys.loungeAdminPricing,
+          title: AppStrings.pricingEngineTitle,
+        );
       } else if (location.startsWith(RouterKeys.loungeAdminPayouts)) {
         return ShellRouteInfo(
           activeRoute: RouterKeys.loungeAdminPayouts,

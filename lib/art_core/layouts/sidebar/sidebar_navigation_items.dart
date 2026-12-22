@@ -34,6 +34,24 @@ class SidebarNavigationItems extends StatelessWidget {
         onTap: () => context.go(RouterKeys.superAdminLounges),
       ),
       SidebarItem(
+        icon: Icons.manage_accounts_outlined,
+        label: AppStrings.loungeAdministrators,
+        isActive: activeRoute == RouterKeys.superAdminUsers,
+        onTap: () => context.go(RouterKeys.superAdminUsers),
+      ),
+      SidebarItem(
+        icon: Icons.category_outlined,
+        label: AppStrings.categories,
+        isActive: activeRoute == RouterKeys.superAdminCategories,
+        onTap: () => context.go(RouterKeys.superAdminCategories),
+      ),
+      SidebarItem(
+        icon: Icons.campaign_outlined,
+        label: AppStrings.marketing,
+        isActive: activeRoute == RouterKeys.superAdminMarketing,
+        onTap: () => context.go(RouterKeys.superAdminMarketing),
+      ),
+      SidebarItem(
         icon: Icons.account_balance_wallet_outlined,
         label: AppStrings.payouts,
         isActive: activeRoute == RouterKeys.superAdminPayouts,
@@ -103,6 +121,12 @@ class SidebarNavigationItems extends StatelessWidget {
     final canViewTournaments = context.hasPermission('tournaments_view');
     final canManageStaff = context.hasPermission('staff_management');
     final canViewShiftHistory = context.hasPermission('shifts_view');
+    final canManagePricing =
+        user.isSuperAdmin ||
+        user.isOwner ||
+        context.hasPermission('pricing.manage') ||
+        context.hasPermission('pricing_manage');
+    final canViewPayouts = context.hasPermission('financials_view');
     final canViewReports = context.hasPermission('reports_view');
     final canViewAudit =
         user.isSuperAdmin ||
@@ -172,6 +196,20 @@ class SidebarNavigationItems extends StatelessWidget {
           label: AppStrings.shiftHistory,
           isActive: activeRoute == RouterKeys.loungeAdminShifts,
           onTap: () => context.go(RouterKeys.loungeAdminShifts),
+        ),
+      if (canManagePricing)
+        SidebarItem(
+          icon: Icons.price_change_outlined,
+          label: AppStrings.pricingEngineTitle,
+          isActive: activeRoute == RouterKeys.loungeAdminPricing,
+          onTap: () => context.go(RouterKeys.loungeAdminPricing),
+        ),
+      if (canViewPayouts)
+        SidebarItem(
+          icon: Icons.account_balance_wallet_outlined,
+          label: AppStrings.myPayouts,
+          isActive: activeRoute == RouterKeys.loungeAdminPayouts,
+          onTap: () => context.go(RouterKeys.loungeAdminPayouts),
         ),
       if (canViewReports)
         SidebarItem(

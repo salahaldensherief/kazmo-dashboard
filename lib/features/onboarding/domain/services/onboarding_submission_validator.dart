@@ -48,8 +48,9 @@ class OnboardingSubmissionValidator {
         draft.instapayAccount.trim().isEmpty) {
       return 'onboarding_validation.payment_required';
     }
-    if (draft.walletPhone.trim().isNotEmpty &&
-        !RegExp(r'^\+?[0-9]{8,15}$').hasMatch(draft.walletPhone.trim())) {
+    final walletPhone = draft.walletPhone.replaceAll(RegExp(r'[\s()\-]'), '');
+    if (walletPhone.isNotEmpty &&
+        !RegExp(r'^\+?[0-9]{8,15}$').hasMatch(walletPhone)) {
       return 'onboarding_validation.wallet_invalid';
     }
     if (!hasMainImage) return 'onboarding_validation.image_required';

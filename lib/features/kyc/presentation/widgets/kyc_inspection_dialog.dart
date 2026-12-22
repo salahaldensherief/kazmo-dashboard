@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../art_core/app_strings.dart';
 import '../../../../art_core/theme/app_color_tokens.dart';
+import '../../../../art_core/widgets/app_button.dart';
 import 'kyc_document_preview.dart';
 import '../../../../art_core/widgets/app_text.dart';
 import '../../domain/entities/kyc_request.dart';
@@ -148,19 +149,16 @@ class _KycInspectionDialogState extends State<KycInspectionDialog> {
             spacing: 12,
             overflowSpacing: 8,
             children: [
-              OutlinedButton(
+              AppButton(
+                text: AppStrings.reject,
+                variant: AppButtonVariant.outlined,
                 onPressed: busy ? null : () => _reject(context),
-                child: Text(AppStrings.reject),
               ),
-              FilledButton(
+              AppButton(
+                text: AppStrings.approve,
+                variant: AppButtonVariant.primary,
+                isLoading: busy,
                 onPressed: busy ? null : () => _decide(context, true),
-                child: busy
-                    ? const SizedBox(
-                        width: 18,
-                        height: 18,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : Text(AppStrings.approve),
               ),
             ],
           ),

@@ -1,11 +1,11 @@
 {
-    "name": "PlaySpot Dashboard - لوحة تحكم بلاي سبوت",
-    "short_name": "PlaySpot",
+    "name": "KAZMO Dashboard - لوحة تحكم كازمو",
+    "short_name": "KAZMO",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0b0f17",
     "theme_color": "#0b0f17",
-    "description": "PlaySpot Lounge & Gaming Web Dashboard",
+    "description": "KAZMO Lounge & Gaming Web Dashboard",
     "orientation": "any",
     "prefer_related_applications": false,
     "icons": [

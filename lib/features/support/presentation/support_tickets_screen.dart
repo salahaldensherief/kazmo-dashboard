@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../art_core/app_strings.dart';
 import '../../../art_core/theme/app_color_tokens.dart';
+import '../../../art_core/widgets/app_button.dart';
 import '../../../art_core/widgets/section_container.dart';
 import '../../../art_core/widgets/status_badge.dart';
 import '../domain/entities/support_ticket_entity.dart';
@@ -155,11 +156,12 @@ class _SupportTicketsScreenState extends State<SupportTicketsScreen> {
                               ),
                             ),
                             SizedBox(height: 12.h),
-                            OutlinedButton.icon(
+                            AppButton(
+                              text: AppStrings.retry,
+                              variant: AppButtonVariant.outlined,
+                              icon: Icons.refresh_rounded,
                               onPressed: () =>
                                   context.read<SupportCubit>().loadTickets(),
-                              icon: const Icon(Icons.refresh_rounded),
-                              label: Text(AppStrings.retry),
                             ),
                           ],
                         ),

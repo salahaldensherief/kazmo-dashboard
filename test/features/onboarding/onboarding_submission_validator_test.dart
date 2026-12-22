@@ -103,5 +103,15 @@ void main() {
       validate(draft.copyWith(instapayAccount: '', walletPhone: '01000000000')),
       isNull,
     );
+    for (final formatted in [
+      '010 1234 5678',
+      '010-1234-5678',
+      '+20 100 123 4567',
+    ]) {
+      expect(
+        validate(draft.copyWith(instapayAccount: '', walletPhone: formatted)),
+        isNull,
+      );
+    }
   });
 }

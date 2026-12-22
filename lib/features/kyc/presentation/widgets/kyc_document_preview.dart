@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../../../art_core/widgets/app_button.dart';
 import '../../../../art_core/widgets/app_cached_image.dart';
 
 class KycDocumentPreview extends StatelessWidget {
@@ -11,11 +12,12 @@ class KycDocumentPreview extends StatelessWidget {
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
     final uri = Uri.tryParse(url);
-    if (uri?.path.toLowerCase().endsWith('.pdf') == true) {
-      return OutlinedButton.icon(
-        onPressed: () => _openPdf(context, uri!),
-        icon: const Icon(Icons.picture_as_pdf),
-        label: Text('kyc_snapshot.open_pdf'.tr()),
+    if (uri != null && uri.path.toLowerCase().endsWith('.pdf')) {
+      return AppButton(
+        text: 'kyc_snapshot.open_pdf'.tr(),
+        variant: AppButtonVariant.outlined,
+        icon: Icons.picture_as_pdf,
+        onPressed: () => _openPdf(context, uri),
       );
     }
     return GestureDetector(
