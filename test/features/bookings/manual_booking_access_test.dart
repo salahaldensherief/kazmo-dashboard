@@ -213,7 +213,12 @@ void main() {
               userId: 'cashier',
             );
           }
-          await tester.tap(find.byType(FilledButton));
+          await tester.tap(
+            find.widgetWithText(
+              AppButton,
+              'booking_cash_confirmation_action'.tr(),
+            ),
+          );
           if (mode == 'late') {
             await tester.pump();
             await permissions.loadUserPermissions(

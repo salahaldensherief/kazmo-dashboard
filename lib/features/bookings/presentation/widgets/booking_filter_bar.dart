@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
 import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
 import 'package:play_spot_dashboard/art_core/widgets/custom_dropdown.dart';
@@ -144,18 +145,12 @@ class _BookingFilterBarState extends State<BookingFilterBar> {
               SizedBox(height: 8.h),
               Align(
                 alignment: AlignmentDirectional.centerStart,
-                child: TextButton.icon(
+                child: AppButton(
+                  text: AppStrings.resetFilters,
+                  variant: AppButtonVariant.text,
+                  icon: Icons.clear_all_rounded,
+                  foregroundColor: colors.danger,
                   onPressed: widget.onResetFilters,
-                  icon: Icon(
-                    Icons.clear_all_rounded,
-                    color: colors.danger,
-                    size: 16.r,
-                  ),
-                  label: AppText.body(
-                    AppStrings.resetFilters,
-                    color: colors.danger,
-                    fontSize: 11.sp,
-                  ),
                 ),
               ),
             ],

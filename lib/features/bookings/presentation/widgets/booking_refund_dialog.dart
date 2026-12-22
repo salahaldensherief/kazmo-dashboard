@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import '../../../../art_core/app_strings.dart';
+import '../../../../art_core/widgets/app_button.dart';
 import '../../../../core/utils/permission_extension.dart';
 import '../../../../core/utils/operational_branch.dart';
 import '../../../auth/domain/entities/user_entity.dart';
@@ -22,9 +23,10 @@ class BookingRefundButton extends StatelessWidget {
     if (!_authorized(context, user, booking.loungeId)) {
       return const SizedBox.shrink();
     }
-    return TextButton.icon(
-      icon: const Icon(Icons.currency_exchange),
-      label: Text(AppStrings.refundManage),
+    return AppButton(
+      text: AppStrings.refundManage,
+      variant: AppButtonVariant.text,
+      icon: Icons.currency_exchange,
       onPressed: () {
         final guard = BranchOperationGuard.capture(context, booking.loungeId);
         if (!guard.allows('billing_checkout')) return;
@@ -252,7 +254,9 @@ class _BookingRefundDialogState extends State<BookingRefundDialog> {
                             ? (v) => setState(() => _override = v ?? false)
                             : null,
                       ),
-                    FilledButton(
+                    AppButton(
+                      text: AppStrings.refundCreateRequest,
+                      variant: AppButtonVariant.primary,
                       onPressed:
                           enabled &&
                               selectedCollection != null &&
@@ -267,7 +271,6 @@ class _BookingRefundDialogState extends State<BookingRefundDialog> {
                               _override,
                             )
                           : null,
-                      child: Text(AppStrings.refundCreateRequest),
                     ),
                     const Divider(),
                     DropdownButtonFormField<String>(
@@ -311,7 +314,9 @@ class _BookingRefundDialogState extends State<BookingRefundDialog> {
                           : null,
                     ),
                     if (!ownOpenShift) Text(AppStrings.refundOwnShift),
-                    FilledButton(
+                    AppButton(
+                      text: AppStrings.refundRecordReturn,
+                      variant: AppButtonVariant.primary,
                       onPressed:
                           enabled &&
                               ownOpenShift &&
@@ -324,7 +329,6 @@ class _BookingRefundDialogState extends State<BookingRefundDialog> {
                               _evidence.text,
                             )
                           : null,
-                      child: Text(AppStrings.refundRecordReturn),
                     ),
                   ],
                 ],
@@ -332,13 +336,15 @@ class _BookingRefundDialogState extends State<BookingRefundDialog> {
             ),
           ),
           actions: [
-            TextButton(
+            AppButton(
+              text: AppStrings.retry,
+              variant: AppButtonVariant.text,
               onPressed: state.busy || !allowed ? null : () => cubit.load(),
-              child: Text(AppStrings.retry),
             ),
-            TextButton(
+            AppButton(
+              text: AppStrings.close,
+              variant: AppButtonVariant.text,
               onPressed: state.busy ? null : () => Navigator.of(context).pop(),
-              child: Text(AppStrings.close),
             ),
           ],
         );

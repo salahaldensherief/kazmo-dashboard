@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
 import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import 'package:play_spot_dashboard/features/lounges/domain/entities/lounge.dart';
 
@@ -164,21 +165,12 @@ class LoungeDiscountBanner extends StatelessWidget {
             ),
           ),
           if (onManageDiscount != null)
-            TextButton.icon(
+            AppButton(
+              text: 'manage_lounge_discount'.tr(),
+              variant: AppButtonVariant.text,
+              icon: Icons.tune_rounded,
+              foregroundColor: AppColorTokens.of(context).warning,
               onPressed: onManageDiscount,
-              icon: Icon(
-                Icons.tune_rounded,
-                size: 14.r,
-                color: AppColorTokens.of(context).warning,
-              ),
-              label: Text(
-                'manage_lounge_discount'.tr(),
-                style: TextStyle(
-                  color: AppColorTokens.of(context).warning,
-                  fontSize: 11.sp,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
             ),
         ],
       ),

@@ -217,14 +217,11 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
       child: Row(
         children: [
           Expanded(
-            child: OutlinedButton.icon(
+            child: AppButton(
+              text: '$label: ${_dateLabel(selected)}',
+              variant: AppButtonVariant.outlined,
+              icon: Icons.event_outlined,
               onPressed: () => _selectValidityDate(start: start),
-              icon: Icon(Icons.event_outlined),
-              label: Text(
-                '$label: ${_dateLabel(selected)}',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
             ),
           ),
           if (selected != null)

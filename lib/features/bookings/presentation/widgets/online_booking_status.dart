@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../../art_core/theme/play_spot_theme.dart';
+import '../../../../art_core/widgets/app_button.dart';
 import '../../../../core/di/di.dart';
 import '../../../../core/router/router_keys.dart';
 
@@ -97,12 +98,13 @@ class _OnlineBookingStatusState extends State<OnlineBookingStatus> {
             ),
           ),
           if (paused)
-            TextButton(
+            AppButton(
+              text: 'offline_workspace.resume'.tr(),
+              variant: AppButtonVariant.text,
               onPressed: () async {
                 await context.push(RouterKeys.loungeAdminOffline);
                 if (mounted) await _refresh();
               },
-              child: Text('offline_workspace.resume'.tr()),
             ),
           IconButton(
             onPressed: _refresh,

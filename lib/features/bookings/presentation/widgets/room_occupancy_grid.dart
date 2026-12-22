@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
 import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_state.dart';
@@ -88,10 +89,11 @@ class _RoomOccupancyGridState extends State<RoomOccupancyGrid> {
                   return const Center(child: CircularProgressIndicator());
                 }
                 if (roomState.status == RoomStatus.failure) {
-                  return TextButton.icon(
+                  return AppButton(
+                    text: 'retry'.tr(),
+                    variant: AppButtonVariant.text,
+                    icon: Icons.refresh,
                     onPressed: retry,
-                    icon: const Icon(Icons.refresh),
-                    label: Text('retry'.tr()),
                   );
                 }
                 return const SizedBox.shrink();
@@ -143,10 +145,11 @@ class _RoomOccupancyGridState extends State<RoomOccupancyGrid> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (isStale)
-                    TextButton.icon(
+                    AppButton(
+                      text: 'retry'.tr(),
+                      variant: AppButtonVariant.text,
+                      icon: Icons.refresh,
                       onPressed: retry,
-                      icon: const Icon(Icons.refresh),
-                      label: Text('retry'.tr()),
                     ),
                   Icon(
                     Icons.meeting_room_outlined,

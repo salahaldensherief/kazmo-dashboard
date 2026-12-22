@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
+import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/features/auth/domain/entities/user_entity.dart';
 import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
 import 'package:play_spot_dashboard/features/auth/presentation/login/login_state.dart';
@@ -143,12 +144,12 @@ void main() {
           language == 'ar' ? TextDirection.rtl : TextDirection.ltr,
         );
         final returnButton = find.widgetWithText(
-          FilledButton,
+          AppButton,
           AppStrings.refundRecordReturn,
         );
         await tester.ensureVisible(returnButton);
         await tester.pumpAndSettle();
-        expect(tester.widget<FilledButton>(returnButton).onPressed, isNull);
+        expect(tester.widget<AppButton>(returnButton).onPressed, isNull);
         expect(find.text(AppStrings.refundOwnShift), findsOneWidget);
         expect(find.text(AppStrings.refundSeparation), findsOneWidget);
         expect(

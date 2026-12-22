@@ -123,13 +123,15 @@ class _AddBookingDialogState extends State<AddBookingDialog> {
                   .tr(),
             ),
             actions: [
-              TextButton(
+              AppButton(
+                text: AppStrings.cancel,
+                variant: AppButtonVariant.text,
                 onPressed: () => Navigator.pop(dialogContext, false),
-                child: Text(AppStrings.cancel),
               ),
-              FilledButton(
+              AppButton(
+                text: 'booking_cash_confirmation_action'.tr(),
+                variant: AppButtonVariant.primary,
                 onPressed: () => Navigator.pop(dialogContext, true),
-                child: Text('booking_cash_confirmation_action'.tr()),
               ),
             ],
           ),

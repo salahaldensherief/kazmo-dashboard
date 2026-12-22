@@ -185,10 +185,11 @@ class _OpenTimeSessionDialogState extends State<OpenTimeSessionDialog> {
             if (pricingState.busy)
               const LinearProgressIndicator()
             else if (pricingState.error != null)
-              TextButton.icon(
+              AppButton(
+                text: pricingState.error!.tr(),
+                variant: AppButtonVariant.text,
+                icon: Icons.refresh,
                 onPressed: _pricing.load,
-                icon: const Icon(Icons.refresh),
-                label: Text(pricingState.error!.tr()),
               )
             else if (pricingState.pricing?.activities.isNotEmpty == true) ...[
               DropdownButtonFormField<String>(
@@ -220,15 +221,16 @@ class _OpenTimeSessionDialogState extends State<OpenTimeSessionDialog> {
               ),
               if (_activityId != null)
                 Text('activity_open_time_rate_notice'.tr()),
-              TextButton.icon(
+              AppButton(
+                text: 'activity_refresh_rates'.tr(),
+                variant: AppButtonVariant.text,
+                icon: Icons.refresh,
                 onPressed: _isSubmitting
                     ? null
                     : () {
                         setState(() => _activityId = null);
                         _pricing.load();
                       },
-                icon: const Icon(Icons.refresh),
-                label: Text('activity_refresh_rates'.tr()),
               ),
               SizedBox(height: 12.h),
             ],

@@ -10,6 +10,7 @@ import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking
 import 'package:play_spot_dashboard/features/rooms/presentation/cubit/room_cubit.dart';
 import 'package:play_spot_dashboard/features/rooms/presentation/cubit/room_state.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/widgets/bookings_collapsible_occupancy.dart';
+import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/widgets/room_occupancy_grid.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/widgets/room_session_timer.dart';
 import 'package:play_spot_dashboard/features/bookings/presentation/widgets/session_clock_host.dart';
@@ -199,7 +200,7 @@ void main() {
         rooms.setStatus(RoomStatus.failure);
         await tester.pump();
         final refreshes = rooms.refreshes;
-        await tester.tap(find.widgetWithIcon(TextButton, Icons.refresh).first);
+        await tester.tap(find.widgetWithIcon(AppButton, Icons.refresh).first);
         await tester.pump();
         expect(rooms.refreshes, refreshes + 1);
         expect(tester.takeException(), isNull);
@@ -238,7 +239,7 @@ void main() {
         await tester.pump();
         expect(bookings.attempts, attempts);
         final bookingRefreshes = bookings.refreshes;
-        await tester.tap(find.widgetWithIcon(TextButton, Icons.refresh).first);
+        await tester.tap(find.widgetWithIcon(AppButton, Icons.refresh).first);
         await tester.pump();
         expect(bookings.refreshes, bookingRefreshes + 1);
         bookings.setStatus(BookingStatusState.success);

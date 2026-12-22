@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
 import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/widgets/app_cached_image.dart';
 import '../../domain/entities/extra_entity.dart';
 import '../cubit/extras_cubit.dart';
@@ -184,19 +185,18 @@ class ExtraCardDesktop extends StatelessWidget {
         ),
         content: Text('${AppStrings.deleteWarning} "${extra.name}"?'),
         actions: [
-          TextButton(
+          AppButton(
+            text: AppStrings.cancel,
+            variant: AppButtonVariant.text,
             onPressed: () => Navigator.pop(dialogCtx),
-            child: Text(AppStrings.cancel),
           ),
-          TextButton(
+          AppButton(
+            text: AppStrings.delete,
+            variant: AppButtonVariant.danger,
             onPressed: () {
               context.read<ExtrasCubit>().deleteExtra(extra.id, loungeId);
               Navigator.pop(dialogCtx);
             },
-            child: Text(
-              AppStrings.delete,
-              style: TextStyle(color: AppColorTokens.of(context).danger),
-            ),
           ),
         ],
       ),

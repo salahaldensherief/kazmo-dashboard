@@ -382,10 +382,11 @@ class _RoomDialogState extends State<RoomDialog> {
                 else if (roomState.spaceTypesStatus == RoomStatus.loading)
                   LinearProgressIndicator()
                 else
-                  TextButton.icon(
+                  AppButton(
+                    text: AppStrings.roomSpaceTypesUnavailable,
+                    variant: AppButtonVariant.text,
+                    icon: Icons.refresh,
                     onPressed: context.read<RoomCubit>().loadSpaceTypes,
-                    icon: Icon(Icons.refresh),
-                    label: Text(AppStrings.roomSpaceTypesUnavailable),
                   ),
                 SizedBox(height: 24.h),
                 Text(
@@ -399,9 +400,10 @@ class _RoomDialogState extends State<RoomDialog> {
                 SizedBox(height: 10.h),
                 Text(AppStrings.roomActivitiesOptional),
                 if (canManageActivities)
-                  TextButton.icon(
-                    icon: Icon(Icons.add),
-                    label: Text(AppStrings.addNewActivity),
+                  AppButton(
+                    text: AppStrings.addNewActivity,
+                    variant: AppButtonVariant.text,
+                    icon: Icons.add,
                     onPressed: _isUploading ? null : _editActivity,
                   ),
                 if (activityTypes.isEmpty && categoryState.status.isLoading)
@@ -428,9 +430,10 @@ class _RoomDialogState extends State<RoomDialog> {
                     },
                   ),
                 if (widget.room != null) ...[
-                  TextButton.icon(
-                    icon: Icon(Icons.tune),
-                    label: Text(AppStrings.activityPricing),
+                  AppButton(
+                    text: AppStrings.activityPricing,
+                    variant: AppButtonVariant.text,
+                    icon: Icons.tune,
                     onPressed:
                         _isUploading ||
                             !setEquals(

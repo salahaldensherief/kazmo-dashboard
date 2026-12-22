@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:play_spot_dashboard/art_core/app_strings.dart';
 import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
 import '../../domain/entities/room_activity_pricing.dart';
 import '../cubit/room_activity_pricing_cubit.dart';
 
@@ -99,11 +100,12 @@ class _RoomActivityPricingDialogState extends State<RoomActivityPricingDialog> {
                     state.error!.tr(),
                     style: TextStyle(color: AppColorTokens.of(context).danger),
                   ),
-                  TextButton(
+                  AppButton(
+                    text: AppStrings.retry,
+                    variant: AppButtonVariant.text,
                     onPressed: state.busy
                         ? null
                         : context.read<RoomActivityPricingCubit>().load,
-                    child: Text(AppStrings.retry),
                   ),
                 ],
                 if (state.pricing case final pricing?) ...[
@@ -193,12 +195,15 @@ class _RoomActivityPricingDialogState extends State<RoomActivityPricingDialog> {
         ),
       ),
       actions: [
-        TextButton(
+        AppButton(
+          text: AppStrings.cancel,
+          variant: AppButtonVariant.text,
           onPressed: state.busy ? null : () => Navigator.pop(context),
-          child: Text(AppStrings.cancel),
         ),
-        FilledButton(
+        AppButton(
           key: const ValueKey('activity-save'),
+          text: AppStrings.saveChanges,
+          variant: AppButtonVariant.primary,
           onPressed: state.busy || state.pricing?.canConfigure != true
               ? null
               : () {
@@ -220,7 +225,6 @@ class _RoomActivityPricingDialogState extends State<RoomActivityPricingDialog> {
                   ];
                   context.read<RoomActivityPricingCubit>().save(mode, entries);
                 },
-          child: Text(AppStrings.saveChanges),
         ),
       ],
     ),
