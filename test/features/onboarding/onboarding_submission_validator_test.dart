@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/features/onboarding/domain/entities/lounge_draft_params.dart';
-import 'package:play_spot_dashboard/features/onboarding/domain/services/onboarding_submission_validator.dart';
+import 'package:kazmo_dashboard/features/onboarding/domain/entities/lounge_draft_params.dart';
+import 'package:kazmo_dashboard/features/onboarding/domain/services/onboarding_submission_validator.dart';
 
 void main() {
   const draft = LoungeDraftParams(

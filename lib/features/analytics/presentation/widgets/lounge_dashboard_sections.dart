@@ -1,8 +1,8 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
-import 'package:play_spot_dashboard/features/lounges/presentation/widgets/room_status_card.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_cubit.dart';
+import 'package:kazmo_dashboard/features/lounges/presentation/widgets/room_status_card.dart';
 import 'cockpit_kpi_grid.dart';
 import 'dashboard_flow_layout.dart';
 import 'growth_opportunities_panel.dart';

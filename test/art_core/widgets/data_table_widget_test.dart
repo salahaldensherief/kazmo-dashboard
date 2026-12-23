@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/art_core/widgets/data_table_widget.dart';
+import 'package:kazmo_dashboard/art_core/widgets/data_table_widget.dart';
 
 void main() {
   testWidgets('uses readable cards for table rows on mobile', (tester) async {

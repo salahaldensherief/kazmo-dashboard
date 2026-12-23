@@ -1,5 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:play_spot_dashboard/core/utils/app_logger.dart';
+import 'package:kazmo_dashboard/core/utils/app_logger.dart';
 import '../../domain/usecases/create_lounge_admin_usecase.dart';
 import '../../domain/usecases/delete_admin_usecase.dart';
 import '../../domain/usecases/get_admins_usecase.dart';

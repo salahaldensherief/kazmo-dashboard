@@ -2,10 +2,10 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:play_spot_dashboard/features/users/data/datasources/moderation_remote_data_source.dart';
-import 'package:play_spot_dashboard/features/users/data/models/user_ban_request_model.dart';
-import 'package:play_spot_dashboard/features/users/presentation/cubit/moderation_cubit.dart';
-import 'package:play_spot_dashboard/features/users/presentation/cubit/moderation_state.dart';
+import 'package:kazmo_dashboard/features/users/data/datasources/moderation_remote_data_source.dart';
+import 'package:kazmo_dashboard/features/users/data/models/user_ban_request_model.dart';
+import 'package:kazmo_dashboard/features/users/presentation/cubit/moderation_cubit.dart';
+import 'package:kazmo_dashboard/features/users/presentation/cubit/moderation_state.dart';
 
 class _Source extends Mock implements ModerationRemoteDataSource {}
 

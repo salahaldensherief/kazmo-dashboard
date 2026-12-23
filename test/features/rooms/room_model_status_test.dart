@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/features/rooms/data/models/room_model.dart';
-import 'package:play_spot_dashboard/features/rooms/domain/entities/room_entity.dart';
+import 'package:kazmo_dashboard/features/rooms/data/models/room_model.dart';
+import 'package:kazmo_dashboard/features/rooms/domain/entities/room_entity.dart';
 
 void main() {
   group('RoomModel operational status serialization', () {

@@ -1,56 +1,42 @@
 import 'package:flutter/material.dart';
 import 'access_loading_page.dart';
-import 'package:flutter/foundation.dart';
-import 'dart:js_interop';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/di/provider_scope.dart';
-import 'package:play_spot_dashboard/art_core/layouts/dashboard_shell.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/core/di/di.dart';
-import 'package:play_spot_dashboard/core/router/go_router_refresh_stream.dart';
-import 'package:play_spot_dashboard/core/utils/app_logger.dart';
-import 'package:play_spot_dashboard/core/router/lounge_admin_routes.dart';
-import 'package:play_spot_dashboard/core/router/router_guards.dart';
-import 'package:play_spot_dashboard/core/router/router_keys.dart';
-import 'package:play_spot_dashboard/core/router/super_admin_routes.dart';
-import 'package:play_spot_dashboard/features/analytics/presentation/dashboard_cubit.dart';
-import 'package:play_spot_dashboard/features/analytics/presentation/lounge_stats_cubit.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_screen.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_state.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
-import 'package:play_spot_dashboard/features/categories/presentation/categories/category_cubit.dart';
-import 'package:play_spot_dashboard/features/kyc/presentation/cubit/kyc_cubit.dart';
-import 'package:play_spot_dashboard/features/kyc/presentation/pages/kyc_pending_page.dart';
-import 'package:play_spot_dashboard/features/lounges/presentation/cubit/extras_cubit.dart';
-import 'package:play_spot_dashboard/features/lounges/presentation/cubit/lounge_cubit.dart';
-import 'package:play_spot_dashboard/features/onboarding/presentation/cubit/onboarding_cubit.dart';
-import 'package:play_spot_dashboard/features/onboarding/presentation/pages/lounge_setup_page.dart'
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/di/provider_scope.dart';
+import 'package:kazmo_dashboard/art_core/layouts/dashboard_shell.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/core/di/di.dart';
+import 'package:kazmo_dashboard/core/router/go_router_refresh_stream.dart';
+import 'package:kazmo_dashboard/core/utils/web_splash.dart';
+import 'package:kazmo_dashboard/core/router/lounge_admin_routes.dart';
+import 'package:kazmo_dashboard/core/router/router_guards.dart';
+import 'package:kazmo_dashboard/core/router/router_keys.dart';
+import 'package:kazmo_dashboard/core/router/super_admin_routes.dart';
+import 'package:kazmo_dashboard/features/analytics/presentation/dashboard_cubit.dart';
+import 'package:kazmo_dashboard/features/analytics/presentation/lounge_stats_cubit.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_cubit.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_screen.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_state.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
+import 'package:kazmo_dashboard/features/categories/presentation/categories/category_cubit.dart';
+import 'package:kazmo_dashboard/features/kyc/presentation/cubit/kyc_cubit.dart';
+import 'package:kazmo_dashboard/features/kyc/presentation/pages/kyc_pending_page.dart';
+import 'package:kazmo_dashboard/features/lounges/presentation/cubit/extras_cubit.dart';
+import 'package:kazmo_dashboard/features/lounges/presentation/cubit/lounge_cubit.dart';
+import 'package:kazmo_dashboard/features/onboarding/presentation/cubit/onboarding_cubit.dart';
+import 'package:kazmo_dashboard/features/onboarding/presentation/pages/lounge_setup_page.dart'
     as onboarding;
-import 'package:play_spot_dashboard/features/permissions/presentation/cubit/permissions_cubit.dart';
-import 'package:play_spot_dashboard/features/requests/presentation/client_requests_cubit.dart';
-import 'package:play_spot_dashboard/features/reviews/presentation/reviews_cubit.dart';
-import 'package:play_spot_dashboard/features/rooms/presentation/cubit/room_cubit.dart';
-import 'package:play_spot_dashboard/features/shifts/presentation/shift_management/shift_cubit.dart';
-import 'package:play_spot_dashboard/features/system/presentation/cubit/app_status_cubit.dart';
-import 'package:play_spot_dashboard/features/canteen/presentation/canteen_cubit.dart';
-
-@JS('removeSplash')
-external void _removeWebSplash();
-
-void _hideWebSplash() {
-  if (kIsWeb) {
-    try {
-      _removeWebSplash();
-    } catch (e) {
-      // If this fails the splash stays visible forever — must be visible in logs.
-      AppLogger.warning('Failed to hide web splash: $e');
-    }
-  }
-}
+import 'package:kazmo_dashboard/features/permissions/presentation/cubit/permissions_cubit.dart';
+import 'package:kazmo_dashboard/features/requests/presentation/client_requests_cubit.dart';
+import 'package:kazmo_dashboard/features/reviews/presentation/reviews_cubit.dart';
+import 'package:kazmo_dashboard/features/rooms/presentation/cubit/room_cubit.dart';
+import 'package:kazmo_dashboard/features/shifts/presentation/shift_management/shift_cubit.dart';
+import 'package:kazmo_dashboard/features/system/presentation/cubit/app_status_cubit.dart';
+import 'package:kazmo_dashboard/features/canteen/presentation/canteen_cubit.dart';
+import 'package:kazmo_dashboard/features/join_requests/presentation/join_request_cubit.dart';
+import 'package:kazmo_dashboard/features/join_requests/presentation/public_join_request_screen.dart';
 
 class AppRouter {
   final LoginCubit authCubit;
@@ -78,18 +64,27 @@ class AppRouter {
               buildWhen: (previous, current) =>
                   previous.status != current.status,
               builder: (context, authState) {
-                if (authState.status == LoginStatus.checking) {
+                if (authState.status == LoginStatus.initial ||
+                    authState.status == LoginStatus.checking) {
                   return Scaffold(
                     backgroundColor: AppColorTokens.of(context).canvas,
                   );
                 }
-                _hideWebSplash();
+                hideWebSplash();
                 return child;
               },
             ),
           );
         },
         routes: [
+          GoRoute(
+            path: RouterKeys.root,
+            pageBuilder: (context, state) => NoTransitionPage(
+              child: Scaffold(
+                backgroundColor: AppColorTokens.of(context).canvas,
+              ),
+            ),
+          ),
           GoRoute(
             path: RouterKeys.accessLoading,
             pageBuilder: (context, state) => NoTransitionPage(
@@ -108,6 +103,15 @@ class AppRouter {
             path: RouterKeys.login,
             pageBuilder: (context, state) =>
                 const NoTransitionPage(child: LoginScreen()),
+          ),
+          GoRoute(
+            path: RouterKeys.join,
+            pageBuilder: (context, state) => NoTransitionPage(
+              child: BlocProvider(
+                create: (_) => sl<JoinRequestCubit>(),
+                child: const PublicJoinRequestScreen(),
+              ),
+            ),
           ),
           GoRoute(
             path: RouterKeys.loungeOnboarding,

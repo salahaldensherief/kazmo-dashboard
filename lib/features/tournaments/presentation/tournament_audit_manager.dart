@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:play_spot_dashboard/core/utils/paginated_result.dart';
+import 'package:kazmo_dashboard/core/utils/paginated_result.dart';
 
 import '../domain/entities/tournament_audit_log_entity.dart';
 import '../domain/entities/tournament_match_entity.dart';

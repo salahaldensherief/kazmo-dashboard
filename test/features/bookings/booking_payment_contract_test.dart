@@ -5,9 +5,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:play_spot_dashboard/features/bookings/data/datasources/booking_remote_data_source_impl.dart';
-import 'package:play_spot_dashboard/features/bookings/data/models/booking_model.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
+import 'package:kazmo_dashboard/features/bookings/data/datasources/booking_remote_data_source_impl.dart';
+import 'package:kazmo_dashboard/features/bookings/data/models/booking_model.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/entities/booking.dart';
 
 void main() {
   test('walk-in creation has no client-side session or room fallback', () {

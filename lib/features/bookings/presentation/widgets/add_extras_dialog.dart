@@ -3,7 +3,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/core/di/di.dart';
+import 'package:kazmo_dashboard/core/di/di.dart';
 import '../../../../core/utils/text_field_language.dart';
 import '../../../../art_core/app_strings.dart';
 import '../../../../art_core/theme/app_color_tokens.dart';

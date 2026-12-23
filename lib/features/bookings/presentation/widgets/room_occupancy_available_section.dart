@@ -1,16 +1,16 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_radius_tokens.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_spacing_tokens.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_typography_tokens.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/art_core/widgets/kazmo/kazmo.dart';
-import 'package:play_spot_dashboard/core/utils/operational_branch.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/add_booking_dialog.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/open_time_session_dialog.dart';
-import 'package:play_spot_dashboard/features/rooms/domain/entities/room_entity.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/widgets/kazmo/kazmo.dart';
+import 'package:kazmo_dashboard/core/utils/operational_branch.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/add_booking_dialog.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/open_time_session_dialog.dart';
+import 'package:kazmo_dashboard/features/rooms/domain/entities/room_entity.dart';
 
 class RoomOccupancyAvailableSection extends StatelessWidget {
   final RoomEntity room;

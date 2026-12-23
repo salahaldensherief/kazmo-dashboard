@@ -1,14 +1,14 @@
-import 'package:play_spot_dashboard/features/offline_cashier/presentation/offline_workspace_state.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/presentation/offline_workspace_state.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/data/datasources/cashier_bootstrap_store.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/data/datasources/cashier_bootstrap_transport.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/data/datasources/cashier_bootstrap_refresher.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/data/datasources/local_cashier_commands.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/domain/entities/cashier_connection_mode.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/domain/entities/local_cashier_command.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/data/datasources/cashier_bootstrap_store.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/data/datasources/cashier_bootstrap_transport.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/data/datasources/cashier_bootstrap_refresher.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/data/datasources/local_cashier_commands.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/domain/entities/cashier_connection_mode.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/domain/entities/local_cashier_command.dart';
 import 'support/authority_harness.dart';
 
 class _Transport implements CashierBootstrapTransport {

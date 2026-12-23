@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:play_spot_dashboard/features/tournaments/domain/entities/tournament_match_entity.dart';
-import 'package:play_spot_dashboard/features/tournaments/domain/usecases/tournament_usecases.dart';
-import 'package:play_spot_dashboard/features/tournaments/presentation/tournament_audit_manager.dart';
+import 'package:kazmo_dashboard/features/tournaments/domain/entities/tournament_match_entity.dart';
+import 'package:kazmo_dashboard/features/tournaments/domain/usecases/tournament_usecases.dart';
+import 'package:kazmo_dashboard/features/tournaments/presentation/tournament_audit_manager.dart';
 
 class _GetLogs extends Mock implements GetTournamentAuditLogsUseCase {}
 

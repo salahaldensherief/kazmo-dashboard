@@ -3,16 +3,16 @@ import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/features/shifts/domain/entities/shift_entity.dart';
-import 'package:play_spot_dashboard/features/shifts/domain/entities/live_shift_overview_entity.dart';
-import 'package:play_spot_dashboard/features/shifts/domain/repositories/shift_repository.dart';
-import 'package:play_spot_dashboard/features/shifts/domain/use_cases/get_active_shift_use_case.dart';
-import 'package:play_spot_dashboard/features/shifts/domain/use_cases/get_lounge_live_shift_overview_use_case.dart';
-import 'package:play_spot_dashboard/features/shifts/domain/use_cases/open_shift_use_case.dart';
-import 'package:play_spot_dashboard/features/shifts/domain/use_cases/close_shift_use_case.dart';
-import 'package:play_spot_dashboard/features/shifts/presentation/shift_management/shift_cubit.dart';
-import 'package:play_spot_dashboard/features/shifts/presentation/shift_management/shift_state.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/features/shifts/domain/entities/shift_entity.dart';
+import 'package:kazmo_dashboard/features/shifts/domain/entities/live_shift_overview_entity.dart';
+import 'package:kazmo_dashboard/features/shifts/domain/repositories/shift_repository.dart';
+import 'package:kazmo_dashboard/features/shifts/domain/use_cases/get_active_shift_use_case.dart';
+import 'package:kazmo_dashboard/features/shifts/domain/use_cases/get_lounge_live_shift_overview_use_case.dart';
+import 'package:kazmo_dashboard/features/shifts/domain/use_cases/open_shift_use_case.dart';
+import 'package:kazmo_dashboard/features/shifts/domain/use_cases/close_shift_use_case.dart';
+import 'package:kazmo_dashboard/features/shifts/presentation/shift_management/shift_cubit.dart';
+import 'package:kazmo_dashboard/features/shifts/presentation/shift_management/shift_state.dart';
 
 class _Repository extends Mock implements ShiftRepository {}
 

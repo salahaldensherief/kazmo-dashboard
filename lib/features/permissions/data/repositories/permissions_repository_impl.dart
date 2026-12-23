@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/core/utils/paginated_result.dart';
-import 'package:play_spot_dashboard/core/utils/repository_helper.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/core/utils/paginated_result.dart';
+import 'package:kazmo_dashboard/core/utils/repository_helper.dart';
 import '../../domain/entities/permission_item_entity.dart';
 import '../../domain/repositories/permissions_repository.dart';
 import '../data_sources/permissions_remote_data_source.dart';

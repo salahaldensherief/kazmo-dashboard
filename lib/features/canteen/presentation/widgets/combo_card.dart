@@ -1,11 +1,11 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_cached_image.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_cached_image.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_dialog.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text.dart';
 import '../../domain/entities/canteen_combo_entity.dart';
 
 class ComboCard extends StatelessWidget {

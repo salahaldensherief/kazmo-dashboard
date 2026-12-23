@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_radius_tokens.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_spacing_tokens.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_typography_tokens.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
-import 'package:play_spot_dashboard/art_core/widgets/kazmo/kazmo.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_dialog.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text_field.dart';
+import 'package:kazmo_dashboard/art_core/widgets/kazmo/kazmo.dart';
 
 /// Blind Shift Closing Dialog (KAZMO Counter v3).
 /// Prompts the cashier ONLY for the physical counted cash (`p_counted_cash`) and notes.

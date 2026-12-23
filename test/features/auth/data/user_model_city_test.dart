@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/features/auth/data/models/user_model.dart';
+import 'package:kazmo_dashboard/features/auth/data/models/user_model.dart';
 
 void main() {
   group('UserModel & Profile City & Payload Sanitization Tests', () {

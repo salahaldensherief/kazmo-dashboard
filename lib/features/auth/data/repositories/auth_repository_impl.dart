@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/core/services/local_cache_service.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/core/services/local_cache_service.dart';
 import '../../domain/entities/user_entity.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../data_source/auth_remote_data_source.dart';

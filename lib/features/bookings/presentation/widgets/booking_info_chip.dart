@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text.dart';
 
 /// Small pill used for duration, play mode, controllers, screen size, discount.
 class BookingInfoChip extends StatelessWidget {

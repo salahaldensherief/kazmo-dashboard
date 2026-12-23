@@ -1,8 +1,8 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:play_spot_dashboard/features/lounges/domain/repositories/lounge_repository.dart';
-import 'package:play_spot_dashboard/features/lounges/presentation/cubit/lounge_cubit.dart';
+import 'package:kazmo_dashboard/features/lounges/domain/repositories/lounge_repository.dart';
+import 'package:kazmo_dashboard/features/lounges/presentation/cubit/lounge_cubit.dart';
 
 class _Repository extends Mock implements LoungeRepository {}
 

@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_spacing_tokens.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_typography_tokens.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_dialog.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text_field.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_cubit.dart';
 
 class OpenShiftDialog extends StatefulWidget {
   final FutureOr<void> Function(double) onConfirm;

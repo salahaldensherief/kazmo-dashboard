@@ -3,17 +3,17 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
-import 'package:play_spot_dashboard/core/router/router_keys.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_state.dart';
-import 'package:play_spot_dashboard/features/requests/presentation/client_requests_cubit.dart';
-import 'package:play_spot_dashboard/features/requests/presentation/client_requests_state.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text.dart';
+import 'package:kazmo_dashboard/core/router/router_keys.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/cubit/booking_state.dart';
+import 'package:kazmo_dashboard/features/requests/presentation/client_requests_cubit.dart';
+import 'package:kazmo_dashboard/features/requests/presentation/client_requests_state.dart';
 import 'activity_item.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/entities/booking.dart';
 
 class RecentActivityCard extends StatelessWidget {
   const RecentActivityCard({super.key, this.isSuperAdmin = false});

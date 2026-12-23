@@ -3,9 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:play_spot_dashboard/features/payouts/data/datasources/payout_remote_data_source.dart';
-import 'package:play_spot_dashboard/features/payouts/data/repositories/payout_repository_impl.dart';
-import 'package:play_spot_dashboard/features/payouts/domain/entities/payment_funds_review.dart';
+import 'package:kazmo_dashboard/features/payouts/data/datasources/payout_remote_data_source.dart';
+import 'package:kazmo_dashboard/features/payouts/data/repositories/payout_repository_impl.dart';
+import 'package:kazmo_dashboard/features/payouts/domain/entities/payment_funds_review.dart';
 
 void main() {
   late SupabaseClient client;

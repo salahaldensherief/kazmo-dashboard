@@ -2,24 +2,24 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_radius_tokens.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/booking_card_actions.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/booking_card_customer_row.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/booking_card_financial_row.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/booking_card_header.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/booking_card_schedule_box.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/booking_countdown_timer.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/booking_details_dialog.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/booking_products_preview.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/booking_session_progress.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/room_discount_dialog.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/entities/booking.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/booking_card_actions.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/booking_card_customer_row.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/booking_card_financial_row.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/booking_card_header.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/booking_card_schedule_box.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/booking_countdown_timer.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/booking_details_dialog.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/booking_products_preview.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/booking_session_progress.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/room_discount_dialog.dart';
 
 import '../../../auth/presentation/login/login_cubit.dart';
-import 'package:play_spot_dashboard/features/shifts/presentation/shift_management/shift_cubit.dart';
+import 'package:kazmo_dashboard/features/shifts/presentation/shift_management/shift_cubit.dart';
 
 /// Booking card (redesigned & decomposed).
 class BookingCard extends StatefulWidget {

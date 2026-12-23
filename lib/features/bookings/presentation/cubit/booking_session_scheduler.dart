@@ -1,8 +1,8 @@
 import 'dart:async';
-import 'package:play_spot_dashboard/core/utils/app_logger.dart';
-import 'package:play_spot_dashboard/core/audio/audio_service.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/repositories/booking_repository.dart';
+import 'package:kazmo_dashboard/core/utils/app_logger.dart';
+import 'package:kazmo_dashboard/core/audio/audio_service.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/entities/booking.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/repositories/booking_repository.dart';
 
 /// Handles local cashier alerts. Session completion must use the server's
 /// authoritative close RPC, never a generic status transition from a timer.

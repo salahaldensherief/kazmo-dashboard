@@ -5,8 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:play_spot_dashboard/features/lounges/data/repositories/lounge_payment_settings_repository_impl.dart';
-import 'package:play_spot_dashboard/features/lounges/domain/entities/lounge_payment_settings.dart';
+import 'package:kazmo_dashboard/features/lounges/data/repositories/lounge_payment_settings_repository_impl.dart';
+import 'package:kazmo_dashboard/features/lounges/domain/entities/lounge_payment_settings.dart';
 
 void main() {
   test('open-time settings fail closed through the canonical RPC', () {

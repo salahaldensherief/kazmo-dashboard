@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/core/utils/app_logger.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/core/utils/app_logger.dart';
 import '../../domain/entities/lounge_payment_settings.dart';
 import '../../domain/repositories/lounge_payment_settings_repository.dart';
 import '../models/lounge_payment_settings_model.dart';

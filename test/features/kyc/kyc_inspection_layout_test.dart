@@ -9,12 +9,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:play_spot_dashboard/features/kyc/domain/entities/kyc_request.dart';
-import 'package:play_spot_dashboard/features/kyc/domain/repositories/kyc_repository.dart';
-import 'package:play_spot_dashboard/features/kyc/domain/usecases/kyc_usecases.dart';
-import 'package:play_spot_dashboard/features/kyc/presentation/cubit/kyc_cubit.dart';
-import 'package:play_spot_dashboard/features/kyc/presentation/widgets/kyc_inspection_dialog.dart';
-import 'package:play_spot_dashboard/features/kyc/presentation/widgets/kyc_snapshot_details.dart';
+import 'package:kazmo_dashboard/features/kyc/domain/entities/kyc_request.dart';
+import 'package:kazmo_dashboard/features/kyc/domain/repositories/kyc_repository.dart';
+import 'package:kazmo_dashboard/features/kyc/domain/usecases/kyc_usecases.dart';
+import 'package:kazmo_dashboard/features/kyc/presentation/cubit/kyc_cubit.dart';
+import 'package:kazmo_dashboard/features/kyc/presentation/widgets/kyc_inspection_dialog.dart';
+import 'package:kazmo_dashboard/features/kyc/presentation/widgets/kyc_snapshot_details.dart';
 import '../../support/local_translations_loader.dart';
 
 class _Repository extends Mock implements KycRepository {}

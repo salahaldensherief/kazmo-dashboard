@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
-import 'package:play_spot_dashboard/features/bookings/data/models/booking_model.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
-import 'package:play_spot_dashboard/core/utils/venue_time_converter.dart';
+import 'package:kazmo_dashboard/features/bookings/data/models/booking_model.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/entities/booking.dart';
+import 'package:kazmo_dashboard/core/utils/venue_time_converter.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class BookingMutationHelper {

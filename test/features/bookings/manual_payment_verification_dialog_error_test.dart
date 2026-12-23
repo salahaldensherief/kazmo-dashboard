@@ -4,17 +4,17 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
-import 'package:play_spot_dashboard/features/auth/domain/entities/user_entity.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_state.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_state.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/manual_payment_verification_dialog.dart';
-import 'package:play_spot_dashboard/features/shifts/presentation/shift_management/shift_cubit.dart';
-import 'package:play_spot_dashboard/features/shifts/presentation/shift_management/shift_state.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:kazmo_dashboard/features/auth/domain/entities/user_entity.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_cubit.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_state.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/entities/booking.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/cubit/booking_state.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/manual_payment_verification_dialog.dart';
+import 'package:kazmo_dashboard/features/shifts/presentation/shift_management/shift_cubit.dart';
+import 'package:kazmo_dashboard/features/shifts/presentation/shift_management/shift_state.dart';
 
 class _MockBookingCubit extends Mock implements BookingCubit {}
 

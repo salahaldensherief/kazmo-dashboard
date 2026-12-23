@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:play_spot_dashboard/features/lounges/data/datasources/lounge_remote_data_source.dart';
-import 'package:play_spot_dashboard/features/lounges/data/models/lounge_model.dart';
-import 'package:play_spot_dashboard/features/lounges/data/repositories/lounge_cache_helper.dart';
+import 'package:kazmo_dashboard/features/lounges/data/datasources/lounge_remote_data_source.dart';
+import 'package:kazmo_dashboard/features/lounges/data/models/lounge_model.dart';
+import 'package:kazmo_dashboard/features/lounges/data/repositories/lounge_cache_helper.dart';
 import '../../support/mock_local_cache_service.dart';
 
 class _Remote extends Mock implements LoungeRemoteDataSource {}

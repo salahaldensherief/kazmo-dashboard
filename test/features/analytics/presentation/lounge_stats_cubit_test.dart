@@ -3,11 +3,11 @@ import 'dart:async';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/features/analytics/domain/entities/lounge_stats_entity.dart';
-import 'package:play_spot_dashboard/features/analytics/domain/usecases/get_lounge_owner_stats_usecase.dart';
-import 'package:play_spot_dashboard/features/analytics/presentation/lounge_stats_cubit.dart';
-import 'package:play_spot_dashboard/features/analytics/presentation/lounge_stats_state.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/features/analytics/domain/entities/lounge_stats_entity.dart';
+import 'package:kazmo_dashboard/features/analytics/domain/usecases/get_lounge_owner_stats_usecase.dart';
+import 'package:kazmo_dashboard/features/analytics/presentation/lounge_stats_cubit.dart';
+import 'package:kazmo_dashboard/features/analytics/presentation/lounge_stats_state.dart';
 
 class _StatsUseCase extends Mock implements GetLoungeOwnerStatsUseCase {}
 

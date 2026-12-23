@@ -2,7 +2,7 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:play_spot_dashboard/core/services/local_cache_service_impl.dart';
+import 'package:kazmo_dashboard/core/services/local_cache_service_impl.dart';
 import '../../support/mock_cache_preferences.dart';
 
 void main() {

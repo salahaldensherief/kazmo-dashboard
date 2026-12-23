@@ -2,16 +2,16 @@ import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:play_spot_dashboard/features/auth/domain/entities/user_entity.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_state.dart';
-import 'package:play_spot_dashboard/features/permissions/domain/entities/permission_item_entity.dart';
-import 'package:play_spot_dashboard/features/permissions/domain/use_cases/get_role_permissions_use_case.dart';
-import 'package:play_spot_dashboard/features/permissions/domain/use_cases/get_user_permissions_use_case.dart';
-import 'package:play_spot_dashboard/features/permissions/domain/use_cases/update_role_permission_use_case.dart';
-import 'package:play_spot_dashboard/features/permissions/presentation/cubit/permissions_cubit.dart';
-import 'package:play_spot_dashboard/features/shifts/presentation/shift_management/shift_cubit.dart';
-import 'package:play_spot_dashboard/features/shifts/presentation/shift_management/shift_state.dart';
+import 'package:kazmo_dashboard/features/auth/domain/entities/user_entity.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_cubit.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_state.dart';
+import 'package:kazmo_dashboard/features/permissions/domain/entities/permission_item_entity.dart';
+import 'package:kazmo_dashboard/features/permissions/domain/use_cases/get_role_permissions_use_case.dart';
+import 'package:kazmo_dashboard/features/permissions/domain/use_cases/get_user_permissions_use_case.dart';
+import 'package:kazmo_dashboard/features/permissions/domain/use_cases/update_role_permission_use_case.dart';
+import 'package:kazmo_dashboard/features/permissions/presentation/cubit/permissions_cubit.dart';
+import 'package:kazmo_dashboard/features/shifts/presentation/shift_management/shift_cubit.dart';
+import 'package:kazmo_dashboard/features/shifts/presentation/shift_management/shift_state.dart';
 import 'mock_permissions_repository.dart';
 
 class _Login extends Mock implements LoginCubit {}

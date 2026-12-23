@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/core/di/di.dart';
-import 'package:play_spot_dashboard/features/payouts/domain/entities/payment_funds_review.dart';
-import 'package:play_spot_dashboard/features/payouts/domain/repositories/payout_repository.dart';
-import 'package:play_spot_dashboard/features/payouts/presentation/widgets/record_payment_funds_dialog.dart';
+import 'package:kazmo_dashboard/core/di/di.dart';
+import 'package:kazmo_dashboard/features/payouts/domain/entities/payment_funds_review.dart';
+import 'package:kazmo_dashboard/features/payouts/domain/repositories/payout_repository.dart';
+import 'package:kazmo_dashboard/features/payouts/presentation/widgets/record_payment_funds_dialog.dart';
 
 void main() {
   testWidgets(

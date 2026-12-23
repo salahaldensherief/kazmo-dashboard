@@ -1,8 +1,8 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/core/audio/audio_service.dart';
-import 'package:play_spot_dashboard/core/di/di.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/core/audio/audio_service.dart';
+import 'package:kazmo_dashboard/core/di/di.dart';
 
 class TopBarAudioToggle extends StatelessWidget {
   const TopBarAudioToggle({super.key});

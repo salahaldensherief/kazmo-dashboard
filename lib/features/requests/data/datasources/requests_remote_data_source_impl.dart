@@ -1,14 +1,14 @@
-import 'package:play_spot_dashboard/core/error/backend_access_error.dart';
+import 'package:kazmo_dashboard/core/error/backend_access_error.dart';
 
 import '../../../../core/streams/refreshing_stream.dart';
 import 'requests_realtime_invalidations.dart';
 
 import 'package:flutter/foundation.dart';
-import 'package:play_spot_dashboard/core/utils/paginated_result.dart';
-import 'package:play_spot_dashboard/features/requests/data/datasources/requests_fallback_fetcher.dart';
-import 'package:play_spot_dashboard/features/requests/data/datasources/requests_remote_data_source.dart';
-import 'package:play_spot_dashboard/features/requests/data/models/client_request_model.dart';
-import 'package:play_spot_dashboard/features/requests/data/models/client_request_parser.dart';
+import 'package:kazmo_dashboard/core/utils/paginated_result.dart';
+import 'package:kazmo_dashboard/features/requests/data/datasources/requests_fallback_fetcher.dart';
+import 'package:kazmo_dashboard/features/requests/data/datasources/requests_remote_data_source.dart';
+import 'package:kazmo_dashboard/features/requests/data/models/client_request_model.dart';
+import 'package:kazmo_dashboard/features/requests/data/models/client_request_parser.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class RequestsRemoteDataSourceImpl implements RequestsRemoteDataSource {

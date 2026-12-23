@@ -8,11 +8,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/features/support/domain/entities/support_ticket_entity.dart';
-import 'package:play_spot_dashboard/features/support/presentation/support_cubit.dart';
-import 'package:play_spot_dashboard/features/support/presentation/support_state.dart';
-import 'package:play_spot_dashboard/features/support/presentation/support_tickets_screen.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/features/support/domain/entities/support_ticket_entity.dart';
+import 'package:kazmo_dashboard/features/support/presentation/support_cubit.dart';
+import 'package:kazmo_dashboard/features/support/presentation/support_state.dart';
+import 'package:kazmo_dashboard/features/support/presentation/support_tickets_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../support/local_translations_loader.dart';

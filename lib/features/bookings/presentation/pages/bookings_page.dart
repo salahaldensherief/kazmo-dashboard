@@ -1,6 +1,6 @@
-import 'package:play_spot_dashboard/core/utils/operational_branch.dart';
-import 'package:play_spot_dashboard/features/permissions/presentation/cubit/permissions_cubit.dart';
-import 'package:play_spot_dashboard/features/permissions/presentation/cubit/permissions_state.dart';
+import 'package:kazmo_dashboard/core/utils/operational_branch.dart';
+import 'package:kazmo_dashboard/features/permissions/presentation/cubit/permissions_cubit.dart';
+import 'package:kazmo_dashboard/features/permissions/presentation/cubit/permissions_state.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/router/router_keys.dart';
@@ -11,28 +11,28 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/widgets/shimmer_loading.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_state.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/add_booking_dialog.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/booking_details_dialog.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/booking_filter_bar.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/bookings_active_grid.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/bookings_cockpit_tabs.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/bookings_requests_sidebar.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/kazmo_live_ops_board.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/session_clock_host.dart';
-import 'package:play_spot_dashboard/features/lounges/presentation/cubit/extras_cubit.dart';
-import 'package:play_spot_dashboard/features/lounges/presentation/cubit/lounge_cubit.dart';
-import 'package:play_spot_dashboard/features/lounges/presentation/widgets/lounge_discount_banner.dart';
-import 'package:play_spot_dashboard/features/requests/presentation/client_requests_cubit.dart';
-import 'package:play_spot_dashboard/features/rooms/presentation/cubit/room_cubit.dart';
-import 'package:play_spot_dashboard/features/shifts/domain/entities/shift_entity.dart';
-import 'package:play_spot_dashboard/features/shifts/presentation/shift_management/shift_cubit.dart';
-import 'package:play_spot_dashboard/features/shifts/presentation/shift_management/shift_state.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/shimmer_loading.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/entities/booking.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/cubit/booking_state.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/add_booking_dialog.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/booking_details_dialog.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/booking_filter_bar.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/bookings_active_grid.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/bookings_cockpit_tabs.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/bookings_requests_sidebar.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/kazmo_live_ops_board.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/session_clock_host.dart';
+import 'package:kazmo_dashboard/features/lounges/presentation/cubit/extras_cubit.dart';
+import 'package:kazmo_dashboard/features/lounges/presentation/cubit/lounge_cubit.dart';
+import 'package:kazmo_dashboard/features/lounges/presentation/widgets/lounge_discount_banner.dart';
+import 'package:kazmo_dashboard/features/requests/presentation/client_requests_cubit.dart';
+import 'package:kazmo_dashboard/features/rooms/presentation/cubit/room_cubit.dart';
+import 'package:kazmo_dashboard/features/shifts/domain/entities/shift_entity.dart';
+import 'package:kazmo_dashboard/features/shifts/presentation/shift_management/shift_cubit.dart';
+import 'package:kazmo_dashboard/features/shifts/presentation/shift_management/shift_state.dart';
 
 /// Redesigned Modern & Immersive Web Bookings & Live Sessions Page
 class BookingsPage extends StatefulWidget {

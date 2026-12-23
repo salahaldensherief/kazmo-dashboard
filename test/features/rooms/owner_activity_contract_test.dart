@@ -3,9 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:play_spot_dashboard/features/categories/data/data_source/remote/category_remote_data_source.dart';
-import 'package:play_spot_dashboard/features/categories/data/models/activity_type_model.dart';
-import 'package:play_spot_dashboard/features/bookings/data/datasources/booking_remote_data_source_impl.dart';
+import 'package:kazmo_dashboard/features/categories/data/data_source/remote/category_remote_data_source.dart';
+import 'package:kazmo_dashboard/features/categories/data/models/activity_type_model.dart';
+import 'package:kazmo_dashboard/features/bookings/data/datasources/booking_remote_data_source_impl.dart';
 
 void main() {
   test('owner activity scope survives DTO/cache and uses scoped RPC', () async {

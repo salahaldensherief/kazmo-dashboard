@@ -4,11 +4,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:play_spot_dashboard/features/loyalty/data/datasources/loyalty_remote_data_source_impl.dart';
-import 'package:play_spot_dashboard/features/loyalty/data/repositories/loyalty_repository_impl.dart';
-import 'package:play_spot_dashboard/features/loyalty/domain/usecases/loyalty_usecases.dart';
-import 'package:play_spot_dashboard/features/loyalty/presentation/cubit/loyalty_cubit.dart';
-import 'package:play_spot_dashboard/features/loyalty/presentation/cubit/loyalty_state.dart';
+import 'package:kazmo_dashboard/features/loyalty/data/datasources/loyalty_remote_data_source_impl.dart';
+import 'package:kazmo_dashboard/features/loyalty/data/repositories/loyalty_repository_impl.dart';
+import 'package:kazmo_dashboard/features/loyalty/domain/usecases/loyalty_usecases.dart';
+import 'package:kazmo_dashboard/features/loyalty/presentation/cubit/loyalty_cubit.dart';
+import 'package:kazmo_dashboard/features/loyalty/presentation/cubit/loyalty_state.dart';
 
 LoyaltyCubit makeCubit(SupabaseClient client) {
   final repository = LoyaltyRepositoryImpl(LoyaltyRemoteDataSourceImpl(client));

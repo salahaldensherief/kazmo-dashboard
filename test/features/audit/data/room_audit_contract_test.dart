@@ -3,9 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:play_spot_dashboard/features/audit/data/datasources/audit_remote_datasource.dart';
-import 'package:play_spot_dashboard/features/audit/data/repositories/audit_repository_impl.dart';
-import 'package:play_spot_dashboard/features/audit/domain/usecases/get_timeline_logs_usecase.dart';
+import 'package:kazmo_dashboard/features/audit/data/datasources/audit_remote_datasource.dart';
+import 'package:kazmo_dashboard/features/audit/data/repositories/audit_repository_impl.dart';
+import 'package:kazmo_dashboard/features/audit/domain/usecases/get_timeline_logs_usecase.dart';
 
 void main() {
   const params = GetTimelineLogsParams(

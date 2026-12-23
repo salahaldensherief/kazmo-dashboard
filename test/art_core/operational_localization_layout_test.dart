@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:play_spot_dashboard/features/pricing/presentation/widgets/pricing_weekly_preview_bar.dart';
-import 'package:play_spot_dashboard/features/system/presentation/widgets/maintenance_overlay.dart';
+import 'package:kazmo_dashboard/features/pricing/presentation/widgets/pricing_weekly_preview_bar.dart';
+import 'package:kazmo_dashboard/features/system/presentation/widgets/maintenance_overlay.dart';
 import '../support/local_translations_loader.dart';
 
 void main() {

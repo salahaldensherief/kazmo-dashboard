@@ -7,10 +7,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:play_spot_dashboard/features/onboarding/domain/entities/lounge_draft_params.dart';
-import 'package:play_spot_dashboard/features/onboarding/presentation/cubit/onboarding_state.dart';
-import 'package:play_spot_dashboard/features/onboarding/presentation/widgets/onboarding_review_summary.dart';
-import 'package:play_spot_dashboard/features/rooms/domain/entities/room_entity.dart';
+import 'package:kazmo_dashboard/features/onboarding/domain/entities/lounge_draft_params.dart';
+import 'package:kazmo_dashboard/features/onboarding/presentation/cubit/onboarding_state.dart';
+import 'package:kazmo_dashboard/features/onboarding/presentation/widgets/onboarding_review_summary.dart';
+import 'package:kazmo_dashboard/features/rooms/domain/entities/room_entity.dart';
 import '../../support/local_translations_loader.dart';
 
 void main() {

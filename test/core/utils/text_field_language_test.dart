@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/core/utils/app_validator.dart';
-import 'package:play_spot_dashboard/core/utils/text_field_language.dart';
+import 'package:kazmo_dashboard/core/utils/app_validator.dart';
+import 'package:kazmo_dashboard/core/utils/text_field_language.dart';
 
 void main() {
   test(

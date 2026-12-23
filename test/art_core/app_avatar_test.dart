@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_avatar.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_avatar.dart';
 
 class _UndecodableAvatar extends ImageProvider<int> {
   @override

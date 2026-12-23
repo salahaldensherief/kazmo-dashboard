@@ -2,12 +2,12 @@ import 'dart:async';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/features/audit/domain/entities/audit_log_entity.dart';
-import 'package:play_spot_dashboard/features/audit/domain/usecases/export_audit_logs_csv_usecase.dart';
-import 'package:play_spot_dashboard/features/audit/domain/usecases/get_audit_logs_usecase.dart';
-import 'package:play_spot_dashboard/features/audit/presentation/audit_cubit.dart';
-import 'package:play_spot_dashboard/features/audit/presentation/audit_state.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/features/audit/domain/entities/audit_log_entity.dart';
+import 'package:kazmo_dashboard/features/audit/domain/usecases/export_audit_logs_csv_usecase.dart';
+import 'package:kazmo_dashboard/features/audit/domain/usecases/get_audit_logs_usecase.dart';
+import 'package:kazmo_dashboard/features/audit/presentation/audit_cubit.dart';
+import 'package:kazmo_dashboard/features/audit/presentation/audit_state.dart';
 
 class MockGetAuditLogsUsecase extends Mock implements GetAuditLogsUsecase {}
 

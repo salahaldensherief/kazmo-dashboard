@@ -2,18 +2,18 @@ import 'dart:async';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:play_spot_dashboard/core/audio/audio_service.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/core/utils/paginated_result.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/repositories/booking_repository.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/usecases/confirm_cash_payment.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/usecases/create_booking.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/usecases/start_booking_session.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/usecases/update_booking_status.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/usecases/watch_bookings.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_state.dart';
+import 'package:kazmo_dashboard/core/audio/audio_service.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/core/utils/paginated_result.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/entities/booking.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/repositories/booking_repository.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/usecases/confirm_cash_payment.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/usecases/create_booking.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/usecases/start_booking_session.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/usecases/update_booking_status.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/usecases/watch_bookings.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/cubit/booking_state.dart';
 
 class _Repository extends Mock implements BookingRepository {}
 

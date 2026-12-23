@@ -3,11 +3,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:play_spot_dashboard/features/audit/data/datasources/audit_remote_datasource.dart';
-import 'package:play_spot_dashboard/features/audit/data/models/audit_log_model.dart';
-import 'package:play_spot_dashboard/features/audit/domain/usecases/get_audit_logs_usecase.dart';
-import 'package:play_spot_dashboard/features/audit/domain/usecases/get_timeline_logs_usecase.dart';
-import 'package:play_spot_dashboard/features/audit/domain/usecases/export_audit_logs_csv_usecase.dart';
+import 'package:kazmo_dashboard/features/audit/data/datasources/audit_remote_datasource.dart';
+import 'package:kazmo_dashboard/features/audit/data/models/audit_log_model.dart';
+import 'package:kazmo_dashboard/features/audit/domain/usecases/get_audit_logs_usecase.dart';
+import 'package:kazmo_dashboard/features/audit/domain/usecases/get_timeline_logs_usecase.dart';
+import 'package:kazmo_dashboard/features/audit/domain/usecases/export_audit_logs_csv_usecase.dart';
 
 void main() {
   test('CSV continues past a full batch using the stable cursor', () async {

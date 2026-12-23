@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_radius_tokens.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_spacing_tokens.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_typography_tokens.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/art_core/widgets/kazmo/kazmo_device_chip.dart';
-import 'package:play_spot_dashboard/art_core/widgets/kazmo/kazmo_device_stage.dart';
-import 'package:play_spot_dashboard/art_core/widgets/kazmo/kazmo_money_text.dart';
-import 'package:play_spot_dashboard/art_core/widgets/kazmo/kazmo_reason_line.dart';
-import 'package:play_spot_dashboard/art_core/widgets/kazmo/kazmo_tag.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/widgets/kazmo/kazmo_device_chip.dart';
+import 'package:kazmo_dashboard/art_core/widgets/kazmo/kazmo_device_stage.dart';
+import 'package:kazmo_dashboard/art_core/widgets/kazmo/kazmo_money_text.dart';
+import 'package:kazmo_dashboard/art_core/widgets/kazmo/kazmo_reason_line.dart';
+import 'package:kazmo_dashboard/art_core/widgets/kazmo/kazmo_tag.dart';
 
 /// Counter v3 Live Ops station card matching `docs/design/kazmo/figma-spec/src/30-live-ops.js`:
 /// title + state tag -> platform + Open Area badge -> DeviceStage -> who/money -> actions.

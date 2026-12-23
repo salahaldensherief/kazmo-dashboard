@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:play_spot_dashboard/core/utils/app_logger.dart';
-import 'package:play_spot_dashboard/core/utils/optimistic_update_extension.dart';
+import 'package:kazmo_dashboard/core/utils/app_logger.dart';
+import 'package:kazmo_dashboard/core/utils/optimistic_update_extension.dart';
 import '../domain/entities/tournament_participant_entity.dart';
 import '../domain/usecases/tournament_participant_usecases.dart';
 import 'tournament_participants_state.dart';

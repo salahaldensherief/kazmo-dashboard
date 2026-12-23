@@ -1,17 +1,17 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_radius_tokens.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_spacing_tokens.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_typography_tokens.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
-import 'package:play_spot_dashboard/art_core/widgets/kazmo/kazmo.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/room_occupancy_active_section.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/room_occupancy_available_section.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/room_occupancy_walk_in_section.dart';
-import 'package:play_spot_dashboard/features/rooms/domain/entities/room_entity.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text.dart';
+import 'package:kazmo_dashboard/art_core/widgets/kazmo/kazmo.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/entities/booking.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/room_occupancy_active_section.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/room_occupancy_available_section.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/room_occupancy_walk_in_section.dart';
+import 'package:kazmo_dashboard/features/rooms/domain/entities/room_entity.dart';
 import 'room_equipment_artwork.dart';
 
 class RoomOccupancyCard extends StatelessWidget {

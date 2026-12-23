@@ -1,5 +1,5 @@
 import '../../support/booking_test_access.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
 import 'dart:async';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -8,15 +8,15 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/repositories/booking_repository.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_state.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/add_booking_dialog.dart';
-import 'package:play_spot_dashboard/features/rooms/domain/entities/room_entity.dart';
-import 'package:play_spot_dashboard/features/rooms/presentation/cubit/room_cubit.dart';
-import 'package:play_spot_dashboard/features/rooms/presentation/cubit/room_state.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/entities/booking.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/repositories/booking_repository.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/cubit/booking_state.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/add_booking_dialog.dart';
+import 'package:kazmo_dashboard/features/rooms/domain/entities/room_entity.dart';
+import 'package:kazmo_dashboard/features/rooms/presentation/cubit/room_cubit.dart';
+import 'package:kazmo_dashboard/features/rooms/presentation/cubit/room_state.dart';
 import '../../support/local_translations_loader.dart';
 
 class _Bookings extends Mock implements BookingCubit {}

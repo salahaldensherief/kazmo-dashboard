@@ -1,13 +1,13 @@
-import 'package:play_spot_dashboard/core/utils/operational_branch.dart';
+import 'package:kazmo_dashboard/core/utils/operational_branch.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_adaptive_page_header.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
-import 'package:play_spot_dashboard/features/categories/presentation/categories/category_cubit.dart';
-import 'package:play_spot_dashboard/features/rooms/presentation/widgets/room_dialog.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_adaptive_page_header.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_cubit.dart';
+import 'package:kazmo_dashboard/features/categories/presentation/categories/category_cubit.dart';
+import 'package:kazmo_dashboard/features/rooms/presentation/widgets/room_dialog.dart';
 import '../../../permissions/presentation/cubit/permissions_cubit.dart';
 import '../cubit/room_cubit.dart';
 

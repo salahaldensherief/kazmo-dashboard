@@ -1,5 +1,5 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:play_spot_dashboard/core/utils/app_logger.dart';
+import 'package:kazmo_dashboard/core/utils/app_logger.dart';
 import '../../../../core/utils/paginated_result.dart';
 import '../models/points_transaction_model.dart';
 

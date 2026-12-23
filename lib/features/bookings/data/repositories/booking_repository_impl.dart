@@ -1,12 +1,12 @@
 import 'package:dartz/dartz.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/core/utils/paginated_result.dart';
-import 'package:play_spot_dashboard/features/bookings/data/datasources/booking_realtime_datasource.dart';
-import 'package:play_spot_dashboard/features/bookings/data/datasources/booking_remote_data_source.dart';
-import 'package:play_spot_dashboard/features/bookings/data/models/booking_model.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/entities/customer_cancellation_summary.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/repositories/booking_repository.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/core/utils/paginated_result.dart';
+import 'package:kazmo_dashboard/features/bookings/data/datasources/booking_realtime_datasource.dart';
+import 'package:kazmo_dashboard/features/bookings/data/datasources/booking_remote_data_source.dart';
+import 'package:kazmo_dashboard/features/bookings/data/models/booking_model.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/entities/booking.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/entities/customer_cancellation_summary.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/repositories/booking_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class BookingRepositoryImpl implements BookingRepository {

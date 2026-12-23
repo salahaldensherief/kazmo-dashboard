@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:play_spot_dashboard/features/onboarding/data/datasources/onboarding_remote_data_source.dart';
-import 'package:play_spot_dashboard/features/onboarding/data/repositories/onboarding_repository_impl.dart';
-import 'package:play_spot_dashboard/features/onboarding/domain/entities/onboarding_room_payload.dart';
-import 'package:play_spot_dashboard/features/rooms/domain/entities/room_entity.dart';
+import 'package:kazmo_dashboard/features/onboarding/data/datasources/onboarding_remote_data_source.dart';
+import 'package:kazmo_dashboard/features/onboarding/data/repositories/onboarding_repository_impl.dart';
+import 'package:kazmo_dashboard/features/onboarding/domain/entities/onboarding_room_payload.dart';
+import 'package:kazmo_dashboard/features/rooms/domain/entities/room_entity.dart';
 
 class _Remote extends Mock implements OnboardingRemoteDataSource {}
 

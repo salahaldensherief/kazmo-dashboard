@@ -1,8 +1,8 @@
 import 'package:dartz/dartz.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/features/rooms/domain/entities/room_entity.dart';
-import 'package:play_spot_dashboard/features/lounges/domain/entities/extra_entity.dart';
-import 'package:play_spot_dashboard/features/lounges/domain/entities/lounge.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/features/rooms/domain/entities/room_entity.dart';
+import 'package:kazmo_dashboard/features/lounges/domain/entities/extra_entity.dart';
+import 'package:kazmo_dashboard/features/lounges/domain/entities/lounge.dart';
 import '../../domain/repositories/onboarding_repository.dart';
 import '../datasources/onboarding_remote_data_source.dart';
 import '../../domain/entities/saved_onboarding_draft.dart';

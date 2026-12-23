@@ -49,7 +49,7 @@ class DashboardSidebar extends StatelessWidget {
               ),
               child: Column(
                 children: [
-                  const SizedBox(height: AppSpacingTokens.s20),
+                  const SizedBox(height: AppSpacingTokens.s24),
                   _buildLogo(context, user),
                   const SizedBox(height: AppSpacingTokens.s16),
                   Expanded(

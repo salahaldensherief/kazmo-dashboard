@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/widgets/custom_dropdown.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/widgets/custom_dropdown.dart';
 import '../../domain/entities/room_space_type.dart';
 import 'room_space_type_label.dart';
 

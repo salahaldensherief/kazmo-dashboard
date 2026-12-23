@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
-import 'package:play_spot_dashboard/art_core/theme/theme_mode_controller.dart';
+import 'package:kazmo_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:kazmo_dashboard/art_core/theme/theme_mode_controller.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 double _contrast(Color a, Color b) {

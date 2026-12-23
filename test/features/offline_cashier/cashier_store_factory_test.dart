@@ -6,11 +6,11 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/data/datasources/cashier_store_factory_impl.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/data/datasources/offline_key_vault.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/domain/entities/cashier_connection_mode.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/domain/repositories/offline_cashier_repository.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/data/datasources/cashier_store_factory_impl.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/data/datasources/offline_key_vault.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/domain/entities/cashier_connection_mode.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/domain/repositories/offline_cashier_repository.dart';
 import 'support/authority_harness.dart';
 
 class _Keys extends Mock implements OfflineKeyVault {}

@@ -9,14 +9,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_state.dart';
-import 'package:play_spot_dashboard/features/kyc/presentation/cubit/kyc_cubit.dart';
-import 'package:play_spot_dashboard/features/kyc/presentation/cubit/kyc_state.dart';
-import 'package:play_spot_dashboard/features/onboarding/presentation/cubit/onboarding_cubit.dart';
-import 'package:play_spot_dashboard/features/onboarding/domain/entities/lounge_draft_params.dart';
-import 'package:play_spot_dashboard/features/onboarding/presentation/cubit/onboarding_state.dart';
-import 'package:play_spot_dashboard/features/onboarding/presentation/widgets/lounge_setup_view.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_cubit.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_state.dart';
+import 'package:kazmo_dashboard/features/kyc/presentation/cubit/kyc_cubit.dart';
+import 'package:kazmo_dashboard/features/kyc/presentation/cubit/kyc_state.dart';
+import 'package:kazmo_dashboard/features/onboarding/presentation/cubit/onboarding_cubit.dart';
+import 'package:kazmo_dashboard/features/onboarding/domain/entities/lounge_draft_params.dart';
+import 'package:kazmo_dashboard/features/onboarding/presentation/cubit/onboarding_state.dart';
+import 'package:kazmo_dashboard/features/onboarding/presentation/widgets/lounge_setup_view.dart';
 import '../../support/local_translations_loader.dart';
 
 class _Onboarding extends Mock implements OnboardingCubit {}

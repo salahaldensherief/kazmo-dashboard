@@ -1,6 +1,6 @@
-import 'package:play_spot_dashboard/core/error/backend_access_error.dart';
+import 'package:kazmo_dashboard/core/error/backend_access_error.dart';
 import 'package:flutter/foundation.dart';
-import 'package:play_spot_dashboard/features/requests/data/models/client_request_model.dart';
+import 'package:kazmo_dashboard/features/requests/data/models/client_request_model.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class RequestsFallbackFetcher {

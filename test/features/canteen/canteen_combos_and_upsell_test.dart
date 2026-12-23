@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/features/canteen/data/models/canteen_combo_model.dart';
-import 'package:play_spot_dashboard/features/canteen/data/models/low_stock_alert_model.dart';
-import 'package:play_spot_dashboard/features/canteen/data/models/upsell_conversion_model.dart';
-import 'package:play_spot_dashboard/features/canteen/data/models/upsell_rule_model.dart';
-import 'package:play_spot_dashboard/features/canteen/domain/entities/canteen_combo_component_entity.dart';
-import 'package:play_spot_dashboard/features/canteen/domain/entities/canteen_combo_entity.dart';
-import 'package:play_spot_dashboard/features/requests/data/models/canteen_item_extractor.dart';
+import 'package:kazmo_dashboard/features/canteen/data/models/canteen_combo_model.dart';
+import 'package:kazmo_dashboard/features/canteen/data/models/low_stock_alert_model.dart';
+import 'package:kazmo_dashboard/features/canteen/data/models/upsell_conversion_model.dart';
+import 'package:kazmo_dashboard/features/canteen/data/models/upsell_rule_model.dart';
+import 'package:kazmo_dashboard/features/canteen/domain/entities/canteen_combo_component_entity.dart';
+import 'package:kazmo_dashboard/features/canteen/domain/entities/canteen_combo_entity.dart';
+import 'package:kazmo_dashboard/features/requests/data/models/canteen_item_extractor.dart';
 
 void main() {
   group('Canteen Combo Financial & Margin Analytics', () {

@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/core/utils/repository_helper.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/core/utils/repository_helper.dart';
 import '../models/shift_expense_model.dart';
 import '../models/shift_model.dart';
 import '../models/shift_payment_model.dart';

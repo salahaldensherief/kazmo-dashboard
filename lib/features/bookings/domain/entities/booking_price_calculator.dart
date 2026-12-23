@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:play_spot_dashboard/features/rooms/domain/entities/room_entity.dart';
+import 'package:kazmo_dashboard/features/rooms/domain/entities/room_entity.dart';
 
 class BookingPriceCalculation extends Equatable {
   final double pricePerHour;

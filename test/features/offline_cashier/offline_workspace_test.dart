@@ -7,19 +7,19 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/domain/repositories/cashier_workspace_store.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/domain/repositories/offline_cashier_repository.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/domain/entities/local_cashier_command.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/domain/entities/cashier_connection_mode.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/domain/entities/cashier_sync_result.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/presentation/offline_workspace_cubit.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/presentation/offline_workspace_page.dart';
-import 'package:play_spot_dashboard/features/auth/domain/entities/user_entity.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_state.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/domain/repositories/cashier_workspace_store.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/domain/repositories/offline_cashier_repository.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/domain/entities/local_cashier_command.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/domain/entities/cashier_connection_mode.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/domain/entities/cashier_sync_result.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/presentation/offline_workspace_cubit.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/presentation/offline_workspace_page.dart';
+import 'package:kazmo_dashboard/features/auth/domain/entities/user_entity.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_cubit.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_state.dart';
 import '../../support/local_translations_loader.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
 
 class _Store extends Mock implements CashierWorkspaceStore {}
 

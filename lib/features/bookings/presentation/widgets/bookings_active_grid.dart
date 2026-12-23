@@ -1,14 +1,14 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_empty_state_widget.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/booking_card.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/bookings_finished_data_table.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/live_session_card.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/live_sessions_operations_board.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_empty_state_widget.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/entities/booking.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/booking_card.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/bookings_finished_data_table.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/live_session_card.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/live_sessions_operations_board.dart';
 
 class BookingsActiveGrid extends StatelessWidget {
   final List<Booking> bookings;

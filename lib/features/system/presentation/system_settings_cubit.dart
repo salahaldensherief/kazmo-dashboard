@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/features/lounges/domain/repositories/lounge_repository.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/features/lounges/domain/repositories/lounge_repository.dart';
 import '../domain/entities/app_status_entity.dart';
 import '../domain/entities/announcement_entity.dart';
 import '../domain/usecases/get_app_status_usecase.dart';

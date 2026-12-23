@@ -4,10 +4,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/data/datasources/supabase_cashier_authority_transport.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/data/datasources/supabase_cashier_sync_transport.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/data/datasources/supabase_cashier_bootstrap_transport.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/domain/entities/cashier_connection_mode.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/data/datasources/supabase_cashier_authority_transport.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/data/datasources/supabase_cashier_sync_transport.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/data/datasources/supabase_cashier_bootstrap_transport.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/domain/entities/cashier_connection_mode.dart';
 
 void main() {
   const actor = '00000000-0000-0000-0000-000000000001';

@@ -1,11 +1,11 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/features/lounges/domain/entities/extra_entity.dart';
-import 'package:play_spot_dashboard/features/lounges/domain/repositories/lounge_repository.dart';
-import 'package:play_spot_dashboard/features/lounges/presentation/cubit/extras_cubit.dart';
-import 'package:play_spot_dashboard/features/lounges/presentation/cubit/extras_state.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/features/lounges/domain/entities/extra_entity.dart';
+import 'package:kazmo_dashboard/features/lounges/domain/repositories/lounge_repository.dart';
+import 'package:kazmo_dashboard/features/lounges/presentation/cubit/extras_cubit.dart';
+import 'package:kazmo_dashboard/features/lounges/presentation/cubit/extras_state.dart';
 
 class MockLoungeRepository extends Mock implements LoungeRepository {}
 

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_spacing_tokens.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_typography_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
 
 /// Displays a monetary amount + currency suffix in a single non-breaking LTR isolate.
 /// Always defaults to [AppColorTokens.ink]; pass an explicit [color] only for real gains/losses.

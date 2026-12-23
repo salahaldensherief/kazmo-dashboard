@@ -1,5 +1,5 @@
 import 'package:dartz/dartz.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
 import '../entities/shift_entity.dart';
 import '../entities/live_shift_overview_entity.dart';
 import '../entities/shift_expense_entity.dart';

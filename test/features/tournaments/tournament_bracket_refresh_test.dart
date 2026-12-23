@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/features/tournaments/domain/entities/tournament_match_entity.dart';
-import 'package:play_spot_dashboard/features/tournaments/presentation/widgets/tournament_bracket_view.dart';
+import 'package:kazmo_dashboard/features/tournaments/domain/entities/tournament_match_entity.dart';
+import 'package:kazmo_dashboard/features/tournaments/presentation/widgets/tournament_bracket_view.dart';
 
 void main() {
   testWidgets('refreshing an existing bracket never requests another draw', (

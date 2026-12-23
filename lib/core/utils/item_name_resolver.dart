@@ -1,4 +1,4 @@
-import 'package:play_spot_dashboard/features/lounges/domain/entities/extra_entity.dart';
+import 'package:kazmo_dashboard/features/lounges/domain/entities/extra_entity.dart';
 
 String resolveItemName(
   Map<String, dynamic> itemMap,

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/core/utils/app_validator.dart';
+import 'package:kazmo_dashboard/core/utils/app_validator.dart';
 
 void main() {
   test('accepts long domain suffixes and plus addressing', () {

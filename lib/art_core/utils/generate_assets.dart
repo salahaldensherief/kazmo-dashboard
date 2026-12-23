@@ -6,7 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../assets_manager.dart';
 import '../widgets/app_button.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
 
 /// utility to render the branding into high-res PNGs for the web folder.
 /// Run this using: flutter run -d macos lib/art_core/utils/generate_assets.dart

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_typography_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
 
 /// Displays Western tabular digits inside an LTR isolate using [AppTypographyTokens.monoFontFamily].
 class KazmoNumText extends StatelessWidget {

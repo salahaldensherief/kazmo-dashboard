@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/features/categories/domain/entities/activity_type_entity.dart';
-import 'package:play_spot_dashboard/features/rooms/presentation/widgets/room_activity_selector.dart';
+import 'package:kazmo_dashboard/features/categories/domain/entities/activity_type_entity.dart';
+import 'package:kazmo_dashboard/features/rooms/presentation/widgets/room_activity_selector.dart';
 
 void main() {
   for (final direction in [TextDirection.ltr, TextDirection.rtl]) {

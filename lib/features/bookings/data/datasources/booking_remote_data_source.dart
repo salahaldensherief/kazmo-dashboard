@@ -1,6 +1,6 @@
-import 'package:play_spot_dashboard/core/utils/paginated_result.dart';
-import 'package:play_spot_dashboard/features/bookings/data/models/booking_model.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/entities/customer_cancellation_summary.dart';
+import 'package:kazmo_dashboard/core/utils/paginated_result.dart';
+import 'package:kazmo_dashboard/features/bookings/data/models/booking_model.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/entities/customer_cancellation_summary.dart';
 
 abstract class BookingRemoteDataSource {
   Future<List<BookingModel>> getBookings({

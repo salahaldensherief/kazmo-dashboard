@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/core/utils/venue_time_converter.dart';
-import 'package:play_spot_dashboard/features/bookings/data/models/booking_model.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
+import 'package:kazmo_dashboard/core/utils/venue_time_converter.dart';
+import 'package:kazmo_dashboard/features/bookings/data/models/booking_model.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/entities/booking.dart';
 
 void main() {
   group('VenueTimeConverter — Egypt DST edges & SQL boundaries (M-07)', () {

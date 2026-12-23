@@ -2,14 +2,14 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
-import 'package:play_spot_dashboard/art_core/widgets/status_badge.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/booking_financials_canteen_orders.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/booking_financials_discount_input.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/booking_financials_extras_list.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text.dart';
+import 'package:kazmo_dashboard/art_core/widgets/status_badge.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/entities/booking.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/booking_financials_canteen_orders.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/booking_financials_discount_input.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/booking_financials_extras_list.dart';
 
 /// Reusable UI Card displaying Financials, Extra items/canteen orders, and Payment status.
 class BookingFinancialsCard extends StatefulWidget {

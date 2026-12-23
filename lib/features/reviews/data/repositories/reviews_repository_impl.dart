@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/core/utils/paginated_result.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/core/utils/paginated_result.dart';
 import '../../domain/entities/lounge_review_entity.dart';
 import '../../domain/repositories/reviews_repository.dart';
 import '../datasources/reviews_remote_data_source.dart';

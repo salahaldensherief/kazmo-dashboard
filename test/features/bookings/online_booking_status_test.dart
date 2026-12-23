@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/online_booking_status.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/online_booking_status.dart';
 
 void main() {
   testWidgets(

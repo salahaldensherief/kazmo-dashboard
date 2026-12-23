@@ -1,6 +1,6 @@
 import 'dart:typed_data';
-import 'package:play_spot_dashboard/core/services/storage_service.dart';
-import 'package:play_spot_dashboard/core/utils/app_logger.dart';
+import 'package:kazmo_dashboard/core/services/storage_service.dart';
+import 'package:kazmo_dashboard/core/utils/app_logger.dart';
 
 class TournamentBannerUploader {
   final StorageService storageService;

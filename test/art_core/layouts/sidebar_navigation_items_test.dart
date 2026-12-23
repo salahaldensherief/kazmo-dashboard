@@ -5,15 +5,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/layouts/shell/shell_route_resolver.dart';
-import 'package:play_spot_dashboard/art_core/layouts/sidebar/sidebar_navigation_items.dart';
-import 'package:play_spot_dashboard/core/router/router_keys.dart';
-import 'package:play_spot_dashboard/features/auth/domain/entities/user_entity.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_state.dart';
-import 'package:play_spot_dashboard/features/permissions/presentation/cubit/permissions_cubit.dart';
-import 'package:play_spot_dashboard/features/permissions/presentation/cubit/permissions_state.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/layouts/shell/shell_route_resolver.dart';
+import 'package:kazmo_dashboard/art_core/layouts/sidebar/sidebar_navigation_items.dart';
+import 'package:kazmo_dashboard/core/router/router_keys.dart';
+import 'package:kazmo_dashboard/features/auth/domain/entities/user_entity.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_cubit.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_state.dart';
+import 'package:kazmo_dashboard/features/permissions/presentation/cubit/permissions_cubit.dart';
+import 'package:kazmo_dashboard/features/permissions/presentation/cubit/permissions_state.dart';
 import '../../support/local_translations_loader.dart';
 
 class _MockLoginCubit extends Mock implements LoginCubit {}

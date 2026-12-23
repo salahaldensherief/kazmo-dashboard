@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/app_spacing_tokens.dart';
-import 'package:play_spot_dashboard/core/responsive/app_breakpoints.dart';
+import 'package:kazmo_dashboard/core/responsive/app_breakpoints.dart';
 
 class DashboardLayout extends StatelessWidget {
   final Widget child;

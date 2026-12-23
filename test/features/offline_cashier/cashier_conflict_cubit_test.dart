@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:dartz/dartz.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/domain/entities/cashier_conflict.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/domain/repositories/cashier_conflict_repository.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/presentation/cashier_conflict_cubit.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/presentation/cashier_conflict_state.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/domain/entities/cashier_conflict.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/domain/repositories/cashier_conflict_repository.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/presentation/cashier_conflict_cubit.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/presentation/cashier_conflict_state.dart';
 
 class _MockRepo implements CashierConflictRepository {
   Either<Failure, List<CashierConflict>> loadResult = const Right([]);

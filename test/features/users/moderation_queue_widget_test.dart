@@ -6,10 +6,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/features/users/data/datasources/moderation_remote_data_source.dart';
-import 'package:play_spot_dashboard/features/users/presentation/cubit/moderation_cubit.dart';
-import 'package:play_spot_dashboard/features/users/presentation/widgets/super_admin_ban_queue_section.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/features/users/data/datasources/moderation_remote_data_source.dart';
+import 'package:kazmo_dashboard/features/users/presentation/cubit/moderation_cubit.dart';
+import 'package:kazmo_dashboard/features/users/presentation/widgets/super_admin_ban_queue_section.dart';
 import '../../support/local_translations_loader.dart';
 
 class _Source extends Mock implements ModerationRemoteDataSource {}

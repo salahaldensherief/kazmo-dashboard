@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/features/analytics/domain/repositories/dashboard_repository.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/features/analytics/domain/repositories/dashboard_repository.dart';
 
 class AddExtrasToSessionUseCase {
   final DashboardRepository repository;

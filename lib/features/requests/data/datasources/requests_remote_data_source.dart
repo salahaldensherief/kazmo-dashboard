@@ -1,5 +1,5 @@
-import 'package:play_spot_dashboard/core/utils/paginated_result.dart';
-import 'package:play_spot_dashboard/features/requests/data/models/client_request_model.dart';
+import 'package:kazmo_dashboard/core/utils/paginated_result.dart';
+import 'package:kazmo_dashboard/features/requests/data/models/client_request_model.dart';
 
 abstract class RequestsRemoteDataSource {
   Stream<List<ClientRequestModel>> watchClientRequests({

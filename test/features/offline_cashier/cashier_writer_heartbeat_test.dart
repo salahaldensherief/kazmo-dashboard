@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/data/datasources/cashier_writer_heartbeat.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/data/datasources/cashier_authority_refresher.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/domain/entities/cashier_connection_mode.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/data/datasources/cashier_writer_heartbeat.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/data/datasources/cashier_authority_refresher.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/domain/entities/cashier_connection_mode.dart';
 import 'support/authority_harness.dart';
 
 class _Refresh extends Mock implements CashierAuthorityRefresher {}

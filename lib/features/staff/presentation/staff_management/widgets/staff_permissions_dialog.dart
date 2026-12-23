@@ -1,10 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
-import 'package:play_spot_dashboard/features/permissions/domain/entities/permission_item_entity.dart';
-import 'package:play_spot_dashboard/features/permissions/domain/repositories/permissions_repository.dart';
-import 'package:play_spot_dashboard/features/staff/domain/entities/staff_entity.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_dialog.dart';
+import 'package:kazmo_dashboard/features/permissions/domain/entities/permission_item_entity.dart';
+import 'package:kazmo_dashboard/features/permissions/domain/repositories/permissions_repository.dart';
+import 'package:kazmo_dashboard/features/staff/domain/entities/staff_entity.dart';
 
 class StaffPermissionsDialog extends StatefulWidget {
   final StaffEntity staff;

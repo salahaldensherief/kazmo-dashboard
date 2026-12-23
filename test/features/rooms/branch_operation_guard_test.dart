@@ -3,23 +3,23 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../support/local_translations_loader.dart';
 import 'package:flutter/material.dart';
-import 'package:play_spot_dashboard/art_core/layouts/top_bar/top_bar_lounge_status_toggle.dart';
+import 'package:kazmo_dashboard/art_core/layouts/top_bar/top_bar_lounge_status_toggle.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:play_spot_dashboard/core/utils/operational_branch.dart';
-import 'package:play_spot_dashboard/features/auth/domain/entities/user_entity.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_state.dart';
-import 'package:play_spot_dashboard/features/permissions/data/models/permission_item_model.dart';
-import 'package:play_spot_dashboard/features/permissions/domain/use_cases/get_role_permissions_use_case.dart';
-import 'package:play_spot_dashboard/features/permissions/domain/use_cases/get_user_permissions_use_case.dart';
-import 'package:play_spot_dashboard/features/permissions/domain/use_cases/update_role_permission_use_case.dart';
-import 'package:play_spot_dashboard/features/permissions/presentation/cubit/permissions_cubit.dart';
+import 'package:kazmo_dashboard/core/utils/operational_branch.dart';
+import 'package:kazmo_dashboard/features/auth/domain/entities/user_entity.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_cubit.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_state.dart';
+import 'package:kazmo_dashboard/features/permissions/data/models/permission_item_model.dart';
+import 'package:kazmo_dashboard/features/permissions/domain/use_cases/get_role_permissions_use_case.dart';
+import 'package:kazmo_dashboard/features/permissions/domain/use_cases/get_user_permissions_use_case.dart';
+import 'package:kazmo_dashboard/features/permissions/domain/use_cases/update_role_permission_use_case.dart';
+import 'package:kazmo_dashboard/features/permissions/presentation/cubit/permissions_cubit.dart';
 import '../../support/mock_permissions_repository.dart';
-import 'package:play_spot_dashboard/features/lounges/domain/entities/lounge.dart';
-import 'package:play_spot_dashboard/features/lounges/presentation/cubit/lounge_cubit.dart';
-import 'package:play_spot_dashboard/features/lounges/presentation/cubit/lounge_state.dart';
+import 'package:kazmo_dashboard/features/lounges/domain/entities/lounge.dart';
+import 'package:kazmo_dashboard/features/lounges/presentation/cubit/lounge_cubit.dart';
+import 'package:kazmo_dashboard/features/lounges/presentation/cubit/lounge_state.dart';
 
 class _Login extends Mock implements LoginCubit {}
 

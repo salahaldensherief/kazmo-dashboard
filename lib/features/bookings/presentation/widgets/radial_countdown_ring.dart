@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
 
 /// Reusable animated radial progress ring widget for active gaming session timers.
 /// Displays dynamic real-time progress & color-coded status feedback.

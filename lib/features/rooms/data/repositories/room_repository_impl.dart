@@ -3,13 +3,13 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../domain/entities/room_space_type.dart';
 import '../../domain/entities/room_activity_pricing.dart';
 import '../models/room_space_type_model.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/core/services/local_cache_service.dart';
-import 'package:play_spot_dashboard/core/utils/app_logger.dart';
-import 'package:play_spot_dashboard/features/rooms/domain/entities/room_entity.dart';
-import 'package:play_spot_dashboard/features/rooms/domain/repositories/room_repository.dart';
-import 'package:play_spot_dashboard/features/rooms/data/datasources/room_remote_data_source.dart';
-import 'package:play_spot_dashboard/features/rooms/data/models/room_model.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/core/services/local_cache_service.dart';
+import 'package:kazmo_dashboard/core/utils/app_logger.dart';
+import 'package:kazmo_dashboard/features/rooms/domain/entities/room_entity.dart';
+import 'package:kazmo_dashboard/features/rooms/domain/repositories/room_repository.dart';
+import 'package:kazmo_dashboard/features/rooms/data/datasources/room_remote_data_source.dart';
+import 'package:kazmo_dashboard/features/rooms/data/models/room_model.dart';
 
 class RoomRepositoryImpl implements RoomRepository {
   final RoomRemoteDataSource _remoteSource;

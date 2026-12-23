@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:play_spot_dashboard/features/audit/presentation/widgets/audit_timeline.dart';
+import 'package:kazmo_dashboard/features/audit/presentation/widgets/audit_timeline.dart';
 
 class ShiftAuditLogsTab extends StatelessWidget {
   final String? shiftId;

@@ -1,10 +1,15 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import '../../../art_core/app_strings.dart';
+import '../../../art_core/theme/app_spacing_tokens.dart';
+import '../../../art_core/widgets/app_button.dart';
+import '../../../core/router/router_keys.dart';
 import '../../auth/domain/entities/user_entity.dart';
 import '../../permissions/presentation/cubit/permissions_cubit.dart';
 import '../domain/knowledge_catalog.dart';
+import '../domain/knowledge_tours_catalog.dart';
 import 'knowledge_tour_controller.dart';
 import 'widgets/knowledge_article_detail_view.dart';
 import 'widgets/knowledge_guided_tour_banner.dart';
@@ -18,6 +23,7 @@ class KnowledgeCatalogPage extends StatefulWidget {
     this.initialArticleId,
     this.hasPermission,
     this.tourController,
+    this.autoStartTour = false,
   });
 
   final UserRole role;
@@ -25,6 +31,7 @@ class KnowledgeCatalogPage extends StatefulWidget {
   final String? initialArticleId;
   final bool Function(String permissionKey)? hasPermission;
   final KnowledgeTourController? tourController;
+  final bool autoStartTour;
 
   @override
   State<KnowledgeCatalogPage> createState() => _KnowledgeCatalogPageState();
@@ -45,7 +52,18 @@ class _KnowledgeCatalogPageState extends State<KnowledgeCatalogPage> {
     super.initState();
     _syncInitialSelection();
     if (widget.tourController == null) {
-      _internalTourController = KnowledgeTourController()..initialize();
+      _internalTourController = KnowledgeTourController();
+    }
+    _initTour();
+  }
+
+  Future<void> _initTour() async {
+    final controller = _effectiveTourController;
+    await controller.initialize();
+    if (!mounted || !widget.autoStartTour) return;
+    final tourId = KnowledgeToursCatalog.tourIdForRole(widget.role);
+    if (!controller.value.isCompleted(tourId) && !controller.value.isActive) {
+      controller.startForRole(widget.role);
     }
   }
 
@@ -153,6 +171,24 @@ class _KnowledgeCatalogPageState extends State<KnowledgeCatalogPage> {
                   color: colorScheme.onSurfaceVariant,
                 ),
               ),
+              if (widget.autoStartTour) ...[
+                const SizedBox(height: AppSpacingTokens.s16),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: AppButton(
+                    text: 'knowledge_enter_dashboard'.tr(),
+                    variant: AppButtonVariant.primary,
+                    icon: Icons.dashboard_outlined,
+                    onPressed: () async {
+                      await _effectiveTourController.markCompletedForRole(
+                        widget.role,
+                      );
+                      if (!context.mounted) return;
+                      context.go(RouterKeys.loungeAdminDashboard);
+                    },
+                  ),
+                ),
+              ],
               const SizedBox(height: 16),
               KnowledgeTourAnchor(
                 anchorId: 'tour_anchor_knowledge_search',

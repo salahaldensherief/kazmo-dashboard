@@ -2,16 +2,16 @@ import 'dart:async';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:play_spot_dashboard/core/audio/audio_service.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/core/utils/paginated_result.dart';
-import 'package:play_spot_dashboard/features/requests/domain/entities/client_request_entity.dart';
-import 'package:play_spot_dashboard/features/requests/domain/repositories/client_requests_repository.dart';
-import 'package:play_spot_dashboard/features/requests/domain/usecases/get_active_lounge_requests_page_usecase.dart';
-import 'package:play_spot_dashboard/features/requests/domain/usecases/mark_request_as_attended_usecase.dart';
-import 'package:play_spot_dashboard/features/requests/domain/usecases/watch_client_requests_usecase.dart';
-import 'package:play_spot_dashboard/features/requests/presentation/client_requests_cubit.dart';
-import 'package:play_spot_dashboard/features/requests/presentation/client_requests_state.dart';
+import 'package:kazmo_dashboard/core/audio/audio_service.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/core/utils/paginated_result.dart';
+import 'package:kazmo_dashboard/features/requests/domain/entities/client_request_entity.dart';
+import 'package:kazmo_dashboard/features/requests/domain/repositories/client_requests_repository.dart';
+import 'package:kazmo_dashboard/features/requests/domain/usecases/get_active_lounge_requests_page_usecase.dart';
+import 'package:kazmo_dashboard/features/requests/domain/usecases/mark_request_as_attended_usecase.dart';
+import 'package:kazmo_dashboard/features/requests/domain/usecases/watch_client_requests_usecase.dart';
+import 'package:kazmo_dashboard/features/requests/presentation/client_requests_cubit.dart';
+import 'package:kazmo_dashboard/features/requests/presentation/client_requests_state.dart';
 
 class _Repository extends Mock implements ClientRequestsRepository {}
 

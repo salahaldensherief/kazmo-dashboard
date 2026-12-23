@@ -1,15 +1,15 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/features/auth/domain/entities/user_entity.dart';
-import 'package:play_spot_dashboard/features/knowledge/domain/entities/knowledge_workflow_context.dart';
-import 'package:play_spot_dashboard/features/knowledge/presentation/contextual_knowledge_button.dart';
-import 'package:play_spot_dashboard/features/knowledge/presentation/knowledge_catalog_page.dart';
-import 'package:play_spot_dashboard/features/knowledge/presentation/knowledge_tour_controller.dart';
-import 'package:play_spot_dashboard/features/knowledge/presentation/widgets/contextual_knowledge_sheet.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/features/auth/domain/entities/user_entity.dart';
+import 'package:kazmo_dashboard/features/knowledge/domain/entities/knowledge_workflow_context.dart';
+import 'package:kazmo_dashboard/features/knowledge/presentation/contextual_knowledge_button.dart';
+import 'package:kazmo_dashboard/features/knowledge/presentation/knowledge_catalog_page.dart';
+import 'package:kazmo_dashboard/features/knowledge/presentation/knowledge_tour_controller.dart';
+import 'package:kazmo_dashboard/features/knowledge/presentation/widgets/contextual_knowledge_sheet.dart';
 
 /// Standalone, offline, zero-mutation preview harness for the PlaySpot Knowledge System.
 /// Supports query parameters: ?lang=ar|en&role=owner|cashier&theme=dark|light&scale=1.0|1.6&tour=true&form=true&sheet=true&topic=payments

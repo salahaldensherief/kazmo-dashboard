@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:play_spot_dashboard/art_core/widgets/kazmo/kazmo.dart';
-import 'package:play_spot_dashboard/features/requests/presentation/client_requests_state.dart';
+import 'package:kazmo_dashboard/art_core/widgets/kazmo/kazmo.dart';
+import 'package:kazmo_dashboard/features/requests/presentation/client_requests_state.dart';
 
 class LiveRequestsFilterChip extends StatelessWidget {
   final String label;

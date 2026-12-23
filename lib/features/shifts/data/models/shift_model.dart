@@ -1,4 +1,4 @@
-import 'package:play_spot_dashboard/core/utils/venue_time_converter.dart';
+import 'package:kazmo_dashboard/core/utils/venue_time_converter.dart';
 import '../../domain/entities/shift_entity.dart';
 
 class ShiftModel extends ShiftEntity {

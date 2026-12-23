@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
 import '../../domain/entities/category_entity.dart';
 import '../../domain/entities/city_entity.dart';
 import '../../domain/entities/activity_type_entity.dart';

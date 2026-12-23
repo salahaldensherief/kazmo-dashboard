@@ -1,5 +1,5 @@
 import 'package:get_it/get_it.dart';
-import 'package:play_spot_dashboard/features/permissions/presentation/cubit/permissions_cubit.dart';
+import 'package:kazmo_dashboard/features/permissions/presentation/cubit/permissions_cubit.dart';
 import 'user_entity.dart';
 
 /// A centralized class to manage all Role-Based Access Control (RBAC) logic.

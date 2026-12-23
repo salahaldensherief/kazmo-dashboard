@@ -3,7 +3,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_image_picker.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_image_picker.dart';
 
 class _PdfPicker extends FilePicker {
   final Uint8List bytes = Uint8List.fromList('%PDF-1.7'.codeUnits);

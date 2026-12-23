@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:play_spot_dashboard/features/shifts/data/data_sources/shift_reporting_remote_helper.dart';
+import 'package:kazmo_dashboard/features/shifts/data/data_sources/shift_reporting_remote_helper.dart';
 
 void main() {
   for (final rpc in [

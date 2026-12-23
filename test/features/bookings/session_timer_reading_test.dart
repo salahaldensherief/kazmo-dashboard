@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/room_session_timer.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/session_clock_host.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/room_session_timer.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/session_clock_host.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/services/session_timer_reading.dart';
-import 'package:play_spot_dashboard/features/bookings/data/models/booking_model.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/entities/booking.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/services/session_timer_reading.dart';
+import 'package:kazmo_dashboard/features/bookings/data/models/booking_model.dart';
 
 void main() {
   final now = DateTime.utc(2026, 11, 11, 12);

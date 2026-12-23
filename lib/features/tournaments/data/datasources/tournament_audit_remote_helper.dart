@@ -1,6 +1,6 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:play_spot_dashboard/core/utils/app_logger.dart';
-import 'package:play_spot_dashboard/core/utils/paginated_result.dart';
+import 'package:kazmo_dashboard/core/utils/app_logger.dart';
+import 'package:kazmo_dashboard/core/utils/paginated_result.dart';
 import '../models/tournament_audit_log_model.dart';
 
 class TournamentAuditRemoteHelper {

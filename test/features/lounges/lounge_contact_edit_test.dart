@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
-import 'package:play_spot_dashboard/features/lounges/domain/entities/lounge.dart';
-import 'package:play_spot_dashboard/features/lounges/presentation/widgets/edit_lounge_dialog.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text_field.dart';
+import 'package:kazmo_dashboard/features/lounges/domain/entities/lounge.dart';
+import 'package:kazmo_dashboard/features/lounges/presentation/widgets/edit_lounge_dialog.dart';
 import '../../support/local_translations_loader.dart';
 
 void main() {

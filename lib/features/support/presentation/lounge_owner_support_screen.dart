@@ -2,15 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/layouts/dashboard_layout.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_adaptive_page_header.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
-import 'package:play_spot_dashboard/art_core/widgets/data_table_widget.dart';
-import 'package:play_spot_dashboard/art_core/widgets/shimmer_loading.dart';
-import 'package:play_spot_dashboard/art_core/widgets/status_badge.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/layouts/dashboard_layout.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_adaptive_page_header.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text.dart';
+import 'package:kazmo_dashboard/art_core/widgets/data_table_widget.dart';
+import 'package:kazmo_dashboard/art_core/widgets/shimmer_loading.dart';
+import 'package:kazmo_dashboard/art_core/widgets/status_badge.dart';
 import '../domain/entities/app_settings_entity.dart';
 import '../domain/entities/support_ticket_entity.dart';
 import 'support_cubit.dart';
@@ -132,7 +132,7 @@ class _LoungeOwnerSupportScreenState extends State<LoungeOwnerSupportScreen> {
                   icon: Icons.email_outlined,
                   color: colors.warning,
                   title: AppStrings.email,
-                  value: settings?.supportEmail ?? 'support@playspot.app',
+                  value: settings?.supportEmail ?? 'support@kazmo.app',
                 ),
                 _buildContactTile(
                   icon: Icons.account_balance_wallet_outlined,

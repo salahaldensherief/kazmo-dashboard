@@ -1,5 +1,5 @@
-name: play_spot_dashboard
-description: "A new Flutter project."
+name: kazmo_dashboard
+description: "KAZMO Gaming Lounge Management Web Dashboard."
 publish_to: 'none'
 
 version: 1.0.0+1

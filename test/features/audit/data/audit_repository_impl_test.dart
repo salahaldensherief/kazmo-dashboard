@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/features/audit/data/datasources/audit_remote_datasource.dart';
-import 'package:play_spot_dashboard/features/audit/data/models/audit_log_model.dart';
-import 'package:play_spot_dashboard/features/audit/data/repositories/audit_repository_impl.dart';
-import 'package:play_spot_dashboard/features/audit/domain/usecases/get_audit_logs_usecase.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/features/audit/data/datasources/audit_remote_datasource.dart';
+import 'package:kazmo_dashboard/features/audit/data/models/audit_log_model.dart';
+import 'package:kazmo_dashboard/features/audit/data/repositories/audit_repository_impl.dart';
+import 'package:kazmo_dashboard/features/audit/domain/usecases/get_audit_logs_usecase.dart';
 
 class MockAuditRemoteDataSource extends Mock implements AuditRemoteDataSource {}
 

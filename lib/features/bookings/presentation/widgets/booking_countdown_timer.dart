@@ -4,9 +4,9 @@ import 'package:flutter/material.dart';
 import 'session_time_builder.dart';
 
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/entities/booking.dart';
 
 /// Live Countdown Timer widget for cash bookings
 class BookingCountdownTimer extends StatelessWidget {

@@ -5,9 +5,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:play_spot_dashboard/features/bookings/data/datasources/booking_remote_data_source_impl.dart';
-import 'package:play_spot_dashboard/features/rooms/data/datasources/room_remote_data_source.dart';
-import 'package:play_spot_dashboard/features/rooms/data/models/room_model.dart';
+import 'package:kazmo_dashboard/features/bookings/data/datasources/booking_remote_data_source_impl.dart';
+import 'package:kazmo_dashboard/features/rooms/data/datasources/room_remote_data_source.dart';
+import 'package:kazmo_dashboard/features/rooms/data/models/room_model.dart';
 
 class _LocalTransport extends http.BaseClient {
   final inner = http.Client();

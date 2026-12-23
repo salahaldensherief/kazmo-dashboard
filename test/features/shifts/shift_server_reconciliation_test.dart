@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/features/shifts/data/models/shift_model.dart';
+import 'package:kazmo_dashboard/features/shifts/data/models/shift_model.dart';
 
 void main() {
   group('S-17: Server-authoritative shift reconciliation & piastre precision', () {

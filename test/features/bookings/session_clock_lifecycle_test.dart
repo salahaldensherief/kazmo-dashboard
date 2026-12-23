@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/session_clock_host.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/session_time_builder.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/session_clock_host.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/session_time_builder.dart';
 
 void main() {
   testWidgets('clock only rebuilds time consumers and stops after disposal', (

@@ -7,13 +7,13 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:get_it/get_it.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/offline_cashier_di.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/presentation/offline_workspace_cubit.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/presentation/offline_workspace_page.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_state.dart';
-import 'package:play_spot_dashboard/features/auth/domain/entities/user_entity.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/offline_cashier_di.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/presentation/offline_workspace_cubit.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/presentation/offline_workspace_page.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_cubit.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_state.dart';
+import 'package:kazmo_dashboard/features/auth/domain/entities/user_entity.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
 
 class FixtureLogin extends Cubit<LoginState> implements LoginCubit {
   FixtureLogin(UserEntity user) : super(LoginState(user: user));

@@ -7,15 +7,15 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:play_spot_dashboard/art_core/layouts/top_bar/top_bar_user_profile.dart';
-import 'package:play_spot_dashboard/features/auth/domain/entities/user_entity.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_state.dart';
-import 'package:play_spot_dashboard/features/lounges/domain/entities/lounge.dart';
-import 'package:play_spot_dashboard/features/lounges/presentation/cubit/lounge_cubit.dart';
-import 'package:play_spot_dashboard/features/lounges/presentation/cubit/lounge_state.dart';
-import 'package:play_spot_dashboard/features/lounges/presentation/widgets/lounges_data_table.dart';
-import 'package:play_spot_dashboard/features/lounges/presentation/widgets/lounges_header.dart';
+import 'package:kazmo_dashboard/art_core/layouts/top_bar/top_bar_user_profile.dart';
+import 'package:kazmo_dashboard/features/auth/domain/entities/user_entity.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_cubit.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_state.dart';
+import 'package:kazmo_dashboard/features/lounges/domain/entities/lounge.dart';
+import 'package:kazmo_dashboard/features/lounges/presentation/cubit/lounge_cubit.dart';
+import 'package:kazmo_dashboard/features/lounges/presentation/cubit/lounge_state.dart';
+import 'package:kazmo_dashboard/features/lounges/presentation/widgets/lounges_data_table.dart';
+import 'package:kazmo_dashboard/features/lounges/presentation/widgets/lounges_header.dart';
 import '../../support/local_translations_loader.dart';
 
 class _Lounges extends Mock implements LoungeCubit {}

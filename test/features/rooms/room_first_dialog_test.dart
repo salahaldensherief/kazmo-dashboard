@@ -7,21 +7,21 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_multi_image_picker.dart';
-import 'package:play_spot_dashboard/core/di/di.dart';
-import 'package:play_spot_dashboard/core/services/storage_service.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_state.dart';
-import 'package:play_spot_dashboard/features/categories/presentation/categories/category_cubit.dart';
-import 'package:play_spot_dashboard/features/categories/presentation/categories/category_state.dart';
-import 'package:play_spot_dashboard/features/rooms/domain/entities/room_entity.dart';
-import 'package:play_spot_dashboard/features/rooms/domain/entities/room_space_type.dart';
-import 'package:play_spot_dashboard/features/rooms/presentation/cubit/room_cubit.dart';
-import 'package:play_spot_dashboard/features/rooms/presentation/cubit/room_state.dart';
-import 'package:play_spot_dashboard/features/rooms/presentation/widgets/room_dialog.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_multi_image_picker.dart';
+import 'package:kazmo_dashboard/core/di/di.dart';
+import 'package:kazmo_dashboard/core/services/storage_service.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_cubit.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_state.dart';
+import 'package:kazmo_dashboard/features/categories/presentation/categories/category_cubit.dart';
+import 'package:kazmo_dashboard/features/categories/presentation/categories/category_state.dart';
+import 'package:kazmo_dashboard/features/rooms/domain/entities/room_entity.dart';
+import 'package:kazmo_dashboard/features/rooms/domain/entities/room_space_type.dart';
+import 'package:kazmo_dashboard/features/rooms/presentation/cubit/room_cubit.dart';
+import 'package:kazmo_dashboard/features/rooms/presentation/cubit/room_state.dart';
+import 'package:kazmo_dashboard/features/rooms/presentation/widgets/room_dialog.dart';
 import '../../support/local_translations_loader.dart';
-import 'package:play_spot_dashboard/features/audit/domain/usecases/get_timeline_logs_usecase.dart';
+import 'package:kazmo_dashboard/features/audit/domain/usecases/get_timeline_logs_usecase.dart';
 
 class _Rooms extends Mock implements RoomCubit {}
 

@@ -3,17 +3,17 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_state.dart';
-import 'package:play_spot_dashboard/features/tournaments/domain/entities/tournament_entity.dart';
-import 'package:play_spot_dashboard/features/tournaments/domain/entities/tournament_participant_entity.dart';
-import 'package:play_spot_dashboard/features/tournaments/presentation/tournament_cubit.dart';
-import 'package:play_spot_dashboard/features/tournaments/presentation/tournament_state.dart';
-import 'package:play_spot_dashboard/features/tournaments/presentation/tournament_matches_cubit.dart';
-import 'package:play_spot_dashboard/features/tournaments/presentation/tournament_matches_state.dart';
-import 'package:play_spot_dashboard/features/tournaments/presentation/tournament_participants_cubit.dart';
-import 'package:play_spot_dashboard/features/tournaments/presentation/tournament_participants_state.dart';
-import 'package:play_spot_dashboard/features/tournaments/presentation/tournaments_screen.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_cubit.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_state.dart';
+import 'package:kazmo_dashboard/features/tournaments/domain/entities/tournament_entity.dart';
+import 'package:kazmo_dashboard/features/tournaments/domain/entities/tournament_participant_entity.dart';
+import 'package:kazmo_dashboard/features/tournaments/presentation/tournament_cubit.dart';
+import 'package:kazmo_dashboard/features/tournaments/presentation/tournament_state.dart';
+import 'package:kazmo_dashboard/features/tournaments/presentation/tournament_matches_cubit.dart';
+import 'package:kazmo_dashboard/features/tournaments/presentation/tournament_matches_state.dart';
+import 'package:kazmo_dashboard/features/tournaments/presentation/tournament_participants_cubit.dart';
+import 'package:kazmo_dashboard/features/tournaments/presentation/tournament_participants_state.dart';
+import 'package:kazmo_dashboard/features/tournaments/presentation/tournaments_screen.dart';
 import '../../support/mock_login_cubit.dart';
 
 TournamentEntity tournament(String id) => TournamentEntity(

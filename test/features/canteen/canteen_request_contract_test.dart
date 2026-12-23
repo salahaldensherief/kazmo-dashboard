@@ -3,9 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:play_spot_dashboard/features/canteen/data/datasources/canteen_remote_datasource_impl.dart';
-import 'package:play_spot_dashboard/features/pricing/data/datasources/pricing_remote_datasource.dart';
-import 'package:play_spot_dashboard/features/pricing/data/models/pricing_rule_model.dart';
+import 'package:kazmo_dashboard/features/canteen/data/datasources/canteen_remote_datasource_impl.dart';
+import 'package:kazmo_dashboard/features/pricing/data/datasources/pricing_remote_datasource.dart';
+import 'package:kazmo_dashboard/features/pricing/data/models/pricing_rule_model.dart';
 
 void main() {
   test(

@@ -1,7 +1,7 @@
-import 'package:play_spot_dashboard/core/services/local_cache_service.dart';
-import 'package:play_spot_dashboard/features/lounges/data/datasources/lounge_remote_data_source.dart';
-import 'package:play_spot_dashboard/features/lounges/data/models/lounge_model.dart';
-import 'package:play_spot_dashboard/features/lounges/domain/entities/lounge.dart';
+import 'package:kazmo_dashboard/core/services/local_cache_service.dart';
+import 'package:kazmo_dashboard/features/lounges/data/datasources/lounge_remote_data_source.dart';
+import 'package:kazmo_dashboard/features/lounges/data/models/lounge_model.dart';
+import 'package:kazmo_dashboard/features/lounges/domain/entities/lounge.dart';
 
 class LoungeCacheHelper {
   // Previous cache serialization silently dropped the Open Time policy.

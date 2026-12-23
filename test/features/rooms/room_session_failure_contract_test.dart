@@ -1,13 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:play_spot_dashboard/core/services/local_cache_service.dart';
-import 'package:play_spot_dashboard/features/rooms/data/datasources/room_remote_data_source.dart';
-import 'package:play_spot_dashboard/features/rooms/data/repositories/room_repository_impl.dart';
-import 'package:play_spot_dashboard/features/rooms/domain/entities/room_entity.dart';
-import 'package:play_spot_dashboard/features/bookings/data/datasources/booking_remote_data_source.dart';
-import 'package:play_spot_dashboard/features/bookings/data/datasources/booking_realtime_datasource.dart';
-import 'package:play_spot_dashboard/features/bookings/data/repositories/booking_repository_impl.dart';
+import 'package:kazmo_dashboard/core/services/local_cache_service.dart';
+import 'package:kazmo_dashboard/features/rooms/data/datasources/room_remote_data_source.dart';
+import 'package:kazmo_dashboard/features/rooms/data/repositories/room_repository_impl.dart';
+import 'package:kazmo_dashboard/features/rooms/domain/entities/room_entity.dart';
+import 'package:kazmo_dashboard/features/bookings/data/datasources/booking_remote_data_source.dart';
+import 'package:kazmo_dashboard/features/bookings/data/datasources/booking_realtime_datasource.dart';
+import 'package:kazmo_dashboard/features/bookings/data/repositories/booking_repository_impl.dart';
 
 class _Rooms extends Mock implements RoomRemoteDataSource {}
 

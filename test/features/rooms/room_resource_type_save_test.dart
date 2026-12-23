@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/features/rooms/presentation/widgets/room_resource_type.dart';
+import 'package:kazmo_dashboard/features/rooms/presentation/widgets/room_resource_type.dart';
 
 void main() {
   test('non-gaming activities do not clear existing console equipment', () {

@@ -1,5 +1,5 @@
 import 'package:dartz/dartz.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
 import '../../../rooms/domain/entities/room_entity.dart';
 import '../../../lounges/domain/entities/extra_entity.dart';
 import '../../../lounges/domain/entities/lounge.dart';

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/core/config/local_acceptance.dart';
+import 'package:kazmo_dashboard/core/config/local_acceptance.dart';
 
 void main() {
   test('ordinary builds keep their explicit environment contract', () {

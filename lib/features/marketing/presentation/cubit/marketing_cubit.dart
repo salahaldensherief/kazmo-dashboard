@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:play_spot_dashboard/core/usecases/base_usecase.dart';
-import 'package:play_spot_dashboard/core/utils/app_logger.dart';
+import 'package:kazmo_dashboard/core/usecases/base_usecase.dart';
+import 'package:kazmo_dashboard/core/utils/app_logger.dart';
 import '../../domain/entities/promo_entity.dart';
 import '../../domain/entities/notification_entity.dart';
 import '../../domain/usecases/marketing_usecases.dart';

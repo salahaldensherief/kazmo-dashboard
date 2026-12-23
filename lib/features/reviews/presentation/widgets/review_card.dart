@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_cached_image.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_cached_image.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text.dart';
 import '../../domain/entities/lounge_review_entity.dart';
 import 'star_rating_bar.dart';
 

@@ -1,5 +1,5 @@
 import 'package:flutter/services.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_typography_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
 
 Future<void> loadKazmoFonts() async {
   for (final family in [

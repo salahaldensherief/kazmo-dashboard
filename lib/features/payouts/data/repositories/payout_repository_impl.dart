@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
 import '../../domain/entities/payout_entity.dart';
 import '../../domain/entities/payment_funds_review.dart';
 import '../../domain/repositories/payout_repository.dart';

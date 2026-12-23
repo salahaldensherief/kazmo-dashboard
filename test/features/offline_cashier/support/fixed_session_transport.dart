@@ -1,4 +1,4 @@
-import 'package:play_spot_dashboard/features/offline_cashier/data/datasources/cashier_sync_transport.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/data/datasources/cashier_sync_transport.dart';
 
 class FixedSessionTransport implements CashierSyncTransport {
   final Map<String, dynamic> Function(Map<String, dynamic>) respond;

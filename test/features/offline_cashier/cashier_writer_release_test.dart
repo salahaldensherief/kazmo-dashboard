@@ -1,12 +1,12 @@
 import 'dart:async';
-import 'package:play_spot_dashboard/features/offline_cashier/data/datasources/cashier_lifecycle_gate.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/data/datasources/cashier_authority_refresher.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/data/datasources/cashier_authority_transport.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/domain/entities/cashier_connection_mode.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/data/datasources/cashier_lifecycle_gate.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/data/datasources/cashier_authority_refresher.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/data/datasources/cashier_authority_transport.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/domain/entities/cashier_connection_mode.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/data/datasources/cashier_writer_releaser.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/data/datasources/cashier_writer_release_transport.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/data/datasources/cashier_bootstrap_store.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/data/datasources/cashier_writer_releaser.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/data/datasources/cashier_writer_release_transport.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/data/datasources/cashier_bootstrap_store.dart';
 import 'support/authority_harness.dart';
 
 class _Transport implements CashierWriterReleaseTransport {

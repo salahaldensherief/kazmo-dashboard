@@ -1,11 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'dart:async';
 import 'package:dartz/dartz.dart';
-import 'package:play_spot_dashboard/core/utils/app_logger.dart';
+import 'package:kazmo_dashboard/core/utils/app_logger.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:play_spot_dashboard/core/audio/audio_service.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/core/utils/realtime_watcher_mixin.dart';
+import 'package:kazmo_dashboard/core/audio/audio_service.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/core/utils/realtime_watcher_mixin.dart';
 import '../../domain/entities/booking.dart';
 import '../../domain/repositories/booking_repository.dart';
 import '../../domain/usecases/confirm_cash_payment.dart';

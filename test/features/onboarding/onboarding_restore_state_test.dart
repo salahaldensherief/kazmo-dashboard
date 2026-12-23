@@ -2,20 +2,20 @@ import 'dart:async';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/core/services/local_cache_service.dart';
-import 'package:play_spot_dashboard/core/services/location_service.dart';
-import 'package:play_spot_dashboard/features/lounges/domain/entities/lounge.dart';
-import 'package:play_spot_dashboard/features/rooms/domain/entities/room_entity.dart';
-import 'package:play_spot_dashboard/features/onboarding/domain/entities/lounge_draft_params.dart';
-import 'package:play_spot_dashboard/features/onboarding/domain/entities/saved_onboarding_draft.dart';
-import 'package:play_spot_dashboard/features/onboarding/domain/repositories/onboarding_repository.dart';
-import 'package:play_spot_dashboard/features/onboarding/domain/usecases/add_extra_usecase.dart';
-import 'package:play_spot_dashboard/features/onboarding/domain/usecases/add_room_usecase.dart';
-import 'package:play_spot_dashboard/features/onboarding/domain/usecases/batch_complete_onboarding_usecase.dart';
-import 'package:play_spot_dashboard/features/onboarding/domain/usecases/get_saved_onboarding_draft_usecase.dart';
-import 'package:play_spot_dashboard/features/onboarding/presentation/cubit/onboarding_cubit.dart';
-import 'package:play_spot_dashboard/features/onboarding/presentation/cubit/onboarding_state.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/core/services/local_cache_service.dart';
+import 'package:kazmo_dashboard/core/services/location_service.dart';
+import 'package:kazmo_dashboard/features/lounges/domain/entities/lounge.dart';
+import 'package:kazmo_dashboard/features/rooms/domain/entities/room_entity.dart';
+import 'package:kazmo_dashboard/features/onboarding/domain/entities/lounge_draft_params.dart';
+import 'package:kazmo_dashboard/features/onboarding/domain/entities/saved_onboarding_draft.dart';
+import 'package:kazmo_dashboard/features/onboarding/domain/repositories/onboarding_repository.dart';
+import 'package:kazmo_dashboard/features/onboarding/domain/usecases/add_extra_usecase.dart';
+import 'package:kazmo_dashboard/features/onboarding/domain/usecases/add_room_usecase.dart';
+import 'package:kazmo_dashboard/features/onboarding/domain/usecases/batch_complete_onboarding_usecase.dart';
+import 'package:kazmo_dashboard/features/onboarding/domain/usecases/get_saved_onboarding_draft_usecase.dart';
+import 'package:kazmo_dashboard/features/onboarding/presentation/cubit/onboarding_cubit.dart';
+import 'package:kazmo_dashboard/features/onboarding/presentation/cubit/onboarding_state.dart';
 
 class _Repository extends Mock implements OnboardingRepository {}
 

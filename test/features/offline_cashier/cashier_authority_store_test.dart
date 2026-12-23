@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/data/datasources/local_cashier_commands.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/domain/entities/local_cashier_command.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/domain/entities/cashier_connection_mode.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/data/datasources/local_cashier_commands.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/domain/entities/local_cashier_command.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/domain/entities/cashier_connection_mode.dart';
 import 'support/authority_harness.dart';
 
 void main() {

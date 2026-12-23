@@ -2,12 +2,12 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_empty_state_widget.dart';
-import 'package:play_spot_dashboard/art_core/widgets/data_table_widget.dart';
-import 'package:play_spot_dashboard/art_core/widgets/section_container.dart';
-import 'package:play_spot_dashboard/art_core/widgets/status_badge.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/session_fact.dart';
+import 'package:kazmo_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_empty_state_widget.dart';
+import 'package:kazmo_dashboard/art_core/widgets/data_table_widget.dart';
+import 'package:kazmo_dashboard/art_core/widgets/section_container.dart';
+import 'package:kazmo_dashboard/art_core/widgets/status_badge.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/session_fact.dart';
 
 double _contrastRatio(Color a, Color b) {
   final l1 = a.computeLuminance();

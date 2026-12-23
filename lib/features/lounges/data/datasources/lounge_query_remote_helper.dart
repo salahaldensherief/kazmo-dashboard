@@ -1,6 +1,6 @@
-import 'package:play_spot_dashboard/core/services/lounge_owner_provisioner.dart';
+import 'package:kazmo_dashboard/core/services/lounge_owner_provisioner.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:play_spot_dashboard/core/utils/app_logger.dart';
+import 'package:kazmo_dashboard/core/utils/app_logger.dart';
 import '../models/lounge_model.dart';
 
 class LoungeQueryRemoteHelper {

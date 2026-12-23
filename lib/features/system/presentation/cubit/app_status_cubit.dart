@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:play_spot_dashboard/core/utils/app_logger.dart';
-import 'package:play_spot_dashboard/features/system/domain/entities/app_status_entity.dart';
-import 'package:play_spot_dashboard/features/system/domain/usecases/get_app_status_usecase.dart';
+import 'package:kazmo_dashboard/core/utils/app_logger.dart';
+import 'package:kazmo_dashboard/features/system/domain/entities/app_status_entity.dart';
+import 'package:kazmo_dashboard/features/system/domain/usecases/get_app_status_usecase.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class AppStatusCubitState {

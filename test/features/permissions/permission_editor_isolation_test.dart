@@ -1,11 +1,11 @@
 import 'package:dartz/dartz.dart';
-import 'package:play_spot_dashboard/features/permissions/domain/use_cases/get_user_permissions_use_case.dart';
+import 'package:kazmo_dashboard/features/permissions/domain/use_cases/get_user_permissions_use_case.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:play_spot_dashboard/features/permissions/domain/repositories/permissions_repository.dart';
-import 'package:play_spot_dashboard/features/permissions/domain/use_cases/get_role_permissions_use_case.dart';
-import 'package:play_spot_dashboard/features/permissions/domain/use_cases/update_role_permission_use_case.dart';
-import 'package:play_spot_dashboard/features/permissions/presentation/cubit/permissions_cubit.dart';
+import 'package:kazmo_dashboard/features/permissions/domain/repositories/permissions_repository.dart';
+import 'package:kazmo_dashboard/features/permissions/domain/use_cases/get_role_permissions_use_case.dart';
+import 'package:kazmo_dashboard/features/permissions/domain/use_cases/update_role_permission_use_case.dart';
+import 'package:kazmo_dashboard/features/permissions/presentation/cubit/permissions_cubit.dart';
 
 class _Repository extends Mock implements PermissionsRepository {}
 

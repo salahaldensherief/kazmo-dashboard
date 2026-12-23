@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:play_spot_dashboard/features/support/data/datasources/support_remote_data_source.dart';
-import 'package:play_spot_dashboard/features/support/data/models/app_policy_model.dart';
-import 'package:play_spot_dashboard/features/support/data/repositories/support_repository_impl.dart';
-import 'package:play_spot_dashboard/features/support/domain/entities/app_policy_entity.dart';
+import 'package:kazmo_dashboard/features/support/data/datasources/support_remote_data_source.dart';
+import 'package:kazmo_dashboard/features/support/data/models/app_policy_model.dart';
+import 'package:kazmo_dashboard/features/support/data/repositories/support_repository_impl.dart';
+import 'package:kazmo_dashboard/features/support/domain/entities/app_policy_entity.dart';
 
 class _Remote extends Mock implements SupportRemoteDataSource {}
 

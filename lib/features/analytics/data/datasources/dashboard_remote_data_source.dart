@@ -1,5 +1,5 @@
-import 'package:play_spot_dashboard/features/bookings/data/models/booking_model.dart';
-import 'package:play_spot_dashboard/features/analytics/data/models/lounge_stats_model.dart';
+import 'package:kazmo_dashboard/features/bookings/data/models/booking_model.dart';
+import 'package:kazmo_dashboard/features/analytics/data/models/lounge_stats_model.dart';
 
 abstract class DashboardRemoteDataSource {
   Future<LoungeStatsModel> fetchLoungeStats(String? loungeId);

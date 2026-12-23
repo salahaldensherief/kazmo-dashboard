@@ -1,9 +1,9 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
-import 'package:play_spot_dashboard/core/router/router_keys.dart';
-import 'package:play_spot_dashboard/features/auth/domain/entities/user_entity.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_state.dart';
+import 'package:kazmo_dashboard/core/router/router_keys.dart';
+import 'package:kazmo_dashboard/features/auth/domain/entities/user_entity.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_cubit.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_state.dart';
 
 import '../../features/permissions/presentation/cubit/permissions_cubit.dart';
 
@@ -41,6 +41,7 @@ class RouterGuards {
   }) {
     final authState = authCubit.state;
     final bool isLoggingIn = state.matchedLocation == RouterKeys.login;
+    final bool isJoining = state.matchedLocation == RouterKeys.join;
     final user = authState.user;
 
     if (authState.status == LoginStatus.profileFailure) {
@@ -62,7 +63,7 @@ class RouterGuards {
         authState.status == LoginStatus.success;
 
     if (!isAuthenticated) {
-      return isLoggingIn ? null : RouterKeys.login;
+      return (isLoggingIn || isJoining) ? null : RouterKeys.login;
     }
 
     // Authenticated but profile not loaded yet — hold navigation until refresh.
@@ -141,7 +142,7 @@ class RouterGuards {
       return RouterKeys.loungeAdminDashboard;
     }
 
-    if (isLoggingIn || state.matchedLocation == RouterKeys.root) {
+    if (isLoggingIn || isJoining || state.matchedLocation == RouterKeys.root) {
       if (isSuperAdmin) return RouterKeys.superAdminDashboard;
       if (isStaffUser) return RouterKeys.loungeAdminDashboard;
     }

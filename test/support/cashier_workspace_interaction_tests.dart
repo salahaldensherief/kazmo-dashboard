@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/cashier_session_details.dart';
-import 'package:play_spot_dashboard/features/requests/domain/entities/client_request_entity.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/entities/booking.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/cashier_session_details.dart';
+import 'package:kazmo_dashboard/features/requests/domain/entities/client_request_entity.dart';
 
 typedef CashierWorkspaceMount =
     Future<void> Function(

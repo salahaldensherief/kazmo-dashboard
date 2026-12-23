@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/features/lounges/domain/entities/extra_entity.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/features/lounges/domain/entities/extra_entity.dart';
 import '../repositories/onboarding_repository.dart';
 
 class AddExtraUseCase {

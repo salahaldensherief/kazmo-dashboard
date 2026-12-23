@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:play_spot_dashboard/features/marketing/data/marketing_failure_mapper.dart';
+import 'package:kazmo_dashboard/features/marketing/data/marketing_failure_mapper.dart';
 
 void main() {
   test('actual missing promotion is distinguished from permission denial', () {

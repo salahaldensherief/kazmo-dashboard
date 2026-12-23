@@ -2,8 +2,8 @@ import '../../support/kazmo_fonts.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/art_core/theme/play_spot_theme.dart';
-import 'package:play_spot_dashboard/art_core/widgets/kazmo/kazmo.dart';
+import 'package:kazmo_dashboard/art_core/theme/play_spot_theme.dart';
+import 'package:kazmo_dashboard/art_core/widgets/kazmo/kazmo.dart';
 
 Widget _wrap({
   required Widget child,

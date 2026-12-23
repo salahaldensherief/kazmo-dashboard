@@ -1,11 +1,11 @@
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/data/datasources/encrypted_cashier_journal.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/data/datasources/offline_key_vault.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/data/datasources/local_cashier_commands.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/data/datasources/cashier_authority_validator.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/domain/entities/local_cashier_command.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/data/datasources/encrypted_cashier_journal.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/data/datasources/offline_key_vault.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/data/datasources/local_cashier_commands.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/data/datasources/cashier_authority_validator.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/domain/entities/local_cashier_command.dart';
 
 class _Keys implements OfflineKeyVault {
   final values = <String, String>{};

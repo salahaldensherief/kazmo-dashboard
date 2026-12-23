@@ -5,15 +5,15 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:play_spot_dashboard/art_core/widgets/shimmer_loading.dart';
-import 'package:play_spot_dashboard/art_core/widgets/stat_card.dart';
-import 'package:play_spot_dashboard/features/analytics/presentation/dashboard_cubit.dart';
-import 'package:play_spot_dashboard/features/analytics/presentation/dashboard_state.dart';
-import 'package:play_spot_dashboard/features/analytics/presentation/lounge_stats_cubit.dart';
-import 'package:play_spot_dashboard/features/analytics/presentation/lounge_stats_state.dart';
-import 'package:play_spot_dashboard/features/analytics/presentation/widgets/cockpit_kpi_grid.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_state.dart';
+import 'package:kazmo_dashboard/art_core/widgets/shimmer_loading.dart';
+import 'package:kazmo_dashboard/art_core/widgets/stat_card.dart';
+import 'package:kazmo_dashboard/features/analytics/presentation/dashboard_cubit.dart';
+import 'package:kazmo_dashboard/features/analytics/presentation/dashboard_state.dart';
+import 'package:kazmo_dashboard/features/analytics/presentation/lounge_stats_cubit.dart';
+import 'package:kazmo_dashboard/features/analytics/presentation/lounge_stats_state.dart';
+import 'package:kazmo_dashboard/features/analytics/presentation/widgets/cockpit_kpi_grid.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/cubit/booking_state.dart';
 import '../../support/local_translations_loader.dart';
 
 class _DashboardCubit extends Mock implements DashboardCubit {}

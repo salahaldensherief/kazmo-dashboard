@@ -5,8 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:play_spot_dashboard/features/bookings/data/repositories/booking_refund_repository_impl.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/repositories/booking_refund_repository.dart';
+import 'package:kazmo_dashboard/features/bookings/data/repositories/booking_refund_repository_impl.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/repositories/booking_refund_repository.dart';
 
 class _LoseAcknowledgement extends http.BaseClient {
   final http.Client inner = http.Client();

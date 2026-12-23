@@ -1,11 +1,11 @@
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter/material.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_radius_tokens.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_typography_tokens.dart';
-import 'package:play_spot_dashboard/art_core/widgets/kazmo/kazmo_device_chip.dart';
-import 'package:play_spot_dashboard/art_core/widgets/kazmo/kazmo_tag.dart';
-import 'package:play_spot_dashboard/art_core/widgets/kazmo/kazmo_timer_text.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/kazmo/kazmo_device_chip.dart';
+import 'package:kazmo_dashboard/art_core/widgets/kazmo/kazmo_tag.dart';
+import 'package:kazmo_dashboard/art_core/widgets/kazmo/kazmo_timer_text.dart';
 
 class KazmoDeviceStage extends StatelessWidget {
   const KazmoDeviceStage({

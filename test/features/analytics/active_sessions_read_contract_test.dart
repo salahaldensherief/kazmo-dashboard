@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:play_spot_dashboard/features/analytics/data/datasources/active_sessions_stream_helper.dart';
+import 'package:kazmo_dashboard/features/analytics/data/datasources/active_sessions_stream_helper.dart';
 
 void main() {
   late SupabaseClient client;

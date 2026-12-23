@@ -4,9 +4,9 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/repositories/booking_refund_repository.dart';
-import 'package:play_spot_dashboard/features/bookings/data/repositories/booking_refund_repository_impl.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_refund_cubit.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/repositories/booking_refund_repository.dart';
+import 'package:kazmo_dashboard/features/bookings/data/repositories/booking_refund_repository_impl.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/cubit/booking_refund_cubit.dart';
 
 Map<String, dynamic> summaryJson({String? operation}) => {
   'booking_id': 'booking',

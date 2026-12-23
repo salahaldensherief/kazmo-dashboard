@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/art_core/widgets/operations_facts_grid.dart';
-import 'package:play_spot_dashboard/art_core/theme/operations_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/operations_facts_grid.dart';
+import 'package:kazmo_dashboard/art_core/theme/operations_tokens.dart';
 
 void main() {
   for (final width in [360.0, 600.0, 1024.0]) {

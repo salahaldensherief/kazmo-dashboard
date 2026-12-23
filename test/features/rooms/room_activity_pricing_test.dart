@@ -7,12 +7,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/features/rooms/domain/repositories/room_repository.dart';
-import 'package:play_spot_dashboard/features/rooms/domain/entities/room_activity_pricing.dart';
-import 'package:play_spot_dashboard/features/rooms/data/models/room_activity_pricing_model.dart';
-import 'package:play_spot_dashboard/features/rooms/presentation/cubit/room_activity_pricing_cubit.dart';
-import 'package:play_spot_dashboard/features/rooms/presentation/widgets/room_activity_pricing_dialog.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/features/rooms/domain/repositories/room_repository.dart';
+import 'package:kazmo_dashboard/features/rooms/domain/entities/room_activity_pricing.dart';
+import 'package:kazmo_dashboard/features/rooms/data/models/room_activity_pricing_model.dart';
+import 'package:kazmo_dashboard/features/rooms/presentation/cubit/room_activity_pricing_cubit.dart';
+import 'package:kazmo_dashboard/features/rooms/presentation/widgets/room_activity_pricing_dialog.dart';
 
 class _Repository extends Mock implements RoomRepository {}
 

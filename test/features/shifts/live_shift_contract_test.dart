@@ -3,10 +3,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:play_spot_dashboard/features/shifts/data/data_sources/shift_remote_data_source_impl.dart';
-import 'package:play_spot_dashboard/features/shifts/data/models/live_shift_overview_model.dart';
-import 'package:play_spot_dashboard/features/requests/data/datasources/requests_remote_data_source_impl.dart';
-import 'package:play_spot_dashboard/features/requests/data/datasources/requests_fallback_fetcher.dart';
+import 'package:kazmo_dashboard/features/shifts/data/data_sources/shift_remote_data_source_impl.dart';
+import 'package:kazmo_dashboard/features/shifts/data/models/live_shift_overview_model.dart';
+import 'package:kazmo_dashboard/features/requests/data/datasources/requests_remote_data_source_impl.dart';
+import 'package:kazmo_dashboard/features/requests/data/datasources/requests_fallback_fetcher.dart';
 
 void main() {
   test(

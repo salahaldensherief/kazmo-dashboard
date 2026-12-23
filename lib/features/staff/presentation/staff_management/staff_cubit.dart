@@ -1,14 +1,14 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/core/utils/app_logger.dart';
-import 'package:play_spot_dashboard/features/auth/domain/entities/user_entity.dart';
-import 'package:play_spot_dashboard/features/staff/data/models/staff_params.dart';
-import 'package:play_spot_dashboard/features/staff/domain/usecases/add_staff_member_usecase.dart';
-import 'package:play_spot_dashboard/features/staff/domain/usecases/delete_staff_usecase.dart';
-import 'package:play_spot_dashboard/features/staff/domain/usecases/get_lounge_staff_usecase.dart';
-import 'package:play_spot_dashboard/features/staff/domain/usecases/update_staff_member_usecase.dart';
-import 'package:play_spot_dashboard/features/staff/domain/usecases/update_staff_status_usecase.dart';
-import 'package:play_spot_dashboard/features/staff/presentation/staff_management/staff_state.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/core/utils/app_logger.dart';
+import 'package:kazmo_dashboard/features/auth/domain/entities/user_entity.dart';
+import 'package:kazmo_dashboard/features/staff/data/models/staff_params.dart';
+import 'package:kazmo_dashboard/features/staff/domain/usecases/add_staff_member_usecase.dart';
+import 'package:kazmo_dashboard/features/staff/domain/usecases/delete_staff_usecase.dart';
+import 'package:kazmo_dashboard/features/staff/domain/usecases/get_lounge_staff_usecase.dart';
+import 'package:kazmo_dashboard/features/staff/domain/usecases/update_staff_member_usecase.dart';
+import 'package:kazmo_dashboard/features/staff/domain/usecases/update_staff_status_usecase.dart';
+import 'package:kazmo_dashboard/features/staff/presentation/staff_management/staff_state.dart';
 
 class StaffCubit extends Cubit<StaffState> {
   final GetLoungeStaffUseCase _getLoungeStaffUseCase;

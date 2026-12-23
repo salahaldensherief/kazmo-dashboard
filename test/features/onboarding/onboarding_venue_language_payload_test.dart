@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/features/lounges/domain/entities/lounge.dart';
-import 'package:play_spot_dashboard/features/onboarding/domain/entities/lounge_draft_params.dart';
-import 'package:play_spot_dashboard/features/onboarding/domain/entities/onboarding_venue_payload.dart';
+import 'package:kazmo_dashboard/features/lounges/domain/entities/lounge.dart';
+import 'package:kazmo_dashboard/features/onboarding/domain/entities/lounge_draft_params.dart';
+import 'package:kazmo_dashboard/features/onboarding/domain/entities/onboarding_venue_payload.dart';
 
 void main() {
   test('venue payload keeps Arabic and English values separate', () {

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/features/requests/data/models/client_request_model.dart';
-import 'package:play_spot_dashboard/features/requests/domain/entities/client_request_entity.dart';
+import 'package:kazmo_dashboard/features/requests/data/models/client_request_model.dart';
+import 'package:kazmo_dashboard/features/requests/domain/entities/client_request_entity.dart';
 
 void main() {
   group('ClientRequestModel Factory Tests', () {

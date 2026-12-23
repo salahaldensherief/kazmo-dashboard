@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'dart:math' as math;
 import '../theme/app_radius_tokens.dart';
 import '../theme/app_spacing_tokens.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
 
 enum AppButtonVariant { primary, gradient, outlined, danger, text }
 

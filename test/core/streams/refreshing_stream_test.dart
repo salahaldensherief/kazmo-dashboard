@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/core/streams/refreshing_stream.dart';
+import 'package:kazmo_dashboard/core/streams/refreshing_stream.dart';
 
 Future<void> _flush() => Future<void>.delayed(const Duration(milliseconds: 10));
 

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/features/tournaments/data/models/tournament_participant_model.dart';
-import 'package:play_spot_dashboard/features/tournaments/domain/entities/tournament_participant_entity.dart';
+import 'package:kazmo_dashboard/features/tournaments/data/models/tournament_participant_model.dart';
+import 'package:kazmo_dashboard/features/tournaments/domain/entities/tournament_participant_entity.dart';
 
 void main() {
   test('a paid checked-in participant is not an unpaid payment candidate', () {

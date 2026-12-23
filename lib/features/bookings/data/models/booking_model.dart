@@ -1,5 +1,5 @@
 import '../../domain/services/session_clock.dart';
-import 'package:play_spot_dashboard/core/utils/venue_time_converter.dart';
+import 'package:kazmo_dashboard/core/utils/venue_time_converter.dart';
 import '../../domain/entities/booking.dart';
 import 'booking_json_parser.dart';
 

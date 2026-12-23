@@ -165,7 +165,7 @@ class LocationServiceImpl implements LocationService {
         'https://nominatim.openstreetmap.org/reverse?format=json&lat=$lat&lon=$lng&accept-language=$lang',
       );
       final response = await _client
-          .get(url, headers: {'User-Agent': 'PlaySpotDashboard/1.0'})
+          .get(url, headers: {'User-Agent': 'KazmoDashboard/1.0'})
           .timeout(const Duration(seconds: 3));
 
       if (response.statusCode == 200) {

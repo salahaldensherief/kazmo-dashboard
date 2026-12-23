@@ -1,10 +1,10 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/features/pricing/domain/entities/pricing_rule_entity.dart';
-import 'package:play_spot_dashboard/features/pricing/domain/repositories/pricing_repository.dart';
-import 'package:play_spot_dashboard/features/pricing/domain/usecases/get_pricing_rules_usecase.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/features/pricing/domain/entities/pricing_rule_entity.dart';
+import 'package:kazmo_dashboard/features/pricing/domain/repositories/pricing_repository.dart';
+import 'package:kazmo_dashboard/features/pricing/domain/usecases/get_pricing_rules_usecase.dart';
 
 class MockPricingRepository extends Mock implements PricingRepository {}
 

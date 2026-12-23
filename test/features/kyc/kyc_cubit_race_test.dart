@@ -2,12 +2,12 @@ import 'dart:async';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/features/kyc/domain/entities/kyc_request.dart';
-import 'package:play_spot_dashboard/features/kyc/domain/repositories/kyc_repository.dart';
-import 'package:play_spot_dashboard/features/kyc/domain/usecases/kyc_usecases.dart';
-import 'package:play_spot_dashboard/features/kyc/presentation/cubit/kyc_cubit.dart';
-import 'package:play_spot_dashboard/features/kyc/presentation/cubit/kyc_state.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/features/kyc/domain/entities/kyc_request.dart';
+import 'package:kazmo_dashboard/features/kyc/domain/repositories/kyc_repository.dart';
+import 'package:kazmo_dashboard/features/kyc/domain/usecases/kyc_usecases.dart';
+import 'package:kazmo_dashboard/features/kyc/presentation/cubit/kyc_cubit.dart';
+import 'package:kazmo_dashboard/features/kyc/presentation/cubit/kyc_state.dart';
 
 class _Repository extends Mock implements KycRepository {}
 

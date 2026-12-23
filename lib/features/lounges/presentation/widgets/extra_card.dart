@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:play_spot_dashboard/core/responsive/app_breakpoints.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
+import 'package:kazmo_dashboard/core/responsive/app_breakpoints.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_cubit.dart';
 import '../../domain/entities/extra_entity.dart';
 import 'extra_card_desktop.dart';
 import 'extra_card_mobile.dart';

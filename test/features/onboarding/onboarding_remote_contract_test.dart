@@ -3,8 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:play_spot_dashboard/features/onboarding/data/datasources/onboarding_remote_data_source_impl.dart';
-import 'package:play_spot_dashboard/features/lounges/domain/entities/lounge.dart';
+import 'package:kazmo_dashboard/features/onboarding/data/datasources/onboarding_remote_data_source_impl.dart';
+import 'package:kazmo_dashboard/features/lounges/domain/entities/lounge.dart';
 
 void main() {
   late List<http.Request> requests;

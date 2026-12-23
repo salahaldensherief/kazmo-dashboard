@@ -6,16 +6,16 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:play_spot_dashboard/core/services/local_cache_service.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/features/rooms/data/datasources/room_remote_data_source.dart';
-import 'package:play_spot_dashboard/features/rooms/data/models/room_model.dart';
-import 'package:play_spot_dashboard/features/rooms/data/models/room_space_type_model.dart';
-import 'package:play_spot_dashboard/features/rooms/data/repositories/room_repository_impl.dart';
-import 'package:play_spot_dashboard/features/rooms/domain/entities/room_space_type.dart';
-import 'package:play_spot_dashboard/features/rooms/domain/repositories/room_repository.dart';
-import 'package:play_spot_dashboard/features/rooms/presentation/cubit/room_cubit.dart';
-import 'package:play_spot_dashboard/features/rooms/presentation/cubit/room_state.dart';
+import 'package:kazmo_dashboard/core/services/local_cache_service.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/features/rooms/data/datasources/room_remote_data_source.dart';
+import 'package:kazmo_dashboard/features/rooms/data/models/room_model.dart';
+import 'package:kazmo_dashboard/features/rooms/data/models/room_space_type_model.dart';
+import 'package:kazmo_dashboard/features/rooms/data/repositories/room_repository_impl.dart';
+import 'package:kazmo_dashboard/features/rooms/domain/entities/room_space_type.dart';
+import 'package:kazmo_dashboard/features/rooms/domain/repositories/room_repository.dart';
+import 'package:kazmo_dashboard/features/rooms/presentation/cubit/room_cubit.dart';
+import 'package:kazmo_dashboard/features/rooms/presentation/cubit/room_state.dart';
 
 class _Source extends Mock implements RoomRemoteDataSource {}
 

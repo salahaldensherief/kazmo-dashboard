@@ -2,17 +2,17 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:dartz/dartz.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/core/utils/paginated_result.dart';
-import 'package:play_spot_dashboard/features/tournaments/domain/entities/tournament_audit_log_entity.dart';
-import 'package:play_spot_dashboard/features/tournaments/domain/entities/tournament_entity.dart';
-import 'package:play_spot_dashboard/features/tournaments/domain/repositories/tournament_repository.dart';
-import 'package:play_spot_dashboard/core/services/location_service.dart';
-import 'package:play_spot_dashboard/core/services/storage_service.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/core/utils/paginated_result.dart';
+import 'package:kazmo_dashboard/features/tournaments/domain/entities/tournament_audit_log_entity.dart';
+import 'package:kazmo_dashboard/features/tournaments/domain/entities/tournament_entity.dart';
+import 'package:kazmo_dashboard/features/tournaments/domain/repositories/tournament_repository.dart';
+import 'package:kazmo_dashboard/core/services/location_service.dart';
+import 'package:kazmo_dashboard/core/services/storage_service.dart';
 
-import 'package:play_spot_dashboard/features/tournaments/domain/usecases/tournament_usecases.dart';
-import 'package:play_spot_dashboard/features/tournaments/presentation/tournament_cubit.dart';
-import 'package:play_spot_dashboard/features/tournaments/presentation/tournament_state.dart';
+import 'package:kazmo_dashboard/features/tournaments/domain/usecases/tournament_usecases.dart';
+import 'package:kazmo_dashboard/features/tournaments/presentation/tournament_cubit.dart';
+import 'package:kazmo_dashboard/features/tournaments/presentation/tournament_state.dart';
 
 class MockTournamentRepository extends Mock implements TournamentRepository {}
 

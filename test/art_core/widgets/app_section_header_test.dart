@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_icon_badge.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_section_header.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_icon_badge.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_section_header.dart';
 
 void main() {
   Widget buildTestableWidget(Widget child) {

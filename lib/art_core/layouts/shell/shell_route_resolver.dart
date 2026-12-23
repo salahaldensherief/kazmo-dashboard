@@ -1,5 +1,6 @@
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/core/router/router_keys.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/core/router/router_keys.dart';
 
 class ShellRouteInfo {
   final String activeRoute;
@@ -39,6 +40,11 @@ class ShellRouteResolver {
         return ShellRouteInfo(
           activeRoute: RouterKeys.superAdminKyc,
           title: AppStrings.kycReviews,
+        );
+      } else if (location.startsWith(RouterKeys.superAdminJoinRequests)) {
+        return ShellRouteInfo(
+          activeRoute: RouterKeys.superAdminJoinRequests,
+          title: 'join_requests_nav'.tr(),
         );
       } else if (location.startsWith(RouterKeys.superAdminLoyalty)) {
         return ShellRouteInfo(

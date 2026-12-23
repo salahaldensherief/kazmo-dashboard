@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/features/analytics/domain/entities/dashboard_booking_insights.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
+import 'package:kazmo_dashboard/features/analytics/domain/entities/dashboard_booking_insights.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/entities/booking.dart';
 
 void main() {
   final day = DateTime(2026, 10, 2);

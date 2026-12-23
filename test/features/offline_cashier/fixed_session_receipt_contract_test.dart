@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/data/datasources/cashier_outbox_synchronizer.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/data/datasources/cashier_outbox_synchronizer.dart';
 import 'support/fixed_session_harness.dart';
 import 'support/fixed_session_transport.dart';
 

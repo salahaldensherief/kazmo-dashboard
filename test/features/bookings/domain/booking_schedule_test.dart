@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/services/booking_schedule.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/services/booking_schedule.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/entities/booking.dart';
 
 void main() {
   final date = DateTime(2030, 1, 10);

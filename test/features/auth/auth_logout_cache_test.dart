@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/features/auth/data/repositories/auth_repository_impl.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/features/auth/data/repositories/auth_repository_impl.dart';
 import '../../support/mock_dashboard_auth_remote.dart';
 import '../../support/mock_local_cache_service.dart';
 

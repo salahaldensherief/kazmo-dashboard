@@ -1,12 +1,12 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_radius_tokens.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_spacing_tokens.dart';
-import 'package:play_spot_dashboard/core/router/router_keys.dart';
-import 'package:play_spot_dashboard/core/utils/permission_extension.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/core/router/router_keys.dart';
+import 'package:kazmo_dashboard/core/utils/permission_extension.dart';
 
 /// 80 px icon navigation rail rendered at tablet widths (601–1199 px).
 class KazmoIconRail extends StatelessWidget {
@@ -54,6 +54,11 @@ class KazmoIconRail extends StatelessWidget {
               icon: Icons.verified_user_outlined,
               tooltip: AppStrings.kycReviews,
               route: RouterKeys.superAdminKyc,
+            ),
+            _RailTarget(
+              icon: Icons.person_add_alt_1_outlined,
+              tooltip: 'join_requests_nav'.tr(),
+              route: RouterKeys.superAdminJoinRequests,
             ),
             _RailTarget(
               icon: Icons.settings_suggest_outlined,

@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/data/datasources/cashier_auth_request.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/data/datasources/cashier_auth_request.dart';
 
 void main() {
   test(

@@ -6,17 +6,17 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:play_spot_dashboard/core/router/router_keys.dart';
-import 'package:play_spot_dashboard/features/auth/domain/entities/user_entity.dart';
-import 'package:play_spot_dashboard/features/knowledge/domain/entities/knowledge_tour_step.dart';
-import 'package:play_spot_dashboard/features/knowledge/domain/entities/knowledge_verification_status.dart';
-import 'package:play_spot_dashboard/features/knowledge/domain/entities/knowledge_workflow_context.dart';
-import 'package:play_spot_dashboard/features/knowledge/domain/knowledge_catalog.dart';
-import 'package:play_spot_dashboard/features/knowledge/domain/knowledge_search_service.dart';
-import 'package:play_spot_dashboard/features/knowledge/domain/knowledge_tours_catalog.dart';
-import 'package:play_spot_dashboard/features/knowledge/presentation/contextual_knowledge_button.dart';
-import 'package:play_spot_dashboard/features/knowledge/presentation/knowledge_catalog_page.dart';
-import 'package:play_spot_dashboard/features/knowledge/presentation/knowledge_tour_controller.dart';
+import 'package:kazmo_dashboard/core/router/router_keys.dart';
+import 'package:kazmo_dashboard/features/auth/domain/entities/user_entity.dart';
+import 'package:kazmo_dashboard/features/knowledge/domain/entities/knowledge_tour_step.dart';
+import 'package:kazmo_dashboard/features/knowledge/domain/entities/knowledge_verification_status.dart';
+import 'package:kazmo_dashboard/features/knowledge/domain/entities/knowledge_workflow_context.dart';
+import 'package:kazmo_dashboard/features/knowledge/domain/knowledge_catalog.dart';
+import 'package:kazmo_dashboard/features/knowledge/domain/knowledge_search_service.dart';
+import 'package:kazmo_dashboard/features/knowledge/domain/knowledge_tours_catalog.dart';
+import 'package:kazmo_dashboard/features/knowledge/presentation/contextual_knowledge_button.dart';
+import 'package:kazmo_dashboard/features/knowledge/presentation/knowledge_catalog_page.dart';
+import 'package:kazmo_dashboard/features/knowledge/presentation/knowledge_tour_controller.dart';
 import '../support/local_translations_loader.dart';
 
 void main() {

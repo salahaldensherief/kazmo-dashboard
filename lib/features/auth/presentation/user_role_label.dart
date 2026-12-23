@@ -1,4 +1,4 @@
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
 import '../domain/entities/user_entity.dart';
 
 String userRoleLabel(UserEntity user) {

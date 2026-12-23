@@ -1,4 +1,4 @@
-import 'package:play_spot_dashboard/features/rooms/data/models/room_model.dart';
+import 'package:kazmo_dashboard/features/rooms/data/models/room_model.dart';
 import '../models/extra_model.dart';
 import '../models/lounge_model.dart';
 

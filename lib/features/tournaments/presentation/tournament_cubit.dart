@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'dart:typed_data';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:play_spot_dashboard/core/services/location_service.dart';
-import 'package:play_spot_dashboard/core/services/storage_service.dart';
-import 'package:play_spot_dashboard/core/utils/app_logger.dart';
+import 'package:kazmo_dashboard/core/services/location_service.dart';
+import 'package:kazmo_dashboard/core/services/storage_service.dart';
+import 'package:kazmo_dashboard/core/utils/app_logger.dart';
 import '../domain/entities/tournament_entity.dart';
 import '../domain/entities/tournament_prize_entity.dart';
 import '../domain/usecases/tournament_usecases.dart';

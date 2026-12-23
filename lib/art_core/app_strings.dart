@@ -1,6 +1,14 @@
 import 'package:easy_localization/easy_localization.dart';
 
 class AppStrings {
+  static String get startupConfigErrorTitle =>
+      'startup_config_error_title'.tr();
+  static String get startupConfigMissingSupabase =>
+      'startup_config_missing_supabase'.tr();
+  static String get startupConfigLocalGuard =>
+      'startup_config_local_guard'.tr();
+  static String get startupConfigGenericError =>
+      'startup_config_generic_error'.tr();
   static String get systemTheme => 'system_theme'.tr();
   static String get darkTheme => 'dark_theme'.tr();
   static String get lightTheme => 'light_theme'.tr();

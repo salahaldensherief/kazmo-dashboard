@@ -7,18 +7,18 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/features/audit/domain/entities/audit_log_entity.dart';
-import 'package:play_spot_dashboard/features/audit/domain/usecases/export_audit_logs_csv_usecase.dart';
-import 'package:play_spot_dashboard/features/audit/domain/usecases/get_audit_logs_usecase.dart';
-import 'package:play_spot_dashboard/features/audit/presentation/audit_cubit.dart';
-import 'package:play_spot_dashboard/features/audit/presentation/audit_screen.dart';
-import 'package:play_spot_dashboard/features/auth/domain/entities/user_entity.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_state.dart';
-import 'package:play_spot_dashboard/features/permissions/presentation/cubit/permissions_cubit.dart';
-import 'package:play_spot_dashboard/features/permissions/presentation/cubit/permissions_state.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/features/audit/domain/entities/audit_log_entity.dart';
+import 'package:kazmo_dashboard/features/audit/domain/usecases/export_audit_logs_csv_usecase.dart';
+import 'package:kazmo_dashboard/features/audit/domain/usecases/get_audit_logs_usecase.dart';
+import 'package:kazmo_dashboard/features/audit/presentation/audit_cubit.dart';
+import 'package:kazmo_dashboard/features/audit/presentation/audit_screen.dart';
+import 'package:kazmo_dashboard/features/auth/domain/entities/user_entity.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_cubit.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_state.dart';
+import 'package:kazmo_dashboard/features/permissions/presentation/cubit/permissions_cubit.dart';
+import 'package:kazmo_dashboard/features/permissions/presentation/cubit/permissions_state.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
 
 class MockLoginCubit extends Mock implements LoginCubit {}
 

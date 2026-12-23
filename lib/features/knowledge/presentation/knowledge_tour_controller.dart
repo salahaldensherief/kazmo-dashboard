@@ -77,6 +77,20 @@ class KnowledgeTourController extends ValueNotifier<KnowledgeTourState> {
     }
   }
 
+  Future<void> markCompletedForRole(UserRole role) async {
+    final tourId = KnowledgeToursCatalog.tourIdForRole(role);
+    final updatedCompleted = <KnowledgeTourId>{
+      ...value.completedTours,
+      tourId,
+    };
+    value = value.copyWith(
+      isActive: false,
+      currentStepIndex: 0,
+      completedTours: updatedCompleted,
+    );
+    await _persistCompleted(tourId);
+  }
+
   Future<void> skipTour() => completeTour();
 
   void exitTour() {

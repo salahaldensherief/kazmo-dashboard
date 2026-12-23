@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:play_spot_dashboard/core/utils/app_logger.dart';
-import 'package:play_spot_dashboard/core/utils/realtime_watcher_mixin.dart';
-import 'package:play_spot_dashboard/features/requests/domain/entities/client_request_entity.dart';
+import 'package:kazmo_dashboard/core/utils/app_logger.dart';
+import 'package:kazmo_dashboard/core/utils/realtime_watcher_mixin.dart';
+import 'package:kazmo_dashboard/features/requests/domain/entities/client_request_entity.dart';
 import '../../../core/audio/audio_service.dart';
 import '../domain/usecases/get_active_lounge_requests_page_usecase.dart';
 import '../domain/usecases/mark_request_as_attended_usecase.dart';

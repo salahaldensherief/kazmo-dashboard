@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/features/analytics/domain/entities/lounge_stats_entity.dart';
-import 'package:play_spot_dashboard/features/analytics/presentation/lounge_kpi_snapshot.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
-import 'package:play_spot_dashboard/features/requests/domain/entities/client_request_entity.dart';
+import 'package:kazmo_dashboard/features/analytics/domain/entities/lounge_stats_entity.dart';
+import 'package:kazmo_dashboard/features/analytics/presentation/lounge_kpi_snapshot.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/entities/booking.dart';
+import 'package:kazmo_dashboard/features/requests/domain/entities/client_request_entity.dart';
 
 void main() {
   final now = DateTime(2026, 10, 20, 12, 50);

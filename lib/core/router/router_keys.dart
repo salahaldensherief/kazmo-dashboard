@@ -1,5 +1,6 @@
 class RouterKeys {
   static const String login = '/login';
+  static const String join = '/join';
   static const String root = '/';
   static const String accessLoading = '/access-loading';
 
@@ -11,6 +12,7 @@ class RouterKeys {
   static const String superAdminUsers = '/super-admin/users';
   static const String superAdminPayouts = '/super-admin/payouts';
   static const String superAdminKyc = '/super-admin/kyc';
+  static const String superAdminJoinRequests = '/super-admin/join-requests';
   static const String superAdminLoyalty = '/super-admin/loyalty';
   static const String superAdminTournaments = '/super-admin/tournaments';
   static const String superAdminSupportSettings =

@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:play_spot_dashboard/features/rooms/domain/entities/room_space_type.dart';
-import 'package:play_spot_dashboard/features/rooms/presentation/widgets/room_space_type_selector.dart';
+import 'package:kazmo_dashboard/features/rooms/domain/entities/room_space_type.dart';
+import 'package:kazmo_dashboard/features/rooms/presentation/widgets/room_space_type_selector.dart';
 import '../../support/local_translations_loader.dart';
 
 void main() {

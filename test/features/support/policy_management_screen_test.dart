@@ -8,12 +8,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/features/support/data/models/app_policy_model.dart';
-import 'package:play_spot_dashboard/features/support/domain/entities/app_policy_entity.dart';
-import 'package:play_spot_dashboard/features/support/presentation/policy_management_screen.dart';
-import 'package:play_spot_dashboard/features/support/presentation/support_cubit.dart';
-import 'package:play_spot_dashboard/features/support/presentation/support_state.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/features/support/data/models/app_policy_model.dart';
+import 'package:kazmo_dashboard/features/support/domain/entities/app_policy_entity.dart';
+import 'package:kazmo_dashboard/features/support/presentation/policy_management_screen.dart';
+import 'package:kazmo_dashboard/features/support/presentation/support_cubit.dart';
+import 'package:kazmo_dashboard/features/support/presentation/support_state.dart';
 
 class _Cubit extends Mock implements SupportCubit {}
 

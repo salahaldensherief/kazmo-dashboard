@@ -1,7 +1,7 @@
 import '../../../../core/services/lounge_staff_provisioner.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:play_spot_dashboard/core/utils/app_logger.dart';
-import 'package:play_spot_dashboard/features/rooms/data/models/room_model.dart';
+import 'package:kazmo_dashboard/core/utils/app_logger.dart';
+import 'package:kazmo_dashboard/features/rooms/data/models/room_model.dart';
 import '../models/extra_model.dart';
 import '../models/lounge_model.dart';
 import 'lounge_analytics_remote_helper.dart';

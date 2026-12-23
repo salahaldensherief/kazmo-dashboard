@@ -1,10 +1,10 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/features/audit/domain/entities/audit_log_entity.dart';
-import 'package:play_spot_dashboard/features/audit/domain/repositories/audit_repository.dart';
-import 'package:play_spot_dashboard/features/audit/domain/usecases/get_audit_logs_usecase.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/features/audit/domain/entities/audit_log_entity.dart';
+import 'package:kazmo_dashboard/features/audit/domain/repositories/audit_repository.dart';
+import 'package:kazmo_dashboard/features/audit/domain/usecases/get_audit_logs_usecase.dart';
 
 class MockAuditRepository extends Mock implements AuditRepository {}
 

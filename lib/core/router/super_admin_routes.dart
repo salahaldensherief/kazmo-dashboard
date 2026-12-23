@@ -1,43 +1,45 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:play_spot_dashboard/art_core/di/provider_scope.dart';
-import 'package:play_spot_dashboard/core/di/di.dart';
-import 'package:play_spot_dashboard/core/router/router_keys.dart';
-import 'package:play_spot_dashboard/features/analytics/presentation/dashboard_screen.dart'
+import 'package:kazmo_dashboard/art_core/di/provider_scope.dart';
+import 'package:kazmo_dashboard/core/di/di.dart';
+import 'package:kazmo_dashboard/core/router/router_keys.dart';
+import 'package:kazmo_dashboard/features/analytics/presentation/dashboard_screen.dart'
     as dashboard;
-import 'package:play_spot_dashboard/features/auth/domain/entities/user_entity.dart';
-import 'package:play_spot_dashboard/features/categories/presentation/categories/categories_screen.dart'
+import 'package:kazmo_dashboard/features/auth/domain/entities/user_entity.dart';
+import 'package:kazmo_dashboard/features/categories/presentation/categories/categories_screen.dart'
     as categories;
-import 'package:play_spot_dashboard/features/categories/presentation/categories/category_cubit.dart';
-import 'package:play_spot_dashboard/features/kyc/presentation/cubit/kyc_cubit.dart';
-import 'package:play_spot_dashboard/features/kyc/presentation/pages/kyc_reviews_page.dart'
+import 'package:kazmo_dashboard/features/categories/presentation/categories/category_cubit.dart';
+import 'package:kazmo_dashboard/features/kyc/presentation/cubit/kyc_cubit.dart';
+import 'package:kazmo_dashboard/features/kyc/presentation/pages/kyc_reviews_page.dart'
     as kyc_reviews;
-import 'package:play_spot_dashboard/features/lounges/presentation/cubit/lounge_cubit.dart';
-import 'package:play_spot_dashboard/features/lounges/presentation/pages/lounges_page.dart'
+import 'package:kazmo_dashboard/features/join_requests/presentation/join_request_cubit.dart';
+import 'package:kazmo_dashboard/features/join_requests/presentation/join_requests_review_screen.dart';
+import 'package:kazmo_dashboard/features/lounges/presentation/cubit/lounge_cubit.dart';
+import 'package:kazmo_dashboard/features/lounges/presentation/pages/lounges_page.dart'
     as lounges;
-import 'package:play_spot_dashboard/features/loyalty/presentation/cubit/loyalty_cubit.dart';
-import 'package:play_spot_dashboard/features/loyalty/presentation/pages/loyalty_page.dart'
+import 'package:kazmo_dashboard/features/loyalty/presentation/cubit/loyalty_cubit.dart';
+import 'package:kazmo_dashboard/features/loyalty/presentation/pages/loyalty_page.dart'
     as loyalty;
-import 'package:play_spot_dashboard/features/marketing/presentation/cubit/marketing_cubit.dart';
-import 'package:play_spot_dashboard/features/marketing/presentation/pages/marketing_page.dart'
+import 'package:kazmo_dashboard/features/marketing/presentation/cubit/marketing_cubit.dart';
+import 'package:kazmo_dashboard/features/marketing/presentation/pages/marketing_page.dart'
     as marketing;
-import 'package:play_spot_dashboard/features/payouts/presentation/cubit/payout_cubit.dart';
-import 'package:play_spot_dashboard/features/payouts/presentation/pages/super_admin_payouts_page.dart'
+import 'package:kazmo_dashboard/features/payouts/presentation/cubit/payout_cubit.dart';
+import 'package:kazmo_dashboard/features/payouts/presentation/pages/super_admin_payouts_page.dart'
     as payouts;
-import 'package:play_spot_dashboard/features/support/presentation/faq_management_screen.dart';
-import 'package:play_spot_dashboard/features/support/presentation/policy_management_screen.dart';
-import 'package:play_spot_dashboard/features/support/presentation/support_cubit.dart';
-import 'package:play_spot_dashboard/features/support/presentation/support_settings_screen.dart';
-import 'package:play_spot_dashboard/features/support/presentation/support_tickets_screen.dart';
-import 'package:play_spot_dashboard/features/system/presentation/system_settings_cubit.dart';
-import 'package:play_spot_dashboard/features/system/presentation/system_settings_screen.dart';
-import 'package:play_spot_dashboard/features/tournaments/presentation/tournament_cubit.dart';
-import 'package:play_spot_dashboard/features/tournaments/presentation/tournament_matches_cubit.dart';
-import 'package:play_spot_dashboard/features/tournaments/presentation/tournament_participants_cubit.dart';
-import 'package:play_spot_dashboard/features/tournaments/presentation/tournaments_screen.dart'
+import 'package:kazmo_dashboard/features/support/presentation/faq_management_screen.dart';
+import 'package:kazmo_dashboard/features/support/presentation/policy_management_screen.dart';
+import 'package:kazmo_dashboard/features/support/presentation/support_cubit.dart';
+import 'package:kazmo_dashboard/features/support/presentation/support_settings_screen.dart';
+import 'package:kazmo_dashboard/features/support/presentation/support_tickets_screen.dart';
+import 'package:kazmo_dashboard/features/system/presentation/system_settings_cubit.dart';
+import 'package:kazmo_dashboard/features/system/presentation/system_settings_screen.dart';
+import 'package:kazmo_dashboard/features/tournaments/presentation/tournament_cubit.dart';
+import 'package:kazmo_dashboard/features/tournaments/presentation/tournament_matches_cubit.dart';
+import 'package:kazmo_dashboard/features/tournaments/presentation/tournament_participants_cubit.dart';
+import 'package:kazmo_dashboard/features/tournaments/presentation/tournaments_screen.dart'
     as tournaments;
-import 'package:play_spot_dashboard/features/users/presentation/cubit/admin_management_cubit.dart';
-import 'package:play_spot_dashboard/features/users/presentation/pages/users_page.dart'
+import 'package:kazmo_dashboard/features/users/presentation/cubit/admin_management_cubit.dart';
+import 'package:kazmo_dashboard/features/users/presentation/pages/users_page.dart'
     as users;
 
 List<RouteBase> getSuperAdminRoutes() {
@@ -98,6 +100,15 @@ List<RouteBase> getSuperAdminRoutes() {
         child: BlocProvider(
           create: (_) => sl<KycCubit>(),
           child: const kyc_reviews.KycReviewsPage(),
+        ),
+      ),
+    ),
+    GoRoute(
+      path: RouterKeys.superAdminJoinRequests,
+      pageBuilder: (context, state) => NoTransitionPage(
+        child: BlocProvider(
+          create: (_) => sl<JoinRequestCubit>(),
+          child: const JoinRequestsReviewScreen(),
         ),
       ),
     ),

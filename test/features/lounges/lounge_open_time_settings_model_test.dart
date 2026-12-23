@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/features/lounges/data/models/lounge_payment_settings_model.dart';
+import 'package:kazmo_dashboard/features/lounges/data/models/lounge_payment_settings_model.dart';
 
 void main() {
   test('reads persisted open-time policy using the live column names', () {

@@ -1,11 +1,11 @@
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_image_picker.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_multi_image_picker.dart';
-import 'package:play_spot_dashboard/art_core/widgets/section_container.dart';
-import 'package:play_spot_dashboard/core/utils/app_validator.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text_field.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_image_picker.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_multi_image_picker.dart';
+import 'package:kazmo_dashboard/art_core/widgets/section_container.dart';
+import 'package:kazmo_dashboard/core/utils/app_validator.dart';
 
 class CoreInfoSection extends StatelessWidget {
   final TextEditingController nameController;

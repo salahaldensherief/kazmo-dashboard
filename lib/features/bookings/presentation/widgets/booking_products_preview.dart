@@ -3,14 +3,14 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
-import 'package:play_spot_dashboard/features/lounges/domain/entities/extra_entity.dart';
-import 'package:play_spot_dashboard/features/lounges/presentation/cubit/extras_cubit.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/entities/booking.dart';
+import 'package:kazmo_dashboard/features/lounges/domain/entities/extra_entity.dart';
+import 'package:kazmo_dashboard/features/lounges/presentation/cubit/extras_cubit.dart';
 
-import 'package:play_spot_dashboard/core/utils/item_name_resolver.dart';
+import 'package:kazmo_dashboard/core/utils/item_name_resolver.dart';
 
 /// Redesigned Products & Canteen Items Section on Booking Card
 /// Itemizes canteen orders and extras directly on the card so cashiers

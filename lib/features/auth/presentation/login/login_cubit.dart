@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
 import '../../../../core/utils/app_logger.dart';
-import 'package:play_spot_dashboard/core/services/location_service.dart';
+import 'package:kazmo_dashboard/core/services/location_service.dart';
 import '../../domain/usecases/login_params.dart';
 import '../../domain/usecases/login_usecase.dart';
 import '../../domain/usecases/logout_usecase.dart';

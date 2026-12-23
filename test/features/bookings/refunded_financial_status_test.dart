@@ -2,10 +2,10 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/booking_details_financial_summary.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/booking_financials_card.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/booking_financials_discount_input.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/entities/booking.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/booking_details_financial_summary.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/booking_financials_card.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/booking_financials_discount_input.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../support/local_translations_loader.dart';

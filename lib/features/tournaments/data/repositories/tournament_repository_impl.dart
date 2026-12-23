@@ -1,15 +1,15 @@
 import 'package:dartz/dartz.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/core/utils/paginated_result.dart';
-import 'package:play_spot_dashboard/features/tournaments/data/datasources/tournament_remote_data_source.dart';
-import 'package:play_spot_dashboard/features/tournaments/data/models/tournament_model.dart';
-import 'package:play_spot_dashboard/features/tournaments/data/models/tournament_prize_model.dart';
-import 'package:play_spot_dashboard/features/tournaments/domain/entities/tournament_audit_log_entity.dart';
-import 'package:play_spot_dashboard/features/tournaments/domain/entities/tournament_entity.dart';
-import 'package:play_spot_dashboard/features/tournaments/domain/entities/tournament_match_entity.dart';
-import 'package:play_spot_dashboard/features/tournaments/domain/entities/tournament_participant_entity.dart';
-import 'package:play_spot_dashboard/features/tournaments/domain/entities/tournament_prize_entity.dart';
-import 'package:play_spot_dashboard/features/tournaments/domain/repositories/tournament_repository.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/core/utils/paginated_result.dart';
+import 'package:kazmo_dashboard/features/tournaments/data/datasources/tournament_remote_data_source.dart';
+import 'package:kazmo_dashboard/features/tournaments/data/models/tournament_model.dart';
+import 'package:kazmo_dashboard/features/tournaments/data/models/tournament_prize_model.dart';
+import 'package:kazmo_dashboard/features/tournaments/domain/entities/tournament_audit_log_entity.dart';
+import 'package:kazmo_dashboard/features/tournaments/domain/entities/tournament_entity.dart';
+import 'package:kazmo_dashboard/features/tournaments/domain/entities/tournament_match_entity.dart';
+import 'package:kazmo_dashboard/features/tournaments/domain/entities/tournament_participant_entity.dart';
+import 'package:kazmo_dashboard/features/tournaments/domain/entities/tournament_prize_entity.dart';
+import 'package:kazmo_dashboard/features/tournaments/domain/repositories/tournament_repository.dart';
 
 class TournamentRepositoryImpl implements TournamentRepository {
   final TournamentRemoteDataSource remoteDataSource;

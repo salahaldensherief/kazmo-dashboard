@@ -1,10 +1,10 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:play_spot_dashboard/core/audio/audio_service.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/repositories/booking_repository.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_session_scheduler.dart';
+import 'package:kazmo_dashboard/core/audio/audio_service.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/entities/booking.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/repositories/booking_repository.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/cubit/booking_session_scheduler.dart';
 
 class _Repository extends Mock implements BookingRepository {}
 

@@ -1,15 +1,15 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/domain/entities/local_cashier_command.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/domain/entities/cashier_sync_result.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/domain/repositories/offline_cashier_repository.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/domain/usecases/execute_offline_cashier_command.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/domain/usecases/synchronize_offline_cashier.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/domain/usecases/refresh_offline_cashier_authority.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/domain/usecases/bootstrap_offline_cashier.dart';
-import 'package:play_spot_dashboard/features/offline_cashier/domain/entities/cashier_connection_mode.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/domain/entities/local_cashier_command.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/domain/entities/cashier_sync_result.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/domain/repositories/offline_cashier_repository.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/domain/usecases/execute_offline_cashier_command.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/domain/usecases/synchronize_offline_cashier.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/domain/usecases/refresh_offline_cashier_authority.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/domain/usecases/bootstrap_offline_cashier.dart';
+import 'package:kazmo_dashboard/features/offline_cashier/domain/entities/cashier_connection_mode.dart';
 
 class _Repository extends Mock implements OfflineCashierRepository {}
 

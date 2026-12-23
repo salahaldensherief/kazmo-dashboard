@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_spacing_tokens.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/features/requests/presentation/client_requests_cubit.dart';
-import 'package:play_spot_dashboard/features/requests/presentation/client_requests_state.dart';
-import 'package:play_spot_dashboard/features/requests/presentation/widgets/live_requests_empty_state.dart';
-import 'package:play_spot_dashboard/features/requests/presentation/widgets/live_requests_filter_bar.dart';
-import 'package:play_spot_dashboard/features/requests/presentation/widgets/request_card.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/features/requests/presentation/client_requests_cubit.dart';
+import 'package:kazmo_dashboard/features/requests/presentation/client_requests_state.dart';
+import 'package:kazmo_dashboard/features/requests/presentation/widgets/live_requests_empty_state.dart';
+import 'package:kazmo_dashboard/features/requests/presentation/widgets/live_requests_filter_bar.dart';
+import 'package:kazmo_dashboard/features/requests/presentation/widgets/request_card.dart';
 
 /// Premium Responsive Live Operations Requests Feed handling all client mobile request types.
 class LiveRequestsFeed extends StatelessWidget {

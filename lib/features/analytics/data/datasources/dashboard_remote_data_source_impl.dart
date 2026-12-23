@@ -1,6 +1,6 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:play_spot_dashboard/features/bookings/data/models/booking_model.dart';
-import 'package:play_spot_dashboard/features/analytics/data/models/lounge_stats_model.dart';
+import 'package:kazmo_dashboard/features/bookings/data/models/booking_model.dart';
+import 'package:kazmo_dashboard/features/analytics/data/models/lounge_stats_model.dart';
 import 'active_sessions_stream_helper.dart';
 import 'dashboard_remote_data_source.dart';
 import 'session_operations_remote_helper.dart';

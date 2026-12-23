@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
 import '../../domain/entities/room_space_type.dart';
 
 String roomSpaceTypeLabel(String? name, {String? fallback}) {

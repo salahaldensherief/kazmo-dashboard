@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/features/loyalty/data/datasources/loyalty_transactions_remote_helper.dart';
+import 'package:kazmo_dashboard/features/loyalty/data/datasources/loyalty_transactions_remote_helper.dart';
 
 void main() {
   group('Loyalty & Points Deduplication Guard', () {

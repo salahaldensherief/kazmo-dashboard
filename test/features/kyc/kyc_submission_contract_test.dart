@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:play_spot_dashboard/features/kyc/data/datasources/kyc_remote_data_source_impl.dart';
+import 'package:kazmo_dashboard/features/kyc/data/datasources/kyc_remote_data_source_impl.dart';
 
 void main() {
   const owner = '00000000-0000-0000-0000-000000000001';

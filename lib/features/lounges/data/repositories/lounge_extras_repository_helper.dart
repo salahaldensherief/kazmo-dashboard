@@ -1,9 +1,9 @@
 import 'package:dartz/dartz.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/core/services/local_cache_service.dart';
-import 'package:play_spot_dashboard/features/lounges/data/datasources/lounge_remote_data_source.dart';
-import 'package:play_spot_dashboard/features/lounges/data/models/extra_model.dart';
-import 'package:play_spot_dashboard/features/lounges/domain/entities/extra_entity.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/core/services/local_cache_service.dart';
+import 'package:kazmo_dashboard/features/lounges/data/datasources/lounge_remote_data_source.dart';
+import 'package:kazmo_dashboard/features/lounges/data/models/extra_model.dart';
+import 'package:kazmo_dashboard/features/lounges/domain/entities/extra_entity.dart';
 
 class LoungeExtrasRepositoryHelper {
   final LoungeRemoteDataSource remoteDataSource;

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/features/tournaments/data/models/tournament_model.dart';
-import 'package:play_spot_dashboard/features/tournaments/domain/entities/tournament_entity.dart';
+import 'package:kazmo_dashboard/features/tournaments/data/models/tournament_model.dart';
+import 'package:kazmo_dashboard/features/tournaments/domain/entities/tournament_entity.dart';
 
 void main() {
   test(

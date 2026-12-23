@@ -5,10 +5,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:play_spot_dashboard/features/analytics/presentation/dashboard_cubit.dart';
-import 'package:play_spot_dashboard/features/analytics/presentation/dashboard_state.dart';
-import 'package:play_spot_dashboard/features/analytics/presentation/widgets/dashboard_header.dart';
-import 'package:play_spot_dashboard/features/analytics/presentation/widgets/dashboard_time_range_selector.dart';
+import 'package:kazmo_dashboard/features/analytics/presentation/dashboard_cubit.dart';
+import 'package:kazmo_dashboard/features/analytics/presentation/dashboard_state.dart';
+import 'package:kazmo_dashboard/features/analytics/presentation/widgets/dashboard_header.dart';
+import 'package:kazmo_dashboard/features/analytics/presentation/widgets/dashboard_time_range_selector.dart';
 import '../../support/local_translations_loader.dart';
 
 class _DashboardCubit extends Mock implements DashboardCubit {}

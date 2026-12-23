@@ -3,14 +3,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:play_spot_dashboard/features/users/data/datasources/admin_management_remote_data_source.dart';
-import 'package:play_spot_dashboard/features/users/data/repositories/admin_management_repository_impl.dart';
-import 'package:play_spot_dashboard/features/users/domain/usecases/create_lounge_admin_usecase.dart';
-import 'package:play_spot_dashboard/features/users/domain/usecases/delete_admin_usecase.dart';
-import 'package:play_spot_dashboard/features/users/domain/usecases/get_admins_usecase.dart';
-import 'package:play_spot_dashboard/features/users/domain/usecases/update_admin_usecase.dart';
-import 'package:play_spot_dashboard/features/users/presentation/cubit/admin_management_cubit.dart';
-import 'package:play_spot_dashboard/features/users/presentation/cubit/admin_management_state.dart';
+import 'package:kazmo_dashboard/features/users/data/datasources/admin_management_remote_data_source.dart';
+import 'package:kazmo_dashboard/features/users/data/repositories/admin_management_repository_impl.dart';
+import 'package:kazmo_dashboard/features/users/domain/usecases/create_lounge_admin_usecase.dart';
+import 'package:kazmo_dashboard/features/users/domain/usecases/delete_admin_usecase.dart';
+import 'package:kazmo_dashboard/features/users/domain/usecases/get_admins_usecase.dart';
+import 'package:kazmo_dashboard/features/users/domain/usecases/update_admin_usecase.dart';
+import 'package:kazmo_dashboard/features/users/presentation/cubit/admin_management_cubit.dart';
+import 'package:kazmo_dashboard/features/users/presentation/cubit/admin_management_state.dart';
 
 void main() {
   late SupabaseClient client;

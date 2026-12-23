@@ -1,4 +1,4 @@
-import 'package:play_spot_dashboard/core/utils/paginated_result.dart';
+import 'package:kazmo_dashboard/core/utils/paginated_result.dart';
 import '../models/tournament_audit_log_model.dart';
 import '../models/tournament_match_model.dart';
 import '../models/tournament_model.dart';

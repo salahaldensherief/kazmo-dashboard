@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/material.dart';
-import 'package:play_spot_dashboard/features/shifts/presentation/shift_management/widgets/shift_financial_summary_tab.dart';
-import 'package:play_spot_dashboard/features/shifts/presentation/shift_management/widgets/shift_kpi_cards.dart';
-import 'package:play_spot_dashboard/features/shifts/data/models/shift_model.dart';
-import 'package:play_spot_dashboard/features/shifts/data/models/live_shift_overview_model.dart';
+import 'package:kazmo_dashboard/features/shifts/presentation/shift_management/widgets/shift_financial_summary_tab.dart';
+import 'package:kazmo_dashboard/features/shifts/presentation/shift_management/widgets/shift_kpi_cards.dart';
+import 'package:kazmo_dashboard/features/shifts/data/models/shift_model.dart';
+import 'package:kazmo_dashboard/features/shifts/data/models/live_shift_overview_model.dart';
 
 void main() {
   testWidgets(

@@ -3,8 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:play_spot_dashboard/features/tournaments/data/datasources/tournament_match_remote_helper.dart';
-import 'package:play_spot_dashboard/features/tournaments/data/datasources/tournament_participant_remote_helper.dart';
+import 'package:kazmo_dashboard/features/tournaments/data/datasources/tournament_match_remote_helper.dart';
+import 'package:kazmo_dashboard/features/tournaments/data/datasources/tournament_participant_remote_helper.dart';
 
 void main() {
   late SupabaseClient client;

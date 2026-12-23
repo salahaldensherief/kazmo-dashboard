@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/art_core/widgets/payment_method_badge.dart';
+import 'package:kazmo_dashboard/art_core/widgets/payment_method_badge.dart';
 
 void main() {
   Widget buildTestableWidget(Widget child) {

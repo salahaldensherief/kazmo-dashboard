@@ -1,7 +1,7 @@
-import 'package:play_spot_dashboard/core/services/lounge_owner_provisioner.dart';
+import 'package:kazmo_dashboard/core/services/lounge_owner_provisioner.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:play_spot_dashboard/features/auth/domain/entities/user_entity.dart';
-import 'package:play_spot_dashboard/features/auth/data/models/user_model.dart';
+import 'package:kazmo_dashboard/features/auth/domain/entities/user_entity.dart';
+import 'package:kazmo_dashboard/features/auth/data/models/user_model.dart';
 
 abstract class AdminManagementRemoteDataSource {
   Future<UserEntity> createLoungeAdmin({

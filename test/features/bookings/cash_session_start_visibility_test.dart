@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/booking_card_actions.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/cashier_session_tile.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/start_session_button.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/entities/booking.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/booking_card_actions.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/cashier_session_tile.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/start_session_button.dart';
 
 void main() {
   final sample = Booking(

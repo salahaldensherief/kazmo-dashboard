@@ -1,5 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:play_spot_dashboard/core/utils/app_logger.dart';
+import 'package:kazmo_dashboard/core/utils/app_logger.dart';
 import '../../domain/entities/lounge.dart';
 import '../../domain/repositories/lounge_repository.dart';
 import 'lounge_state.dart';

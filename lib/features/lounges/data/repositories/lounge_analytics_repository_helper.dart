@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/features/lounges/data/datasources/lounge_remote_data_source.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/features/lounges/data/datasources/lounge_remote_data_source.dart';
 
 class LoungeAnalyticsRepositoryHelper {
   final LoungeRemoteDataSource remoteDataSource;

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_typography_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
 
 /// Jitter-free live timer rendered with fixed-width LTR glyph boxes.
 /// Avoids horizontal shake in RTL regardless of platform font metrics.

@@ -5,12 +5,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/features/pricing/domain/entities/pricing_rule_entity.dart';
-import 'package:play_spot_dashboard/features/pricing/presentation/pricing_cubit.dart';
-import 'package:play_spot_dashboard/features/pricing/presentation/pricing_state.dart';
-import 'package:play_spot_dashboard/features/pricing/presentation/widgets/pricing_rule_editor_drawer.dart';
-import 'package:play_spot_dashboard/features/pricing/presentation/widgets/pricing_confirmation_modal.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/features/pricing/domain/entities/pricing_rule_entity.dart';
+import 'package:kazmo_dashboard/features/pricing/presentation/pricing_cubit.dart';
+import 'package:kazmo_dashboard/features/pricing/presentation/pricing_state.dart';
+import 'package:kazmo_dashboard/features/pricing/presentation/widgets/pricing_rule_editor_drawer.dart';
+import 'package:kazmo_dashboard/features/pricing/presentation/widgets/pricing_confirmation_modal.dart';
 import '../../../support/local_translations_loader.dart';
 
 class _Pricing extends Mock implements PricingCubit {}

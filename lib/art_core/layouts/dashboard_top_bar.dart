@@ -1,6 +1,6 @@
 import '../../features/knowledge/presentation/contextual_knowledge_button.dart';
 import 'package:flutter/material.dart';
-import 'package:play_spot_dashboard/core/responsive/app_breakpoints.dart';
+import 'package:kazmo_dashboard/core/responsive/app_breakpoints.dart';
 import '../theme/app_typography_tokens.dart';
 import '../theme/app_color_tokens.dart';
 import '../theme/theme_mode_controller.dart';

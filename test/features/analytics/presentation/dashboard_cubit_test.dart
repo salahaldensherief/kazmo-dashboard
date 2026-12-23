@@ -1,20 +1,20 @@
 import 'package:dartz/dartz.dart';
 import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/features/analytics/domain/entities/lounge_stats_entity.dart';
-import 'package:play_spot_dashboard/features/analytics/domain/repositories/dashboard_repository.dart';
-import 'package:play_spot_dashboard/features/analytics/domain/usecases/add_extras_to_session_usecase.dart';
-import 'package:play_spot_dashboard/features/analytics/domain/usecases/end_session_usecase.dart';
-import 'package:play_spot_dashboard/features/analytics/domain/usecases/extend_session_usecase.dart';
-import 'package:play_spot_dashboard/features/analytics/domain/usecases/handle_client_request_action_usecase.dart';
-import 'package:play_spot_dashboard/features/analytics/domain/usecases/review_extension_request_usecase.dart';
-import 'package:play_spot_dashboard/features/analytics/domain/usecases/start_open_time_session_usecase.dart';
-import 'package:play_spot_dashboard/features/analytics/domain/usecases/watch_active_sessions_usecase.dart';
-import 'package:play_spot_dashboard/features/analytics/presentation/dashboard_cubit.dart';
-import 'package:play_spot_dashboard/features/analytics/presentation/dashboard_state.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
-import 'package:play_spot_dashboard/features/lounges/domain/repositories/lounge_repository.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/features/analytics/domain/entities/lounge_stats_entity.dart';
+import 'package:kazmo_dashboard/features/analytics/domain/repositories/dashboard_repository.dart';
+import 'package:kazmo_dashboard/features/analytics/domain/usecases/add_extras_to_session_usecase.dart';
+import 'package:kazmo_dashboard/features/analytics/domain/usecases/end_session_usecase.dart';
+import 'package:kazmo_dashboard/features/analytics/domain/usecases/extend_session_usecase.dart';
+import 'package:kazmo_dashboard/features/analytics/domain/usecases/handle_client_request_action_usecase.dart';
+import 'package:kazmo_dashboard/features/analytics/domain/usecases/review_extension_request_usecase.dart';
+import 'package:kazmo_dashboard/features/analytics/domain/usecases/start_open_time_session_usecase.dart';
+import 'package:kazmo_dashboard/features/analytics/domain/usecases/watch_active_sessions_usecase.dart';
+import 'package:kazmo_dashboard/features/analytics/presentation/dashboard_cubit.dart';
+import 'package:kazmo_dashboard/features/analytics/presentation/dashboard_state.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/entities/booking.dart';
+import 'package:kazmo_dashboard/features/lounges/domain/repositories/lounge_repository.dart';
 
 class FakeDashboardRepository implements DashboardRepository {
   bool reviewApproved = false;

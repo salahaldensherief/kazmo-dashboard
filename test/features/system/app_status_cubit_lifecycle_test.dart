@@ -4,10 +4,10 @@ import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/features/system/domain/entities/app_status_entity.dart';
-import 'package:play_spot_dashboard/features/system/domain/usecases/get_app_status_usecase.dart';
-import 'package:play_spot_dashboard/features/system/presentation/cubit/app_status_cubit.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/features/system/domain/entities/app_status_entity.dart';
+import 'package:kazmo_dashboard/features/system/domain/usecases/get_app_status_usecase.dart';
+import 'package:kazmo_dashboard/features/system/presentation/cubit/app_status_cubit.dart';
 
 class _GetStatus extends Mock implements GetAppStatusUseCase {}
 
