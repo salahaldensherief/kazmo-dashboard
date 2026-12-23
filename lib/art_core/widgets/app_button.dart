@@ -59,15 +59,17 @@ class AppButton extends StatelessWidget {
             ? colors.danger
             : Colors.transparent);
 
-    final Color effectiveFg =
-        foregroundColor ??
-        (isPrimary && effectiveBg == colors.accent
-            ? colors.onAccent
-            : isPrimary || isDanger || isGradient
-            ? (isDanger ? Colors.white : colors.onAccent)
-            : isText
-            ? colors.accent
-            : colors.ink);
+    final bool isDisabled = onPressed == null || isLoading;
+    final Color effectiveFg = isDisabled
+        ? (disabledForegroundColor ?? colors.inkMuted)
+        : (foregroundColor ??
+              (isPrimary && effectiveBg == colors.accent
+                  ? colors.onAccent
+                  : isPrimary || isDanger || isGradient
+                  ? (isDanger ? Colors.white : colors.onAccent)
+                  : isText
+                  ? colors.accent
+                  : colors.ink));
 
     final double effectiveRadius = borderRadius ?? AppRadiusTokens.control;
 
@@ -119,12 +121,12 @@ class AppButton extends StatelessWidget {
           width: width,
           constraints: BoxConstraints(minHeight: math.max(height ?? 48, 48)),
           decoration: BoxDecoration(
-            gradient: onPressed == null || isLoading ? null : effectiveGradient,
-            color: onPressed == null || isLoading
+            gradient: isDisabled ? null : effectiveGradient,
+            color: isDisabled
                 ? (disabledBackgroundColor ?? colors.surfaceSunken)
                 : null,
             borderRadius: BorderRadius.circular(effectiveRadius),
-            boxShadow: onPressed == null || isLoading || colors.isDark
+            boxShadow: isDisabled || colors.isDark
                 ? null
                 : [
                     BoxShadow(
@@ -138,6 +140,9 @@ class AppButton extends StatelessWidget {
             onPressed: isLoading ? null : onPressed,
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.transparent,
+              foregroundColor: effectiveFg,
+              disabledForegroundColor:
+                  disabledForegroundColor ?? colors.inkMuted,
               shadowColor: Colors.transparent,
               padding: defaultPadding,
               minimumSize: Size(width ?? 0, math.max(height ?? 48, 48)),

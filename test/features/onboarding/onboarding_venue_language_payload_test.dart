@@ -10,6 +10,7 @@ void main() {
       nameEn: 'Game Lounge',
       description: 'وصف عربي',
       descriptionEn: 'English description',
+      walletPhone: ' (010) 1234-5678 ',
     );
     const lounge = Lounge(
       id: 'lounge-id',
@@ -30,5 +31,6 @@ void main() {
     expect(payload['name_en'], 'Game Lounge');
     expect(payload['description_ar'], 'وصف عربي');
     expect(payload['description_en'], 'English description');
+    expect(payload['vodafone_cash_number'], '01012345678');
   });
 }

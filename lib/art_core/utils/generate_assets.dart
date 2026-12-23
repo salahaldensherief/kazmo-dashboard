@@ -5,6 +5,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../assets_manager.dart';
+import '../widgets/app_button.dart';
 import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
 
 /// utility to render the branding into high-res PNGs for the web folder.
@@ -118,15 +119,14 @@ class _IconRendererState extends State<IconRenderer> {
           ),
         ),
         const SizedBox(height: 30),
-        ElevatedButton.icon(
+        AppButton(
+          text: 'Generate & Overwrite Web Icons',
+          variant: AppButtonVariant.primary,
+          icon: Icons.download,
+          backgroundColor: AppColorTokens.darkAccent,
+          foregroundColor: AppColorTokens.darkInk,
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
           onPressed: _captureAndSave,
-          icon: const Icon(Icons.download),
-          label: const Text('Generate & Overwrite Web Icons'),
-          style: ElevatedButton.styleFrom(
-            backgroundColor: AppColorTokens.darkAccent,
-            foregroundColor: AppColorTokens.darkInk,
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-          ),
         ),
       ],
     );

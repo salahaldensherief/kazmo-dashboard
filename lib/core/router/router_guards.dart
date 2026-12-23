@@ -157,10 +157,21 @@ class RouterGuards {
         location.contains('/payouts') || location.contains('/reports');
     final bool isShiftHistoryRoute = location == RouterKeys.loungeAdminShifts;
     final bool isMarketingRoute = location == RouterKeys.loungeAdminMarketing;
+    final bool isPricingRoute = location == RouterKeys.loungeAdminPricing;
+    final bool isAuditRoute = location == RouterKeys.loungeAdminAudit;
     final bool isSetupRoute =
         location == RouterKeys.loungeAdminRooms ||
         location == RouterKeys.loungeAdminExtras;
     final bool isReviewsRoute = location == RouterKeys.loungeAdminReviews;
+
+    bool hasDynamicPermission(String key) {
+      if (permissionCubit == null) return user.permissions.can(key);
+      return permissionCubit.hasPermission(
+        key,
+        userRole: permissionRole,
+        userId: user.id,
+      );
+    }
 
     if (isReviewsRoute && !user.canViewReviews) {
       return '${RouterKeys.loungeAdminDashboard}?unauthorized=true';
@@ -170,7 +181,25 @@ class RouterGuards {
       return '${RouterKeys.loungeAdminDashboard}?unauthorized=true';
     }
 
-    if (isFinancialRoute && !user.canViewFinancials) {
+    final canViewFinancials = permissionCubit == null
+        ? user.canViewFinancials
+        : hasDynamicPermission('financials_view');
+    if (isFinancialRoute && !canViewFinancials) {
+      return '${RouterKeys.loungeAdminDashboard}?unauthorized=true';
+    }
+
+    if (isPricingRoute &&
+        !(isSuperAdmin ||
+            user.isOwner ||
+            hasDynamicPermission('pricing.manage') ||
+            hasDynamicPermission('pricing_manage'))) {
+      return '${RouterKeys.loungeAdminDashboard}?unauthorized=true';
+    }
+
+    if (isAuditRoute &&
+        !(isSuperAdmin ||
+            hasDynamicPermission('audit.view') ||
+            hasDynamicPermission('audit_view'))) {
       return '${RouterKeys.loungeAdminDashboard}?unauthorized=true';
     }
 

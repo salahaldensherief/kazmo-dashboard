@@ -113,5 +113,17 @@ void main() {
         isNull,
       );
     }
+    for (final punctuationOnly in ['()', '---', '()-', ' ( ) ']) {
+      expect(
+        validate(
+          draft.copyWith(instapayAccount: '', walletPhone: punctuationOnly),
+        ),
+        'onboarding_validation.payment_required',
+      );
+      expect(
+        validate(draft.copyWith(walletPhone: punctuationOnly)),
+        'onboarding_validation.wallet_invalid',
+      );
+    }
   });
 }

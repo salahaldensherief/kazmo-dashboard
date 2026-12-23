@@ -14,7 +14,10 @@ class OnboardingVenuePayload {
     if (draft.brandName.isNotEmpty) 'brand_name': draft.brandName,
     if (draft.branchName.isNotEmpty) 'branch_name': draft.branchName,
     'contact_phone': draft.contactPhone,
-    'vodafone_cash_number': draft.walletPhone.trim(),
+    'vodafone_cash_number': draft.walletPhone.replaceAll(
+      RegExp(r'[\s()\-]'),
+      '',
+    ),
     'instapay_account': draft.instapayAccount.trim(),
     'city': lounge.city ?? '',
     'location': lounge.location ?? '',

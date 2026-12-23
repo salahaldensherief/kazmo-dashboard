@@ -44,12 +44,11 @@ class OnboardingSubmissionValidator {
         draft.lng!.abs() > 180) {
       return 'onboarding_validation.coordinates_required';
     }
-    if (draft.walletPhone.trim().isEmpty &&
-        draft.instapayAccount.trim().isEmpty) {
+    final walletPhone = draft.walletPhone.replaceAll(RegExp(r'[\s()\-]'), '');
+    if (walletPhone.isEmpty && draft.instapayAccount.trim().isEmpty) {
       return 'onboarding_validation.payment_required';
     }
-    final walletPhone = draft.walletPhone.replaceAll(RegExp(r'[\s()\-]'), '');
-    if (walletPhone.isNotEmpty &&
+    if (draft.walletPhone.trim().isNotEmpty &&
         !RegExp(r'^\+?[0-9]{8,15}$').hasMatch(walletPhone)) {
       return 'onboarding_validation.wallet_invalid';
     }
