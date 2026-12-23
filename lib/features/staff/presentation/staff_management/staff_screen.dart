@@ -2,21 +2,23 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
-import 'package:play_spot_dashboard/art_core/widgets/data_table_widget.dart';
-import 'package:play_spot_dashboard/art_core/widgets/status_badge.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
-import 'package:play_spot_dashboard/core/responsive/app_breakpoints.dart';
-import 'package:play_spot_dashboard/features/staff/domain/entities/staff_entity.dart';
-import 'package:play_spot_dashboard/core/utils/debouncer.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
-import 'package:play_spot_dashboard/features/staff/presentation/staff_management/staff_cubit.dart';
-import 'package:play_spot_dashboard/features/staff/presentation/staff_management/staff_state.dart';
-import 'package:play_spot_dashboard/features/staff/presentation/staff_management/widgets/add_staff_dialog.dart';
-import 'package:play_spot_dashboard/features/staff/presentation/staff_management/widgets/staff_details_dialog.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_dialog.dart';
+import 'package:kazmo_dashboard/art_core/widgets/data_table_widget.dart';
+import 'package:kazmo_dashboard/art_core/widgets/status_badge.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text_field.dart';
+import 'package:kazmo_dashboard/art_core/widgets/kazmo/kazmo_page_header.dart';
+import 'package:kazmo_dashboard/art_core/widgets/kazmo/kazmo_stat_tile.dart';
+import 'package:kazmo_dashboard/core/responsive/app_breakpoints.dart';
+import 'package:kazmo_dashboard/features/staff/domain/entities/staff_entity.dart';
+import 'package:kazmo_dashboard/core/utils/debouncer.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_cubit.dart';
+import 'package:kazmo_dashboard/features/staff/presentation/staff_management/staff_cubit.dart';
+import 'package:kazmo_dashboard/features/staff/presentation/staff_management/staff_state.dart';
+import 'package:kazmo_dashboard/features/staff/presentation/staff_management/widgets/add_staff_dialog.dart';
+import 'package:kazmo_dashboard/features/staff/presentation/staff_management/widgets/staff_details_dialog.dart';
 
 class StaffScreen extends StatefulWidget {
   const StaffScreen({super.key});
@@ -67,78 +69,68 @@ class _StaffScreenState extends State<StaffScreen> {
       child: Padding(
         padding: EdgeInsets.all(isMobile ? 16.r : 24.r),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (isMobile)
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    AppStrings.staffManagement,
-                    style: TextStyle(
-                      color: colors.ink,
-                      fontSize: 22.sp,
-                      fontWeight: FontWeight.bold,
-                    ),
+            KazmoPageHeader(
+              title: AppStrings.staffManagement,
+              subtitle: AppStrings.staffManagementDesc,
+              actions: [
+                if (user?.canManageStaff == true)
+                  AppButton(
+                    text: AppStrings.addStaff,
+                    icon: Icons.person_add_outlined,
+                    onPressed: () => _showStaffDialog(context, loungeId),
                   ),
-                  SizedBox(height: 4.h),
-                  Text(
-                    AppStrings.staffManagementDesc,
-                    style: TextStyle(
-                      color: colors.inkSecondary,
-                      fontSize: 13.sp,
+              ],
+            ),
+            const SizedBox(height: 18),
+            BlocBuilder<StaffCubit, StaffState>(
+              buildWhen: (prev, curr) => prev.staffList != curr.staffList,
+              builder: (context, state) {
+                final total = state.staffList.length;
+                final active = state.staffList.where((s) => s.isActive).length;
+                final managers = state.staffList
+                    .where((s) {
+                      final r = s.role.toLowerCase().trim();
+                      return r == 'owner' ||
+                          r == 'lounge_owner' ||
+                          r == 'lounge_admin' ||
+                          r == 'manager';
+                    })
+                    .length;
+                final inactive = total - active;
+
+                return KazmoStatStrip(
+                  tiles: [
+                    KazmoStatTile(
+                      label: 'staff_kpi_total'.tr(),
+                      value: '$total',
+                      icon: Icons.groups_outlined,
+                      accentColor: colors.accentInk,
                     ),
-                  ),
-                  if (user?.canManageStaff == true) ...[
-                    SizedBox(height: 12.h),
-                    SizedBox(
-                      width: double.infinity,
-                      child: AppButton(
-                        text: AppStrings.addStaff,
-                        icon: Icons.person_add_outlined,
-                        onPressed: () => _showStaffDialog(context, loungeId),
-                      ),
+                    KazmoStatTile(
+                      label: 'staff_kpi_active'.tr(),
+                      value: '$active',
+                      icon: Icons.verified_outlined,
+                      accentColor: colors.success,
+                    ),
+                    KazmoStatTile(
+                      label: 'staff_kpi_managers'.tr(),
+                      value: '$managers',
+                      icon: Icons.shield_outlined,
+                      accentColor: colors.purple,
+                    ),
+                    KazmoStatTile(
+                      label: 'staff_kpi_inactive'.tr(),
+                      value: '$inactive',
+                      icon: Icons.block_outlined,
+                      accentColor: colors.danger,
                     ),
                   ],
-                ],
-              )
-            else
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          AppStrings.staffManagement,
-                          style: TextStyle(
-                            color: colors.ink,
-                            fontSize: 28.sp,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        SizedBox(height: 8.h),
-                        Text(
-                          AppStrings.staffManagementDesc,
-                          style: TextStyle(
-                            color: colors.inkSecondary,
-                            fontSize: 14.sp,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  SizedBox(width: 12.w),
-                  if (user?.canManageStaff == true)
-                    AppButton(
-                      text: AppStrings.addStaff,
-                      icon: Icons.person_add_outlined,
-                      onPressed: () => _showStaffDialog(context, loungeId),
-                    ),
-                ],
-              ),
-            SizedBox(height: 32.h),
+                );
+              },
+            ),
+            const SizedBox(height: 18),
             SizedBox(
               width: isMobile ? double.infinity : 400.w,
               child: AppTextField(
@@ -149,7 +141,7 @@ class _StaffScreenState extends State<StaffScreen> {
                 ),
               ),
             ),
-            SizedBox(height: 24.h),
+            const SizedBox(height: 16),
             Expanded(
               child: BlocBuilder<StaffCubit, StaffState>(
                 buildWhen: (previous, current) =>

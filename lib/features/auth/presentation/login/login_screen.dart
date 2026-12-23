@@ -1,16 +1,19 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
-import 'package:play_spot_dashboard/art_core/theme/app_radius_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/theme/theme_mode_controller.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/art_core/widgets/logo/logo_widget.dart';
-import 'package:play_spot_dashboard/core/utils/app_validator.dart';
+import 'package:go_router/go_router.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text_field.dart';
+import 'package:kazmo_dashboard/core/router/router_keys.dart';
+import 'package:kazmo_dashboard/core/utils/app_validator.dart';
 import 'login_cubit.dart';
 import 'login_state.dart';
+import 'widgets/login_brand_mark.dart';
+import 'widgets/login_brand_pane.dart';
+import 'widgets/login_toolbar.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -20,6 +23,9 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
+  static const double _splitBreakpoint = 960;
+  static const double _compactBrandBreakpoint = 1200;
+
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
@@ -31,9 +37,21 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
+  void _submitLogin() {
+    if (_formKey.currentState?.validate() == true) {
+      context.read<LoginCubit>().login(
+        _emailController.text.trim(),
+        _passwordController.text.trim(),
+        context: context,
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
+    final colors = AppColorTokens.of(context);
+
     return BlocListener<LoginCubit, LoginState>(
       listenWhen: (prev, curr) => prev.status != curr.status,
       listener: (context, state) {
@@ -44,109 +62,209 @@ class _LoginScreenState extends State<LoginScreen> {
         }
       },
       child: Scaffold(
-        backgroundColor: AppColorTokens.of(context).canvas,
-        body: Stack(
-          children: [
-            PositionedDirectional(top: 16, end: 16, child: _buildThemeToggle()),
-            Center(
-              child: SingleChildScrollView(
-                child: Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(20, 72, 20, 32),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      _buildLogo(),
-                      const SizedBox(height: 24),
-                      _buildLoginCard(),
-                    ],
+        backgroundColor: colors.canvas,
+        body: SafeArea(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final isWide = constraints.maxWidth >= _splitBreakpoint;
+              if (!isWide) {
+                return _buildFormPane(
+                  context,
+                  isWide: false,
+                  isMobile: constraints.maxWidth < 600,
+                );
+              }
+              final compactBrand =
+                  constraints.maxWidth < _compactBrandBreakpoint;
+              return Row(
+                children: [
+                  Expanded(
+                    flex: compactBrand ? 10 : 11,
+                    child: RepaintBoundary(
+                      child: LoginBrandPane(compact: compactBrand),
+                    ),
                   ),
-                ),
-              ),
-            ),
-          ],
+                  Expanded(
+                    flex: 10,
+                    child: _buildFormPane(
+                      context,
+                      isWide: true,
+                      isMobile: false,
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
         ),
       ),
     );
   }
 
-  Widget _buildThemeToggle() {
-    return AnimatedBuilder(
-      animation: ThemeModeController.instance,
-      builder: (context, _) {
-        final mode = ThemeModeController.instance.mode;
-        return IconButton(
-          tooltip: switch (mode) {
-            ThemeMode.system => AppStrings.systemTheme,
-            ThemeMode.light => AppStrings.lightTheme,
-            ThemeMode.dark => AppStrings.darkTheme,
-          },
-          onPressed: () => ThemeModeController.instance.cycle(),
-          icon: Icon(switch (mode) {
-            ThemeMode.system => Icons.brightness_auto,
-            ThemeMode.light => Icons.light_mode,
-            ThemeMode.dark => Icons.dark_mode,
-          }),
-        );
-      },
+  Widget _buildFormPane(
+    BuildContext context, {
+    required bool isWide,
+    required bool isMobile,
+  }) {
+    final colors = AppColorTokens.of(context);
+
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: RadialGradient(
+          center: AlignmentDirectional.topEnd.resolve(
+            Directionality.of(context),
+          ),
+          radius: 1.1,
+          colors: [
+            colors.accent.withValues(alpha: colors.isDark ? 0.08 : 0.045),
+            colors.canvas,
+          ],
+        ),
+      ),
+      child: Stack(
+        children: [
+          PositionedDirectional(
+            top: isMobile ? 12 : 20,
+            end: isMobile ? 16 : 24,
+            child: const LoginToolbar(),
+          ),
+          Center(
+            child: SingleChildScrollView(
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              padding: EdgeInsetsDirectional.fromSTEB(
+                isMobile ? 18 : 40,
+                isMobile ? 76 : 80,
+                isMobile ? 18 : 40,
+                32,
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (!isWide) ...[
+                    LoginBrandMark(subtitle: 'login_mobile_subtitle'.tr()),
+                    const SizedBox(height: 24),
+                  ],
+                  _buildLoginCard(context, isMobile: isMobile),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
-  Widget _buildLogo() =>
-      LogoWidget(fontSize: 36, color: AppColorTokens.of(context).ink);
-
-  Widget _buildLoginCard() {
+  Widget _buildLoginCard(BuildContext context, {required bool isMobile}) {
     final colors = AppColorTokens.of(context);
+
     return Container(
-      constraints: const BoxConstraints(maxWidth: 440),
-      padding: EdgeInsets.all(MediaQuery.sizeOf(context).width < 600 ? 20 : 32),
+      width: double.infinity,
+      constraints: const BoxConstraints(maxWidth: 420),
+      padding: EdgeInsets.all(isMobile ? 22 : 32),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: AppRadiusTokens.cardBorderRadius,
+        borderRadius: BorderRadius.circular(AppRadiusTokens.card + 4),
         border: Border.all(color: colors.border),
+        boxShadow: colors.isDark
+            ? null
+            : [
+                BoxShadow(
+                  color: colors.ink.withValues(alpha: 0.05),
+                  blurRadius: 28,
+                  offset: const Offset(0, 12),
+                ),
+              ],
       ),
       child: Form(
         key: _formKey,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Center(
-              child: Text(
-                AppStrings.welcomeBack,
-                style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  color: colors.ink,
-                ),
+            Text(
+              'login_card_title'.tr(),
+              style: TextStyle(
+                fontSize: isMobile ? 21 : 23,
+                fontWeight: FontWeight.w700,
+                color: colors.ink,
+                letterSpacing: -0.2,
               ),
             ),
-            const SizedBox(height: 8),
-            Center(
-              child: Text(
-                AppStrings.signInAccount,
-                style: TextStyle(fontSize: 14, color: colors.inkSecondary),
+            const SizedBox(height: 6),
+            Text(
+              'login_card_subtitle'.tr(),
+              style: TextStyle(
+                fontSize: 13.5,
+                color: colors.inkSecondary,
+                height: 1.45,
               ),
             ),
-            const SizedBox(height: 32),
+            const SizedBox(height: 24),
             AppTextField(
               label: AppStrings.email,
               hintText: AppStrings.emailHint,
               controller: _emailController,
               prefixIcon: Icons.email_outlined,
+              keyboardType: TextInputType.emailAddress,
               validator: AppValidator.validateEmail,
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 18),
             AppTextField(
               label: AppStrings.password,
               hintText: AppStrings.passwordHint,
               controller: _passwordController,
               isPassword: true,
-              prefixIcon: Icons.lock_outline,
+              prefixIcon: Icons.lock_outline_rounded,
               validator: AppValidator.validatePassword,
             ),
-            const SizedBox(height: 32),
+            const SizedBox(height: 24),
             _buildLoginButton(),
+            const SizedBox(height: 16),
+            _buildSecurityNote(colors),
+            const SizedBox(height: 18),
+            Divider(height: 1, color: colors.border),
+            const SizedBox(height: 12),
+            AppButton(
+              text: 'join_kazmo_cta'.tr(),
+              variant: AppButtonVariant.text,
+              width: double.infinity,
+              icon: Icons.storefront_outlined,
+              onPressed: () => context.go(RouterKeys.join),
+            ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildSecurityNote(AppColorTokens colors) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: colors.accentSoft,
+        borderRadius: BorderRadius.circular(AppRadiusTokens.control),
+        border: Border.all(color: colors.accentBorder),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(
+            Icons.verified_user_outlined,
+            size: 16,
+            color: colors.accentInk,
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              'login_security_note'.tr(),
+              style: TextStyle(
+                color: colors.inkSecondary,
+                fontSize: 12,
+                height: 1.4,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -160,15 +278,7 @@ class _LoginScreenState extends State<LoginScreen> {
           variant: AppButtonVariant.primary,
           width: double.infinity,
           isLoading: isLoading,
-          onPressed: () {
-            if (_formKey.currentState?.validate() == true) {
-              context.read<LoginCubit>().login(
-                _emailController.text.trim(),
-                _passwordController.text.trim(),
-                context: context,
-              );
-            }
-          },
+          onPressed: _submitLogin,
         );
       },
     );

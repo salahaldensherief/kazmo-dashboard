@@ -1,16 +1,19 @@
-import 'package:play_spot_dashboard/core/utils/operational_branch.dart';
-import 'package:play_spot_dashboard/features/permissions/presentation/cubit/permissions_cubit.dart';
-import 'package:play_spot_dashboard/features/permissions/presentation/cubit/permissions_state.dart';
+import 'package:kazmo_dashboard/core/utils/operational_branch.dart';
+import 'package:kazmo_dashboard/features/permissions/presentation/cubit/permissions_cubit.dart';
+import 'package:kazmo_dashboard/features/permissions/presentation/cubit/permissions_state.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/layouts/dashboard_layout.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_state.dart';
-import 'package:play_spot_dashboard/features/categories/presentation/categories/category_cubit.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/layouts/dashboard_layout.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/kazmo/kazmo_stat_tile.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_cubit.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_state.dart';
+import 'package:kazmo_dashboard/features/categories/presentation/categories/category_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../domain/entities/room_entity.dart';
 import '../cubit/room_cubit.dart';
+import '../cubit/room_state.dart';
 import '../widgets/room_management_header.dart';
 import '../widgets/room_table_section.dart';
 
@@ -68,10 +71,61 @@ class _RoomManagementPageState extends State<RoomManagementPage> {
             title: AppStrings.rooms,
             activeRoute: 'Rooms',
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 RoomManagementHeader(loungeId: loungeId),
-                SizedBox(height: 32.h),
+                const SizedBox(height: 18),
+                BlocBuilder<RoomCubit, RoomState>(
+                  buildWhen: (prev, curr) => prev.rooms != curr.rooms,
+                  builder: (context, state) {
+                    final colors = AppColorTokens.of(context);
+                    final total = state.rooms.length;
+                    final available = state.rooms
+                        .where((r) => r.status == RoomStatusEnum.available)
+                        .length;
+                    final occupied = state.rooms
+                        .where((r) => r.status == RoomStatusEnum.occupied)
+                        .length;
+                    final maintenance = state.rooms
+                        .where((r) => r.status == RoomStatusEnum.maintenance)
+                        .length;
+                    final openTime = state.rooms
+                        .where((r) => r.openTimeEnabled)
+                        .length;
+
+                    return KazmoStatStrip(
+                      tiles: [
+                        KazmoStatTile(
+                          label: 'rooms_kpi_total'.tr(),
+                          value: '$total',
+                          subtitle:
+                              '${'rooms_kpi_open_time'.tr()}: $openTime',
+                          icon: Icons.meeting_room_outlined,
+                          accentColor: colors.accentInk,
+                        ),
+                        KazmoStatTile(
+                          label: 'rooms_kpi_available'.tr(),
+                          value: '$available',
+                          icon: Icons.check_circle_outline_rounded,
+                          accentColor: colors.success,
+                        ),
+                        KazmoStatTile(
+                          label: 'rooms_kpi_occupied'.tr(),
+                          value: '$occupied',
+                          icon: Icons.sensors_rounded,
+                          accentColor: colors.warning,
+                        ),
+                        KazmoStatTile(
+                          label: 'rooms_kpi_maintenance'.tr(),
+                          value: '$maintenance',
+                          icon: Icons.build_outlined,
+                          accentColor: colors.danger,
+                        ),
+                      ],
+                    );
+                  },
+                ),
+                const SizedBox(height: 20),
                 RoomTableSection(loungeId: loungeId),
               ],
             ),

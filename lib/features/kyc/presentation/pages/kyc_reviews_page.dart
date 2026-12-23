@@ -1,14 +1,17 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/layouts/dashboard_layout.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_adaptive_page_header.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
-import 'package:play_spot_dashboard/art_core/widgets/data_table_widget.dart';
-import 'package:play_spot_dashboard/art_core/widgets/shimmer_loading.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/layouts/dashboard_layout.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text.dart';
+import 'package:kazmo_dashboard/art_core/widgets/data_table_widget.dart';
+import 'package:kazmo_dashboard/art_core/widgets/kazmo/kazmo_page_header.dart';
+import 'package:kazmo_dashboard/art_core/widgets/kazmo/kazmo_stat_tile.dart';
+import 'package:kazmo_dashboard/art_core/widgets/shimmer_loading.dart';
 import '../../domain/entities/kyc_request.dart';
 import '../cubit/kyc_cubit.dart';
 import '../cubit/kyc_state.dart';
@@ -41,20 +44,50 @@ class _KycReviewsPageState extends State<KycReviewsPage> {
       activeRoute: 'KYC',
       isScrollable: false,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          AppAdaptivePageHeader(
+          KazmoPageHeader(
             title: AppStrings.kycReviews,
             subtitle: AppStrings.kycHeaderDesc,
-            primaryAction: AppButton(
-              text: AppStrings.refresh,
-              icon: Icons.refresh,
-              variant: AppButtonVariant.outlined,
-              height: 38.h,
-              onPressed: () => kycCubit.loadPendingReviews(),
-            ),
+            accentColor: AppColorTokens.of(context).warning,
+            actions: [
+              AppButton(
+                text: AppStrings.refresh,
+                icon: Icons.refresh_rounded,
+                variant: AppButtonVariant.outlined,
+                onPressed: () => kycCubit.loadPendingReviews(),
+              ),
+            ],
           ),
-          SizedBox(height: 20.h),
+          const SizedBox(height: 16),
+          BlocBuilder<KycCubit, KycState>(
+            bloc: kycCubit,
+            buildWhen: (prev, curr) => prev.requests != curr.requests,
+            builder: (context, state) {
+              final colors = AppColorTokens.of(context);
+              final uniqueLounges = state.requests
+                  .map((r) => r.loungeName)
+                  .toSet()
+                  .length;
+              return KazmoStatStrip(
+                tiles: [
+                  KazmoStatTile(
+                    label: 'kyc_kpi_pending'.tr(),
+                    value: '${state.requests.length}',
+                    icon: Icons.verified_user_outlined,
+                    accentColor: colors.warning,
+                  ),
+                  KazmoStatTile(
+                    label: 'kyc_kpi_lounges'.tr(),
+                    value: '$uniqueLounges',
+                    icon: Icons.storefront_outlined,
+                    accentColor: colors.accentInk,
+                  ),
+                ],
+              );
+            },
+          ),
+          const SizedBox(height: 16),
           Expanded(
             child: BlocBuilder<KycCubit, KycState>(
               bloc: kycCubit,
@@ -83,18 +116,45 @@ class _KycReviewsPageState extends State<KycReviewsPage> {
   }
 
   Widget _buildEmptyState() {
+    final colors = AppColorTokens.of(context);
     return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            Icons.verified_user_outlined,
-            color: AppColorTokens.of(context).ink2,
-            size: 64.r,
-          ),
-          SizedBox(height: 16.h),
-          AppText.body(AppStrings.noKycPending, fontSize: 18.sp),
-        ],
+      child: Container(
+        constraints: const BoxConstraints(maxWidth: 420),
+        padding: const EdgeInsets.all(32),
+        decoration: BoxDecoration(
+          color: colors.surface,
+          borderRadius: BorderRadius.circular(AppRadiusTokens.card),
+          border: Border.all(color: colors.border),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 56,
+              height: 56,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: colors.successSoft,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                Icons.verified_user_outlined,
+                color: colors.success,
+                size: 28,
+              ),
+            ),
+            const SizedBox(height: 14),
+            Text(
+              AppStrings.noKycPending,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: colors.ink,
+                fontSize: 16,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

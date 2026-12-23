@@ -1,19 +1,19 @@
-import 'package:play_spot_dashboard/features/auth/presentation/user_role_label.dart';
-import 'dart:ui' as ui;
-import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/user_role_label.dart';
 import '../../core/responsive/responsive.dart';
-import '../../features/permissions/presentation/cubit/permissions_cubit.dart';
-import '../../features/permissions/presentation/cubit/permissions_state.dart';
-import '../app_strings.dart';
-import '../widgets/logo/logo_widget.dart';
-import '../theme/app_color_tokens.dart';
-import '../theme/app_spacing_tokens.dart';
-import '../widgets/app_dialog.dart';
 import '../../features/auth/domain/entities/user_entity.dart';
 import '../../features/auth/presentation/login/login_cubit.dart';
 import '../../features/auth/presentation/login/login_state.dart';
+import '../../features/permissions/presentation/cubit/permissions_cubit.dart';
+import '../../features/permissions/presentation/cubit/permissions_state.dart';
+import '../app_strings.dart';
+import '../theme/app_color_tokens.dart';
+import '../theme/app_radius_tokens.dart';
+import '../theme/app_spacing_tokens.dart';
+import '../widgets/app_dialog.dart';
+import '../widgets/logo/logo_widget.dart';
 import 'sidebar/sidebar_item.dart';
 import 'sidebar/sidebar_navigation_items.dart';
 
@@ -36,7 +36,7 @@ class DashboardSidebar extends StatelessWidget {
           builder: (context, permState) {
             final tokens = AppColorTokens.of(context);
             final double sidebarWidth = Responsive.isDesktop(context)
-                ? 260.0
+                ? 264.0
                 : 280.0;
 
             return Container(
@@ -49,12 +49,13 @@ class DashboardSidebar extends StatelessWidget {
               ),
               child: Column(
                 children: [
-                  const SizedBox(height: AppSpacingTokens.s24),
+                  const SizedBox(height: AppSpacingTokens.s20),
                   _buildLogo(context, user),
                   const SizedBox(height: AppSpacingTokens.s16),
                   Expanded(
                     child: SingleChildScrollView(
                       physics: const BouncingScrollPhysics(),
+                      padding: const EdgeInsets.only(bottom: 12),
                       child: SidebarNavigationItems(
                         isSuperAdmin: isSuperAdmin,
                         user: user,
@@ -65,7 +66,7 @@ class DashboardSidebar extends StatelessWidget {
                   Divider(color: tokens.border, height: 1),
                   const SizedBox(height: AppSpacingTokens.s8),
                   SidebarItem(
-                    icon: Icons.language,
+                    icon: Icons.language_rounded,
                     label: context.locale.languageCode == 'en'
                         ? 'العربية'
                         : 'English',
@@ -78,13 +79,7 @@ class DashboardSidebar extends StatelessWidget {
                       }
                     },
                   ),
-                  SidebarItem(
-                    icon: Icons.logout,
-                    label: AppStrings.logout,
-                    isActive: false,
-                    onTap: () => _showLogoutConfirmation(context),
-                  ),
-                  const SizedBox(height: AppSpacingTokens.s16),
+                  _buildUserFooter(context, user, tokens),
                 ],
               ),
             );
@@ -116,25 +111,137 @@ class DashboardSidebar extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsetsDirectional.symmetric(
-        horizontal: AppSpacingTokens.s24,
+        horizontal: AppSpacingTokens.s16,
       ),
-      child: Directionality(
-        textDirection: ui.TextDirection.ltr,
+      child: Row(
+        children: [
+          Container(
+            width: 38,
+            height: 38,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(AppRadiusTokens.control),
+              color: colors.accentSoft,
+              border: Border.all(color: colors.accentBorder),
+            ),
+            child: Text(
+              'K',
+              textDirection: TextDirection.ltr,
+              style: TextStyle(
+                color: colors.accentInk,
+                fontSize: 18,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                LogoWidget(fontSize: 19, color: colors.ink),
+                const SizedBox(height: 1),
+                Text(
+                  roleLabel,
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 1,
+                  style: TextStyle(
+                    color: colors.inkSecondary,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildUserFooter(
+    BuildContext context,
+    UserEntity? user,
+    AppColorTokens tokens,
+  ) {
+    final name = (user?.name.trim().isNotEmpty ?? false)
+        ? user!.name.trim()
+        : AppStrings.roleStaff;
+    final roleLabel = user != null ? userRoleLabel(user) : AppStrings.roleStaff;
+    final initials = name
+        .split(RegExp(r'\s+'))
+        .where((p) => p.isNotEmpty)
+        .take(2)
+        .map((p) => p.characters.first.toUpperCase())
+        .join();
+
+    return Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(12, 6, 12, 14),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        decoration: BoxDecoration(
+          color: tokens.surfaceSubtle,
+          borderRadius: BorderRadius.circular(AppRadiusTokens.control),
+          border: Border.all(color: tokens.border),
+        ),
         child: Row(
           children: [
+            Container(
+              width: 34,
+              height: 34,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: tokens.accentSoft,
+                shape: BoxShape.circle,
+                border: Border.all(color: tokens.accentBorder),
+              ),
+              child: Text(
+                initials.isEmpty ? 'K' : initials,
+                style: TextStyle(
+                  color: tokens.accentInk,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  LogoWidget(fontSize: 26, color: colors.ink),
+                  Text(
+                    name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: tokens.ink,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
                   Text(
                     roleLabel,
-                    overflow: TextOverflow.ellipsis,
                     maxLines: 1,
-                    style: TextStyle(color: colors.inkSecondary, fontSize: 14),
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: tokens.inkSecondary,
+                      fontSize: 11.5,
+                    ),
                   ),
                 ],
               ),
+            ),
+            IconButton(
+              tooltip: AppStrings.logout,
+              onPressed: () => _showLogoutConfirmation(context),
+              icon: Icon(
+                Icons.logout_rounded,
+                size: 18,
+                color: tokens.inkSecondary,
+              ),
+              constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
             ),
           ],
         ),

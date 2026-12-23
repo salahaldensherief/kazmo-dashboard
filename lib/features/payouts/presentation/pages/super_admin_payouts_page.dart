@@ -1,13 +1,15 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/layouts/dashboard_layout.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_adaptive_page_header.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/art_core/widgets/shimmer_loading.dart';
-import 'package:play_spot_dashboard/core/di/di.dart';
-import 'package:play_spot_dashboard/core/utils/app_logger.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/layouts/dashboard_layout.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/widgets/kazmo/kazmo_page_header.dart';
+import 'package:kazmo_dashboard/art_core/widgets/kazmo/kazmo_stat_tile.dart';
+import 'package:kazmo_dashboard/art_core/widgets/shimmer_loading.dart';
+import 'package:kazmo_dashboard/core/di/di.dart';
+import 'package:kazmo_dashboard/core/utils/app_logger.dart';
 import '../../domain/entities/payout_entity.dart';
 import '../../domain/repositories/payout_repository.dart';
 import '../widgets/all_payouts_history_tab.dart';
@@ -236,37 +238,86 @@ class _SuperAdminPayoutsPageState extends State<SuperAdminPayoutsPage>
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColorTokens.of(context);
+    final formatter = NumberFormat('#,##0');
+    final pendingCount = _pendingOverview.length;
+    final pendingTotal = _pendingOverview.fold<double>(
+      0,
+      (sum, row) =>
+          sum +
+          ((row['total_amount'] ?? row['amount'] ?? 0) as num).toDouble(),
+    );
+    final paidTotal = _allPayouts
+        .where((p) => p['status'] == 'paid')
+        .fold<double>(
+          0,
+          (sum, row) => sum + ((row['amount'] ?? 0) as num).toDouble(),
+        );
+
     return DashboardLayout(
       title: AppStrings.loungePayouts,
       activeRoute: 'Payouts',
       isScrollable: false,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          AppAdaptivePageHeader(
+          KazmoPageHeader(
             title: AppStrings.loungePayouts,
-            primaryAction: AppButton(
-              text: AppStrings.refresh,
-              icon: Icons.refresh,
-              variant: AppButtonVariant.outlined,
-              height: 38.h,
-              onPressed: _fetchData,
-            ),
+            accentColor: colors.success,
+            actions: [
+              AppButton(
+                text: AppStrings.refresh,
+                icon: Icons.refresh_rounded,
+                variant: AppButtonVariant.outlined,
+                onPressed: _fetchData,
+              ),
+              AppButton(
+                text: AppStrings.paymentFundsReview,
+                icon: Icons.fact_check_outlined,
+                onPressed: () => showDialog<void>(
+                  context: context,
+                  builder: (_) =>
+                      PaymentFundsReviewDialog(onChanged: _fetchData),
+                ),
+              ),
+            ],
           ),
-          SizedBox(height: 16.h),
-          AppButton(
-            text: AppStrings.paymentFundsReview,
-            icon: Icons.fact_check_outlined,
-            onPressed: () => showDialog<void>(
-              context: context,
-              builder: (_) => PaymentFundsReviewDialog(onChanged: _fetchData),
-            ),
+          const SizedBox(height: 16),
+          KazmoStatStrip(
+            tiles: [
+              KazmoStatTile(
+                label: 'payouts_kpi_pending_count'.tr(),
+                value: '$pendingCount',
+                icon: Icons.pending_actions_outlined,
+                accentColor: colors.warning,
+              ),
+              KazmoStatTile(
+                label: 'payouts_kpi_pending_amount'.tr(),
+                value: formatter.format(pendingTotal.round()),
+                unit: AppStrings.egp,
+                icon: Icons.account_balance_wallet_outlined,
+                accentColor: colors.accentInk,
+              ),
+              KazmoStatTile(
+                label: 'payouts_kpi_loaded_records'.tr(),
+                value: '${_allPayouts.length}',
+                icon: Icons.receipt_long_outlined,
+                accentColor: colors.cyan,
+              ),
+              KazmoStatTile(
+                label: 'payouts_kpi_paid_total'.tr(),
+                value: formatter.format(paidTotal.round()),
+                unit: AppStrings.egp,
+                icon: Icons.check_circle_outline_rounded,
+                accentColor: colors.success,
+              ),
+            ],
           ),
-          SizedBox(height: 16.h),
+          const SizedBox(height: 16),
           TabBar(
             controller: _tabController,
-            labelColor: AppColorTokens.of(context).accentInk,
-            unselectedLabelColor: AppColorTokens.of(context).ink2,
+            labelColor: colors.accentInk,
+            unselectedLabelColor: colors.ink2,
             tabs: [
               Tab(text: AppStrings.pendingOverview),
               Tab(text: AppStrings.allPayoutsHistory),
