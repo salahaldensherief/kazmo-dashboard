@@ -4,9 +4,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../art_core/app_strings.dart';
 import '../../../art_core/theme/app_color_tokens.dart';
-import '../../../art_core/widgets/app_adaptive_page_header.dart';
 import '../../../art_core/widgets/app_button.dart';
 import '../../../art_core/widgets/app_dialog.dart';
+import '../../../art_core/widgets/kazmo/kazmo_page_header.dart';
+import '../../../art_core/widgets/kazmo/kazmo_stat_tile.dart';
 import '../../../art_core/widgets/section_container.dart';
 import '../../../art_core/widgets/status_badge.dart';
 import '../domain/entities/faq_entity.dart';
@@ -88,19 +89,38 @@ class _FaqManagementScreenState extends State<FaqManagementScreen> {
           body: SingleChildScrollView(
             padding: EdgeInsets.all(24.r),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                AppAdaptivePageHeader(
+                KazmoPageHeader(
                   title: AppStrings.faqManagement,
                   subtitle: AppStrings.faqManagementSubtitle,
-                  primaryAction: AppButton(
-                    text: AppStrings.addFaq,
-                    variant: AppButtonVariant.gradient,
-                    icon: Icons.add,
-                    onPressed: () => _openFaqDialog(),
-                  ),
+                  actions: [
+                    AppButton(
+                      text: AppStrings.addFaq,
+                      variant: AppButtonVariant.primary,
+                      icon: Icons.add_rounded,
+                      onPressed: () => _openFaqDialog(),
+                    ),
+                  ],
                 ),
-                SizedBox(height: 24.h),
+                const SizedBox(height: 18),
+                KazmoStatStrip(
+                  tiles: [
+                    KazmoStatTile(
+                      label: AppStrings.faqsTitle,
+                      value: '${state.faqs.length}',
+                      icon: Icons.quiz_outlined,
+                      accentColor: AppColorTokens.of(context).accentInk,
+                    ),
+                    KazmoStatTile(
+                      label: AppStrings.active,
+                      value: '${state.faqs.where((f) => f.isActive).length}',
+                      icon: Icons.check_circle_outline_rounded,
+                      accentColor: AppColorTokens.of(context).success,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 18),
                 if (state.status == SupportStatus.loading && state.faqs.isEmpty)
                   Center(
                     child: CircularProgressIndicator(color: AppColorTokens.of(context).accentInk),

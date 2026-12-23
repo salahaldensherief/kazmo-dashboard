@@ -1,11 +1,9 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/widgets/stat_card.dart';
-import 'package:play_spot_dashboard/core/responsive/responsive.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/kazmo/kazmo_stat_tile.dart';
 import '../cubit/admin_management_cubit.dart';
 import '../cubit/admin_management_state.dart';
 
@@ -20,6 +18,8 @@ class UsersStatsGrid extends StatelessWidget {
           previous.status != current.status ||
           previous.admins != current.admins,
       builder: (context, state) {
+        final colors = AppColorTokens.of(context);
+        final formatter = NumberFormat('#,##0');
         final totalUsers = state.admins.length;
         final totalReferrals = state.admins.fold<int>(
           0,
@@ -30,67 +30,26 @@ class UsersStatsGrid extends StatelessWidget {
           (sum, user) => sum + user.pointsBalance,
         );
 
-        final isMobile = Responsive.isMobile(context);
-        if (isMobile) {
-          return Column(
-            children: [
-              StatCard(
-                title: AppStrings.users,
-                value: '$totalUsers',
-                trendValue: 0.0,
-                icon: Icons.people_outline,
-                iconColor: AppColorTokens.of(context).accentInk,
-              ),
-              SizedBox(height: 12.h),
-              StatCard(
-                title: AppStrings.totalReferrals,
-                value: '$totalReferrals',
-                trendValue: 0.0,
-                icon: Icons.share_outlined,
-                iconColor: AppColorTokens.of(context).accentInk,
-              ),
-              SizedBox(height: 12.h),
-              StatCard(
-                title: AppStrings.totalPointsBalance,
-                value: '$totalPoints ${AppStrings.pointsUnit}',
-                trendValue: 0.0,
-                icon: Icons.stars_outlined,
-                iconColor: AppColorTokens.of(context).warning,
-              ),
-            ],
-          );
-        }
-
-        return Row(
-          children: [
-            Expanded(
-              child: StatCard(
-                title: AppStrings.users,
-                value: '$totalUsers',
-                trendValue: 0.0,
-                icon: Icons.people_outline,
-                iconColor: AppColorTokens.of(context).accentInk,
-              ),
+        return KazmoStatStrip(
+          tiles: [
+            KazmoStatTile(
+              label: AppStrings.users,
+              value: formatter.format(totalUsers),
+              icon: Icons.people_outline_rounded,
+              accentColor: colors.accentInk,
             ),
-            SizedBox(width: 16.w),
-            Expanded(
-              child: StatCard(
-                title: AppStrings.totalReferrals,
-                value: '$totalReferrals',
-                trendValue: 0.0,
-                icon: Icons.share_outlined,
-                iconColor: AppColorTokens.of(context).accentInk,
-              ),
+            KazmoStatTile(
+              label: AppStrings.totalReferrals,
+              value: formatter.format(totalReferrals),
+              icon: Icons.share_outlined,
+              accentColor: colors.cyan,
             ),
-            SizedBox(width: 16.w),
-            Expanded(
-              child: StatCard(
-                title: AppStrings.totalPointsBalance,
-                value: '$totalPoints ${AppStrings.pointsUnit}',
-                trendValue: 0.0,
-                icon: Icons.stars_outlined,
-                iconColor: AppColorTokens.of(context).warning,
-              ),
+            KazmoStatTile(
+              label: AppStrings.totalPointsBalance,
+              value: formatter.format(totalPoints),
+              unit: AppStrings.pointsUnit,
+              icon: Icons.stars_outlined,
+              accentColor: colors.warning,
             ),
           ],
         );

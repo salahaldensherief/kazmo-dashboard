@@ -6,6 +6,7 @@ import '../../../art_core/app_strings.dart';
 import '../../../art_core/theme/app_color_tokens.dart';
 import '../../../art_core/widgets/app_button.dart';
 import '../../../art_core/widgets/app_text_field.dart';
+import '../../../art_core/widgets/kazmo/kazmo_page_header.dart';
 import '../../../art_core/widgets/section_container.dart';
 import '../domain/entities/app_settings_entity.dart';
 import 'support_cubit.dart';
@@ -99,23 +100,18 @@ class _SupportSettingsScreenState extends State<SupportSettingsScreen> {
           body: SingleChildScrollView(
             padding: EdgeInsets.all(24.r),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Row(
-                  children: [
-                    Icon(
-                      Icons.contact_support_outlined,
-                      color: AppColorTokens.of(context).accentInk,
-                      size: 28.r,
-                    ),
-                    SizedBox(width: 12.w),
-                    Text(
-                      AppStrings.supportAndPaymentSettings,
-                      style: TextStyle(
-                        color: AppColorTokens.of(context).ink,
-                        fontSize: 22.sp,
-                        fontWeight: FontWeight.bold,
-                      ),
+                KazmoPageHeader(
+                  title: AppStrings.supportAndPaymentSettings,
+                  accentColor: AppColorTokens.of(context).accentInk,
+                  actions: [
+                    AppButton(
+                      text: AppStrings.refresh,
+                      variant: AppButtonVariant.outlined,
+                      icon: Icons.refresh_rounded,
+                      onPressed: () =>
+                          context.read<SupportCubit>().loadAppSettings(),
                     ),
                   ],
                 ),

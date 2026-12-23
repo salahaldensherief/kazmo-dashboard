@@ -4,9 +4,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../art_core/app_strings.dart';
 import '../../../art_core/theme/app_color_tokens.dart';
-import '../../../art_core/widgets/app_adaptive_page_header.dart';
 import '../../../art_core/widgets/app_button.dart';
 import '../../../art_core/widgets/app_text_field.dart';
+import '../../../art_core/widgets/kazmo/kazmo_page_header.dart';
 import '../../../art_core/widgets/section_container.dart';
 import '../../../core/utils/app_validator.dart';
 import '../domain/entities/app_policy_entity.dart';
@@ -176,19 +176,21 @@ class _PolicyManagementScreenState extends State<PolicyManagementScreen> {
           body: SingleChildScrollView(
             padding: EdgeInsets.all(24.r),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                AppAdaptivePageHeader(
+                KazmoPageHeader(
                   title: AppStrings.policiesManagement,
                   subtitle: AppStrings.policiesManagementSubtitle,
-                  primaryAction: AppButton(
-                    text: AppStrings.savePolicy,
-                    icon: Icons.save_outlined,
-                    isLoading: state.actionStatus == SupportStatus.loading,
-                    onPressed: () => _savePolicy(currentPolicy),
-                  ),
+                  actions: [
+                    AppButton(
+                      text: AppStrings.savePolicy,
+                      icon: Icons.save_outlined,
+                      isLoading: state.actionStatus == SupportStatus.loading,
+                      onPressed: () => _savePolicy(currentPolicy),
+                    ),
+                  ],
                 ),
-                SizedBox(height: 24.h),
+                const SizedBox(height: 20),
                 SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
                   child: Row(

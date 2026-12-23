@@ -1,26 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_adaptive_page_header.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/features/lounges/presentation/cubit/lounge_cubit.dart';
-import 'package:play_spot_dashboard/features/lounges/presentation/cubit/lounge_state.dart';
-import 'package:play_spot_dashboard/features/lounges/presentation/widgets/add_lounge_dialog.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/widgets/kazmo/kazmo_page_header.dart';
+import 'package:kazmo_dashboard/features/lounges/presentation/cubit/lounge_cubit.dart';
+import 'package:kazmo_dashboard/features/lounges/presentation/cubit/lounge_state.dart';
+import 'package:kazmo_dashboard/features/lounges/presentation/widgets/add_lounge_dialog.dart';
 
 class UsersHeader extends StatelessWidget {
   const UsersHeader({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return AppAdaptivePageHeader(
+    return KazmoPageHeader(
       title: AppStrings.loungeAdministrators,
       subtitle: AppStrings.manageAdminsDesc,
-      primaryAction: AppButton(
-        text: AppStrings.createLoungeAndOwner,
-        icon: Icons.add,
-        onPressed: () => _showAddLoungeAndOwnerDialog(context),
-      ),
+      actions: [
+        AppButton(
+          text: AppStrings.createLoungeAndOwner,
+          icon: Icons.add_rounded,
+          onPressed: () => _showAddLoungeAndOwnerDialog(context),
+        ),
+      ],
     );
   }
 
@@ -34,7 +36,7 @@ class UsersHeader extends StatelessWidget {
           if (state.status == LoungeStatus.failure) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text(state.errorMessage ?? 'Error'),
+                content: Text(state.errorMessage ?? AppStrings.error),
                 backgroundColor: AppColorTokens.of(context).danger,
               ),
             );

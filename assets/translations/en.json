@@ -2480,5 +2480,6 @@
   "payouts_kpi_pending_count": "Pending Items",
   "payouts_kpi_pending_amount": "Pending Amount",
   "payouts_kpi_loaded_records": "Loaded Payouts",
-  "payouts_kpi_paid_total": "Paid Total"
+  "payouts_kpi_paid_total": "Paid Total",
+  "search": "Search..."
 }

@@ -2,13 +2,14 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/layouts/dashboard_layout.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_adaptive_page_header.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/art_core/widgets/shimmer_loading.dart';
-import 'package:play_spot_dashboard/core/responsive/responsive.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/layouts/dashboard_layout.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/widgets/kazmo/kazmo_page_header.dart';
+import 'package:kazmo_dashboard/art_core/widgets/shimmer_loading.dart';
+import 'package:kazmo_dashboard/core/responsive/responsive.dart';
 import '../../domain/entities/activity_type_entity.dart';
 import '../../domain/entities/category_entity.dart';
 import '../../domain/entities/city_entity.dart';
@@ -117,43 +118,81 @@ class _CategoriesScreenState extends State<CategoriesScreen>
       activeRoute: 'Categories',
       isScrollable: false,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          AppAdaptivePageHeader(
+          KazmoPageHeader(
             title: AppStrings.categories,
             subtitle: AppStrings.manageRoomsDesc,
-            primaryAction: AppButton(
-              text: _tabController.index == 0
-                  ? AppStrings.addCategory
-                  : _tabController.index == 1
-                  ? AppStrings.addNewActivity
-                  : AppStrings.addCity,
-              onPressed: () {
-                if (_tabController.index == 0) {
-                  _showCategoryDialog(context, categoryCubit);
-                } else if (_tabController.index == 1) {
-                  _showActivityDialog(context, categoryCubit);
-                } else {
-                  _showCityDialog(context, categoryCubit);
-                }
-              },
-              icon: Icons.add,
-            ),
-          ),
-          SizedBox(height: 24.h),
-          TabBar(
-            controller: _tabController,
-            isScrollable: true,
-            labelColor: AppColorTokens.of(context).accentInk,
-            unselectedLabelColor: AppColorTokens.of(context).ink2,
-            indicatorColor: AppColorTokens.of(context).accentInk,
-            tabs: [
-              Tab(text: AppStrings.categories),
-              Tab(text: AppStrings.roomActivities),
-              Tab(text: AppStrings.cities),
+            actions: [
+              AppButton(
+                text: _tabController.index == 0
+                    ? AppStrings.addCategory
+                    : _tabController.index == 1
+                    ? AppStrings.addNewActivity
+                    : AppStrings.addCity,
+                onPressed: () {
+                  if (_tabController.index == 0) {
+                    _showCategoryDialog(context, categoryCubit);
+                  } else if (_tabController.index == 1) {
+                    _showActivityDialog(context, categoryCubit);
+                  } else {
+                    _showCityDialog(context, categoryCubit);
+                  }
+                },
+                icon: Icons.add_rounded,
+              ),
             ],
           ),
-          SizedBox(height: 24.h),
+          const SizedBox(height: 18),
+          BlocBuilder<CategoryCubit, CategoryState>(
+            buildWhen: (prev, curr) =>
+                prev.categories.length != curr.categories.length ||
+                prev.activityTypes.length != curr.activityTypes.length ||
+                prev.cities.length != curr.cities.length,
+            builder: (context, state) {
+              final colors = AppColorTokens.of(context);
+              return Container(
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                  color: colors.surfaceSubtle,
+                  borderRadius: BorderRadius.circular(AppRadiusTokens.control),
+                  border: Border.all(color: colors.border),
+                ),
+                child: TabBar(
+                  controller: _tabController,
+                  isScrollable: true,
+                  tabAlignment: TabAlignment.start,
+                  dividerColor: Colors.transparent,
+                  indicatorSize: TabBarIndicatorSize.tab,
+                  indicator: BoxDecoration(
+                    color: colors.surface,
+                    borderRadius: BorderRadius.circular(
+                      AppRadiusTokens.control - 2,
+                    ),
+                    border: Border.all(color: colors.accentBorder),
+                  ),
+                  labelColor: colors.accentInk,
+                  unselectedLabelColor: colors.ink2,
+                  labelStyle: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                  ),
+                  tabs: [
+                    Tab(
+                      text:
+                          '${AppStrings.categories} (${state.categories.length})',
+                    ),
+                    Tab(
+                      text:
+                          '${AppStrings.roomActivities} (${state.activityTypes.length})',
+                    ),
+                    Tab(text: '${AppStrings.cities} (${state.cities.length})'),
+                  ],
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: 18),
           Expanded(
             child: TabBarView(
               controller: _tabController,

@@ -5,6 +5,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../art_core/app_strings.dart';
 import '../../../art_core/theme/app_color_tokens.dart';
 import '../../../art_core/widgets/app_button.dart';
+import '../../../art_core/widgets/kazmo/kazmo_page_header.dart';
+import '../../../art_core/widgets/kazmo/kazmo_stat_tile.dart';
 import '../../../art_core/widgets/section_container.dart';
 import '../../../art_core/widgets/status_badge.dart';
 import '../domain/entities/support_ticket_entity.dart';
@@ -95,30 +97,56 @@ class _SupportTicketsScreenState extends State<SupportTicketsScreen> {
           body: SingleChildScrollView(
             padding: EdgeInsets.all(24.r),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Row(
-                  children: [
-                    Icon(
-                      Icons.confirmation_number_outlined,
-                      color: AppColorTokens.of(context).accentInk,
-                      size: 28.r,
-                    ),
-                    SizedBox(width: 12.w),
-                    Expanded(
-                      child: Text(
-                        AppStrings.supportTickets,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: AppColorTokens.of(context).ink,
-                          fontSize: 22.sp,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
+                KazmoPageHeader(
+                  title: AppStrings.supportTickets,
+                  accentColor: AppColorTokens.of(context).accentInk,
+                  actions: [
+                    AppButton(
+                      text: AppStrings.refresh,
+                      variant: AppButtonVariant.outlined,
+                      icon: Icons.refresh_rounded,
+                      onPressed: () =>
+                          context.read<SupportCubit>().loadTickets(),
                     ),
                   ],
                 ),
+                const SizedBox(height: 18),
+                if (state.tickets.isNotEmpty) ...[
+                  KazmoStatStrip(
+                    tiles: [
+                      KazmoStatTile(
+                        label: AppStrings.all,
+                        value: '${state.tickets.length}',
+                        icon: Icons.confirmation_number_outlined,
+                        accentColor: AppColorTokens.of(context).accentInk,
+                      ),
+                      KazmoStatTile(
+                        label: AppStrings.ticketStatusNew,
+                        value:
+                            '${state.tickets.where((t) => t.status == 'new').length}',
+                        icon: Icons.mark_email_unread_outlined,
+                        accentColor: AppColorTokens.of(context).warning,
+                      ),
+                      KazmoStatTile(
+                        label: AppStrings.ticketStatusInProgress,
+                        value:
+                            '${state.tickets.where((t) => t.status == 'in_progress').length}',
+                        icon: Icons.pending_actions_outlined,
+                        accentColor: AppColorTokens.of(context).cyan,
+                      ),
+                      KazmoStatTile(
+                        label: AppStrings.ticketStatusResolved,
+                        value:
+                            '${state.tickets.where((t) => t.status == 'resolved').length}',
+                        icon: Icons.check_circle_outline_rounded,
+                        accentColor: AppColorTokens.of(context).success,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 18),
+                ],
                 SizedBox(height: 8.h),
                 Text(
                   AppStrings.supportTicketsSubtitle,

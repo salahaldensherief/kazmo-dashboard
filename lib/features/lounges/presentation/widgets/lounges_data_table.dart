@@ -1,20 +1,50 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
-import 'package:play_spot_dashboard/art_core/widgets/data_table_widget.dart';
-import 'package:play_spot_dashboard/art_core/widgets/shimmer_loading.dart';
-import 'package:play_spot_dashboard/art_core/widgets/status_badge.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_dialog.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text_field.dart';
+import 'package:kazmo_dashboard/art_core/widgets/kazmo/kazmo.dart';
+import 'package:kazmo_dashboard/art_core/widgets/shimmer_loading.dart';
 import '../../domain/entities/lounge.dart';
 import '../cubit/lounge_cubit.dart';
 import '../cubit/lounge_state.dart';
 import 'edit_lounge_dialog.dart';
 
-class LoungesDataTable extends StatelessWidget {
+class LoungesDataTable extends StatefulWidget {
   const LoungesDataTable({super.key});
+
+  @override
+  State<LoungesDataTable> createState() => _LoungesDataTableState();
+}
+
+class _LoungesDataTableState extends State<LoungesDataTable> {
+  String _query = '';
+  String _statusFilter = 'all';
+
+  List<Lounge> _filterLounges(List<Lounge> lounges) {
+    final q = _query.trim().toLowerCase();
+    return lounges.where((lounge) {
+      if (_statusFilter == 'active' &&
+          (lounge.status == 'pending' || !lounge.isOpen)) {
+        return false;
+      }
+      if (_statusFilter == 'pending' && lounge.status != 'pending') {
+        return false;
+      }
+      if (_statusFilter == 'inactive' &&
+          (lounge.status == 'pending' || lounge.isOpen)) {
+        return false;
+      }
+      if (q.isEmpty) return true;
+      return lounge.name.toLowerCase().contains(q) ||
+          (lounge.ownerName?.toLowerCase().contains(q) ?? false) ||
+          (lounge.ownerEmail?.toLowerCase().contains(q) ?? false) ||
+          (lounge.city?.toLowerCase().contains(q) ?? false);
+    }).toList();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -36,155 +66,303 @@ class LoungesDataTable extends StatelessWidget {
           previous.status != current.status ||
           previous.lounges != current.lounges,
       builder: (context, state) {
-        context.locale;
+        EasyLocalization.of(context);
+        final colors = AppColorTokens.of(context);
+
         if (state.status == LoungeStatus.loading && state.lounges.isEmpty) {
           return const TableShimmer(columns: 6);
         }
 
-        final lounges = state.lounges;
-
-        if (lounges.isEmpty) {
-          return Center(
+        if (state.lounges.isEmpty) {
+          return Container(
+            padding: const EdgeInsets.symmetric(vertical: 56, horizontal: 24),
+            decoration: BoxDecoration(
+              color: colors.surface,
+              borderRadius: BorderRadius.circular(AppRadiusTokens.card),
+              border: Border.all(color: colors.border),
+            ),
             child: Column(
               children: [
-                SizedBox(height: 100.h),
-                Icon(
-                  Icons.business_outlined,
-                  size: 64.r,
-                  color: AppColorTokens.of(context).inkMuted,
-                ),
-                SizedBox(height: 16.h),
+                Icon(Icons.business_outlined, size: 44, color: colors.inkMuted),
+                const SizedBox(height: 12),
                 Text(
                   AppStrings.noLoungesFound,
-                  style: TextStyle(color: AppColorTokens.of(context).ink2),
+                  style: TextStyle(color: colors.inkSecondary, fontSize: 14),
                 ),
               ],
             ),
           );
         }
 
-        return DataTableWidget(
-          columns: [
-            AppStrings.loungeName,
-            AppStrings.loungeOwnerAdmin,
-            AppStrings.location,
-            AppStrings.roomPricePerHour,
-            AppStrings.status,
-            AppStrings.actions,
-          ],
-          mobileCardBuilder: (context, index) =>
-              _buildLoungeCard(context, lounges[index]),
-          rows: lounges
-              .map(
-                (lounge) => DataRow(
-                  cells: [
-                    DataCell(
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            lounge.name,
-                            style: TextStyle(
-                              color: AppColorTokens.of(context).ink,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          Text(
-                            '${lounge.availableRooms ?? 0} ${AppStrings.rooms}',
-                            style: TextStyle(
-                              color: AppColorTokens.of(context).ink2,
-                              fontSize: 11.sp,
-                            ),
-                          ),
-                        ],
+        final lounges = _filterLounges(state.lounges);
+
+        return Container(
+          decoration: BoxDecoration(
+            color: colors.surface,
+            borderRadius: BorderRadius.circular(AppRadiusTokens.card),
+            border: Border.all(color: colors.border),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Wrap(
+                  spacing: 12,
+                  runSpacing: 12,
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 320),
+                      child: AppTextField(
+                        hintText: 'search'.tr(),
+                        prefixIcon: Icons.search_rounded,
+                        onChanged: (v) => setState(() => _query = v),
                       ),
                     ),
-                    DataCell(
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            lounge.ownerName ?? AppStrings.notAssigned,
-                            style: TextStyle(
-                              color: AppColorTokens.of(context).ink,
-                            ),
-                          ),
-                          Text(
-                            lounge.ownerEmail ?? '-',
-                            style: TextStyle(
-                              color: AppColorTokens.of(context).ink2,
-                              fontSize: 11.sp,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    DataCell(
-                      Text(
-                        lounge.city ?? lounge.location ?? 'N/A',
-                        style: TextStyle(color: AppColorTokens.of(context).ink2),
-                      ),
-                    ),
-                    DataCell(
-                      Text(
-                        AppStrings.pricedPerRoom,
-                        style: TextStyle(color: AppColorTokens.of(context).ink),
-                      ),
-                    ),
-                    DataCell(
-                      lounge.status == 'pending'
-                          ? StatusBadge.warning(AppStrings.pending)
-                          : lounge.isOpen
-                          ? StatusBadge.success(AppStrings.active)
-                          : StatusBadge.danger(AppStrings.inactive),
-                    ),
-                    DataCell(
-                      Row(
-                        children: [
-                          IconButton(
-                            icon: Icon(
-                              Icons.edit_outlined,
-                              color: AppColorTokens.of(context).ink2,
-                              size: 20.r,
-                            ),
-                            onPressed: () => _showEditDialog(context, lounge),
-                          ),
-                          IconButton(
-                            icon: Icon(
-                              Icons.delete_outline,
-                              color: AppColorTokens.of(context).danger,
-                              size: 20.r,
-                            ),
-                            onPressed: () =>
-                                _confirmDelete(context, lounge.id, lounge.name),
-                          ),
-                        ],
-                      ),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        _LoungeFilterPill(
+                          label: '${AppStrings.all} (${state.lounges.length})',
+                          selected: _statusFilter == 'all',
+                          onTap: () => setState(() => _statusFilter = 'all'),
+                        ),
+                        _LoungeFilterPill(
+                          label: AppStrings.active,
+                          selected: _statusFilter == 'active',
+                          onTap: () => setState(() => _statusFilter = 'active'),
+                        ),
+                        _LoungeFilterPill(
+                          label: AppStrings.pending,
+                          selected: _statusFilter == 'pending',
+                          onTap: () =>
+                              setState(() => _statusFilter = 'pending'),
+                        ),
+                        _LoungeFilterPill(
+                          label: AppStrings.inactive,
+                          selected: _statusFilter == 'inactive',
+                          onTap: () =>
+                              setState(() => _statusFilter = 'inactive'),
+                        ),
+                      ],
                     ),
                   ],
                 ),
-              )
-              .toList(),
+              ),
+              Divider(height: 1, color: colors.border),
+              if (lounges.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 44,
+                    horizontal: 24,
+                  ),
+                  child: Text(
+                    AppStrings.noResultsMatching.replaceFirst('"{}"', _query),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: colors.inkSecondary, fontSize: 13.5),
+                  ),
+                )
+              else
+                LayoutBuilder(
+                  builder: (context, constraints) {
+                    final compact = constraints.maxWidth < 820;
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        if (!compact) _buildHeaderRow(colors),
+                        for (var i = 0; i < lounges.length; i++) ...[
+                          if (i > 0 || !compact)
+                            Divider(height: 1, color: colors.border),
+                          compact
+                              ? _buildCompactRow(context, lounges[i], colors)
+                              : _buildDesktopRow(context, lounges[i], colors),
+                        ],
+                      ],
+                    );
+                  },
+                ),
+            ],
+          ),
         );
       },
     );
   }
 
-  Widget _buildLoungeCard(BuildContext context, Lounge lounge) {
+  Widget _buildHeaderRow(AppColorTokens colors) {
+    final style = TextStyle(
+      color: colors.inkMuted,
+      fontSize: 12,
+      fontWeight: FontWeight.w600,
+    );
     return Container(
-      padding: EdgeInsets.all(16.r),
-      decoration: BoxDecoration(
-        color: AppColorTokens.of(context).surface,
-        borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: AppColorTokens.of(context).border),
+      color: colors.surfaceSubtle,
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 11),
+      child: Row(
+        children: [
+          Expanded(flex: 4, child: Text(AppStrings.loungeName, style: style)),
+          Expanded(
+            flex: 3,
+            child: Text(AppStrings.loungeOwnerAdmin, style: style),
+          ),
+          Expanded(flex: 2, child: Text(AppStrings.location, style: style)),
+          Expanded(flex: 2, child: Text(AppStrings.status, style: style)),
+          SizedBox(
+            width: 96,
+            child: Text(
+              AppStrings.actions,
+              textAlign: TextAlign.end,
+              style: style,
+            ),
+          ),
+        ],
       ),
+    );
+  }
+
+  Widget _buildDesktopRow(
+    BuildContext context,
+    Lounge lounge,
+    AppColorTokens colors,
+  ) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+      child: Row(
+        children: [
+          Expanded(
+            flex: 4,
+            child: Row(
+              children: [
+                Container(
+                  width: 38,
+                  height: 38,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: colors.accentSoft,
+                    borderRadius: BorderRadius.circular(
+                      AppRadiusTokens.control,
+                    ),
+                    border: Border.all(color: colors.accentBorder),
+                  ),
+                  child: Icon(
+                    Icons.storefront_outlined,
+                    size: 18,
+                    color: colors.accentInk,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        lounge.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: colors.ink,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        '${lounge.availableRooms ?? 0} ${AppStrings.rooms} · ${AppStrings.pricedPerRoom}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: colors.inkMuted,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Expanded(
+            flex: 3,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  lounge.ownerName ?? AppStrings.notAssigned,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: colors.ink,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  lounge.ownerEmail ?? '-',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(color: colors.inkSecondary, fontSize: 12),
+                ),
+              ],
+            ),
+          ),
+          Expanded(
+            flex: 2,
+            child: Text(
+              lounge.city ?? lounge.location ?? '-',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(color: colors.inkSecondary, fontSize: 13),
+            ),
+          ),
+          Expanded(
+            flex: 2,
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: _statusTag(lounge),
+            ),
+          ),
+          SizedBox(
+            width: 96,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                IconButton(
+                  tooltip: AppStrings.edit,
+                  icon: Icon(Icons.edit_outlined, size: 18, color: colors.ink2),
+                  onPressed: () => _showEditDialog(context, lounge),
+                ),
+                IconButton(
+                  tooltip: AppStrings.delete,
+                  icon: Icon(
+                    Icons.delete_outline_rounded,
+                    size: 18,
+                    color: colors.danger,
+                  ),
+                  onPressed: () =>
+                      _confirmDelete(context, lounge.id, lounge.name),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCompactRow(
+    BuildContext context,
+    Lounge lounge,
+    AppColorTokens colors,
+  ) {
+    return Padding(
+      padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Expanded(
                 child: Column(
@@ -192,64 +370,65 @@ class LoungesDataTable extends StatelessWidget {
                   children: [
                     Text(
                       lounge.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        color: AppColorTokens.of(context).ink,
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.bold,
+                        color: colors.ink,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
+                    const SizedBox(height: 2),
                     Text(
-                      '${lounge.availableRooms ?? 0} ${AppStrings.rooms}',
+                      '${lounge.ownerName ?? AppStrings.notAssigned} · ${lounge.city ?? lounge.location ?? '-'}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        color: AppColorTokens.of(context).ink2,
-                        fontSize: 12.sp,
+                        color: colors.inkSecondary,
+                        fontSize: 12.5,
                       ),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(width: 8),
-              lounge.status == 'pending'
-                  ? StatusBadge.warning(AppStrings.pending)
-                  : lounge.isOpen
-                  ? StatusBadge.success(AppStrings.active)
-                  : StatusBadge.danger(AppStrings.inactive),
+              _statusTag(lounge),
             ],
           ),
-          Divider(height: 24, color: AppColorTokens.of(context).border),
-          _buildInfoRow(context, 
-            Icons.person_outline,
-            AppStrings.loungeOwnerAdmin,
-            lounge.ownerName ?? AppStrings.notAssigned,
-          ),
-          SizedBox(height: 8.h),
-          _buildInfoRow(context, 
-            Icons.location_on_outlined,
-            AppStrings.location,
-            lounge.city ?? lounge.location ?? 'N/A',
-          ),
-          SizedBox(height: 8.h),
-          _buildInfoRow(context, Icons.payments_outlined, AppStrings.pricedPerRoom, '—'),
-          Divider(height: 24, color: AppColorTokens.of(context).border),
+          const SizedBox(height: 10),
           Row(
-            mainAxisAlignment: MainAxisAlignment.end,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              IconButton(
-                icon: Icon(
-                  Icons.edit_outlined,
-                  color: AppColorTokens.of(context).accentInk,
-                  size: 22.r,
+              Expanded(
+                child: Text(
+                  '${lounge.availableRooms ?? 0} ${AppStrings.rooms} · ${AppStrings.pricedPerRoom}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(color: colors.inkMuted, fontSize: 12),
                 ),
-                onPressed: () => _showEditDialog(context, lounge),
               ),
-              IconButton(
-                icon: Icon(
-                  Icons.delete_outline,
-                  color: AppColorTokens.of(context).danger,
-                  size: 22.r,
-                ),
-                onPressed: () =>
-                    _confirmDelete(context, lounge.id, lounge.name),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  IconButton(
+                    tooltip: AppStrings.edit,
+                    icon: Icon(
+                      Icons.edit_outlined,
+                      size: 18,
+                      color: colors.ink2,
+                    ),
+                    onPressed: () => _showEditDialog(context, lounge),
+                  ),
+                  IconButton(
+                    tooltip: AppStrings.delete,
+                    icon: Icon(
+                      Icons.delete_outline_rounded,
+                      size: 18,
+                      color: colors.danger,
+                    ),
+                    onPressed: () =>
+                        _confirmDelete(context, lounge.id, lounge.name),
+                  ),
+                ],
               ),
             ],
           ),
@@ -258,29 +437,25 @@ class LoungesDataTable extends StatelessWidget {
     );
   }
 
-  Widget _buildInfoRow(BuildContext context, IconData icon, String label, String value) {
-    return Row(
-      children: [
-        Icon(icon, size: 16.r, color: AppColorTokens.of(context).ink2),
-        SizedBox(width: 8.w),
-        Flexible(
-          child: Text(
-            '$label:',
-            style: TextStyle(color: AppColorTokens.of(context).ink2, fontSize: 12.sp),
-          ),
-        ),
-        SizedBox(width: 4.w),
-        Flexible(
-          child: Text(
-            value,
-            style: TextStyle(
-              color: AppColorTokens.of(context).ink,
-              fontSize: 12.sp,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-        ),
-      ],
+  Widget _statusTag(Lounge lounge) {
+    if (lounge.status == 'pending') {
+      return KazmoTag(
+        label: AppStrings.pending,
+        tone: KazmoTone.warning,
+        showDot: true,
+      );
+    }
+    if (lounge.isOpen) {
+      return KazmoTag(
+        label: AppStrings.active,
+        tone: KazmoTone.success,
+        showDot: true,
+      );
+    }
+    return KazmoTag(
+      label: AppStrings.inactive,
+      tone: KazmoTone.danger,
+      showDot: true,
     );
   }
 
@@ -294,14 +469,14 @@ class LoungesDataTable extends StatelessWidget {
           if (state.status == LoungeStatus.failure) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text(state.errorMessage ?? 'Error'),
+                content: Text(state.errorMessage ?? AppStrings.error),
                 backgroundColor: AppColorTokens.of(context).danger,
               ),
             );
           }
         },
         builder: (context, state) {
-          context.locale;
+          EasyLocalization.of(context);
           return EditLoungeDialog(
             lounge: lounge,
             isLoading: state.status == LoungeStatus.loading,
@@ -331,5 +506,45 @@ class LoungesDataTable extends StatelessWidget {
     if (confirmed == true) {
       cubit.deleteLounge(loungeId);
     }
+  }
+}
+
+class _LoungeFilterPill extends StatelessWidget {
+  const _LoungeFilterPill({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = AppColorTokens.of(context);
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(999),
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 38),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+        decoration: BoxDecoration(
+          color: selected ? colors.accentSoft : colors.surfaceSubtle,
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(
+            color: selected ? colors.accentBorder : colors.border,
+          ),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            color: selected ? colors.accentInk : colors.inkSecondary,
+            fontSize: 12.5,
+            fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
+          ),
+        ),
+      ),
+    );
   }
 }

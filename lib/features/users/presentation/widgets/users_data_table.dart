@@ -1,157 +1,317 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_radius_tokens.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_spacing_tokens.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_typography_tokens.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/art_core/widgets/data_table_widget.dart';
-import 'package:play_spot_dashboard/art_core/widgets/kazmo/kazmo.dart';
-import 'package:play_spot_dashboard/features/auth/domain/entities/user_entity.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text_field.dart';
+import 'package:kazmo_dashboard/art_core/widgets/kazmo/kazmo.dart';
+import 'package:kazmo_dashboard/features/auth/domain/entities/user_entity.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_cubit.dart';
 import '../cubit/admin_management_cubit.dart';
 import '../cubit/admin_management_state.dart';
 import 'edit_admin_dialog.dart';
 
-class UsersDataTable extends StatelessWidget {
+class UsersDataTable extends StatefulWidget {
   final List<UserEntity> admins;
   const UsersDataTable({super.key, required this.admins});
+
+  @override
+  State<UsersDataTable> createState() => _UsersDataTableState();
+}
+
+class _UsersDataTableState extends State<UsersDataTable> {
+  String _query = '';
+  String _roleFilter = 'all';
+
+  List<UserEntity> get _filtered {
+    final q = _query.trim().toLowerCase();
+    return widget.admins.where((admin) {
+      if (_roleFilter == 'super_admin' && admin.role != UserRole.superAdmin) {
+        return false;
+      }
+      if (_roleFilter == 'lounge_admin' && admin.role == UserRole.superAdmin) {
+        return false;
+      }
+      if (q.isEmpty) return true;
+      return admin.name.toLowerCase().contains(q) ||
+          admin.email.toLowerCase().contains(q);
+    }).toList();
+  }
 
   @override
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
     final isArabic = Directionality.of(context) == TextDirection.rtl;
+    final items = _filtered;
 
-    return DataTableWidget(
-      columns: [
-        AppStrings.fullName,
-        AppStrings.email,
-        AppStrings.roleLabel,
-        AppStrings.referrals,
-        AppStrings.pointsBalance,
-        AppStrings.status,
-        AppStrings.actions,
-      ],
-      mobileCardBuilder: (context, index) =>
-          _buildUserCard(context, admins[index]),
-      rows: admins
-          .map(
-            (admin) => DataRow(
-              cells: [
-                DataCell(
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
+    return Container(
+      decoration: BoxDecoration(
+        color: tokens.surface,
+        borderRadius: BorderRadius.circular(AppRadiusTokens.card),
+        border: Border.all(color: tokens.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Wrap(
+              spacing: 12,
+              runSpacing: 12,
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 320),
+                  child: AppTextField(
+                    hintText: 'search'.tr(),
+                    prefixIcon: Icons.search_rounded,
+                    onChanged: (v) => setState(() => _query = v),
+                  ),
+                ),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    _FilterPill(
+                      label: '${AppStrings.all} (${widget.admins.length})',
+                      selected: _roleFilter == 'all',
+                      onTap: () => setState(() => _roleFilter = 'all'),
+                    ),
+                    _FilterPill(
+                      label: AppStrings.superAdmin,
+                      selected: _roleFilter == 'super_admin',
+                      onTap: () => setState(() => _roleFilter = 'super_admin'),
+                    ),
+                    _FilterPill(
+                      label: AppStrings.loungeManager,
+                      selected: _roleFilter == 'lounge_admin',
+                      onTap: () => setState(() => _roleFilter = 'lounge_admin'),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          Divider(height: 1, color: tokens.border),
+          if (items.isEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 48, horizontal: 24),
+              child: Column(
+                children: [
+                  Icon(
+                    Icons.people_outline_rounded,
+                    size: 40,
+                    color: tokens.inkMuted,
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    AppStrings.noResultsMatching.replaceFirst('"{}"', _query),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: tokens.inkSecondary, fontSize: 13.5),
+                  ),
+                ],
+              ),
+            )
+          else
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final isCompact = constraints.maxWidth < 760;
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (!isCompact) _buildHeaderRow(tokens),
+                    for (var i = 0; i < items.length; i++) ...[
+                      if (i > 0 || !isCompact)
+                        Divider(height: 1, color: tokens.border),
+                      isCompact
+                          ? _buildCompactRow(context, items[i], tokens, isArabic)
+                          : _buildDesktopRow(context, items[i], tokens, isArabic),
+                    ],
+                  ],
+                );
+              },
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildHeaderRow(AppColorTokens tokens) {
+    final style = TextStyle(
+      color: tokens.inkMuted,
+      fontSize: 12,
+      fontWeight: FontWeight.w600,
+    );
+    return Container(
+      color: tokens.surfaceSubtle,
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 11),
+      child: Row(
+        children: [
+          Expanded(flex: 4, child: Text(AppStrings.fullName, style: style)),
+          Expanded(flex: 2, child: Text(AppStrings.roleLabel, style: style)),
+          Expanded(flex: 2, child: Text(AppStrings.referrals, style: style)),
+          Expanded(flex: 2, child: Text(AppStrings.status, style: style)),
+          SizedBox(
+            width: 96,
+            child: Text(
+              AppStrings.actions,
+              textAlign: TextAlign.end,
+              style: style,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDesktopRow(
+    BuildContext context,
+    UserEntity admin,
+    AppColorTokens tokens,
+    bool isArabic,
+  ) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+      child: Row(
+        children: [
+          Expanded(
+            flex: 4,
+            child: Row(
+              children: [
+                _avatar(admin, tokens),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      CircleAvatar(
-                        radius: 14,
-                        backgroundColor: tokens.accentSoft,
-                        child: Text(
-                          admin.name.isNotEmpty
-                              ? admin.name[0].toUpperCase()
-                              : '?',
-                          style: AppTypographyTokens.label(
-                            color: tokens.accentInk,
-                            isArabic: false,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: AppSpacingTokens.s12),
                       Text(
                         admin.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: AppTypographyTokens.bodyStrong(
                           color: tokens.ink,
                           isArabic: isArabic,
                         ),
                       ),
-                    ],
-                  ),
-                ),
-                DataCell(
-                  Text(
-                    admin.email,
-                    style: AppTypographyTokens.caption(
-                      color: tokens.ink2,
-                      isArabic: false,
-                    ),
-                  ),
-                ),
-                DataCell(
-                  KazmoTag(
-                    label: admin.role == UserRole.superAdmin
-                        ? AppStrings.superAdmin
-                        : AppStrings.loungeManager,
-                    tone: KazmoTone.accent,
-                  ),
-                ),
-                DataCell(
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.share_outlined,
-                        size: 16,
-                        color: tokens.accentInk,
-                      ),
-                      const SizedBox(width: 6),
-                      KazmoNumText(
-                        '${admin.referralCount}',
-                        size: 13,
-                        weight: FontWeight.w700,
+                      const SizedBox(height: 2),
+                      Text(
+                        admin.email,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTypographyTokens.caption(
+                          color: tokens.ink2,
+                          isArabic: false,
+                        ),
                       ),
                     ],
                   ),
                 ),
-                DataCell(
-                  KazmoTag(
-                    label: '${admin.pointsBalance} ${AppStrings.pointsUnit}',
-                    tone: KazmoTone.warning,
-                    icon: Icons.stars_rounded,
-                  ),
-                ),
-                DataCell(
-                  KazmoTag(
-                    label: AppStrings.active,
-                    tone: KazmoTone.success,
-                    showDot: true,
-                  ),
-                ),
-                DataCell(_buildActions(context, admin)),
               ],
             ),
-          )
-          .toList(),
+          ),
+          Expanded(
+            flex: 2,
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: KazmoTag(
+                label: admin.role == UserRole.superAdmin
+                    ? AppStrings.superAdmin
+                    : AppStrings.loungeManager,
+                tone: admin.role == UserRole.superAdmin
+                    ? KazmoTone.accent
+                    : KazmoTone.neutral,
+              ),
+            ),
+          ),
+          Expanded(
+            flex: 2,
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.share_outlined,
+                      size: 14,
+                      color: tokens.accentInk,
+                    ),
+                    const SizedBox(width: 4),
+                    KazmoNumText(
+                      '${admin.referralCount}',
+                      size: 12.5,
+                      weight: FontWeight.w700,
+                    ),
+                  ],
+                ),
+                KazmoTag(
+                  label: '${admin.pointsBalance} ${AppStrings.pointsUnit}',
+                  tone: KazmoTone.warning,
+                  icon: Icons.stars_rounded,
+                ),
+              ],
+            ),
+          ),
+          Expanded(
+            flex: 2,
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: KazmoTag(
+                label: admin.isActive ? AppStrings.active : AppStrings.inactive,
+                tone: admin.isActive ? KazmoTone.success : KazmoTone.danger,
+                showDot: true,
+              ),
+            ),
+          ),
+          SizedBox(
+            width: 96,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                IconButton(
+                  tooltip: AppStrings.edit,
+                  icon: Icon(Icons.edit_outlined, size: 18, color: tokens.ink2),
+                  onPressed: () => _showEditDialog(context, admin),
+                ),
+                IconButton(
+                  tooltip: AppStrings.delete,
+                  icon: Icon(
+                    Icons.delete_outline_rounded,
+                    size: 18,
+                    color: tokens.danger,
+                  ),
+                  onPressed: () => _confirmDelete(context, admin.id, admin.name),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 
-  Widget _buildUserCard(BuildContext context, UserEntity admin) {
-    final tokens = AppColorTokens.of(context);
-    final isArabic = Directionality.of(context) == TextDirection.rtl;
-
-    return Container(
-      padding: const EdgeInsetsDirectional.all(AppSpacingTokens.s16),
-      decoration: BoxDecoration(
-        color: tokens.surface,
-        borderRadius: AppRadiusTokens.cardBorderRadius,
-        border: Border.all(color: tokens.border),
-      ),
+  Widget _buildCompactRow(
+    BuildContext context,
+    UserEntity admin,
+    AppColorTokens tokens,
+    bool isArabic,
+  ) {
+    return Padding(
+      padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              CircleAvatar(
-                radius: 20,
-                backgroundColor: tokens.accentSoft,
-                child: Text(
-                  admin.name.isNotEmpty ? admin.name[0].toUpperCase() : '?',
-                  style: AppTypographyTokens.title(
-                    color: tokens.accentInk,
-                    isArabic: false,
-                  ),
-                ),
-              ),
-              const SizedBox(width: AppSpacingTokens.s12),
+              _avatar(admin, tokens),
+              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -177,44 +337,26 @@ class UsersDataTable extends StatelessWidget {
                   ],
                 ),
               ),
-              _buildActions(context, admin),
+              IconButton(
+                tooltip: AppStrings.edit,
+                icon: Icon(Icons.edit_outlined, size: 18, color: tokens.ink2),
+                onPressed: () => _showEditDialog(context, admin),
+              ),
+              IconButton(
+                tooltip: AppStrings.delete,
+                icon: Icon(
+                  Icons.delete_outline_rounded,
+                  size: 18,
+                  color: tokens.danger,
+                ),
+                onPressed: () => _confirmDelete(context, admin.id, admin.name),
+              ),
             ],
           ),
-          const SizedBox(height: AppSpacingTokens.s12),
+          const SizedBox(height: 10),
           Wrap(
-            spacing: AppSpacingTokens.s8,
-            runSpacing: AppSpacingTokens.s8,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    Icons.share_outlined,
-                    size: 16,
-                    color: tokens.accentInk,
-                  ),
-                  const SizedBox(width: 6),
-                  Text(
-                    '${AppStrings.referrals}: ',
-                    style: AppTypographyTokens.caption(
-                      color: tokens.ink2,
-                      isArabic: isArabic,
-                    ),
-                  ),
-                  KazmoNumText('${admin.referralCount}', size: 12),
-                ],
-              ),
-              KazmoTag(
-                label: '${admin.pointsBalance} ${AppStrings.pointsUnit}',
-                tone: KazmoTone.warning,
-                icon: Icons.stars_rounded,
-              ),
-            ],
-          ),
-          const SizedBox(height: AppSpacingTokens.s12),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            spacing: 8,
+            runSpacing: 8,
             children: [
               KazmoTag(
                 label: admin.role == UserRole.superAdmin
@@ -223,9 +365,14 @@ class UsersDataTable extends StatelessWidget {
                 tone: KazmoTone.accent,
               ),
               KazmoTag(
-                label: AppStrings.active,
-                tone: KazmoTone.success,
+                label: admin.isActive ? AppStrings.active : AppStrings.inactive,
+                tone: admin.isActive ? KazmoTone.success : KazmoTone.danger,
                 showDot: true,
+              ),
+              KazmoTag(
+                label: '${admin.pointsBalance} ${AppStrings.pointsUnit}',
+                tone: KazmoTone.warning,
+                icon: Icons.stars_rounded,
               ),
             ],
           ),
@@ -234,54 +381,27 @@ class UsersDataTable extends StatelessWidget {
     );
   }
 
-  Widget _buildActions(BuildContext context, UserEntity admin) {
-    final tokens = AppColorTokens.of(context);
-    final isArabic = Directionality.of(context) == TextDirection.rtl;
-
-    return PopupMenuButton(
-      icon: Icon(Icons.more_vert, color: tokens.ink2),
-      color: tokens.surface,
-      itemBuilder: (context) => [
-        PopupMenuItem(
-          value: 'edit',
-          child: Row(
-            children: [
-              Icon(Icons.edit_outlined, size: 18, color: tokens.ink),
-              const SizedBox(width: AppSpacingTokens.s12),
-              Text(
-                AppStrings.edit,
-                style: AppTypographyTokens.body(
-                  color: tokens.ink,
-                  isArabic: isArabic,
-                ),
-              ),
-            ],
-          ),
+  Widget _avatar(UserEntity admin, AppColorTokens tokens) {
+    final initial = admin.name.trim().isNotEmpty
+        ? admin.name.trim().characters.first.toUpperCase()
+        : '?';
+    return Container(
+      width: 36,
+      height: 36,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: tokens.accentSoft,
+        shape: BoxShape.circle,
+        border: Border.all(color: tokens.accentBorder),
+      ),
+      child: Text(
+        initial,
+        style: TextStyle(
+          color: tokens.accentInk,
+          fontSize: 13.5,
+          fontWeight: FontWeight.w700,
         ),
-        PopupMenuItem(
-          value: 'delete',
-          child: Row(
-            children: [
-              Icon(Icons.delete_outline, size: 18, color: tokens.danger),
-              const SizedBox(width: AppSpacingTokens.s12),
-              Text(
-                AppStrings.delete,
-                style: AppTypographyTokens.body(
-                  color: tokens.danger,
-                  isArabic: isArabic,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
-      onSelected: (value) {
-        if (value == 'edit') {
-          _showEditDialog(context, admin);
-        } else if (value == 'delete') {
-          _confirmDelete(context, admin.id, admin.name);
-        }
-      },
+      ),
     );
   }
 
@@ -363,6 +483,49 @@ class UsersDataTable extends StatelessWidget {
               );
             },
           ),
+    );
+  }
+}
+
+class _FilterPill extends StatelessWidget {
+  const _FilterPill({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(999),
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 38),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacingTokens.s16,
+          vertical: 8,
+        ),
+        decoration: BoxDecoration(
+          color: selected ? tokens.accentSoft : tokens.surfaceSubtle,
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(
+            color: selected ? tokens.accentBorder : tokens.border,
+          ),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            color: selected ? tokens.accentInk : tokens.inkSecondary,
+            fontSize: 12.5,
+            fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
+          ),
+        ),
+      ),
     );
   }
 }

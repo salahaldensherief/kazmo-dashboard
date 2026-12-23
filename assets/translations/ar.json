@@ -2480,5 +2480,6 @@
   "payouts_kpi_pending_count": "تسويات معلّقة",
   "payouts_kpi_pending_amount": "إجمالي المعلّق",
   "payouts_kpi_loaded_records": "السجلات المحمّلة",
-  "payouts_kpi_paid_total": "إجمالي المدفوع"
+  "payouts_kpi_paid_total": "إجمالي المدفوع",
+  "search": "ابحث..."
 }

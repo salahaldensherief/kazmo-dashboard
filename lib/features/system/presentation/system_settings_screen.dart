@@ -2,12 +2,11 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_spacing_tokens.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_typography_tokens.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/art_core/widgets/shimmer_loading.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/widgets/kazmo/kazmo_page_header.dart';
+import 'package:kazmo_dashboard/art_core/widgets/shimmer_loading.dart';
 import 'system_settings_cubit.dart';
 import 'system_settings_state.dart';
 import 'widgets/maintenance_mode_card.dart';
@@ -81,40 +80,62 @@ class _SystemSettingsScreenState extends State<SystemSettingsScreen> {
                           physics: const BouncingScrollPhysics(),
                           child: Column(
                             children: [
-                              MaintenanceModeCard(
-                                appStatus: state.appStatus,
-                                isLoading: isActionLoading,
-                                onSave:
-                                    ({
-                                      required isMaintenanceMode,
-                                      required maintenanceMessageAr,
-                                      required maintenanceMessageEn,
-                                      expectedEndTime,
-                                    }) {
+                              LayoutBuilder(
+                                builder: (context, constraints) {
+                                  final maintenance = MaintenanceModeCard(
+                                    appStatus: state.appStatus,
+                                    isLoading: isActionLoading,
+                                    onSave:
+                                        ({
+                                          required isMaintenanceMode,
+                                          required maintenanceMessageAr,
+                                          required maintenanceMessageEn,
+                                          expectedEndTime,
+                                        }) {
+                                          context
+                                              .read<SystemSettingsCubit>()
+                                              .updateMaintenanceMode(
+                                                isMaintenanceMode:
+                                                    isMaintenanceMode,
+                                                maintenanceMessageAr:
+                                                    maintenanceMessageAr,
+                                                maintenanceMessageEn:
+                                                    maintenanceMessageEn,
+                                                expectedEndTime:
+                                                    expectedEndTime,
+                                              );
+                                        },
+                                  );
+                                  final versions = AppVersionsCard(
+                                    appStatus: state.appStatus,
+                                    isLoading: isActionLoading,
+                                    onSave: (updated) {
                                       context
                                           .read<SystemSettingsCubit>()
-                                          .updateMaintenanceMode(
-                                            isMaintenanceMode:
-                                                isMaintenanceMode,
-                                            maintenanceMessageAr:
-                                                maintenanceMessageAr,
-                                            maintenanceMessageEn:
-                                                maintenanceMessageEn,
-                                            expectedEndTime: expectedEndTime,
-                                          );
+                                          .updateAppVersions(updated);
                                     },
-                              ),
-                              SizedBox(height: 24.h),
-                              AppVersionsCard(
-                                appStatus: state.appStatus,
-                                isLoading: isActionLoading,
-                                onSave: (updated) {
-                                  context
-                                      .read<SystemSettingsCubit>()
-                                      .updateAppVersions(updated);
+                                  );
+                                  if (constraints.maxWidth < 1040) {
+                                    return Column(
+                                      children: [
+                                        maintenance,
+                                        const SizedBox(height: 18),
+                                        versions,
+                                      ],
+                                    );
+                                  }
+                                  return Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Expanded(child: maintenance),
+                                      const SizedBox(width: 18),
+                                      Expanded(child: versions),
+                                    ],
+                                  );
                                 },
                               ),
-                              SizedBox(height: 24.h),
+                              const SizedBox(height: 18),
                               CreateAnnouncementCard(
                                 lounges: state.lounges,
                                 isLoading: isActionLoading,
@@ -147,40 +168,13 @@ class _SystemSettingsScreenState extends State<SystemSettingsScreen> {
   }
 
   Widget _buildHeader(BuildContext context) {
-    final tokens = AppColorTokens.of(context);
-    final isArabic = Directionality.of(context) == TextDirection.rtl;
-    return Wrap(
-      alignment: WrapAlignment.spaceBetween,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      spacing: AppSpacingTokens.s16,
-      runSpacing: AppSpacingTokens.s12,
-      children: [
-        ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 680),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                AppStrings.systemSettingsAndAnnouncements,
-                style: AppTypographyTokens.heading(
-                  color: tokens.ink,
-                  isArabic: isArabic,
-                ).copyWith(fontSize: 22),
-              ),
-              const SizedBox(height: AppSpacingTokens.s4),
-              Text(
-                AppStrings.systemSettingsDesc,
-                style: AppTypographyTokens.body(
-                  color: tokens.ink2,
-                  isArabic: isArabic,
-                ),
-              ),
-            ],
-          ),
-        ),
+    return KazmoPageHeader(
+      title: AppStrings.systemSettingsAndAnnouncements,
+      subtitle: AppStrings.systemSettingsDesc,
+      actions: [
         AppButton(
           text: AppStrings.refreshData,
-          icon: Icons.refresh,
+          icon: Icons.refresh_rounded,
           variant: AppButtonVariant.outlined,
           onPressed: () => context.read<SystemSettingsCubit>().loadData(),
         ),

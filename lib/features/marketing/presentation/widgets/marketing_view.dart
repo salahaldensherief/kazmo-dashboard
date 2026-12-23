@@ -7,12 +7,12 @@ import '../../../../core/utils/permission_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_adaptive_page_header.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
-import 'package:play_spot_dashboard/features/rooms/presentation/cubit/room_cubit.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/widgets/kazmo/kazmo_page_header.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_cubit.dart';
+import 'package:kazmo_dashboard/features/rooms/presentation/cubit/room_cubit.dart';
 import '../../domain/entities/promo_entity.dart';
 import '../cubit/marketing_cubit.dart';
 import '../cubit/marketing_state.dart';
@@ -91,41 +91,41 @@ class _MarketingViewState extends State<MarketingView> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Header Section (Adaptive)
-            AppAdaptivePageHeader(
+            KazmoPageHeader(
               title: AppStrings.marketing,
               subtitle: AppStrings.promotionsMarketing,
-              secondaryAction: isSuperAdmin
-                  ? AppButton(
-                      text: AppStrings.newNotification,
-                      onPressed: () =>
-                          _showNotificationDialog(context, marketingCubit),
-                      icon: Icons.notifications_active_outlined,
-                      variant: AppButtonVariant.outlined,
-                    )
-                  : null,
-              primaryAction: canCreate
-                  ? AppButton(
-                      text: AppStrings.createPromotion,
-                      onPressed: () => _showEditPromoDialog(
-                        context,
-                        marketingCubit,
-                        PromoEntity(
-                          id: '',
-                          titleAr: '',
-                          titleEn: '',
-                          tagAr: '',
-                          tagEn: '',
-                          hexColors: const [],
-                          iconKey: 'Flash',
-                          loungeId: user?.loungeId,
-                        ),
+              accentColor: AppColorTokens.of(context).purple,
+              actions: [
+                if (isSuperAdmin)
+                  AppButton(
+                    text: AppStrings.newNotification,
+                    onPressed: () =>
+                        _showNotificationDialog(context, marketingCubit),
+                    icon: Icons.notifications_active_outlined,
+                    variant: AppButtonVariant.outlined,
+                  ),
+                if (canCreate)
+                  AppButton(
+                    text: AppStrings.createPromotion,
+                    onPressed: () => _showEditPromoDialog(
+                      context,
+                      marketingCubit,
+                      PromoEntity(
+                        id: '',
+                        titleAr: '',
+                        titleEn: '',
+                        tagAr: '',
+                        tagEn: '',
+                        hexColors: const [],
+                        iconKey: 'Flash',
+                        loungeId: user?.loungeId,
                       ),
-                      icon: Icons.add,
-                    )
-                  : null,
+                    ),
+                    icon: Icons.add_rounded,
+                  ),
+              ],
             ),
-            SizedBox(height: 24.h),
+            const SizedBox(height: 20),
 
             // Main Promotions Dashboard Content
             Expanded(

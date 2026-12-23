@@ -4,9 +4,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/app_strings.dart';
 import '../../../../art_core/theme/app_color_tokens.dart';
-import '../../../../art_core/widgets/app_adaptive_page_header.dart';
+import '../../../../art_core/theme/app_radius_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../../../../art_core/widgets/app_text.dart';
+import '../../../../art_core/widgets/kazmo/kazmo_page_header.dart';
 import '../../../marketing/domain/entities/redemption_option_entity.dart';
 import '../cubit/loyalty_cubit.dart';
 import '../cubit/loyalty_state.dart';
@@ -106,31 +107,37 @@ class _LoyaltyPageState extends State<LoyaltyPage>
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                AppAdaptivePageHeader(
+                KazmoPageHeader(
                   title: AppStrings.loyaltySystemAndReferrals,
-                  primaryAction: AppButton(
-                    text: AppStrings.addReward,
-                    onPressed: () => _showOptionDialog(context, loyaltyCubit),
-                    icon: Icons.add,
-                  ),
-                  secondaryAction: AppButton(
-                    text: AppStrings.refresh,
-                    icon: Icons.refresh,
-                    variant: AppButtonVariant.outlined,
-                    onPressed: () => loyaltyCubit.loadLoyaltyData(),
-                  ),
+                  accentColor: AppColorTokens.of(context).warning,
+                  actions: [
+                    AppButton(
+                      text: AppStrings.refresh,
+                      icon: Icons.refresh_rounded,
+                      variant: AppButtonVariant.outlined,
+                      onPressed: () => loyaltyCubit.loadLoyaltyData(),
+                    ),
+                    AppButton(
+                      text: AppStrings.addReward,
+                      onPressed: () => _showOptionDialog(context, loyaltyCubit),
+                      icon: Icons.add_rounded,
+                    ),
+                  ],
                 ),
-                SizedBox(height: 20.h),
+                const SizedBox(height: 18),
 
                 // Filters Bar
                 const LoyaltyFiltersBar(),
-                SizedBox(height: 20.h),
+                const SizedBox(height: 16),
 
-                // Custom Styled TabBar
+                // Custom Styled Segmented TabBar
                 Container(
+                  padding: const EdgeInsets.all(4),
                   decoration: BoxDecoration(
-                    color: AppColorTokens.of(context).surface,
-                    borderRadius: BorderRadius.circular(12.r),
+                    color: AppColorTokens.of(context).surfaceSubtle,
+                    borderRadius: BorderRadius.circular(
+                      AppRadiusTokens.control,
+                    ),
                     border: Border.all(
                       color: AppColorTokens.of(context).border,
                     ),
@@ -138,12 +145,22 @@ class _LoyaltyPageState extends State<LoyaltyPage>
                   child: TabBar(
                     isScrollable: MediaQuery.sizeOf(context).width < 900,
                     controller: _tabController,
-                    indicatorColor: AppColorTokens.of(context).accentInk,
+                    dividerColor: Colors.transparent,
+                    indicatorSize: TabBarIndicatorSize.tab,
+                    indicator: BoxDecoration(
+                      color: AppColorTokens.of(context).surface,
+                      borderRadius: BorderRadius.circular(
+                        AppRadiusTokens.control - 2,
+                      ),
+                      border: Border.all(
+                        color: AppColorTokens.of(context).accentBorder,
+                      ),
+                    ),
                     labelColor: AppColorTokens.of(context).accentInk,
                     unselectedLabelColor: AppColorTokens.of(context).ink2,
-                    labelStyle: TextStyle(
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.bold,
+                    labelStyle: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
                     ),
                     tabs: [
                       Tab(

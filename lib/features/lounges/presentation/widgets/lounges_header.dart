@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/widgets/kazmo/kazmo_page_header.dart';
 import '../cubit/lounge_cubit.dart';
 import '../cubit/lounge_state.dart';
 import 'add_lounge_dialog.dart';
@@ -13,57 +13,16 @@ class LoungesHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textScale = MediaQuery.textScalerOf(context).scale(1);
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final compact = constraints.maxWidth < 900 || textScale > 1.3;
-
-        final title = Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              AppStrings.lounges,
-              style: TextStyle(
-                color: AppColorTokens.of(context).ink,
-                fontSize: 32.sp,
-                fontWeight: FontWeight.bold,
-                fontFamily: 'IBMPlexSansArabic',
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              AppStrings.loungesHeaderSubtitle,
-              style: TextStyle(color: AppColorTokens.of(context).ink2, fontSize: 14.sp),
-            ),
-          ],
-        );
-
-        final action = AppButton(
+    return KazmoPageHeader(
+      title: AppStrings.lounges,
+      subtitle: AppStrings.loungesHeaderSubtitle,
+      actions: [
+        AppButton(
           text: AppStrings.createLoungeAndOwner,
-          icon: Icons.add,
+          icon: Icons.add_rounded,
           onPressed: () => _showAddLoungeDialog(context),
-        );
-
-        if (compact) {
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              title,
-              SizedBox(height: 16.h),
-              Align(alignment: AlignmentDirectional.centerStart, child: action),
-            ],
-          );
-        }
-
-        return Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(child: title),
-            SizedBox(width: 20.w),
-            Flexible(child: action),
-          ],
-        );
-      },
+        ),
+      ],
     );
   }
 
@@ -74,16 +33,10 @@ class LoungesHeader extends StatelessWidget {
       builder: (diagContext) => BlocConsumer<LoungeCubit, LoungeState>(
         bloc: cubit,
         listener: (context, state) {
-          if (state.status == LoungeStatus.success &&
-              state.errorMessage == null) {
-            // We only want to show success if it was an "add" action,
-            // but for simplicity we can just check if state is success.
-            // However, fetchLounges also sets success.
-          }
           if (state.status == LoungeStatus.failure) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text(state.errorMessage ?? 'Error'),
+                content: Text(state.errorMessage ?? AppStrings.error),
                 backgroundColor: AppColorTokens.of(context).danger,
               ),
             );
