@@ -2481,5 +2481,19 @@
   "payouts_kpi_pending_amount": "إجمالي المعلّق",
   "payouts_kpi_loaded_records": "السجلات المحمّلة",
   "payouts_kpi_paid_total": "إجمالي المدفوع",
-  "search": "ابحث..."
+  "search": "ابحث...",
+  "room_open_time_title": "إعدادات تسعير الوقت المفتوح (Open Time)",
+  "room_open_time_subtitle": "تفعيل جلسات الوقت المفتوح وتحديد طريقة حساب سعر الساعة",
+  "room_open_time_mode_label": "طريقة التسعير",
+  "room_open_time_mode_same": "نفس السعر الأساسي",
+  "room_open_time_mode_pct": "السعر الأساسي + نسبة %",
+  "room_open_time_mode_custom": "سعر ساعة مخصص",
+  "room_open_time_surcharge_pct": "نسبة الزيادة (%)",
+  "room_open_time_surcharge_hint": "مثال: 20 لزيادة 20%",
+  "room_open_time_custom_rate": "سعر الساعة المخصص (ج.م/ساعة)",
+  "room_open_time_min_minutes": "الحد الأدنى بالدقائق",
+  "room_open_time_rounding_minutes": "وحدة التقريب (دقيقة)",
+  "room_open_time_preview_label": "معاينة سعر ساعة الوقت المفتوح الفعلي",
+  "room_open_time_preview_single": "فردي: {base} + {pct}% = {result} ج.م/ساعة",
+  "room_open_time_preview_multi": "جماعي: {base} + {pct}% = {result} ج.م/ساعة"
 }

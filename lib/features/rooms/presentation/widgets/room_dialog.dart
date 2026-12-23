@@ -17,6 +17,7 @@ import '../cubit/room_cubit.dart';
 import '../cubit/room_state.dart';
 import 'room_basic_info_form.dart';
 import 'room_features_section.dart';
+import 'room_open_time_section.dart';
 import 'room_specs_form.dart';
 import 'room_activity_selector.dart';
 import 'room_resource_type.dart';
@@ -62,6 +63,9 @@ class _RoomDialogState extends State<RoomDialog> {
   late TextEditingController _controllersController;
   late TextEditingController _screenSizeController;
   late TextEditingController _extraPriceController;
+  late TextEditingController _openTimeSurchargePercentController;
+  late TextEditingController _openTimeCustomRateController;
+  late TextEditingController _openTimeMinMinutesController;
 
   final List<String> _selectedActivityIds = [];
   final List<String> _featuresAr = [];
@@ -69,6 +73,9 @@ class _RoomDialogState extends State<RoomDialog> {
 
   RoomStatusEnum _selectedStatus = RoomStatusEnum.available;
   String? _selectedSpaceTypeId;
+  bool _openTimeEnabled = true;
+  String _openTimePricingMode = 'same_hourly';
+  int _openTimeRoundingMinutes = 15;
   List<SelectedImage> _roomImages = [];
   bool _isUploading = false;
 
@@ -124,6 +131,23 @@ class _RoomDialogState extends State<RoomDialog> {
     _extraPriceController = TextEditingController(
       text: r?.extraControllerPrice.toString() ?? '0.0',
     );
+    _openTimeEnabled = r?.openTimeEnabled ?? true;
+    _openTimePricingMode = r?.openTimePricingMode ?? 'same_hourly';
+    _openTimeRoundingMinutes = r?.openTimeRoundingMinutes ?? 15;
+    final initialPct = r != null && r.openTimePriceMultiplier > 1.0
+        ? ((r.openTimePriceMultiplier - 1.0) * 100)
+        : 0.0;
+    _openTimeSurchargePercentController = TextEditingController(
+      text: initialPct == initialPct.roundToDouble()
+          ? initialPct.toInt().toString()
+          : initialPct.toStringAsFixed(1),
+    );
+    _openTimeCustomRateController = TextEditingController(
+      text: r?.openTimeCustomHourlyRate?.toString() ?? '',
+    );
+    _openTimeMinMinutesController = TextEditingController(
+      text: (r?.openTimeMinimumMinutes ?? 30).toString(),
+    );
 
     _selectedSpaceTypeId = r?.spaceTypeId;
 
@@ -147,6 +171,9 @@ class _RoomDialogState extends State<RoomDialog> {
     _controllersController.dispose();
     _screenSizeController.dispose();
     _extraPriceController.dispose();
+    _openTimeSurchargePercentController.dispose();
+    _openTimeCustomRateController.dispose();
+    _openTimeMinMinutesController.dispose();
     super.dispose();
   }
 
@@ -272,14 +299,25 @@ class _RoomDialogState extends State<RoomDialog> {
             offerTitle: widget.room?.offerTitle,
             offerTag: widget.room?.offerTag,
             activePromotionId: widget.room?.activePromotionId,
-            openTimeEnabled: widget.room?.openTimeEnabled ?? false,
-            openTimePricingMode:
-                widget.room?.openTimePricingMode ?? 'same_hourly',
-            openTimeCustomHourlyRate: widget.room?.openTimeCustomHourlyRate,
+            openTimeEnabled: _openTimeEnabled,
+            openTimePricingMode: _openTimePricingMode,
+            openTimeCustomHourlyRate: _openTimePricingMode == 'custom_hourly'
+                ? double.tryParse(_openTimeCustomRateController.text.trim())
+                : null,
             openTimePriceMultiplier:
-                widget.room?.openTimePriceMultiplier ?? 1.0,
-            openTimeMinimumMinutes: widget.room?.openTimeMinimumMinutes ?? 30,
-            openTimeRoundingMinutes: widget.room?.openTimeRoundingMinutes ?? 15,
+                _openTimePricingMode == 'hourly_plus_percentage'
+                ? 1.0 +
+                      ((double.tryParse(
+                                _openTimeSurchargePercentController.text.trim(),
+                              ) ??
+                              0.0)
+                          .clamp(0.0, 500.0) /
+                          100.0)
+                : 1.0,
+            openTimeMinimumMinutes:
+                (int.tryParse(_openTimeMinMinutesController.text.trim()) ?? 30)
+                    .clamp(1, 240),
+            openTimeRoundingMinutes: _openTimeRoundingMinutes,
             openTimeMaxMinutes: widget.room?.openTimeMaxMinutes,
             openTimeBufferBeforeBookingMinutes:
                 widget.room?.openTimeBufferBeforeBookingMinutes ?? 15,
@@ -475,6 +513,24 @@ class _RoomDialogState extends State<RoomDialog> {
                   hourlyRateSingleController: _hourlyRateSingleController,
                   hourlyRateMultiController: _hourlyRateMultiController,
                   isOpenArea: isOpenArea,
+                  supportsMultiRate: supportsMultiRate,
+                ),
+                SizedBox(height: 20.h),
+                RoomOpenTimeSection(
+                  enabled: _openTimeEnabled,
+                  onEnabledChanged: (v) => setState(() => _openTimeEnabled = v),
+                  pricingMode: _openTimePricingMode,
+                  onPricingModeChanged: (m) =>
+                      setState(() => _openTimePricingMode = m),
+                  surchargePercentController:
+                      _openTimeSurchargePercentController,
+                  customRateController: _openTimeCustomRateController,
+                  minMinutesController: _openTimeMinMinutesController,
+                  roundingMinutes: _openTimeRoundingMinutes,
+                  onRoundingMinutesChanged: (v) =>
+                      setState(() => _openTimeRoundingMinutes = v),
+                  hourlyRateSingleController: _hourlyRateSingleController,
+                  hourlyRateMultiController: _hourlyRateMultiController,
                   supportsMultiRate: supportsMultiRate,
                 ),
                 SizedBox(height: 20.h),

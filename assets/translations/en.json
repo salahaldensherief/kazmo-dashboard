@@ -2481,5 +2481,19 @@
   "payouts_kpi_pending_amount": "Pending Amount",
   "payouts_kpi_loaded_records": "Loaded Payouts",
   "payouts_kpi_paid_total": "Paid Total",
-  "search": "Search..."
+  "search": "Search...",
+  "room_open_time_title": "Open Time Session Pricing",
+  "room_open_time_subtitle": "Allow walk-in open-time sessions and control how the hourly rate is calculated",
+  "room_open_time_mode_label": "Pricing Mode",
+  "room_open_time_mode_same": "Same Base Rate",
+  "room_open_time_mode_pct": "Base + % Surcharge",
+  "room_open_time_mode_custom": "Custom Rate",
+  "room_open_time_surcharge_pct": "Surcharge Percentage (%)",
+  "room_open_time_surcharge_hint": "e.g. 20 for +20%",
+  "room_open_time_custom_rate": "Custom Open-Time Rate (EGP/hr)",
+  "room_open_time_min_minutes": "Minimum Minutes",
+  "room_open_time_rounding_minutes": "Rounding Step (min)",
+  "room_open_time_preview_label": "Effective Open-Time Rate Preview",
+  "room_open_time_preview_single": "Single: {base} + {pct}% = {result} EGP/hr",
+  "room_open_time_preview_multi": "Multi: {base} + {pct}% = {result} EGP/hr"
 }
