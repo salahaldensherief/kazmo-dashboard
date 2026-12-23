@@ -258,107 +258,111 @@ class _SuperAdminPayoutsPageState extends State<SuperAdminPayoutsPage>
       title: AppStrings.loungePayouts,
       activeRoute: 'Payouts',
       isScrollable: false,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          KazmoPageHeader(
-            title: AppStrings.loungePayouts,
-            accentColor: colors.success,
-            actions: [
-              AppButton(
-                text: AppStrings.refresh,
-                icon: Icons.refresh_rounded,
-                variant: AppButtonVariant.outlined,
-                onPressed: _fetchData,
-              ),
-              AppButton(
-                text: AppStrings.paymentFundsReview,
-                icon: Icons.fact_check_outlined,
-                onPressed: () => showDialog<void>(
-                  context: context,
-                  builder: (_) =>
-                      PaymentFundsReviewDialog(onChanged: _fetchData),
+      child: NestedScrollView(
+        headerSliverBuilder: (context, _) => [
+          SliverToBoxAdapter(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                KazmoPageHeader(
+                  title: AppStrings.loungePayouts,
+                  accentColor: colors.success,
+                  actions: [
+                    AppButton(
+                      text: AppStrings.refresh,
+                      icon: Icons.refresh_rounded,
+                      variant: AppButtonVariant.outlined,
+                      onPressed: _fetchData,
+                    ),
+                    AppButton(
+                      text: AppStrings.paymentFundsReview,
+                      icon: Icons.fact_check_outlined,
+                      onPressed: () => showDialog<void>(
+                        context: context,
+                        builder: (_) =>
+                            PaymentFundsReviewDialog(onChanged: _fetchData),
+                      ),
+                    ),
+                  ],
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          KazmoStatStrip(
-            tiles: [
-              KazmoStatTile(
-                label: 'payouts_kpi_pending_count'.tr(),
-                value: '$pendingCount',
-                icon: Icons.pending_actions_outlined,
-                accentColor: colors.warning,
-              ),
-              KazmoStatTile(
-                label: 'payouts_kpi_pending_amount'.tr(),
-                value: formatter.format(pendingTotal.round()),
-                unit: AppStrings.egp,
-                icon: Icons.account_balance_wallet_outlined,
-                accentColor: colors.accentInk,
-              ),
-              KazmoStatTile(
-                label: 'payouts_kpi_loaded_records'.tr(),
-                value: '${_allPayouts.length}',
-                icon: Icons.receipt_long_outlined,
-                accentColor: colors.cyan,
-              ),
-              KazmoStatTile(
-                label: 'payouts_kpi_paid_total'.tr(),
-                value: formatter.format(paidTotal.round()),
-                unit: AppStrings.egp,
-                icon: Icons.check_circle_outline_rounded,
-                accentColor: colors.success,
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          TabBar(
-            controller: _tabController,
-            labelColor: colors.accentInk,
-            unselectedLabelColor: colors.ink2,
-            tabs: [
-              Tab(text: AppStrings.pendingOverview),
-              Tab(text: AppStrings.allPayoutsHistory),
-            ],
-          ),
-          SizedBox(height: 16.h),
-          Expanded(
-            child: _isLoading
-                ? const TableShimmer(columns: 5)
-                : TabBarView(
-                    controller: _tabController,
-                    children: [
-                      PendingPayoutsTab(
-                        pendingOverview: _pendingOverview,
-                        onCreatePayout: _showCreatePayout,
-                      ),
-                      AllPayoutsHistoryTab(
-                        payouts: _allPayouts,
-                        hasMore: _allPayoutsHasMore,
-                        isLoadingMore: _allPayoutsLoadingMore,
-                        onLoadMore: _loadMorePayouts,
-                        onApprove: _approvePayout,
-                        onCancel: (id) => _showActionWithReason(
-                          AppStrings.cancelPayout,
-                          'cancel_payout',
-                          id,
-                        ),
-                        onProcess: _processPayout,
-                        onPay: _showCompletePayout,
-                        onFail: (id) => _showActionWithReason(
-                          AppStrings.markFailed,
-                          'fail_payout',
-                          id,
-                        ),
-                        onResolve: _showResolveReview,
-                        onViewDetails: _viewDetails,
-                      ),
-                    ],
-                  ),
+                const SizedBox(height: 16),
+                KazmoStatStrip(
+                  tiles: [
+                    KazmoStatTile(
+                      label: 'payouts_kpi_pending_count'.tr(),
+                      value: '$pendingCount',
+                      icon: Icons.pending_actions_outlined,
+                      accentColor: colors.warning,
+                    ),
+                    KazmoStatTile(
+                      label: 'payouts_kpi_pending_amount'.tr(),
+                      value: formatter.format(pendingTotal.round()),
+                      unit: AppStrings.egp,
+                      icon: Icons.account_balance_wallet_outlined,
+                      accentColor: colors.accentInk,
+                    ),
+                    KazmoStatTile(
+                      label: 'payouts_kpi_loaded_records'.tr(),
+                      value: '${_allPayouts.length}',
+                      icon: Icons.receipt_long_outlined,
+                      accentColor: colors.cyan,
+                    ),
+                    KazmoStatTile(
+                      label: 'payouts_kpi_paid_total'.tr(),
+                      value: formatter.format(paidTotal.round()),
+                      unit: AppStrings.egp,
+                      icon: Icons.check_circle_outline_rounded,
+                      accentColor: colors.success,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                TabBar(
+                  controller: _tabController,
+                  labelColor: colors.accentInk,
+                  unselectedLabelColor: colors.ink2,
+                  tabs: [
+                    Tab(text: AppStrings.pendingOverview),
+                    Tab(text: AppStrings.allPayoutsHistory),
+                  ],
+                ),
+                const SizedBox(height: 12),
+              ],
+            ),
           ),
         ],
+        body: _isLoading
+            ? const SingleChildScrollView(child: TableShimmer(columns: 5))
+            : TabBarView(
+                controller: _tabController,
+                children: [
+                  PendingPayoutsTab(
+                    pendingOverview: _pendingOverview,
+                    onCreatePayout: _showCreatePayout,
+                  ),
+                  AllPayoutsHistoryTab(
+                    payouts: _allPayouts,
+                    hasMore: _allPayoutsHasMore,
+                    isLoadingMore: _allPayoutsLoadingMore,
+                    onLoadMore: _loadMorePayouts,
+                    onApprove: _approvePayout,
+                    onCancel: (id) => _showActionWithReason(
+                      AppStrings.cancelPayout,
+                      'cancel_payout',
+                      id,
+                    ),
+                    onProcess: _processPayout,
+                    onPay: _showCompletePayout,
+                    onFail: (id) => _showActionWithReason(
+                      AppStrings.markFailed,
+                      'fail_payout',
+                      id,
+                    ),
+                    onResolve: _showResolveReview,
+                    onViewDetails: _viewDetails,
+                  ),
+                ],
+              ),
       ),
     );
   }

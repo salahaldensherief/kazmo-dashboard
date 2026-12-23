@@ -27,8 +27,10 @@ class KazmoStatTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = AppColorTokens.of(context);
+    final compact = MediaQuery.sizeOf(context).width < 600;
+
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: EdgeInsets.all(compact ? 12 : 16),
       decoration: BoxDecoration(
         color: colors.surface,
         borderRadius: BorderRadius.circular(AppRadiusTokens.card),
@@ -47,26 +49,26 @@ class KazmoStatTile extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     color: colors.inkSecondary,
-                    fontSize: 12.5,
+                    fontSize: compact ? 11.5 : 12.5,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: 6),
               Container(
-                width: 32,
-                height: 32,
+                width: compact ? 28 : 32,
+                height: compact ? 28 : 32,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: accentColor.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(AppRadiusTokens.control),
                   border: Border.all(color: accentColor.withValues(alpha: 0.25)),
                 ),
-                child: Icon(icon, size: 16, color: accentColor),
+                child: Icon(icon, size: compact ? 14 : 16, color: accentColor),
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: compact ? 8 : 12),
           Row(
             crossAxisAlignment: CrossAxisAlignment.baseline,
             textBaseline: TextBaseline.alphabetic,
@@ -78,7 +80,7 @@ class KazmoStatTile extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     color: colors.ink,
-                    fontSize: 24,
+                    fontSize: compact ? 20 : 24,
                     fontWeight: FontWeight.w800,
                     letterSpacing: -0.4,
                     fontFeatures: const [FontFeature.tabularFigures()],
@@ -86,12 +88,12 @@ class KazmoStatTile extends StatelessWidget {
                 ),
               ),
               if (unit != null) ...[
-                const SizedBox(width: 5),
+                const SizedBox(width: 4),
                 Text(
                   unit!,
                   style: TextStyle(
                     color: colors.inkSecondary,
-                    fontSize: 12.5,
+                    fontSize: compact ? 11 : 12.5,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -99,7 +101,7 @@ class KazmoStatTile extends StatelessWidget {
             ],
           ),
           if (subtitle != null || trailingBadge != null) ...[
-            const SizedBox(height: 8),
+            const SizedBox(height: 6),
             Row(
               children: [
                 if (subtitle != null)
@@ -138,15 +140,17 @@ class KazmoStatStrip extends StatelessWidget {
       builder: (context, constraints) {
         final cols = constraints.maxWidth >= 1040
             ? math.min(4, tiles.length)
-            : constraints.maxWidth >= 580
+            : constraints.maxWidth >= 300
             ? math.min(2, tiles.length)
             : 1;
+        final gap = constraints.maxWidth < 500 ? 10.0 : 12.0;
+
         if (cols <= 1) {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               for (var i = 0; i < tiles.length; i++) ...[
-                if (i > 0) const SizedBox(height: 12),
+                if (i > 0) SizedBox(height: gap),
                 tiles[i],
               ],
             ],
@@ -155,16 +159,21 @@ class KazmoStatStrip extends StatelessWidget {
         final rows = <Widget>[];
         for (var i = 0; i < tiles.length; i += cols) {
           final slice = tiles.sublist(i, math.min(i + cols, tiles.length));
-          if (i > 0) rows.add(const SizedBox(height: 12));
+          if (i > 0) rows.add(SizedBox(height: gap));
           rows.add(
             IntrinsicHeight(
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   for (var j = 0; j < slice.length; j++) ...[
-                    if (j > 0) const SizedBox(width: 12),
+                    if (j > 0) SizedBox(width: gap),
                     Expanded(child: slice[j]),
                   ],
+                  if (slice.length < cols)
+                    for (var k = slice.length; k < cols; k++) ...[
+                      SizedBox(width: gap),
+                      const Expanded(child: SizedBox.shrink()),
+                    ],
                 ],
               ),
             ),

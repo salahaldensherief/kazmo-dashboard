@@ -93,7 +93,9 @@ class _KycReviewsPageState extends State<KycReviewsPage> {
               bloc: kycCubit,
               builder: (context, state) {
                 if (state.status == KycStatus.loading) {
-                  return const TableShimmer(rows: 4, columns: 5);
+                  return const SingleChildScrollView(
+                    child: TableShimmer(rows: 4, columns: 5),
+                  );
                 }
                 if (state.status == KycStatus.failure) {
                   return Center(

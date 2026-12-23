@@ -2,9 +2,9 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_text.dart';
-import '../../../../art_core/widgets/stat_card.dart';
+import '../../../../art_core/widgets/kazmo/kazmo_stat_tile.dart';
 import '../../data/models/loyalty_stats_model.dart';
 
 class LoyaltyStatsTab extends StatelessWidget {
@@ -21,62 +21,49 @@ class LoyaltyStatsTab extends StatelessWidget {
         children: [
           SizedBox(height: 16.h),
           // Top Stat Cards Grid
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final double width = constraints.maxWidth;
-              final int crossAxisCount = width > 1200
-                  ? 5
-                  : (width > 800 ? 3 : 2);
-
-              return GridView.count(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                crossAxisCount: crossAxisCount,
-                crossAxisSpacing: 16.w,
-                mainAxisSpacing: 16.h,
-                childAspectRatio: 1.5,
-                children: [
-                  StatCard(
-                    title: AppStrings.totalAddedPoints,
-                    value: '${stats.totalAddedPoints} ${AppStrings.pointsUnit}',
+          Builder(
+            builder: (context) {
+              final colors = AppColorTokens.of(context);
+              final formatter = NumberFormat('#,##0');
+              return KazmoStatStrip(
+                tiles: [
+                  KazmoStatTile(
+                    label: AppStrings.totalAddedPoints,
+                    value: formatter.format(stats.totalAddedPoints),
+                    unit: AppStrings.pointsUnit,
                     icon: Icons.stars_rounded,
-                    iconColor: AppColorTokens.of(context).accentInk,
-                    trendValue: 0.0,
+                    accentColor: colors.accentInk,
                   ),
-                  StatCard(
-                    title: AppStrings.totalReferrals,
-                    value: '${stats.totalReferrals}',
-                    icon: Icons.people_outline,
-                    iconColor: AppColorTokens.of(context).accentInk,
-                    trendValue: 0.0,
+                  KazmoStatTile(
+                    label: AppStrings.totalReferrals,
+                    value: formatter.format(stats.totalReferrals),
+                    icon: Icons.people_outline_rounded,
+                    accentColor: colors.cyan,
                   ),
-                  StatCard(
-                    title: AppStrings.completedReferrals,
-                    value: '${stats.completedReferrals}',
+                  KazmoStatTile(
+                    label: AppStrings.completedReferrals,
+                    value: formatter.format(stats.completedReferrals),
                     icon: Icons.task_alt_rounded,
-                    iconColor: AppColorTokens.of(context).success,
-                    trendValue: 0.0,
+                    accentColor: colors.success,
                   ),
-                  StatCard(
-                    title: AppStrings.totalReferralPoints,
-                    value:
-                        '${stats.totalReferralPoints} ${AppStrings.pointsUnit}',
-                    icon: Icons.card_giftcard,
-                    iconColor: AppColorTokens.of(context).warning,
-                    trendValue: 0.0,
+                  KazmoStatTile(
+                    label: AppStrings.totalReferralPoints,
+                    value: formatter.format(stats.totalReferralPoints),
+                    unit: AppStrings.pointsUnit,
+                    icon: Icons.card_giftcard_rounded,
+                    accentColor: colors.warning,
                   ),
-                  StatCard(
-                    title: AppStrings.totalVouchersIssued,
-                    value: '${stats.totalVouchersIssued}',
+                  KazmoStatTile(
+                    label: AppStrings.totalVouchersIssued,
+                    value: formatter.format(stats.totalVouchersIssued),
                     icon: Icons.confirmation_number_outlined,
-                    iconColor: AppColorTokens.of(context).accentInk,
-                    trendValue: 0.0,
+                    accentColor: colors.purple,
                   ),
                 ],
               );
             },
           ),
-          SizedBox(height: 32.h),
+          SizedBox(height: 24.h),
 
           // User Distribution Per Level Section
           Container(
