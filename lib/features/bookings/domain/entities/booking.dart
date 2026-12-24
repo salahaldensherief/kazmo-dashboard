@@ -64,6 +64,7 @@ class Booking extends Equatable {
   final bool? depositRequired;
   final bool depositPaid;
   final double? depositAmount;
+  final double creditApplied;
   final String? confirmationStatus;
   final String? selectedActivityId;
   final String? selectedActivityName;
@@ -132,6 +133,7 @@ class Booking extends Equatable {
     this.depositRequired,
     this.depositPaid = false,
     this.depositAmount,
+    this.creditApplied = 0,
     this.confirmationStatus,
     this.selectedActivityId,
     this.selectedActivityName,
@@ -230,6 +232,7 @@ class Booking extends Equatable {
     depositRequired,
     depositPaid,
     depositAmount,
+    creditApplied,
     confirmationStatus,
     selectedActivityId,
     selectedActivityName,
@@ -297,6 +300,7 @@ class Booking extends Equatable {
     bool? depositRequired,
     bool? depositPaid,
     double? depositAmount,
+    double? creditApplied,
     String? confirmationStatus,
     String? selectedActivityId,
     String? selectedActivityName,
@@ -366,6 +370,7 @@ class Booking extends Equatable {
       depositRequired: depositRequired ?? this.depositRequired,
       depositPaid: depositPaid ?? this.depositPaid,
       depositAmount: depositAmount ?? this.depositAmount,
+      creditApplied: creditApplied ?? this.creditApplied,
       confirmationStatus: confirmationStatus ?? this.confirmationStatus,
       selectedActivityId: selectedActivityId ?? this.selectedActivityId,
       selectedActivityName: selectedActivityName ?? this.selectedActivityName,

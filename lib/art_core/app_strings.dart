@@ -1899,4 +1899,24 @@ class AppStrings {
   static String get liveOpsDeviceConsole => 'live_ops_device_console'.tr();
 
   static const List<String> months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
+
+  static String get loungeCreditApplied => 'lounge_credit_applied'.tr();
+  static String get pendingRefundRejectTitle =>
+      'pending_refund_reject_title'.tr();
+  static String get pendingRefundReasonHint =>
+      'pending_refund_reason_hint'.tr();
+  static String get pendingRefundConfirmReject =>
+      'pending_refund_confirm_reject'.tr();
+  static String get pendingRefundsTitle => 'pending_refunds_title'.tr();
+  static String get pendingRefundAskReturned =>
+      'pending_refund_ask_returned'.tr();
+  static String get pendingRefundYesReturned =>
+      'pending_refund_yes_returned'.tr();
+  static String get pendingRefundNotYet => 'pending_refund_not_yet'.tr();
+  static String get pendingRefundMethodCredit =>
+      'pending_refund_method_credit'.tr();
+  static String get pendingRefundMethodCash =>
+      'pending_refund_method_cash'.tr();
+  static String pendingRefundsTitleCount(int count) =>
+      'pending_refunds_title_count'.tr(namedArgs: {'count': '$count'});
 }

@@ -1,8 +1,10 @@
 import 'dart:async';
 
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
@@ -12,6 +14,10 @@ import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
 /// Single constant for the cashier refund re-prompt interval (30 minutes).
 /// Matches server-side `public.refund_reprompt_interval_minutes()`.
 const int kRefundRepromptIntervalMinutes = 30;
+
+/// Short fallback poll so a new refund request still appears promptly even if
+/// Realtime delivery is temporarily disconnected.
+const int kRefundFallbackPollSeconds = 45;
 
 /// Always-visible cashier refund confirmation loop.
 ///
@@ -34,6 +40,8 @@ class PendingRefundsPanel extends StatefulWidget {
 
 class _PendingRefundsPanelState extends State<PendingRefundsPanel> {
   Timer? _repromptTimer;
+  Timer? _fallbackPollTimer;
+  RealtimeChannel? _refundChannel;
   List<Map<String, dynamic>> _requests = const [];
   String? _busyRequestId;
   String? _lastShiftId;
@@ -47,6 +55,47 @@ class _PendingRefundsPanelState extends State<PendingRefundsPanel> {
       const Duration(minutes: kRefundRepromptIntervalMinutes),
       (_) => unawaited(_loadPendingRefunds(isNewShift: false)),
     );
+    _fallbackPollTimer = Timer.periodic(
+      const Duration(seconds: kRefundFallbackPollSeconds),
+      (_) => unawaited(_loadPendingRefunds(isNewShift: false)),
+    );
+    _subscribeRealtime();
+  }
+
+  void _subscribeRealtime() {
+    final loungeId = widget.loungeId.trim();
+    if (loungeId.isEmpty) return;
+    try {
+      final client = Supabase.instance.client;
+      _refundChannel = client
+          .channel('public:customer_refund_requests:lounge_$loungeId')
+          .onPostgresChanges(
+            event: PostgresChangeEvent.all,
+            schema: 'public',
+            table: 'customer_refund_requests',
+            filter: PostgresChangeFilter(
+              type: PostgresChangeFilterType.eq,
+              column: 'lounge_id',
+              value: loungeId,
+            ),
+            callback: (_) {
+              if (mounted) {
+                unawaited(_loadPendingRefunds(isNewShift: false));
+              }
+            },
+          )
+          .subscribe();
+    } on Object {
+      // Fallback poll above still refreshes pending refunds promptly.
+    }
+  }
+
+  void _unsubscribeRealtime() {
+    final channel = _refundChannel;
+    _refundChannel = null;
+    if (channel != null) {
+      unawaited(Supabase.instance.client.removeChannel(channel));
+    }
   }
 
   @override
@@ -54,6 +103,10 @@ class _PendingRefundsPanelState extends State<PendingRefundsPanel> {
     super.didUpdateWidget(oldWidget);
     final shiftChanged =
         widget.activeShiftId != null && widget.activeShiftId != _lastShiftId;
+    if (widget.loungeId != oldWidget.loungeId) {
+      _unsubscribeRealtime();
+      _subscribeRealtime();
+    }
     if (widget.loungeId != oldWidget.loungeId || shiftChanged) {
       _lastShiftId = widget.activeShiftId;
       unawaited(_loadPendingRefunds(isNewShift: shiftChanged));
@@ -63,6 +116,8 @@ class _PendingRefundsPanelState extends State<PendingRefundsPanel> {
   @override
   void dispose() {
     _repromptTimer?.cancel();
+    _fallbackPollTimer?.cancel();
+    _unsubscribeRealtime();
     super.dispose();
   }
 
@@ -117,7 +172,7 @@ class _PendingRefundsPanelState extends State<PendingRefundsPanel> {
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: Text(
-          'رفض طلب الاسترداد',
+          AppStrings.pendingRefundRejectTitle,
           style: AppTypographyTokens.title(
             color: AppColorTokens.of(dialogContext).ink,
           ),
@@ -125,18 +180,18 @@ class _PendingRefundsPanelState extends State<PendingRefundsPanel> {
         content: TextField(
           controller: controller,
           maxLines: 3,
-          decoration: const InputDecoration(
-            hintText: 'اذكر سبب الرفض بوضوح...',
+          decoration: InputDecoration(
+            hintText: AppStrings.pendingRefundReasonHint,
           ),
         ),
         actions: [
           AppButton(
-            text: 'إلغاء',
+            text: 'cancel'.tr(),
             variant: AppButtonVariant.outlined,
             onPressed: () => Navigator.of(dialogContext).pop(),
           ),
           AppButton(
-            text: 'تأكيد الرفض',
+            text: AppStrings.pendingRefundConfirmReject,
             variant: AppButtonVariant.danger,
             onPressed: () {
               final text = controller.text.trim();
@@ -174,7 +229,7 @@ class _PendingRefundsPanelState extends State<PendingRefundsPanel> {
               const SizedBox(width: AppSpacingTokens.s8),
               Expanded(
                 child: Text(
-                  'طلبات استرداد معلّقة (${_requests.length})',
+                  AppStrings.pendingRefundsTitleCount(_requests.length),
                   style: AppTypographyTokens.title(color: tokens.ink),
                 ),
               ),
@@ -218,8 +273,8 @@ class _RefundRequestRow extends StatelessWidget {
     final customerName = request['customer_name']?.toString() ?? 'عميل';
     final amount = (request['amount'] as num?)?.toDouble() ?? 0;
     final method = request['refund_method']?.toString() == 'lounge_credit'
-        ? 'رصيد في الصالة'
-        : 'نقداً من الصالة';
+        ? AppStrings.pendingRefundMethodCredit
+        : AppStrings.pendingRefundMethodCash;
     final dueNow = request['due_for_prompt'] == true;
 
     return Container(
@@ -245,7 +300,7 @@ class _RefundRequestRow extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacingTokens.s4),
               Text(
-                'هل تم رد مبلغ هذا العميل؟',
+                AppStrings.pendingRefundAskReturned,
                 style: AppTypographyTokens.caption(color: tokens.ink2),
               ),
             ],
@@ -254,20 +309,20 @@ class _RefundRequestRow extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               AppButton(
-                text: 'نعم، تم الرد',
+                text: AppStrings.pendingRefundYesReturned,
                 variant: AppButtonVariant.primary,
                 isLoading: busy,
                 onPressed: busy ? null : onYes,
               ),
               const SizedBox(width: AppSpacingTokens.s8),
               AppButton(
-                text: 'لا، ليس بعد',
+                text: AppStrings.pendingRefundNotYet,
                 variant: AppButtonVariant.outlined,
                 onPressed: busy ? null : onNo,
               ),
               const SizedBox(width: AppSpacingTokens.s8),
               AppButton(
-                text: 'رفض',
+                text: AppStrings.reject,
                 variant: AppButtonVariant.danger,
                 onPressed: busy ? null : onReject,
               ),
