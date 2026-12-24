@@ -33,7 +33,9 @@ void main() {
 
   testWidgets('BookingStatusBadge renders for noShow status', (tester) async {
     await tester.pumpWidget(
-      buildTestableWidget(const BookingStatusBadge(status: BookingStatus.noShow)),
+      buildTestableWidget(
+        const BookingStatusBadge(status: BookingStatus.noShow),
+      ),
     );
     expect(find.byType(BookingStatusBadge), findsOneWidget);
   });
