@@ -21,7 +21,8 @@ class BookingTimelineWidget extends StatelessWidget {
     EasyLocalization.of(context);
     final isCancelled =
         booking.status == BookingStatus.cancelled ||
-        booking.status == BookingStatus.rejected;
+        booking.status == BookingStatus.rejected ||
+        booking.status == BookingStatus.noShow;
     final isCompleted = booking.status == BookingStatus.completed;
     final isInProgress = booking.status == BookingStatus.inProgress;
     final hasCheckedIn =
@@ -48,7 +49,8 @@ class BookingTimelineWidget extends StatelessWidget {
             children: [
               // Step 1: Booking Placed
               Expanded(
-                child: _buildTimelineStep(context, 
+                child: _buildTimelineStep(
+                  context,
                   title: AppStrings.bookingCreated,
                   subtitle: booking.createdAt != null
                       ? _formatDateTime(booking.createdAt!)
@@ -65,7 +67,8 @@ class BookingTimelineWidget extends StatelessWidget {
               // Step 2: Check-in / In-progress or Cancelled
               if (isCancelled) ...[
                 Expanded(
-                  child: _buildTimelineStep(context, 
+                  child: _buildTimelineStep(
+                    context,
                     title: AppStrings.bookingCancelledTimeline,
                     subtitle: booking.cancelledAt != null
                         ? _formatDateTime(booking.cancelledAt!)
@@ -78,7 +81,8 @@ class BookingTimelineWidget extends StatelessWidget {
                 ),
               ] else ...[
                 Expanded(
-                  child: _buildTimelineStep(context, 
+                  child: _buildTimelineStep(
+                    context,
                     title: AppStrings.sessionStarted,
                     subtitle: booking.checkedInAt != null
                         ? _formatDateTime(booking.checkedInAt!)
@@ -100,7 +104,8 @@ class BookingTimelineWidget extends StatelessWidget {
 
                 // Step 3: Completed
                 Expanded(
-                  child: _buildTimelineStep(context, 
+                  child: _buildTimelineStep(
+                    context,
                     title: AppStrings.bookingCompletedTimeline,
                     subtitle: '--:--',
                     isDone: isCompleted,
@@ -132,7 +137,8 @@ class BookingTimelineWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildTimelineStep(BuildContext context, {
+  Widget _buildTimelineStep(
+    BuildContext context, {
     required String title,
     required String subtitle,
     required bool isDone,

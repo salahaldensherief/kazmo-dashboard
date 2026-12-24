@@ -47,11 +47,7 @@ class BookingSpecificationsCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(
-                Icons.meeting_room_outlined,
-                color: colors.purple,
-                size: 20,
-              ),
+              Icon(Icons.meeting_room_outlined, color: colors.purple, size: 20),
               SizedBox(width: 8.w),
               AppText.subHeading(
                 AppStrings.bookingSpecifications,
@@ -122,7 +118,8 @@ class BookingSpecificationsCard extends StatelessWidget {
               );
             },
           ),
-          if (booking.status == BookingStatus.cancelled) ...[
+          if (booking.status == BookingStatus.cancelled ||
+              booking.status == BookingStatus.noShow) ...[
             SizedBox(height: 16.h),
             Container(
               width: double.infinity,
@@ -199,10 +196,7 @@ class BookingSpecificationsCard extends StatelessWidget {
                           DateFormat(
                             'yyyy/MM/dd hh:mm a',
                           ).format(booking.cancelledAt!),
-                          style: TextStyle(
-                            color: colors.ink,
-                            fontSize: 12.sp,
-                          ),
+                          style: TextStyle(color: colors.ink, fontSize: 12.sp),
                         ),
                       ],
                     ),

@@ -34,7 +34,9 @@ class BookingStatusBadge extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColorTokens.of(context).danger.withValues(alpha: 0.15),
           borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(color: AppColorTokens.of(context).danger.withValues(alpha: 0.6)),
+          border: Border.all(
+            color: AppColorTokens.of(context).danger.withValues(alpha: 0.6),
+          ),
         ),
         child: Text(
           AppStrings.cancelledByClientAfterApproval.toUpperCase(),
@@ -67,6 +69,8 @@ class BookingStatusBadge extends StatelessWidget {
         return StatusBadge.danger(AppStrings.cancelled.toUpperCase());
       case BookingStatus.rejected:
         return StatusBadge.danger(AppStrings.requestRejected.toUpperCase());
+      case BookingStatus.noShow:
+        return StatusBadge.danger(AppStrings.noShow.toUpperCase());
     }
   }
 }
