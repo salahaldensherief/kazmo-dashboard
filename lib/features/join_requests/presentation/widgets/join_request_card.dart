@@ -131,7 +131,7 @@ class JoinRequestCard extends StatelessWidget {
               ],
             ),
           ] else ...[
-            const SizedBox(height: AppSpacingTokens.s10),
+            const SizedBox(height: AppSpacingTokens.s12),
             Align(
               alignment: AlignmentDirectional.centerStart,
               child: AppButton(
