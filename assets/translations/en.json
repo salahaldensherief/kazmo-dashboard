@@ -2495,5 +2495,14 @@
   "room_open_time_rounding_minutes": "Rounding Step (min)",
   "room_open_time_preview_label": "Effective Open-Time Rate Preview",
   "room_open_time_preview_single": "Single: {base} + {pct}% = {result} EGP/hr",
-  "room_open_time_preview_multi": "Multi: {base} + {pct}% = {result} EGP/hr"
+  "room_open_time_preview_multi": "Multi: {base} + {pct}% = {result} EGP/hr",
+  "join_request_whatsapp_dialog_title": "Send via WhatsApp",
+  "join_request_whatsapp_open_btn": "Open WhatsApp",
+  "join_request_copy_message_btn": "Copy Message",
+  "join_request_message_copied": "Message copied to clipboard",
+  "join_request_whatsapp_btn": "WhatsApp",
+  "join_request_whatsapp_launch_error": "Could not open WhatsApp. You can copy the message instead.",
+  "join_request_saved_ready_whatsapp": "Decision saved. You can now send the details via WhatsApp.",
+  "join_request_whatsapp_approve_msg": "Hello {ownerName} 👋\n\nYour request to join KAZMO with {loungeName} has been approved!\n\nYou can now sign in to your dashboard:\n• Link: {url}\n• Email: {email}\n• Temporary Password: {password}\n\nPlease change your password after your first sign-in.",
+  "join_request_whatsapp_reject_msg": "Hello {ownerName},\n\nThank you for applying to join KAZMO with {loungeName}.\n\nUnfortunately, your request could not be approved at this time for the following reason:\n{reason}\n\nYou are welcome to update your details and submit a new request anytime."
 }

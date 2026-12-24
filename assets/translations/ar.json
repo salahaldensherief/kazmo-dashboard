@@ -2495,5 +2495,14 @@
   "room_open_time_rounding_minutes": "وحدة التقريب (دقيقة)",
   "room_open_time_preview_label": "معاينة سعر ساعة الوقت المفتوح الفعلي",
   "room_open_time_preview_single": "فردي: {base} + {pct}% = {result} ج.م/ساعة",
-  "room_open_time_preview_multi": "جماعي: {base} + {pct}% = {result} ج.م/ساعة"
+  "room_open_time_preview_multi": "جماعي: {base} + {pct}% = {result} ج.م/ساعة",
+  "join_request_whatsapp_dialog_title": "إرسال عبر واتساب",
+  "join_request_whatsapp_open_btn": "فتح واتساب",
+  "join_request_copy_message_btn": "نسخ الرسالة",
+  "join_request_message_copied": "تم نسخ الرسالة بنجاح",
+  "join_request_whatsapp_btn": "واتساب",
+  "join_request_whatsapp_launch_error": "تعذر فتح واتساب. يمكنك نسخ الرسالة وإرسالها يدوياً.",
+  "join_request_saved_ready_whatsapp": "تم حفظ القرار بنجاح. يمكنك الآن إرسال البيانات لصاحب الصالة عبر واتساب.",
+  "join_request_whatsapp_approve_msg": "أهلاً بك يا {ownerName} 👋\n\nتمت الموافقة على طلب انضمام صالتك ({loungeName}) إلى منصة KAZMO بنجاح!\n\nيمكنك الآن تسجيل الدخول إلى لوحة التحكم عبر البيانات التالية:\n• رابط الدخول: {url}\n• البريد الإلكتروني: {email}\n• كلمة المرور المؤقتة: {password}\n\nننصحك بتغيير كلمة المرور بعد أول تسجيل دخول.",
+  "join_request_whatsapp_reject_msg": "مرحباً {ownerName}،\n\nنشكرك على اهتمامك بالانضمام إلى منصة KAZMO بصالتك ({loungeName}).\n\nللأسف لم يتم قبول الطلب في الوقت الحالي للسبب التالي:\n{reason}\n\nيمكنك تعديل البيانات وإعادة إرسال طلب جديد في أي وقت."
 }

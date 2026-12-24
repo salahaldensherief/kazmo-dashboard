@@ -14,6 +14,7 @@ import 'join_request_op_status.dart';
 import 'join_request_state.dart';
 import 'widgets/join_request_card.dart';
 import 'widgets/join_request_review_dialogs.dart';
+import 'widgets/join_request_whatsapp_dialog.dart';
 import 'widgets/join_requests_shimmer.dart';
 
 class JoinRequestsReviewScreen extends StatefulWidget {
@@ -45,6 +46,19 @@ class _JoinRequestsReviewScreenState extends State<JoinRequestsReviewScreen> {
       defaultPassword: data.password,
       dashboardUrl: data.dashboardUrl,
     );
+    if (!mounted || cubit.state.reviewStatus != JoinRequestOpStatus.success) {
+      return;
+    }
+    final msg = JoinRequestWhatsappDialog.buildApproveMessage(
+      request: request,
+      dashboardUrl: data.dashboardUrl,
+      tempPassword: data.password,
+    );
+    await JoinRequestWhatsappDialog.show(
+      context: context,
+      request: request,
+      message: msg,
+    );
   }
 
   Future<void> _onReject(LoungeJoinRequest request) async {
@@ -55,6 +69,18 @@ class _JoinRequestsReviewScreenState extends State<JoinRequestsReviewScreen> {
     );
     if (reason == null || !mounted) return;
     await cubit.reject(requestId: request.id, rejectionReason: reason);
+    if (!mounted || cubit.state.reviewStatus != JoinRequestOpStatus.success) {
+      return;
+    }
+    final msg = JoinRequestWhatsappDialog.buildRejectMessage(
+      request: request,
+      reason: reason,
+    );
+    await JoinRequestWhatsappDialog.show(
+      context: context,
+      request: request,
+      message: msg,
+    );
   }
 
   @override
@@ -67,12 +93,9 @@ class _JoinRequestsReviewScreenState extends State<JoinRequestsReviewScreen> {
         listenWhen: (prev, curr) => prev.reviewStatus != curr.reviewStatus,
         listener: (context, state) {
           if (state.reviewStatus == JoinRequestOpStatus.success) {
-            final emailKey = state.lastEmailStatus == 'sent'
-                ? 'join_request_email_sent'
-                : 'join_request_email_not_configured';
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(SnackBar(content: Text(emailKey.tr())));
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text('join_request_saved_ready_whatsapp'.tr())),
+            );
           } else if (state.reviewStatus == JoinRequestOpStatus.failure) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(

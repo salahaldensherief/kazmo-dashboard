@@ -8,6 +8,7 @@ import '../../../../art_core/widgets/app_button.dart';
 import '../../../../art_core/widgets/status_badge.dart';
 import '../../domain/entities/join_request_status.dart';
 import '../../domain/entities/lounge_join_request.dart';
+import 'join_request_whatsapp_dialog.dart';
 
 class JoinRequestCard extends StatelessWidget {
   final LoungeJoinRequest request;
@@ -118,7 +119,30 @@ class JoinRequestCard extends StatelessWidget {
                   icon: Icons.cancel_outlined,
                   onPressed: onReject,
                 ),
+                AppButton(
+                  text: 'join_request_whatsapp_btn'.tr(),
+                  variant: AppButtonVariant.outlined,
+                  icon: Icons.chat_outlined,
+                  onPressed: () => JoinRequestWhatsappDialog.openDirectChat(
+                    context,
+                    phone: request.phone,
+                  ),
+                ),
               ],
+            ),
+          ] else ...[
+            const SizedBox(height: AppSpacingTokens.s10),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: AppButton(
+                text: 'join_request_whatsapp_btn'.tr(),
+                variant: AppButtonVariant.outlined,
+                icon: Icons.chat_outlined,
+                onPressed: () => JoinRequestWhatsappDialog.openDirectChat(
+                  context,
+                  phone: request.phone,
+                ),
+              ),
             ),
           ],
         ],
