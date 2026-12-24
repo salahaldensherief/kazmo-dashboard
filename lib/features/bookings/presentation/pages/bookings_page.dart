@@ -255,9 +255,16 @@ class _BookingsPageState extends State<BookingsPage>
                           const SliverToBoxAdapter(child: SizedBox(height: 16)),
                           if (loungeId.isNotEmpty)
                             SliverToBoxAdapter(
-                              child: PendingRefundsPanel(
-                                loungeId: loungeId,
-                                activeShiftId: activeShift?.id,
+                              child: BlocBuilder<ShiftCubit, ShiftState>(
+                                buildWhen: (prev, curr) =>
+                                    prev.activeShift?.id !=
+                                    curr.activeShift?.id,
+                                builder: (context, shiftState) {
+                                  return PendingRefundsPanel(
+                                    loungeId: loungeId,
+                                    activeShiftId: shiftState.activeShift?.id,
+                                  );
+                                },
                               ),
                             ),
                           SliverToBoxAdapter(
