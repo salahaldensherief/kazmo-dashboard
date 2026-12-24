@@ -205,14 +205,30 @@ class BookingRemoteDataSourceImpl implements BookingRemoteDataSource {
   }
 
   @override
+  Future<void> recordNoShow(String id, {String? reason}) async {
+    await client.rpc(
+      'record_booking_no_show',
+      params: {
+        'p_booking_id': id,
+        if (reason != null && reason.trim().isNotEmpty)
+          'p_reason': reason.trim(),
+      },
+    );
+  }
+
+  @override
   Future<void> updateBookingStatus(String id, String status) async {
     String cleanStatus = status.contains('.') ? status.split('.').last : status;
     cleanStatus = cleanStatus.trim().toLowerCase().replaceAll(' ', '_');
 
+    if (cleanStatus == 'no_show' || cleanStatus == 'noshow') {
+      await recordNoShow(id);
+      return;
+    }
+
     if (cleanStatus == 'rejected' ||
         cleanStatus == 'reject' ||
-        cleanStatus == 'canceled' ||
-        cleanStatus == 'no_show') {
+        cleanStatus == 'canceled') {
       cleanStatus = 'cancelled';
     } else if (cleanStatus == 'inprogress' || cleanStatus == 'active') {
       cleanStatus = 'in_progress';

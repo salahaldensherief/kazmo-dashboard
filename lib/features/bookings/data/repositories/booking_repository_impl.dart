@@ -92,7 +92,22 @@ class BookingRepositoryImpl implements BookingRepository {
       return const Right(null);
     } on PostgrestException catch (e) {
       return Left(ServerFailure(_mapBookingErrorMessage(e.message)));
-    } catch (e) {
+    } on Object catch (e) {
+      return Left(ServerFailure(_mapBookingErrorMessage(e.toString())));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> recordNoShow(
+    String id, {
+    String? reason,
+  }) async {
+    try {
+      await remoteDataSource.recordNoShow(id, reason: reason);
+      return const Right(null);
+    } on PostgrestException catch (e) {
+      return Left(ServerFailure(_mapBookingErrorMessage(e.message)));
+    } on Object catch (e) {
       return Left(ServerFailure(_mapBookingErrorMessage(e.toString())));
     }
   }
@@ -104,7 +119,7 @@ class BookingRepositoryImpl implements BookingRepository {
       return const Right(null);
     } on PostgrestException catch (e) {
       return Left(ServerFailure(_mapBookingErrorMessage(e.message)));
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(_mapBookingErrorMessage(e.toString())));
     }
   }
@@ -130,7 +145,7 @@ class BookingRepositoryImpl implements BookingRepository {
       return const Right(null);
     } on PostgrestException catch (e) {
       return Left(ServerFailure(_mapBookingErrorMessage(e.message)));
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(_mapBookingErrorMessage(e.toString())));
     }
   }
@@ -177,7 +192,7 @@ class BookingRepositoryImpl implements BookingRepository {
       return const Right(null);
     } on PostgrestException catch (e) {
       return Left(ServerFailure(_mapBookingErrorMessage(e.message)));
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(_mapBookingErrorMessage(e.toString())));
     }
   }
@@ -262,7 +277,7 @@ class BookingRepositoryImpl implements BookingRepository {
       return const Right(null);
     } on PostgrestException catch (e) {
       return Left(ServerFailure(_mapBookingErrorMessage(e.message)));
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(_mapBookingErrorMessage(e.toString())));
     }
   }
@@ -274,7 +289,7 @@ class BookingRepositoryImpl implements BookingRepository {
       return const Right(null);
     } on PostgrestException catch (e) {
       return Left(ServerFailure(_mapBookingErrorMessage(e.message)));
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(_mapBookingErrorMessage(e.toString())));
     }
   }
@@ -321,7 +336,7 @@ class BookingRepositoryImpl implements BookingRepository {
       return Right(result);
     } on PostgrestException catch (e) {
       return Left(ServerFailure(_mapBookingErrorMessage(e.message)));
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(_mapBookingErrorMessage(e.toString())));
     }
   }
@@ -335,7 +350,7 @@ class BookingRepositoryImpl implements BookingRepository {
       return Right(result);
     } on PostgrestException catch (e) {
       return Left(ServerFailure(_mapBookingErrorMessage(e.message)));
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(_mapBookingErrorMessage(e.toString())));
     }
   }
@@ -360,7 +375,7 @@ class BookingRepositoryImpl implements BookingRepository {
       return const Right(null);
     } on PostgrestException catch (e) {
       return Left(ServerFailure(_mapBookingErrorMessage(e.message)));
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(_mapBookingErrorMessage(e.toString())));
     }
   }
@@ -402,7 +417,7 @@ class BookingRepositoryImpl implements BookingRepository {
       return const Right(null);
     } on PostgrestException catch (e) {
       return Left(ServerFailure(_mapBookingErrorMessage(e.message)));
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(_mapBookingErrorMessage(e.toString())));
     }
   }
@@ -418,7 +433,7 @@ class BookingRepositoryImpl implements BookingRepository {
       return const Right(null);
     } on PostgrestException catch (e) {
       return Left(ServerFailure(_mapBookingErrorMessage(e.message)));
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(_mapBookingErrorMessage(e.toString())));
     }
   }
