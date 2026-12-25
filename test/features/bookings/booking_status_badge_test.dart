@@ -24,6 +24,22 @@ void main() {
     expect(find.byType(BookingStatusBadge), findsOneWidget);
   });
 
+  test('no_show parses to a real noShow status, not cancelled', () {
+    expect(BookingStatusX.fromString('no_show'), BookingStatus.noShow);
+    expect(BookingStatusX.fromString('noshow'), BookingStatus.noShow);
+    expect(BookingStatus.noShow.toDbString(), 'no_show');
+    expect(BookingStatusX.fromString('cancelled'), BookingStatus.cancelled);
+  });
+
+  testWidgets('BookingStatusBadge renders for noShow status', (tester) async {
+    await tester.pumpWidget(
+      buildTestableWidget(
+        const BookingStatusBadge(status: BookingStatus.noShow),
+      ),
+    );
+    expect(find.byType(BookingStatusBadge), findsOneWidget);
+  });
+
   testWidgets('BookingStatusBadge handles client cancelled badge', (
     tester,
   ) async {

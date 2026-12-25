@@ -70,9 +70,14 @@ class BookingState extends Equatable {
       .where((b) => b.status == BookingStatus.upcoming && !b.isSessionExpired())
       .toList();
 
-  /// Cancelled Bookings: bookings with status == BookingStatus.cancelled
-  List<Booking> get cancelledBookings =>
-      bookings.where((b) => b.status == BookingStatus.cancelled).toList();
+  /// Cancelled Bookings: cancelled or no-show terminal bookings.
+  List<Booking> get cancelledBookings => bookings
+      .where(
+        (b) =>
+            b.status == BookingStatus.cancelled ||
+            b.status == BookingStatus.noShow,
+      )
+      .toList();
 
   /// Current Shift / Today Cancelled Bookings
   List<Booking> currentShiftCancelledBookings({
@@ -82,7 +87,8 @@ class BookingState extends Equatable {
     return bookings
         .where(
           (b) =>
-              b.status == BookingStatus.cancelled &&
+              (b.status == BookingStatus.cancelled ||
+                  b.status == BookingStatus.noShow) &&
               isBookingInCurrentShiftOrToday(
                 b,
                 activeShift,

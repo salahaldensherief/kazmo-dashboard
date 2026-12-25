@@ -26,6 +26,7 @@ abstract class BookingRepository {
     String id,
     BookingStatus status,
   );
+  Future<Either<Failure, void>> recordNoShow(String id, {String? reason});
   Future<Either<Failure, void>> approveBooking(String id);
   Future<Either<Failure, void>> confirmCashPayment(
     String bookingId, {

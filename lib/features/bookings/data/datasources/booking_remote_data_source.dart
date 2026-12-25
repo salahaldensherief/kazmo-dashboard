@@ -23,6 +23,8 @@ abstract class BookingRemoteDataSource {
 
   Future<void> updateBookingStatus(String id, String status);
 
+  Future<void> recordNoShow(String id, {String? reason});
+
   Future<void> approveBooking(String id);
 
   Future<void> confirmCashPayment(

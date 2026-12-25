@@ -358,8 +358,12 @@ class BookingCubit extends Cubit<BookingState>
     );
   }
 
-  Future<bool> markNoShow(String id) {
-    return changeBookingStatus(id, BookingStatus.cancelled);
+  Future<bool> markNoShow(String id, {String? reason}) {
+    return _executeBookingAction(
+      actionName: 'Record No-Show',
+      bookingId: id,
+      action: () => repository.recordNoShow(id, reason: reason),
+    );
   }
 
   Future<bool> approveManualBooking(String bookingId, String actionBy) async {

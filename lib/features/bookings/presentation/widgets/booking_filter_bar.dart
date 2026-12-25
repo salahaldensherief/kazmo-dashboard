@@ -298,6 +298,10 @@ class _BookingFilterBarState extends State<BookingFilterBar> {
         status: BookingStatus.cancelled,
         name: AppStrings.cancelled,
       ),
+      _StatusFilterOption(
+        status: BookingStatus.noShow,
+        name: AppStrings.noShow,
+      ),
     ];
 
     final currentOption = statusOptions.firstWhere(
