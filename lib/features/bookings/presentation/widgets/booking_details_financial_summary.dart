@@ -142,6 +142,13 @@ class BookingDetailsFinancialSummary extends StatelessWidget {
             booking.totalPrice.toStringAsFixed(2),
             isTotal: true,
           ),
+          if (booking.creditApplied > 0)
+            _buildBillRow(
+              context,
+              AppStrings.loungeCreditApplied,
+              '-${booking.creditApplied.toStringAsFixed(2)}',
+              color: tokens.success,
+            ),
           _buildBillRow(
             context,
             'cashier.collected'.tr(),

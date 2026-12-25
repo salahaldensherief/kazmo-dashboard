@@ -24,6 +24,7 @@ import 'package:kazmo_dashboard/features/bookings/presentation/widgets/bookings_
 import 'package:kazmo_dashboard/features/bookings/presentation/widgets/bookings_cockpit_tabs.dart';
 import 'package:kazmo_dashboard/features/bookings/presentation/widgets/bookings_requests_sidebar.dart';
 import 'package:kazmo_dashboard/features/bookings/presentation/widgets/kazmo_live_ops_board.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/pending_refunds_panel.dart';
 import 'package:kazmo_dashboard/features/bookings/presentation/widgets/session_clock_host.dart';
 import 'package:kazmo_dashboard/features/lounges/presentation/cubit/extras_cubit.dart';
 import 'package:kazmo_dashboard/features/lounges/presentation/cubit/lounge_cubit.dart';
@@ -252,6 +253,20 @@ class _BookingsPageState extends State<BookingsPage>
                         physics: const AlwaysScrollableScrollPhysics(),
                         slivers: [
                           const SliverToBoxAdapter(child: SizedBox(height: 16)),
+                          if (loungeId.isNotEmpty)
+                            SliverToBoxAdapter(
+                              child: BlocBuilder<ShiftCubit, ShiftState>(
+                                buildWhen: (prev, curr) =>
+                                    prev.activeShift?.id !=
+                                    curr.activeShift?.id,
+                                builder: (context, shiftState) {
+                                  return PendingRefundsPanel(
+                                    loungeId: loungeId,
+                                    activeShiftId: shiftState.activeShift?.id,
+                                  );
+                                },
+                              ),
+                            ),
                           SliverToBoxAdapter(
                             child: KazmoLiveOpsBoard(
                               loungeId: loungeId,
