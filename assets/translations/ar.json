@@ -106,6 +106,8 @@
   "pending_refund_reject_title": "رفض طلب الاسترداد",
   "pending_refund_reason_hint": "اذكر سبب الرفض بوضوح...",
   "pending_refund_confirm_reject": "تأكيد الرفض",
+  "refund_refresh_required": "تعذّر التأكد من حالة الاسترداد. حدّث الطلبات قبل تكرار الإجراء.",
+  "refresh_refunds": "تحديث طلبات الاسترداد",
   "pending_refunds_title": "طلبات استرداد معلّقة",
   "pending_refund_ask_returned": "هل تم رد مبلغ هذا العميل؟",
   "pending_refund_yes_returned": "نعم، تم الرد",
