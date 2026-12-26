@@ -33,6 +33,7 @@ class ShiftDetailsFetcher {
     return currentState.copyWith(
       selectedShiftDetails: shift,
       expenses: expensesRes.getOrElse(() => []),
+      paymentsUnavailable: paymentsRes.isLeft(),
       payments: paymentsRes.getOrElse(() => []),
       shiftBookings: bookingsRes.getOrElse(() => []),
       auditLogs: auditLogsRes.getOrElse(() => []),

@@ -15,8 +15,13 @@ class ShiftPaymentsTab extends StatelessWidget {
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
     return BlocBuilder<ShiftCubit, ShiftState>(
-      buildWhen: (prev, curr) => prev.payments != curr.payments,
+      buildWhen: (prev, curr) =>
+          prev.payments != curr.payments ||
+          prev.paymentsUnavailable != curr.paymentsUnavailable,
       builder: (context, state) {
+        if (state.paymentsUnavailable) {
+          return Center(child: AppText.body('cashier.unavailable'.tr()));
+        }
         if (state.payments.isEmpty) {
           return Center(
             child: Column(
@@ -48,12 +53,15 @@ class ShiftPaymentsTab extends StatelessWidget {
             return ListTile(
               leading: CircleAvatar(
                 backgroundColor:
-                    (isCash ? AppColorTokens.of(context).success : AppColorTokens.of(context).warning).withValues(
-                      alpha: 0.15,
-                    ),
+                    (isCash
+                            ? AppColorTokens.of(context).success
+                            : AppColorTokens.of(context).warning)
+                        .withValues(alpha: 0.15),
                 child: Icon(
                   isCash ? Icons.money : Icons.credit_card,
-                  color: isCash ? AppColorTokens.of(context).success : AppColorTokens.of(context).warning,
+                  color: isCash
+                      ? AppColorTokens.of(context).success
+                      : AppColorTokens.of(context).warning,
                   size: 20.r,
                 ),
               ),
@@ -74,7 +82,9 @@ class ShiftPaymentsTab extends StatelessWidget {
               trailing: Text(
                 '${item.amount.toStringAsFixed(2)} ${AppStrings.egp}',
                 style: TextStyle(
-                  color: isCash ? AppColorTokens.of(context).success : AppColorTokens.of(context).warning,
+                  color: isCash
+                      ? AppColorTokens.of(context).success
+                      : AppColorTokens.of(context).warning,
                   fontWeight: FontWeight.bold,
                   fontSize: 15.sp,
                 ),

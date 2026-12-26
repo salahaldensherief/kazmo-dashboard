@@ -103,6 +103,7 @@
   "owner_password": "Owner Password",
   "cancel": "Cancel",
   "lounge_credit_applied": "Lounge credit applied",
+  "credit_settlement_unavailable": "Collection blocked for this booking with lounge credit. Do not collect again. Contact your manager.",
   "amount_to_collect": "Amount to collect",
   "pending_refund_reject_title": "Reject refund request",
   "pending_refund_reason_hint": "State the rejection reason clearly...",

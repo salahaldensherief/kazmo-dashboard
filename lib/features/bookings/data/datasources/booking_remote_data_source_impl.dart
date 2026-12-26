@@ -300,9 +300,22 @@ class BookingRemoteDataSourceImpl implements BookingRemoteDataSource {
         reason ?? '',
       ].join('|'),
     );
+    // Credited bookings require the versioned writer. Never fall back to a
+    // gross settlement if PostgREST has not exposed the new function yet.
+    final row = await client
+        .from('bookings')
+        .select('credit_applied')
+        .eq('id', bookingId)
+        .single();
+    final credit = row['credit_applied'];
+    if (credit is! num || !credit.isFinite || credit < 0) {
+      throw StateError('CREDIT_SETTLEMENT_UNAVAILABLE');
+    }
     final operationId = await _cashOperations.getOrCreate(requestKey);
     final response = await client.rpc(
-      'checkout_booking_cash_atomic',
+      credit > 0
+          ? 'checkout_booking_cash_credit_v1'
+          : 'checkout_booking_cash_atomic',
       params: {
         'p_booking_id': bookingId,
         'p_shift_id': shiftId,

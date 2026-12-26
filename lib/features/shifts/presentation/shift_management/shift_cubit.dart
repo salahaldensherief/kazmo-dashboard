@@ -451,13 +451,20 @@ class ShiftCubit extends Cubit<ShiftState> {
 
   Future<void> fetchShiftDetails(ShiftEntity shift) async {
     if (isClosed) return;
-    emit(state.copyWith(selectedShiftDetails: shift));
+    emit(
+      state.copyWith(
+        selectedShiftDetails: shift,
+        payments: const [],
+        paymentsUnavailable: false,
+      ),
+    );
 
     final updatedState = await _detailsFetcher.fetchDetails(
       shift: shift,
       currentState: state,
     );
-    if (!isClosed) emit(updatedState);
+    if (!isClosed && state.selectedShiftDetails?.id == shift.id)
+      emit(updatedState);
   }
 
   Future<void> fetchShiftExpenses(String shiftId) async {

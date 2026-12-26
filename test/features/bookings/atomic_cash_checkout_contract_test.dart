@@ -36,6 +36,53 @@ void main() {
     expect(await store.getOrCreate('cashier|booking|shift|remaining'), ids[0]);
   });
 
+  test(
+    'credit never falls back to the gross writer on an older backend',
+    () async {
+      final writes = <String>[];
+      final client = SupabaseClient(
+        'https://example.invalid',
+        'test-key',
+        authOptions: const AuthClientOptions(autoRefreshToken: false),
+        httpClient: MockClient((request) async {
+          if (request.method == 'POST') {
+            writes.add(request.url.path);
+            return http.Response(
+              '{"code":"PGRST202","message":"missing checkout_booking_cash_credit_v1"}',
+              404,
+              headers: {'content-type': 'application/json'},
+              request: request,
+            );
+          }
+          expect(request.method, 'GET');
+          expect(request.url.queryParameters['id'], 'eq.booking-credit');
+          return http.Response(
+            '{"credit_applied":20}',
+            200,
+            headers: {'content-type': 'application/json'},
+            request: request,
+          );
+        }),
+      );
+      addTearDown(client.dispose);
+      await _login(client);
+      for (final amount in <double?>[null, 80]) {
+        await expectLater(
+          BookingRemoteDataSourceImpl(client).confirmCashPayment(
+            'booking-credit',
+            shiftId: 'shift-a',
+            amount: amount,
+          ),
+          throwsA(isA<PostgrestException>()),
+        );
+      }
+      expect(
+        writes,
+        List.filled(2, '/rest/v1/rpc/checkout_booking_cash_credit_v1'),
+      );
+    },
+  );
+
   test('one atomic RPC confirms the matching canonical receipt', () async {
     final requests = <http.Request>[];
     final client = SupabaseClient(
@@ -43,6 +90,15 @@ void main() {
       'test-key',
       authOptions: const AuthClientOptions(autoRefreshToken: false),
       httpClient: MockClient((request) async {
+        if (request.method == 'GET') {
+          expect(request.url.path, '/rest/v1/bookings');
+          return http.Response(
+            '{"credit_applied":0}',
+            200,
+            headers: {'content-type': 'application/json'},
+            request: request,
+          );
+        }
         requests.add(request);
         final payload = jsonDecode(request.body) as Map<String, dynamic>;
         return http.Response(
@@ -87,6 +143,15 @@ void main() {
       'test-key',
       authOptions: const AuthClientOptions(autoRefreshToken: false),
       httpClient: MockClient((request) async {
+        if (request.method == 'GET') {
+          expect(request.url.path, '/rest/v1/bookings');
+          return http.Response(
+            '{"credit_applied":0}',
+            200,
+            headers: {'content-type': 'application/json'},
+            request: request,
+          );
+        }
         requests.add(request);
         if (requests.length == 1) {
           return http.Response('unavailable', 503, request: request);
@@ -132,6 +197,15 @@ void main() {
         'test-key',
         authOptions: const AuthClientOptions(autoRefreshToken: false),
         httpClient: MockClient((request) async {
+          if (request.method == 'GET') {
+            expect(request.url.path, '/rest/v1/bookings');
+            return http.Response(
+              '{"credit_applied":0}',
+              200,
+              headers: {'content-type': 'application/json'},
+              request: request,
+            );
+          }
           requests.add(request);
           return http.Response(
             jsonEncode({'booking_id': 'another', 'shift_payment_id': 'row'}),
