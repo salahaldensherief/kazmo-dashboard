@@ -78,7 +78,12 @@ class ShiftDetailsRemoteHelper {
             .order('created_at', ascending: false);
 
         return (response as List).map((b) {
-          final amount = (b['total_price'] ?? b['price'] ?? 0).toDouble();
+          final rawTotal = ((b['total_price'] ?? b['price'] ?? 0) as num)
+              .toDouble();
+          final creditApplied = ((b['credit_applied'] ?? 0) as num).toDouble();
+          final amount = (rawTotal - creditApplied)
+              .clamp(0.0, double.infinity)
+              .toDouble();
           final method = (b['payment_method'] ?? 'cash').toString();
           return ShiftPaymentModel(
             id: (b['id'] ?? '').toString(),

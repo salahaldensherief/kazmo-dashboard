@@ -1901,6 +1901,7 @@ class AppStrings {
   static const List<String> months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
 
   static String get loungeCreditApplied => 'lounge_credit_applied'.tr();
+  static String get amountToCollect => 'amount_to_collect'.tr();
   static String get pendingRefundRejectTitle =>
       'pending_refund_reject_title'.tr();
   static String get pendingRefundReasonHint =>

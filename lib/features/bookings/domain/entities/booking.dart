@@ -153,10 +153,15 @@ class Booking extends Equatable {
       ? netCollectedMinor! / 100.0
       : null;
 
-  double? get confirmedBalanceDueAmount =>
-      (financialAmountsConfirmed && balanceDueMinor != null)
-      ? balanceDueMinor! / 100.0
-      : null;
+  double get netPayableAfterCredit =>
+      (totalPrice - creditApplied).clamp(0.0, double.infinity).toDouble();
+
+  double? get confirmedBalanceDueAmount {
+    if (!financialAmountsConfirmed || balanceDueMinor == null) return null;
+    final rawDue = balanceDueMinor! / 100.0;
+    if (creditApplied <= 0) return rawDue;
+    return (rawDue - creditApplied).clamp(0.0, double.infinity).toDouble();
+  }
 
   double? get confirmedRefundedAmount =>
       (financialAmountsConfirmed &&
