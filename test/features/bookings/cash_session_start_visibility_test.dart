@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kazmo_dashboard/features/bookings/domain/entities/booking.dart';
@@ -19,6 +20,33 @@ void main() {
     totalPrice: 100,
     paymentMethod: 'cash',
   );
+  testWidgets('future reservations cannot be marked absent', (tester) async {
+    await tester.pumpWidget(
+      ScreenUtilInit(
+        designSize: const Size(1920, 1080),
+        builder: (_, _) => MaterialApp(
+          home: Scaffold(
+            body: BookingCardActions(
+              booking: sample.copyWith(
+                date: DateTime.now().add(const Duration(days: 2)),
+              ),
+              isPaid: false,
+              isPending: false,
+              isCanStartSession: true,
+              onOpenDetails: () {},
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    final action = tester
+        .widgetList<AppButton>(find.byType(AppButton))
+        .singleWhere((button) => button.icon == Icons.person_off_outlined);
+    expect(action.onPressed, isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
   test(
     'start eligibility never treats unknown methods or refunds as collected',
     () {

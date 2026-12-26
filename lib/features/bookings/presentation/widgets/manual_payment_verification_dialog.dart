@@ -388,6 +388,11 @@ class _ManualPaymentVerificationDialogState
     final shift = context.read<ShiftCubit>().state.activeShift;
     final reference = _evidenceReference.text.trim();
     final depositAmount = _effectiveDepositAmount;
+    // Verification records the stored deposit, not the preview's capped value.
+    if (depositAmount != _depositAmount) {
+      setState(() => _actionError = 'credit_settlement_unavailable'.tr());
+      return;
+    }
     if (_depositPaid ||
         depositAmount == null ||
         depositAmount <= 0 ||

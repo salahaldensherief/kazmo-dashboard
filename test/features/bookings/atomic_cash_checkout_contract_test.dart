@@ -36,6 +36,42 @@ void main() {
     expect(await store.getOrCreate('cashier|booking|shift|remaining'), ids[0]);
   });
 
+  test('credit blocks gross and partial cash writes before RPC', () async {
+    final client = SupabaseClient(
+      'https://example.invalid',
+      'test-key',
+      authOptions: const AuthClientOptions(autoRefreshToken: false),
+      httpClient: MockClient((request) async {
+        expect(request.method, 'GET');
+        expect(request.url.queryParameters['id'], 'eq.booking-credit');
+        return http.Response(
+          '{"credit_applied":20}',
+          200,
+          headers: {'content-type': 'application/json'},
+          request: request,
+        );
+      }),
+    );
+    addTearDown(client.dispose);
+    await _login(client);
+    for (final amount in <double?>[null, 80]) {
+      await expectLater(
+        BookingRemoteDataSourceImpl(client).confirmCashPayment(
+          'booking-credit',
+          shiftId: 'shift-a',
+          amount: amount,
+        ),
+        throwsA(
+          isA<StateError>().having(
+            (e) => e.message,
+            'message',
+            'CREDIT_SETTLEMENT_UNAVAILABLE',
+          ),
+        ),
+      );
+    }
+  });
+
   test('one atomic RPC confirms the matching canonical receipt', () async {
     final requests = <http.Request>[];
     final client = SupabaseClient(
@@ -43,6 +79,15 @@ void main() {
       'test-key',
       authOptions: const AuthClientOptions(autoRefreshToken: false),
       httpClient: MockClient((request) async {
+        if (request.method == 'GET') {
+          expect(request.url.path, '/rest/v1/bookings');
+          return http.Response(
+            '{"credit_applied":0}',
+            200,
+            headers: {'content-type': 'application/json'},
+            request: request,
+          );
+        }
         requests.add(request);
         final payload = jsonDecode(request.body) as Map<String, dynamic>;
         return http.Response(
@@ -87,6 +132,15 @@ void main() {
       'test-key',
       authOptions: const AuthClientOptions(autoRefreshToken: false),
       httpClient: MockClient((request) async {
+        if (request.method == 'GET') {
+          expect(request.url.path, '/rest/v1/bookings');
+          return http.Response(
+            '{"credit_applied":0}',
+            200,
+            headers: {'content-type': 'application/json'},
+            request: request,
+          );
+        }
         requests.add(request);
         if (requests.length == 1) {
           return http.Response('unavailable', 503, request: request);
@@ -132,6 +186,15 @@ void main() {
         'test-key',
         authOptions: const AuthClientOptions(autoRefreshToken: false),
         httpClient: MockClient((request) async {
+          if (request.method == 'GET') {
+            expect(request.url.path, '/rest/v1/bookings');
+            return http.Response(
+              '{"credit_applied":0}',
+              200,
+              headers: {'content-type': 'application/json'},
+              request: request,
+            );
+          }
           requests.add(request);
           return http.Response(
             jsonEncode({'booking_id': 'another', 'shift_payment_id': 'row'}),

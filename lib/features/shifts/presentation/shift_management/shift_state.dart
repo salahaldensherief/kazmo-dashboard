@@ -29,6 +29,7 @@ class ShiftState extends Equatable {
   final String? errorMessage;
   final List<ShiftEntity> shifts;
   final List<ShiftExpenseEntity> expenses;
+  final bool paymentsUnavailable;
   final List<ShiftPaymentEntity> payments;
   final List<Map<String, dynamic>> shiftBookings;
   final List<ShiftAuditLogEntity> auditLogs;
@@ -44,6 +45,7 @@ class ShiftState extends Equatable {
     this.errorMessage,
     this.shifts = const [],
     this.expenses = const [],
+    this.paymentsUnavailable = false,
     this.payments = const [],
     this.shiftBookings = const [],
     this.auditLogs = const [],
@@ -69,6 +71,7 @@ class ShiftState extends Equatable {
     bool clearErrorMessage = false,
     List<ShiftEntity>? shifts,
     List<ShiftExpenseEntity>? expenses,
+    bool? paymentsUnavailable,
     List<ShiftPaymentEntity>? payments,
     List<Map<String, dynamic>>? shiftBookings,
     List<ShiftAuditLogEntity>? auditLogs,
@@ -89,6 +92,7 @@ class ShiftState extends Equatable {
           : (errorMessage ?? this.errorMessage),
       shifts: shifts ?? this.shifts,
       expenses: expenses ?? this.expenses,
+      paymentsUnavailable: paymentsUnavailable ?? this.paymentsUnavailable,
       payments: payments ?? this.payments,
       shiftBookings: shiftBookings ?? this.shiftBookings,
       auditLogs: auditLogs ?? this.auditLogs,
@@ -107,6 +111,7 @@ class ShiftState extends Equatable {
     errorMessage,
     shifts,
     expenses,
+    paymentsUnavailable,
     payments,
     shiftBookings,
     auditLogs,

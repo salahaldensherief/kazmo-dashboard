@@ -300,6 +300,17 @@ class BookingRemoteDataSourceImpl implements BookingRemoteDataSource {
         reason ?? '',
       ].join('|'),
     );
+    // The deployed RPC settles gross total minus receipts. An explicit net
+    // amount would also leave a false partial balance. Block both paths until
+    // the atomic writer accounts for lounge credit under its booking lock.
+    final row = await client
+        .from('bookings')
+        .select('credit_applied')
+        .eq('id', bookingId)
+        .single();
+    if (row['credit_applied'] != 0) {
+      throw StateError('CREDIT_SETTLEMENT_UNAVAILABLE');
+    }
     final operationId = await _cashOperations.getOrCreate(requestKey);
     final response = await client.rpc(
       'checkout_booking_cash_atomic',

@@ -62,7 +62,9 @@ class BookingCardActions extends StatelessWidget {
             content: Text(
               success ? AppStrings.noShowSuccess : AppStrings.noShowFailed,
             ),
-            backgroundColor: success ? AppColorTokens.of(context).success : AppColorTokens.of(context).danger,
+            backgroundColor: success
+                ? AppColorTokens.of(context).success
+                : AppColorTokens.of(context).danger,
             duration: const Duration(seconds: 3),
           ),
         );
@@ -299,7 +301,9 @@ class BookingCardActions extends StatelessWidget {
                       foregroundColor: AppColorTokens.of(context).warning,
                       icon: Icons.person_off_outlined,
                       height: h,
-                      onPressed: () => _showNoShowConfirmDialog(context),
+                      onPressed: isReady
+                          ? () => _showNoShowConfirmDialog(context)
+                          : null,
                     ),
                   ),
                 ],

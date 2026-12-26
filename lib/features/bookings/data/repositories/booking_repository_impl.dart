@@ -440,6 +440,9 @@ class BookingRepositoryImpl implements BookingRepository {
 
   String _mapBookingErrorMessage(String message) {
     final clean = message.toLowerCase();
+    if (clean.contains('credit_settlement_unavailable')) {
+      return 'credit_settlement_unavailable';
+    }
     if (clean.contains('checkout_price_changed')) {
       return 'activity_price_changed';
     }

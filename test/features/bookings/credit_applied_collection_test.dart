@@ -106,6 +106,14 @@ void main() {
       expect(unpaidWithCredit.netPayableAfterCredit, 80.0);
       expect(unpaidWithCredit.confirmedBalanceDueAmount, 80.0);
 
+      for (final balance in [7000, 5000]) {
+        expect(
+          unpaidWithCredit
+              .copyWith(netCollectedMinor: 3000, balanceDueMinor: balance)
+              .confirmedBalanceDueAmount,
+          50,
+        );
+      }
       final collectedAfterCredit = Booking(
         id: 'b-credit-2',
         userId: 'u-1',

@@ -157,10 +157,16 @@ class Booking extends Equatable {
       (totalPrice - creditApplied).clamp(0.0, double.infinity).toDouble();
 
   double? get confirmedBalanceDueAmount {
-    if (!financialAmountsConfirmed || balanceDueMinor == null) return null;
-    final rawDue = balanceDueMinor! / 100.0;
-    if (creditApplied <= 0) return rawDue;
-    return (rawDue - creditApplied).clamp(0.0, double.infinity).toDouble();
+    final due = balanceDueMinor;
+    if (!financialAmountsConfirmed || due == null || due < 0) return null;
+    if (creditApplied <= 0 || due == 0) return due / 100;
+    final collected = netCollectedMinor;
+    if (collected == null || collected < 0) return null;
+    // Accept gross or already credit-adjusted balances without applying the
+    // credit twice. Preserve lower server balances (including waived amounts).
+    final cap =
+        (totalPrice * 100).round() - (creditApplied * 100).round() - collected;
+    return cap.clamp(0, due) / 100;
   }
 
   double? get confirmedRefundedAmount =>

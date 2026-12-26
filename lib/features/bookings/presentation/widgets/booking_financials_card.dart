@@ -108,12 +108,16 @@ class _BookingFinancialsCardState extends State<BookingFinancialsCard> {
               : _discountValue)
         : (widget.booking.discountAmount ?? 0.0);
 
-    final totalDiscount = voucherDiscount + manualDiscount;
-    final finalPrice =
-        (widget.booking.totalPrice -
-                totalDiscount -
-                widget.booking.creditApplied)
-            .clamp(0.0, double.infinity);
+    // Persisted discounts are already included in total_price.
+    final previewDiscount = _discountValue > 0 ? manualDiscount : 0.0;
+    final due =
+        widget.booking.confirmedBalanceDueAmount ??
+        (widget.booking.paymentStatus == PaymentStatus.unpaid
+            ? widget.booking.netPayableAfterCredit
+            : null);
+    final finalPrice = due == null
+        ? null
+        : (due - previewDiscount).clamp(0.0, double.infinity);
 
     final colors = AppColorTokens.of(context);
     return Container(
@@ -218,16 +222,16 @@ class _BookingFinancialsCardState extends State<BookingFinancialsCard> {
                   _buildPriceRow(
                     colors,
                     AppStrings.totalPrice,
-                    '${(widget.booking.totalPrice - totalDiscount).clamp(0.0, double.infinity).toStringAsFixed(2)} ${AppStrings.egp}',
+                    '${(widget.booking.totalPrice - previewDiscount).clamp(0.0, double.infinity).toStringAsFixed(2)} ${AppStrings.egp}',
                   ),
                   SizedBox(height: 6.h),
                 ],
                 _buildPriceRow(
                   colors,
-                  widget.booking.creditApplied > 0
-                      ? AppStrings.amountToCollect
-                      : AppStrings.totalPrice,
-                  '${finalPrice.toStringAsFixed(2)} ${AppStrings.egp}',
+                  AppStrings.amountToCollect,
+                  finalPrice == null
+                      ? 'cashier.unavailable'.tr()
+                      : '${finalPrice.toStringAsFixed(2)} ${AppStrings.egp}',
                   isBold: true,
                   fontSize: 16.sp,
                   color: colors.accent,
