@@ -113,6 +113,11 @@ class _RoomOccupancyActiveSectionState
                 runSpacing: AppSpacingTokens.s4,
                 children: [
                   for (final entry in [
+                    if (activeBooking.creditApplied > 0)
+                      MapEntry(
+                        AppStrings.loungeCreditApplied,
+                        '-${activeBooking.creditApplied.toStringAsFixed(2)} ${AppStrings.egp}',
+                      ),
                     MapEntry(
                       'cashier.collected'.tr(),
                       SessionFinancialSummary.formatCollected(activeBooking),

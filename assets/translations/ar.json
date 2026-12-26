@@ -103,6 +103,7 @@
   "owner_password": "كلمة مرور المالك",
   "cancel": "إلغاء",
   "lounge_credit_applied": "رصيد الصالة المطبّق",
+  "amount_to_collect": "المطلوب تحصيله",
   "pending_refund_reject_title": "رفض طلب الاسترداد",
   "pending_refund_reason_hint": "اذكر سبب الرفض بوضوح...",
   "pending_refund_confirm_reject": "تأكيد الرفض",

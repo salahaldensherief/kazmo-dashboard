@@ -59,6 +59,12 @@ class SessionFinancialSummary extends StatelessWidget {
                   ? 'cashier.awaitingFinal'.tr()
                   : '${booking.totalPrice.toStringAsFixed(2)} ${AppStrings.egp}',
             ),
+            if (booking.creditApplied > 0)
+              SessionFact(
+                label: AppStrings.loungeCreditApplied,
+                value:
+                    '-${booking.creditApplied.toStringAsFixed(2)} ${AppStrings.egp}',
+              ),
             SessionFact(
               label: 'cashier.collected'.tr(),
               value: formatCollected(booking, isLoading: isLoadingAmounts),

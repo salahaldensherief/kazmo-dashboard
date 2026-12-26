@@ -109,10 +109,11 @@ class _BookingFinancialsCardState extends State<BookingFinancialsCard> {
         : (widget.booking.discountAmount ?? 0.0);
 
     final totalDiscount = voucherDiscount + manualDiscount;
-    final finalPrice = (widget.booking.totalPrice - totalDiscount).clamp(
-      0.0,
-      double.infinity,
-    );
+    final finalPrice =
+        (widget.booking.totalPrice -
+                totalDiscount -
+                widget.booking.creditApplied)
+            .clamp(0.0, double.infinity);
 
     final colors = AppColorTokens.of(context);
     return Container(
@@ -200,13 +201,32 @@ class _BookingFinancialsCardState extends State<BookingFinancialsCard> {
                     color: colors.success,
                   ),
                 ],
+                if (widget.booking.creditApplied > 0) ...[
+                  SizedBox(height: 8.h),
+                  _buildPriceRow(
+                    colors,
+                    AppStrings.loungeCreditApplied,
+                    '-${widget.booking.creditApplied.toStringAsFixed(2)} ${AppStrings.egp}',
+                    color: colors.success,
+                  ),
+                ],
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 8),
                   child: Divider(color: colors.border),
                 ),
+                if (widget.booking.creditApplied > 0) ...[
+                  _buildPriceRow(
+                    colors,
+                    AppStrings.totalPrice,
+                    '${(widget.booking.totalPrice - totalDiscount).clamp(0.0, double.infinity).toStringAsFixed(2)} ${AppStrings.egp}',
+                  ),
+                  SizedBox(height: 6.h),
+                ],
                 _buildPriceRow(
                   colors,
-                  AppStrings.totalPrice,
+                  widget.booking.creditApplied > 0
+                      ? AppStrings.amountToCollect
+                      : AppStrings.totalPrice,
                   '${finalPrice.toStringAsFixed(2)} ${AppStrings.egp}',
                   isBold: true,
                   fontSize: 16.sp,

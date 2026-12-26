@@ -66,6 +66,7 @@ class _ManualPaymentVerificationDialogState
   bool _depositPaid = false;
   bool _canSettleFinal = false;
   double? _finalTotal;
+  double _creditApplied = 0;
   double? _depositAmount;
   String? _contractError;
   String? _actionError;
@@ -85,8 +86,22 @@ class _ManualPaymentVerificationDialogState
   @override
   void initState() {
     super.initState();
+    _creditApplied = widget.booking.creditApplied;
     _resolveReceiptUrl();
     _loadPaymentContract();
+  }
+
+  double get _rawBookingTotal => _finalTotal ?? widget.booking.totalPrice;
+
+  double get _amountToCollect => (_rawBookingTotal - _creditApplied)
+      .clamp(0.0, double.infinity)
+      .toDouble();
+
+  double? get _effectiveDepositAmount {
+    final dep = _depositAmount;
+    if (dep == null) return null;
+    final net = _amountToCollect;
+    return dep > net ? net : dep;
   }
 
   @override
@@ -103,7 +118,7 @@ class _ManualPaymentVerificationDialogState
           : await Supabase.instance.client
                 .from('bookings')
                 .select(
-                  'deposit_required,deposit_paid,deposit_amount,confirmation_status,status,total_price,payment_status,payment_method,selected_activity_id,pricing_snapshot,transaction_reference',
+                  'deposit_required,deposit_paid,deposit_amount,confirmation_status,status,total_price,credit_applied,payment_status,payment_method,selected_activity_id,pricing_snapshot,transaction_reference',
                 )
                 .eq('id', widget.booking.id)
                 .single();
@@ -123,6 +138,9 @@ class _ManualPaymentVerificationDialogState
         _confirmationStatus = row['confirmation_status']?.toString();
         _serverStatus = row['status']?.toString();
         _finalTotal = (row['total_price'] as num?)?.toDouble();
+        _creditApplied =
+            (row['credit_applied'] as num?)?.toDouble() ??
+            widget.booking.creditApplied;
         final loadedRef = row['transaction_reference']?.toString().trim();
         _transactionReference = (loadedRef != null && loadedRef.isNotEmpty)
             ? loadedRef
@@ -307,7 +325,7 @@ class _ManualPaymentVerificationDialogState
     final actor = context.read<LoginCubit>().state.user?.id;
     final shift = context.read<ShiftCubit>().state.activeShift;
     final reference = _evidenceReference.text.trim();
-    final amount = _finalTotal;
+    final amount = _finalTotal == null ? null : _amountToCollect;
     if (actor == null ||
         shift == null ||
         shift.cashierId != actor ||
@@ -369,7 +387,7 @@ class _ManualPaymentVerificationDialogState
     final actorId = context.read<LoginCubit>().state.user?.id;
     final shift = context.read<ShiftCubit>().state.activeShift;
     final reference = _evidenceReference.text.trim();
-    final depositAmount = _depositAmount;
+    final depositAmount = _effectiveDepositAmount;
     if (_depositPaid ||
         depositAmount == null ||
         depositAmount <= 0 ||
@@ -692,7 +710,16 @@ class _ManualPaymentVerificationDialogState
         _buildMetaTile('time'.tr(), formattedTime),
         _buildMetaTile(
           'amount'.tr(),
-          '${b.totalPrice.toStringAsFixed(2)} ${AppStrings.egp}',
+          '${_rawBookingTotal.toStringAsFixed(2)} ${AppStrings.egp}',
+        ),
+        if (_creditApplied > 0)
+          _buildMetaTile(
+            AppStrings.loungeCreditApplied,
+            '-${_creditApplied.toStringAsFixed(2)} ${AppStrings.egp}',
+          ),
+        _buildMetaTile(
+          AppStrings.amountToCollect,
+          '${(_requiresDeposit && _effectiveDepositAmount != null ? _effectiveDepositAmount! : _amountToCollect).toStringAsFixed(2)} ${AppStrings.egp}',
         ),
         SizedBox(height: 16.h),
         _buildSectionHeader(
@@ -735,7 +762,7 @@ class _ManualPaymentVerificationDialogState
           SizedBox(height: 12.h),
           _buildMetaTile(
             'required_deposit'.tr(),
-            '${(_depositAmount ?? 0).toStringAsFixed(2)} ${AppStrings.egp}',
+            '${(_effectiveDepositAmount ?? 0).toStringAsFixed(2)} ${AppStrings.egp}',
           ),
           AppText.body(
             _depositPaid
