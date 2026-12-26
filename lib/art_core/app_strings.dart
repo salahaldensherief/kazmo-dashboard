@@ -1907,6 +1907,8 @@ class AppStrings {
       'pending_refund_reason_hint'.tr();
   static String get pendingRefundConfirmReject =>
       'pending_refund_confirm_reject'.tr();
+  static String get refundRefreshRequired => 'refund_refresh_required'.tr();
+  static String get refreshRefunds => 'refresh_refunds'.tr();
   static String get pendingRefundsTitle => 'pending_refunds_title'.tr();
   static String get pendingRefundAskReturned =>
       'pending_refund_ask_returned'.tr();

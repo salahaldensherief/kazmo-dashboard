@@ -106,6 +106,8 @@
   "pending_refund_reject_title": "Reject refund request",
   "pending_refund_reason_hint": "State the rejection reason clearly...",
   "pending_refund_confirm_reject": "Confirm rejection",
+  "refund_refresh_required": "Refund status could not be confirmed. Refresh before repeating any action.",
+  "refresh_refunds": "Refresh refunds",
   "pending_refunds_title": "Pending refund requests",
   "pending_refund_ask_returned": "Did you return this amount to the customer?",
   "pending_refund_yes_returned": "Yes, returned",
