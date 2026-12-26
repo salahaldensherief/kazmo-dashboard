@@ -1,22 +1,25 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/booking_card_actions.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/booking_card_customer_row.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/booking_card_financial_row.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/booking_card_header.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/booking_card_schedule_box.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/booking_countdown_timer.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/booking_details_dialog.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/booking_products_preview.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/booking_session_progress.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/room_discount_dialog.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/entities/booking.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/booking_card_actions.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/booking_card_customer_row.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/booking_card_financial_row.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/booking_card_header.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/booking_card_schedule_box.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/booking_countdown_timer.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/booking_details_dialog.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/booking_products_preview.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/booking_session_progress.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/room_discount_dialog.dart';
 
 import '../../../auth/presentation/login/login_cubit.dart';
+import 'package:kazmo_dashboard/features/shifts/presentation/shift_management/shift_cubit.dart';
 
 /// Booking card (redesigned & decomposed).
 class BookingCard extends StatefulWidget {
@@ -53,8 +56,9 @@ class _BookingCardState extends State<BookingCard> {
       builder: (_) => BookingDetailsDialog(
         booking: widget.booking,
         onConfirmPayment: (amount, percent, reason) {
-          context.read<BookingCubit>().confirmCashPayment(
+          return context.read<BookingCubit>().confirmCashPayment(
             widget.booking.id,
+            shiftId: context.read<ShiftCubit>().state.activeShift?.id,
             discountAmount: amount,
             discountPercentage: percent,
             discountReason: reason,
@@ -76,8 +80,9 @@ class _BookingCardState extends State<BookingCard> {
             : AppStrings.roomLabel,
         currentPrice: widget.booking.totalPrice,
         onApplyDiscount: (amount, percent, reason) {
-          context.read<BookingCubit>().confirmCashPayment(
+          return context.read<BookingCubit>().confirmCashPayment(
             widget.booking.id,
+            shiftId: context.read<ShiftCubit>().state.activeShift?.id,
             discountAmount: amount,
             discountPercentage: percent,
             discountReason: reason,
@@ -113,19 +118,22 @@ class _BookingCardState extends State<BookingCard> {
     }
   }
 
-  Color _accentColor({
+  Color _accentColor(
+    AppColorTokens tokens, {
     required bool isOverdue,
     required bool isPending,
     required bool isInProgress,
   }) {
-    if (isOverdue) return AppColors.danger;
-    if (isPending) return AppColors.warning;
-    if (isInProgress) return AppColors.success;
-    return AppColors.neonBlue;
+    if (isOverdue) return tokens.danger;
+    if (isPending) return tokens.warning;
+    if (isInProgress) return tokens.success;
+    return tokens.accentInk;
   }
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
+    final tokens = AppColorTokens.of(context);
     final booking = widget.booking;
 
     final isPending = booking.status == BookingStatus.pending;
@@ -139,6 +147,7 @@ class _BookingCardState extends State<BookingCard> {
     );
 
     final accent = _accentColor(
+      tokens,
       isOverdue: isOverdue,
       isPending: isPending,
       isInProgress: isInProgress,
@@ -146,10 +155,10 @@ class _BookingCardState extends State<BookingCard> {
     final bool hasAlertState = isOverdue || isPending || isInProgress;
 
     final Color borderColor = _isHovered
-        ? accent.withValues(alpha: 0.9)
+        ? accent.withValues(alpha: 0.75)
         : (hasAlertState
-              ? accent.withValues(alpha: 0.55)
-              : AppColors.borderDefault);
+              ? accent.withValues(alpha: 0.45)
+              : tokens.border);
 
     final String shortId = booking.id.length > 8
         ? booking.id.substring(0, 8)
@@ -167,29 +176,19 @@ class _BookingCardState extends State<BookingCard> {
         }
       },
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
+        duration: const Duration(milliseconds: 160),
         curve: Curves.easeOut,
         width: widget.width ?? 320.w,
-        transform: Matrix4.translationValues(0, _isHovered ? -2 : 0, 0),
         decoration: BoxDecoration(
-          color: AppColors.cardBackground,
-          borderRadius: BorderRadius.circular(16.r),
+          color: tokens.surface,
+          borderRadius: AppRadiusTokens.cardBorderRadius,
           border: Border.all(
             color: borderColor,
             width: _isHovered || isOverdue ? 1.5 : 1.0,
           ),
-          boxShadow: [
-            BoxShadow(
-              color: hasAlertState || _isHovered
-                  ? accent.withValues(alpha: _isHovered ? 0.18 : 0.10)
-                  : Colors.black.withValues(alpha: 0.08),
-              blurRadius: _isHovered ? 14 : 6,
-              offset: const Offset(0, 4),
-            ),
-          ],
         ),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(15.r),
+          borderRadius: BorderRadius.circular(AppRadiusTokens.card - 1),
           child: Material(
             color: Colors.transparent,
             child: InkWell(
@@ -243,7 +242,7 @@ class _BookingCardState extends State<BookingCard> {
                         SizedBox(height: 12.h),
                         Container(
                           height: 1,
-                          color: AppColors.borderDefault.withValues(alpha: 0.6),
+                          color: tokens.border,
                         ),
                         SizedBox(height: 10.h),
 

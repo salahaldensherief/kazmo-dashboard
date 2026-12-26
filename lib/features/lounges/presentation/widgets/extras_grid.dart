@@ -1,11 +1,12 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
-import 'package:play_spot_dashboard/art_core/widgets/shimmer_loading.dart';
-import 'package:play_spot_dashboard/core/responsive/app_breakpoints.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text.dart';
+import 'package:kazmo_dashboard/art_core/widgets/shimmer_loading.dart';
+import 'package:kazmo_dashboard/core/responsive/app_breakpoints.dart';
 import '../cubit/extras_cubit.dart';
 import '../cubit/extras_state.dart';
 import 'extra_card.dart';
@@ -15,6 +16,7 @@ class ExtrasGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
     final width = MediaQuery.sizeOf(context).width;
     final isMobile = AppBreakpoints.isMobileWidth(width);
     final isTablet = AppBreakpoints.isTabletWidth(width);
@@ -32,12 +34,15 @@ class ExtrasGrid extends StatelessWidget {
         }
         if (state.status == ExtrasStatus.failure) {
           return Center(
-            child: AppText.body(state.errorMessage ?? AppStrings.error, color: AppColors.danger),
+            child: AppText.body(
+              state.errorMessage ?? AppStrings.error,
+              color: AppColorTokens.of(context).danger,
+            ),
           );
         }
         if (state.status == ExtrasStatus.success) {
           if (state.extras.isEmpty) {
-            return _buildEmptyState();
+            return _buildEmptyState(context);
           }
           return GridView.builder(
             shrinkWrap: true,
@@ -49,7 +54,8 @@ class ExtrasGrid extends StatelessWidget {
               childAspectRatio: childAspectRatio,
             ),
             itemCount: state.extras.length,
-            itemBuilder: (context, index) => ExtraCard(extra: state.extras[index]),
+            itemBuilder: (context, index) =>
+                ExtraCard(extra: state.extras[index]),
           );
         }
         return const SizedBox.shrink();
@@ -57,12 +63,16 @@ class ExtrasGrid extends StatelessWidget {
     );
   }
 
-  Widget _buildEmptyState() {
+  Widget _buildEmptyState(BuildContext context) {
     return Center(
       child: Column(
         children: [
           SizedBox(height: 60.h),
-          Icon(Icons.restaurant_menu, color: AppColors.textSecondary, size: 64.r),
+          Icon(
+            Icons.restaurant_menu,
+            color: AppColorTokens.of(context).ink2,
+            size: 64.r,
+          ),
           SizedBox(height: 16.h),
           AppText.body(AppStrings.noItemsAdded, fontSize: 18.sp),
         ],

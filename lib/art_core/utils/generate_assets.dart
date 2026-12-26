@@ -5,7 +5,8 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../assets_manager.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import '../widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
 
 /// utility to render the branding into high-res PNGs for the web folder.
 /// Run this using: flutter run -d macos lib/art_core/utils/generate_assets.dart
@@ -25,9 +26,7 @@ class AssetGeneratorApp extends StatelessWidget {
         theme: ThemeData.dark(),
         home: const Scaffold(
           backgroundColor: Color(0xFF0A0A0F),
-          body: Center(
-            child: IconRenderer(),
-          ),
+          body: Center(child: IconRenderer()),
         ),
       ),
     );
@@ -49,15 +48,17 @@ class _IconRendererState extends State<IconRenderer> {
     setState(() => _status = 'Rendering...');
 
     try {
-      final boundary = _globalKey.currentContext!.findRenderObject() as RenderRepaintBoundary;
-      
+      final boundary =
+          _globalKey.currentContext!.findRenderObject()
+              as RenderRepaintBoundary;
+
       // Use pixelRatio 4.0 for high resolution (128 * 4 = 512px)
       final ui.Image image = await boundary.toImage(pixelRatio: 4.0);
       final byteData = await image.toByteData(format: ui.ImageByteFormat.png);
       final bytes = byteData!.buffer.asUint8List();
 
       final projectRoot = Directory.current.path;
-      
+
       // Paths
       final faviconPath = '$projectRoot/web/favicon.png';
       final icon192Path = '$projectRoot/web/icons/Icon-192.png';
@@ -99,7 +100,7 @@ class _IconRendererState extends State<IconRenderer> {
               child: SvgPicture.asset(
                 AssetsManager.joystickIcon,
                 colorFilter: const ColorFilter.mode(
-                  AppColors.neonBlue,
+                  AppColorTokens.darkAccent,
                   BlendMode.srcIn,
                 ),
                 width: 80,
@@ -112,18 +113,20 @@ class _IconRendererState extends State<IconRenderer> {
         Text(
           _status,
           textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: 16, color: AppColors.neonBlue),
+          style: const TextStyle(
+            fontSize: 16,
+            color: AppColorTokens.darkAccent,
+          ),
         ),
         const SizedBox(height: 30),
-        ElevatedButton.icon(
+        AppButton(
+          text: 'Generate & Overwrite Web Icons',
+          variant: AppButtonVariant.primary,
+          icon: Icons.download,
+          backgroundColor: AppColorTokens.darkAccent,
+          foregroundColor: AppColorTokens.darkInk,
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
           onPressed: _captureAndSave,
-          icon: const Icon(Icons.download),
-          label: const Text('Generate & Overwrite Web Icons'),
-          style: ElevatedButton.styleFrom(
-            backgroundColor: AppColors.neonBlue,
-            foregroundColor: AppColors.textPrimary,
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-          ),
         ),
       ],
     );

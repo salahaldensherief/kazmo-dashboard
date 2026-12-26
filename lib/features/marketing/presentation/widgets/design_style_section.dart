@@ -1,8 +1,9 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
-import 'package:play_spot_dashboard/art_core/widgets/section_container.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text.dart';
+import 'package:kazmo_dashboard/art_core/widgets/section_container.dart';
 
 import '../../../../art_core/app_strings.dart';
 
@@ -32,10 +33,15 @@ class DesignStyleSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
     return SectionContainer(
       title: AppStrings.designStyleTitle,
       children: [
-        AppText.subHeading('قالب الألوان (Color Palette):', fontSize: 13.sp, color: AppColors.textPrimary),
+        AppText.subHeading(
+          'promotion_color_palette'.tr(),
+          fontSize: 13.sp,
+          color: AppColorTokens.of(context).ink,
+        ),
         SizedBox(height: 10.h),
         Row(
           children: List.generate(colorTemplates.length, (index) {
@@ -51,54 +57,76 @@ class DesignStyleSection extends StatelessWidget {
                   gradient: LinearGradient(colors: colorTemplates[index]),
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: isSelected ? AppColors.textPrimary : Colors.transparent,
+                    color: isSelected
+                        ? AppColorTokens.of(context).ink
+                        : Colors.transparent,
                     width: isSelected ? 2.5 : 0,
                   ),
                   boxShadow: isSelected
                       ? [
                           BoxShadow(
-                            color: colorTemplates[index].first.withValues(alpha: 0.6),
+                            color: colorTemplates[index].first.withValues(
+                              alpha: 0.6,
+                            ),
                             blurRadius: 10,
                             spreadRadius: 1,
                           ),
                         ]
                       : null,
                 ),
-                child: isSelected ? Icon(Icons.check_rounded, color: AppColors.textPrimary, size: 22.r) : null,
+                child: isSelected
+                    ? Icon(
+                        Icons.check_rounded,
+                        color: AppColorTokens.of(context).ink,
+                        size: 22.r,
+                      )
+                    : null,
               ),
             );
           }),
         ),
         SizedBox(height: 20.h),
-        AppText.subHeading('أيقونة العرض (Promo Icon):', fontSize: 13.sp, color: AppColors.textPrimary),
+        AppText.subHeading(
+          'promotion_icon_label'.tr(),
+          fontSize: 13.sp,
+          color: AppColorTokens.of(context).ink,
+        ),
         SizedBox(height: 10.h),
         Wrap(
           spacing: 10.w,
           runSpacing: 10.h,
           children: _iconMap.entries.map((entry) {
-            final isSelected = selectedIcon == entry.key || (selectedIcon == 'local_offer' && entry.key == 'Offer');
+            final isSelected =
+                selectedIcon == entry.key ||
+                (selectedIcon == 'local_offer' && entry.key == 'Offer');
             return ChoiceChip(
               avatar: Icon(
                 entry.value,
                 size: 16.r,
-                color: isSelected ? AppColors.neonPurple : AppColors.textSecondary,
+                color: isSelected
+                    ? AppColorTokens.of(context).accentInk
+                    : AppColorTokens.of(context).ink2,
               ),
               label: Text(
                 entry.key,
                 style: TextStyle(
-                  color: isSelected ? AppColors.neonPurple : AppColors.textSecondary,
+                  color: isSelected
+                      ? AppColorTokens.of(context).accentInk
+                      : AppColorTokens.of(context).ink2,
                   fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
                   fontSize: 12.sp,
                 ),
               ),
               selected: isSelected,
               onSelected: (_) => onIconChanged(entry.key),
-              selectedColor: AppColors.neonPurple.withValues(alpha: 0.2),
-              backgroundColor: AppColors.cardBackground,
+              selectedColor: AppColorTokens.of(context).accentInk.withValues(alpha: 0.2),
+              backgroundColor: AppColorTokens.of(context).surface,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(8.r),
                 side: BorderSide(
-                  color: isSelected ? AppColors.neonPurple : AppColors.borderDefault,
+                  color: isSelected
+                      ? AppColorTokens.of(context).accentInk
+                      : AppColorTokens.of(context).border,
                 ),
               ),
             );

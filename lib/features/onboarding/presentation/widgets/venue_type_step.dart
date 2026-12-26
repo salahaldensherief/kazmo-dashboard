@@ -1,10 +1,12 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text_field.dart';
 
 class VenueTypeStep extends StatelessWidget {
   final bool isChain;
@@ -24,72 +26,81 @@ class VenueTypeStep extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
+    final tokens = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        AppText.heading(
+        Text(
           AppStrings.venueTypeStepTitle,
-          fontSize: 20.sp,
-          color: AppColors.textPrimary,
+          style: AppTypographyTokens.heading(
+            color: tokens.ink,
+            isArabic: isArabic,
+          ),
         ),
-        SizedBox(height: 6.h),
-        AppText.body(
+        const SizedBox(height: 6),
+        Text(
           AppStrings.venueTypeStepSubtitle,
-          fontSize: 14.sp,
-          color: AppColors.textSecondary,
+          style: AppTypographyTokens.body(
+            color: tokens.ink2,
+            isArabic: isArabic,
+          ),
         ),
-        SizedBox(height: 24.h),
-
-        // Cards Row
+        const SizedBox(height: AppSpacingTokens.s24),
         LayoutBuilder(
           builder: (context, constraints) {
             final isNarrow = constraints.maxWidth < 550;
-            final cards = [
-              _buildTypeCard(
-                title: AppStrings.singleVenue,
-                description: AppStrings.singleVenueDesc,
-                icon: Icons.storefront_rounded,
-                isSelected: !isChain,
-                onTap: () => onTypeChanged(false),
-              ),
-              if (isNarrow) SizedBox(height: 16.h) else SizedBox(width: 16.w),
-              _buildTypeCard(
-                title: AppStrings.multiBranchChain,
-                description: AppStrings.multiBranchChainDesc,
-                icon: Icons.account_tree_rounded,
-                isSelected: isChain,
-                onTap: () => onTypeChanged(true),
-              ),
-            ];
+            final singleCard = _buildTypeCard(
+              context: context,
+              title: AppStrings.singleVenue,
+              description: AppStrings.singleVenueDesc,
+              icon: Icons.storefront_rounded,
+              isSelected: !isChain,
+              onTap: () => onTypeChanged(false),
+            );
+            final chainCard = _buildTypeCard(
+              context: context,
+              title: AppStrings.multiBranchChain,
+              description: AppStrings.multiBranchChainDesc,
+              icon: Icons.account_tree_rounded,
+              isSelected: isChain,
+              onTap: () => onTypeChanged(true),
+            );
 
             if (isNarrow) {
-              return Column(children: cards);
+              return Column(
+                children: [
+                  singleCard,
+                  const SizedBox(height: AppSpacingTokens.s16),
+                  chainCard,
+                ],
+              );
             }
             return Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(child: cards[0]),
-                cards[1],
-                Expanded(child: cards[2]),
+                Expanded(child: singleCard),
+                const SizedBox(width: AppSpacingTokens.s16),
+                Expanded(child: chainCard),
               ],
             );
           },
         ),
-
-        // Multi-Branch Additional Details Section
         AnimatedSize(
-          duration: const Duration(milliseconds: 300),
+          duration: const Duration(milliseconds: 240),
           curve: Curves.easeInOut,
           child: isChain
               ? Container(
-                  margin: EdgeInsets.only(top: 24.h),
-                  padding: EdgeInsets.all(20.r),
+                  margin: const EdgeInsetsDirectional.only(
+                    top: AppSpacingTokens.s24,
+                  ),
+                  padding: const EdgeInsetsDirectional.all(20),
                   decoration: BoxDecoration(
-                    color: AppColors.mutedBackground.withValues(alpha: 0.5),
-                    borderRadius: BorderRadius.circular(16.r),
-                    border: Border.all(
-                      color: AppColors.neonBlue.withValues(alpha: 0.3),
-                    ),
+                    color: tokens.surfaceSubtle,
+                    borderRadius: AppRadiusTokens.cardBorderRadius,
+                    border: Border.all(color: tokens.accentBorder),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -98,29 +109,33 @@ class VenueTypeStep extends StatelessWidget {
                         children: [
                           Icon(
                             Icons.auto_awesome_rounded,
-                            color: AppColors.neonBlue,
-                            size: 20.r,
+                            color: tokens.accentInk,
+                            size: 20,
                           ),
-                          SizedBox(width: 8.w),
-                          AppText.heading(
+                          const SizedBox(width: AppSpacingTokens.s8),
+                          Text(
                             AppStrings.multiBranchChain,
-                            fontSize: 16.sp,
-                            color: AppColors.neonBlue,
+                            style: AppTypographyTokens.title(
+                              color: tokens.accentInk,
+                              isArabic: isArabic,
+                            ),
                           ),
                         ],
                       ),
-                      SizedBox(height: 16.h),
+                      const SizedBox(height: AppSpacingTokens.s16),
                       AppTextField(
+                        fontSize: 15,
                         label: AppStrings.brandName,
                         hintText: AppStrings.brandNameHint,
                         controller: brandNameController,
                       ),
-                      SizedBox(height: 16.h),
+                      const SizedBox(height: AppSpacingTokens.s16),
                       Row(
                         children: [
                           Expanded(
                             flex: 1,
                             child: AppTextField(
+                              fontSize: 15,
                               label: AppStrings.branchesCount,
                               hintText: AppStrings.branchesCountHint,
                               controller: branchesCountController,
@@ -130,10 +145,11 @@ class VenueTypeStep extends StatelessWidget {
                               ],
                             ),
                           ),
-                          SizedBox(width: 16.w),
+                          const SizedBox(width: AppSpacingTokens.s16),
                           Expanded(
                             flex: 2,
                             child: AppTextField(
+                              fontSize: 15,
                               label: AppStrings.branchName,
                               hintText: AppStrings.branchNameHint,
                               controller: branchNameController,
@@ -151,39 +167,32 @@ class VenueTypeStep extends StatelessWidget {
   }
 
   Widget _buildTypeCard({
+    required BuildContext context,
     required String title,
     required String description,
     required IconData icon,
     required bool isSelected,
     required VoidCallback onTap,
   }) {
+    final tokens = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
+
     return Material(
-      color: Colors.transparent,
+      color: isSelected ? tokens.accentSoft : tokens.surface,
+      borderRadius: AppRadiusTokens.cardBorderRadius,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(16.r),
+        borderRadius: AppRadiusTokens.cardBorderRadius,
         child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          constraints: BoxConstraints(minHeight: 140.h),
-          padding: EdgeInsets.all(20.r),
+          duration: const Duration(milliseconds: 180),
+          constraints: const BoxConstraints(minHeight: 140),
+          padding: const EdgeInsetsDirectional.all(20),
           decoration: BoxDecoration(
-            color: isSelected
-                ? AppColors.neonBlue.withValues(alpha: 0.08)
-                : AppColors.cardBackground,
-            borderRadius: BorderRadius.circular(16.r),
+            borderRadius: AppRadiusTokens.cardBorderRadius,
             border: Border.all(
-              color: isSelected ? AppColors.neonBlue : AppColors.borderDefault,
-              width: isSelected ? 2.0 : 1.0,
+              color: isSelected ? tokens.accent : tokens.border,
+              width: isSelected ? 1.8 : 1.0,
             ),
-            boxShadow: isSelected
-                ? [
-                    BoxShadow(
-                      color: AppColors.neonBlue.withValues(alpha: 0.15),
-                      blurRadius: 16,
-                      offset: const Offset(0, 4),
-                    ),
-                  ]
-                : null,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -192,57 +201,53 @@ class VenueTypeStep extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Container(
-                    width: 44.r,
-                    height: 44.r,
+                    width: 44,
+                    height: 44,
                     decoration: BoxDecoration(
                       color: isSelected
-                          ? AppColors.neonBlue.withValues(alpha: 0.2)
-                          : AppColors.mutedBackground,
-                      borderRadius: BorderRadius.circular(12.r),
+                          ? tokens.accent.withValues(alpha: 0.14)
+                          : tokens.surfaceSubtle,
+                      borderRadius: AppRadiusTokens.controlBorderRadius,
                     ),
                     child: Icon(
                       icon,
-                      color: isSelected
-                          ? AppColors.neonBlue
-                          : AppColors.textSecondary,
-                      size: 24.r,
+                      color: isSelected ? tokens.accentInk : tokens.ink2,
+                      size: 22,
                     ),
                   ),
                   AnimatedContainer(
-                    duration: const Duration(milliseconds: 200),
-                    width: 24.r,
-                    height: 24.r,
+                    duration: const Duration(milliseconds: 180),
+                    width: 24,
+                    height: 24,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: isSelected ? AppColors.neonBlue : Colors.transparent,
+                      color: isSelected ? tokens.accent : Colors.transparent,
                       border: Border.all(
-                        color: isSelected
-                            ? AppColors.neonBlue
-                            : AppColors.textMuted,
+                        color: isSelected ? tokens.accent : tokens.borderControl,
                         width: 2,
                       ),
                     ),
                     child: isSelected
-                        ? Icon(
-                            Icons.check,
-                            size: 16.r,
-                            color: AppColors.textPrimary,
-                          )
+                        ? Icon(Icons.check, size: 15, color: tokens.onAccent)
                         : null,
                   ),
                 ],
               ),
-              SizedBox(height: 16.h),
-              AppText.heading(
+              const SizedBox(height: AppSpacingTokens.s16),
+              Text(
                 title,
-                fontSize: 16.sp,
-                color: isSelected ? AppColors.neonBlue : AppColors.textPrimary,
+                style: AppTypographyTokens.title(
+                  color: isSelected ? tokens.accentInk : tokens.ink,
+                  isArabic: isArabic,
+                ),
               ),
-              SizedBox(height: 6.h),
-              AppText.body(
+              const SizedBox(height: 6),
+              Text(
                 description,
-                fontSize: 13.sp,
-                color: AppColors.textSecondary,
+                style: AppTypographyTokens.caption(
+                  color: tokens.ink2,
+                  isArabic: isArabic,
+                ),
               ),
             ],
           ),

@@ -1,11 +1,11 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:intl/intl.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/booking_info_chip.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/entities/booking.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/booking_info_chip.dart';
 
 class BookingCardScheduleBox extends StatelessWidget {
   final Booking booking;
@@ -23,7 +23,10 @@ class BookingCardScheduleBox extends StatelessWidget {
     if (timeStr.isEmpty) return '';
     try {
       final parts = timeStr.split(':');
-      final time = TimeOfDay(hour: int.parse(parts[0]), minute: int.parse(parts[1]));
+      final time = TimeOfDay(
+        hour: int.parse(parts[0]),
+        minute: int.parse(parts[1]),
+      );
       final now = DateTime.now();
       final dt = DateTime(now.year, now.month, now.day, time.hour, time.minute);
       return DateFormat('hh:mm a').format(dt);
@@ -34,8 +37,10 @@ class BookingCardScheduleBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final String durationHrsStr =
-        (booking.durationMinutes / 60.0).toStringAsFixed(1).replaceAll('.0', '');
+    EasyLocalization.of(context);
+    final String durationHrsStr = (booking.durationMinutes / 60.0)
+        .toStringAsFixed(1)
+        .replaceAll('.0', '');
     final String formattedDate = DateFormat('MMM dd').format(booking.date);
     final String? playMode = booking.playMode;
     final bool hasPlayMode = playMode != null && playMode.isNotEmpty;
@@ -43,7 +48,7 @@ class BookingCardScheduleBox extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
       decoration: BoxDecoration(
-        color: AppColors.mutedBackground.withValues(alpha: 0.35),
+        color: AppColorTokens.of(context).surfaceSubtle.withValues(alpha: 0.35),
         borderRadius: BorderRadius.circular(12.r),
       ),
       child: IntrinsicHeight(
@@ -59,16 +64,20 @@ class BookingCardScheduleBox extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(
-                      isOverdue ? Icons.warning_amber_rounded : Icons.schedule_rounded,
+                      isOverdue
+                          ? Icons.warning_amber_rounded
+                          : Icons.schedule_rounded,
                       size: 15.r,
-                      color: isOverdue ? AppColors.danger : accent,
+                      color: isOverdue ? AppColorTokens.of(context).danger : accent,
                     ),
                     SizedBox(width: 4.w),
                     AppText.subHeading(
                       _formatTime(booking.startTime),
                       fontSize: 17.sp,
                       fontWeight: FontWeight.bold,
-                      color: isOverdue ? AppColors.danger : AppColors.textPrimary,
+                      color: isOverdue
+                          ? AppColorTokens.of(context).danger
+                          : AppColorTokens.of(context).ink,
                     ),
                   ],
                 ),
@@ -76,13 +85,21 @@ class BookingCardScheduleBox extends StatelessWidget {
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.calendar_today_outlined, size: 11.r, color: AppColors.textMuted),
+                    Icon(
+                      Icons.calendar_today_outlined,
+                      size: 11.r,
+                      color: AppColorTokens.of(context).inkMuted,
+                    ),
                     SizedBox(width: 4.w),
-                    AppText.body(formattedDate, fontSize: 11.sp, color: AppColors.textMuted),
+                    AppText.body(
+                      formattedDate,
+                      fontSize: 11.sp,
+                      color: AppColorTokens.of(context).inkMuted,
+                    ),
                     SizedBox(width: 6.w),
                     BookingInfoChip(
                       label: '$durationHrsStr ${AppStrings.hours}',
-                      color: AppColors.neonPurple,
+                      color: AppColorTokens.of(context).accentInk,
                     ),
                   ],
                 ),
@@ -92,7 +109,7 @@ class BookingCardScheduleBox extends StatelessWidget {
             Container(
               width: 1,
               margin: EdgeInsets.symmetric(horizontal: 10.w),
-              color: AppColors.borderDefault,
+              color: AppColorTokens.of(context).border,
             ),
 
             // Room column
@@ -103,37 +120,49 @@ class BookingCardScheduleBox extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      Icon(Icons.sports_esports_outlined, color: AppColors.neonPurple, size: 15.r),
+                      Icon(
+                        Icons.sports_esports_outlined,
+                        color: AppColorTokens.of(context).accentInk,
+                        size: 15.r,
+                      ),
                       SizedBox(width: 4.w),
                       Expanded(
                         child: AppText.subHeading(
-                          booking.roomName.isNotEmpty ? booking.roomName : AppStrings.roomLabel,
+                          booking.roomName.isNotEmpty
+                              ? booking.roomName
+                              : AppStrings.roomLabel,
                           fontSize: 12.5.sp,
-                          color: AppColors.textPrimary,
+                          color: AppColorTokens.of(context).ink,
                           maxLines: 1,
                         ),
                       ),
                     ],
                   ),
-                  if (hasPlayMode || booking.controllersCount > 0 || booking.screenSize.isNotEmpty) ...[
+                  if (hasPlayMode ||
+                      booking.controllersCount > 0 ||
+                      booking.screenSize.isNotEmpty) ...[
                     SizedBox(height: 5.h),
                     Wrap(
                       spacing: 4.w,
                       runSpacing: 4.h,
                       children: [
                         if (hasPlayMode)
-                          BookingInfoChip(label: playMode, color: AppColors.neonBlue),
+                          BookingInfoChip(
+                            label: playMode,
+                            color: AppColorTokens.of(context).accentInk,
+                          ),
                         if (booking.controllersCount > 0)
                           BookingInfoChip(
-                            label: '${booking.controllersCount} ${AppStrings.controllersLabel}',
+                            label:
+                                '${booking.controllersCount} ${AppStrings.controllersLabel}',
                             icon: Icons.gamepad_outlined,
-                            color: AppColors.textSecondary,
+                            color: AppColorTokens.of(context).ink2,
                           ),
                         if (booking.screenSize.isNotEmpty)
                           BookingInfoChip(
                             label: booking.screenSize,
                             icon: Icons.tv_outlined,
-                            color: AppColors.textSecondary,
+                            color: AppColorTokens.of(context).ink2,
                           ),
                       ],
                     ),

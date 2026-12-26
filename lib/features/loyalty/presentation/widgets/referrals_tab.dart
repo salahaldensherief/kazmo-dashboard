@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
+import '../../../../art_core/widgets/data_table_widget.dart';
 import '../../../../art_core/widgets/app_text.dart';
 import '../../../../art_core/widgets/status_badge.dart';
 
@@ -15,92 +16,111 @@ class ReferralsTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
     if (referrals.isEmpty) {
-      return _buildEmptyState();
+      return _buildEmptyState(context);
     }
 
     return SingleChildScrollView(
-      scrollDirection: Axis.vertical,
-      child: Container(
-        width: double.infinity,
-        decoration: BoxDecoration(
-          color: AppColors.cardBackground,
-          borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(color: AppColors.borderDefault),
-        ),
-        child: SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: DataTable(
-            headingRowColor: WidgetStateProperty.all(AppColors.mutedBackground),
-            dataRowMaxHeight: 64.h,
-            columns: [
-              DataColumn(label: AppText.body(AppStrings.inviter, fontSize: 12.sp, fontWeight: FontWeight.bold)),
-              DataColumn(label: AppText.body(AppStrings.invitee, fontSize: 12.sp, fontWeight: FontWeight.bold)),
-              DataColumn(label: AppText.body(AppStrings.referralDate, fontSize: 12.sp, fontWeight: FontWeight.bold)),
-              DataColumn(label: AppText.body(AppStrings.referralStatus, fontSize: 12.sp, fontWeight: FontWeight.bold)),
-              DataColumn(label: AppText.body(AppStrings.rewardIssued, fontSize: 12.sp, fontWeight: FontWeight.bold)),
-              DataColumn(label: AppText.body(AppStrings.inviterPoints, fontSize: 12.sp, fontWeight: FontWeight.bold)),
-              DataColumn(label: AppText.body(AppStrings.inviteePoints, fontSize: 12.sp, fontWeight: FontWeight.bold)),
+      child: DataTableWidget(
+        columns: [
+          AppStrings.inviter,
+          AppStrings.invitee,
+          AppStrings.referralDate,
+          AppStrings.referralStatus,
+          AppStrings.rewardIssued,
+          AppStrings.inviterPoints,
+          AppStrings.inviteePoints,
+        ],
+        rows: referrals.map((ref) {
+          final formattedDate = ref.createdAt != null
+              ? DateFormat('yyyy-MM-dd hh:mm a').format(ref.createdAt!)
+              : '--';
+
+          final isCompleted = ref.status == 'completed';
+
+          return DataRow(
+            cells: [
+              DataCell(
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    AppText.body(ref.inviterName, fontWeight: FontWeight.bold),
+                    AppText.body(
+                      ref.inviterEmail,
+                      fontSize: 12.sp,
+                      color: AppColorTokens.of(context).ink2,
+                    ),
+                  ],
+                ),
+              ),
+              DataCell(
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    AppText.body(ref.inviteeName, fontWeight: FontWeight.bold),
+                    AppText.body(
+                      ref.inviteeEmail,
+                      fontSize: 12.sp,
+                      color: AppColorTokens.of(context).ink2,
+                    ),
+                  ],
+                ),
+              ),
+              DataCell(AppText.body(formattedDate, fontSize: 13.sp)),
+              DataCell(
+                StatusBadge(
+                  text: isCompleted ? AppStrings.completed : AppStrings.pending,
+                  color: isCompleted ? AppColorTokens.of(context).success : AppColorTokens.of(context).warning,
+                ),
+              ),
+              DataCell(
+                StatusBadge(
+                  text: ref.rewardIssued
+                      ? AppStrings.rewardIssuedYes
+                      : AppStrings.rewardIssuedNo,
+                  color: ref.rewardIssued
+                      ? AppColorTokens.of(context).accentInk
+                      : AppColorTokens.of(context).ink2,
+                ),
+              ),
+              DataCell(
+                AppText.body(
+                  ref.inviterPoints == null
+                      ? '—'
+                      : '+${ref.inviterPoints} ${AppStrings.pointsUnit}',
+                  color: AppColorTokens.of(context).success,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              DataCell(
+                AppText.body(
+                  ref.inviteePoints == null
+                      ? '—'
+                      : '+${ref.inviteePoints} ${AppStrings.pointsUnit}',
+                  color: AppColorTokens.of(context).accentInk,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
             ],
-            rows: referrals.map((ref) {
-              final formattedDate = ref.createdAt != null
-                  ? DateFormat('yyyy-MM-dd hh:mm a').format(ref.createdAt!)
-                  : '--';
-
-              final isCompleted = ref.status == 'completed';
-
-              return DataRow(
-                cells: [
-                  DataCell(
-                    Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        AppText.body(ref.inviterName, fontWeight: FontWeight.bold),
-                        AppText.body(ref.inviterEmail, fontSize: 12.sp, color: AppColors.textSecondary),
-                      ],
-                    ),
-                  ),
-                  DataCell(
-                    Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        AppText.body(ref.inviteeName, fontWeight: FontWeight.bold),
-                        AppText.body(ref.inviteeEmail, fontSize: 12.sp, color: AppColors.textSecondary),
-                      ],
-                    ),
-                  ),
-                  DataCell(AppText.body(formattedDate, fontSize: 13.sp)),
-                  DataCell(
-                    StatusBadge(
-                      text: isCompleted ? AppStrings.completed : AppStrings.pending,
-                      color: isCompleted ? AppColors.success : AppColors.warning,
-                    ),
-                  ),
-                  DataCell(
-                    StatusBadge(
-                      text: ref.rewardIssued ? AppStrings.rewardIssuedYes : AppStrings.rewardIssuedNo,
-                      color: ref.rewardIssued ? AppColors.neonBlue : AppColors.textSecondary,
-                    ),
-                  ),
-                  DataCell(AppText.body('+${ref.inviterPoints} ${AppStrings.pointsUnit}', color: AppColors.success, fontWeight: FontWeight.bold)),
-                  DataCell(AppText.body('+${ref.inviteePoints} ${AppStrings.pointsUnit}', color: AppColors.neonBlue, fontWeight: FontWeight.bold)),
-                ],
-              );
-            }).toList(),
-          ),
-        ),
+          );
+        }).toList(),
       ),
     );
   }
 
-  Widget _buildEmptyState() {
+  Widget _buildEmptyState(BuildContext context) {
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.people_outline, color: AppColors.textSecondary, size: 64.r),
+          Icon(
+            Icons.people_outline,
+            color: AppColorTokens.of(context).ink2,
+            size: 64.r,
+          ),
           SizedBox(height: 16.h),
           AppText.body(AppStrings.noResultsMatching, fontSize: 18.sp),
         ],

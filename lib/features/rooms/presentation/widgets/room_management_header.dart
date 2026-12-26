@@ -1,11 +1,13 @@
+import 'package:kazmo_dashboard/core/utils/operational_branch.dart';
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_adaptive_page_header.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
-import 'package:play_spot_dashboard/features/categories/presentation/categories/category_cubit.dart';
-import 'package:play_spot_dashboard/features/rooms/presentation/widgets/room_dialog.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_adaptive_page_header.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_cubit.dart';
+import 'package:kazmo_dashboard/features/categories/presentation/categories/category_cubit.dart';
+import 'package:kazmo_dashboard/features/rooms/presentation/widgets/room_dialog.dart';
 import '../../../permissions/presentation/cubit/permissions_cubit.dart';
 import '../cubit/room_cubit.dart';
 
@@ -16,8 +18,16 @@ class RoomManagementHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final user = context.read<LoginCubit>().state.user;
-    final bool canEdit = user?.canEditSetup ?? false;
+    context.locale;
+    final user = context.watch<LoginCubit>().state.user;
+    final permissions = context.watch<PermissionsCubit>();
+    final bool canEdit =
+        user != null &&
+        permissions.hasPermission(
+          'rooms_manage',
+          userRole: user.role.name,
+          userId: user.id,
+        );
 
     return AppAdaptivePageHeader(
       title: AppStrings.rooms,
@@ -33,6 +43,10 @@ class RoomManagementHeader extends StatelessWidget {
   }
 
   void _showAddRoomDialog(BuildContext context, String loungeId) {
+    final guard = BranchOperationGuard.capture(context, loungeId);
+    if (!guard.canManageRooms || context.operationalLoungeId() != loungeId) {
+      return;
+    }
     final roomCubit = context.read<RoomCubit>();
     final categoryCubit = context.read<CategoryCubit>();
     final loginCubit = context.read<LoginCubit>();
@@ -49,6 +63,7 @@ class RoomManagementHeader extends StatelessWidget {
         ],
         child: RoomDialog(
           loungeId: loungeId,
+          canSubmit: () => guard.canManageRooms,
           categoryCubit: categoryCubit,
           onSave: (newRoom) => roomCubit.addNewRoom(newRoom),
         ),

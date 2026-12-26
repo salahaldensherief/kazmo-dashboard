@@ -1,27 +1,30 @@
+import 'package:kazmo_dashboard/core/utils/operational_branch.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
-import 'package:play_spot_dashboard/core/responsive/responsive.dart';
-import 'package:play_spot_dashboard/core/router/router_keys.dart';
-import 'package:play_spot_dashboard/features/auth/domain/entities/user_entity.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_state.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/new_booking_alert_dialog.dart';
-import 'package:play_spot_dashboard/features/lounges/presentation/cubit/lounge_cubit.dart';
-import 'package:play_spot_dashboard/features/lounges/presentation/cubit/lounge_state.dart';
-import 'package:play_spot_dashboard/features/permissions/presentation/cubit/permissions_cubit.dart';
-import 'package:play_spot_dashboard/features/requests/presentation/client_requests_cubit.dart';
-import 'package:play_spot_dashboard/features/shifts/presentation/shift_management/shift_cubit.dart';
-import 'package:play_spot_dashboard/features/shifts/presentation/shift_management/shift_state.dart';
-import 'package:play_spot_dashboard/features/shifts/presentation/shift_management/widgets/open_shift_dialog.dart';
-import 'package:play_spot_dashboard/features/shifts/presentation/shift_management/widgets/shift_header_banner.dart';
-import 'package:play_spot_dashboard/features/shifts/presentation/shift_management/widgets/shift_summary_modal.dart';
-import 'package:play_spot_dashboard/features/system/presentation/cubit/app_status_cubit.dart';
-import 'package:play_spot_dashboard/features/system/presentation/widgets/maintenance_overlay.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/core/router/router_keys.dart';
+import 'package:kazmo_dashboard/features/auth/domain/entities/user_entity.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_cubit.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/cubit/booking_state.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/new_booking_alert_dialog.dart';
+import 'package:kazmo_dashboard/features/lounges/presentation/cubit/lounge_cubit.dart';
+import 'package:kazmo_dashboard/features/lounges/presentation/cubit/lounge_state.dart';
+import 'package:kazmo_dashboard/features/permissions/presentation/cubit/permissions_cubit.dart';
+import 'package:kazmo_dashboard/features/requests/presentation/client_requests_cubit.dart';
+import 'package:kazmo_dashboard/features/shifts/presentation/shift_management/shift_cubit.dart';
+import 'package:kazmo_dashboard/features/shifts/presentation/shift_management/shift_state.dart';
+import 'package:kazmo_dashboard/features/shifts/presentation/shift_management/widgets/open_shift_dialog.dart';
+import 'package:kazmo_dashboard/features/shifts/presentation/shift_management/widgets/shift_header_banner.dart';
+import 'package:kazmo_dashboard/features/shifts/presentation/shift_management/widgets/shift_summary_modal.dart';
+import 'package:kazmo_dashboard/features/system/presentation/cubit/app_status_cubit.dart';
+import 'package:kazmo_dashboard/features/system/presentation/widgets/maintenance_overlay.dart';
 import '../dashboard_sidebar.dart';
 import '../dashboard_top_bar.dart';
+import 'kazmo_icon_rail.dart';
+import 'kazmo_mobile_bottom_nav.dart';
 
 class DashboardShellContent extends StatefulWidget {
   final String location;
@@ -46,19 +49,22 @@ class DashboardShellContent extends StatefulWidget {
 }
 
 class _DashboardShellContentState extends State<DashboardShellContent> {
+  late final ClientRequestsCubit _requestsCubit;
   @override
   void initState() {
     super.initState();
+    _requestsCubit = context.read<ClientRequestsCubit>();
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
       _checkUnauthorizedNotice();
       _initializePermissionsAndLounges();
-      final loungeId = widget.user?.loungeId;
-      if (loungeId != null && loungeId.isNotEmpty) {
-        context.read<ShiftCubit>().checkActiveShift(loungeId);
+      final loungeId = context.operationalLoungeId();
+      if (!widget.isSuperAdmin && loungeId != null && loungeId.isNotEmpty) {
+        if (!widget.isSuperAdmin) {
+          context.read<ShiftCubit>().checkActiveShift(loungeId);
+        }
         context.read<BookingCubit>().startWatchingBookings(loungeId: loungeId);
-        context
-            .read<ClientRequestsCubit>()
-            .startWatchingRequests(loungeId: loungeId);
+        _requestsCubit.startWatchingRequests(loungeId: loungeId);
       } else if (widget.isSuperAdmin) {
         context.read<BookingCubit>().startWatchingBookings();
       }
@@ -67,12 +73,19 @@ class _DashboardShellContentState extends State<DashboardShellContent> {
 
   void _initializePermissionsAndLounges() {
     final loginState = context.read<LoginCubit>().state;
-    final user = loginState.user;
-    final loungeId = user?.loungeId ?? loginState.userLounge?.id;
-    final roleStr = user?.rawRole ?? user?.role.name ?? 'staff';
-    context
-        .read<PermissionsCubit>()
-        .loadUserPermissions(roleStr, loungeId: loungeId, userId: user?.id);
+    final user = loginState.user ?? widget.user;
+    if (user == null) return;
+    final raw = user.rawRole;
+    final roleStr = (raw != null && raw.isNotEmpty) ? raw : user.role.name;
+    final loungeId = context.read<PermissionsCubit>().accessLoungeIdFor(
+      user.id,
+      fallbackLoungeId: user.loungeId ?? loginState.userLounge?.id,
+    );
+    context.read<PermissionsCubit>().ensureUserPermissions(
+      roleStr,
+      loungeId: loungeId,
+      userId: user.id,
+    );
 
     final loungeCubit = context.read<LoungeCubit>();
     loungeCubit.initSelectedLounge(loungeId);
@@ -82,23 +95,30 @@ class _DashboardShellContentState extends State<DashboardShellContent> {
   }
 
   @override
+  void dispose() {
+    _requestsCubit.stopWatchingRequests();
+    super.dispose();
+  }
+
+  @override
   void didUpdateWidget(covariant DashboardShellContent oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.location != oldWidget.location) {
       _checkUnauthorizedNotice();
     }
-    if (widget.user?.id != oldWidget.user?.id ||
-        widget.user?.role != oldWidget.user?.role ||
-        widget.user?.loungeId != oldWidget.user?.loungeId) {
+    if (widget.user != null &&
+        (widget.user?.id != oldWidget.user?.id ||
+            widget.user?.role != oldWidget.user?.role ||
+            widget.user?.loungeId != oldWidget.user?.loungeId)) {
       _initializePermissionsAndLounges();
     }
-    if (widget.user?.loungeId != oldWidget.user?.loungeId) {
-      final loungeId = widget.user?.loungeId;
-      if (loungeId != null && loungeId.isNotEmpty) {
+    if (widget.user?.id != oldWidget.user?.id ||
+        widget.user?.loungeId != oldWidget.user?.loungeId) {
+      _requestsCubit.stopWatchingRequests();
+      final loungeId = context.operationalLoungeId();
+      if (!widget.isSuperAdmin && loungeId != null && loungeId.isNotEmpty) {
         context.read<BookingCubit>().startWatchingBookings(loungeId: loungeId);
-        context
-            .read<ClientRequestsCubit>()
-            .startWatchingRequests(loungeId: loungeId);
+        _requestsCubit.startWatchingRequests(loungeId: loungeId);
       } else if (widget.isSuperAdmin) {
         context.read<BookingCubit>().startWatchingBookings();
       }
@@ -114,18 +134,23 @@ class _DashboardShellContentState extends State<DashboardShellContent> {
           SnackBar(
             content: Row(
               children: [
-                const Icon(Icons.lock_outline_rounded, color: AppColors.textPrimary),
+                Icon(
+                  Icons.lock_outline_rounded,
+                  color: AppColorTokens.of(context).onAccent,
+                ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     AppStrings.unauthorizedAccessMsg,
-                    style: const TextStyle(
-                        color: AppColors.textPrimary, fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                      color: AppColorTokens.of(context).onAccent,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
               ],
             ),
-            backgroundColor: AppColors.danger,
+            backgroundColor: AppColorTokens.of(context).danger,
             duration: const Duration(seconds: 5),
           ),
         );
@@ -135,6 +160,7 @@ class _DashboardShellContentState extends State<DashboardShellContent> {
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
     return MultiBlocListener(
       listeners: [
         BlocListener<ShiftCubit, ShiftState>(
@@ -146,14 +172,18 @@ class _DashboardShellContentState extends State<DashboardShellContent> {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content: Text(
-                      AppStrings.errorCheckingShift(state.errorMessage ?? '')),
-                  backgroundColor: AppColors.danger,
+                    AppStrings.errorCheckingShift(state.errorMessage ?? ''),
+                  ),
+                  backgroundColor: AppColorTokens.of(context).danger,
                 ),
               );
             }
 
             if (state.status == ShiftStatus.initial && isCashier) {
-              _showOpenShiftDialog(context, widget.user?.loungeId ?? '');
+              _showOpenShiftDialog(
+                context,
+                context.operationalLoungeId() ?? '',
+              );
             } else if (state.status == ShiftStatus.closed &&
                 state.lastClosedShift != null) {
               final lastShift = state.lastClosedShift;
@@ -162,15 +192,16 @@ class _DashboardShellContentState extends State<DashboardShellContent> {
               } else {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                      content: Text(AppStrings.shiftClosedSuccess),
-                      backgroundColor: AppColors.success),
+                    content: Text(AppStrings.shiftClosedSuccess),
+                    backgroundColor: AppColorTokens.of(context).success,
+                  ),
                 );
                 context.read<ShiftCubit>().resetToInitial();
-                final currentLoungeId = widget.user?.loungeId;
+                final currentLoungeId = context.operationalLoungeId();
                 if (currentLoungeId != null && currentLoungeId.isNotEmpty) {
-                  context
-                      .read<ShiftCubit>()
-                      .getLiveShiftOverview(currentLoungeId);
+                  context.read<ShiftCubit>().getLiveShiftOverview(
+                    currentLoungeId,
+                  );
                 }
               }
             }
@@ -204,55 +235,92 @@ class _DashboardShellContentState extends State<DashboardShellContent> {
               curr.selectedLoungeId != null &&
               prev.selectedLoungeId != curr.selectedLoungeId,
           listener: (context, state) {
+            if (widget.isSuperAdmin) return;
             final activeId = state.selectedLoungeId;
             if (activeId != null && activeId.isNotEmpty) {
-              context.read<ShiftCubit>().checkActiveShift(activeId);
-              context
-                  .read<BookingCubit>()
-                  .startWatchingBookings(loungeId: activeId);
-              context
-                  .read<ClientRequestsCubit>()
-                  .startWatchingRequests(loungeId: activeId);
+              if (!widget.isSuperAdmin) {
+                context.read<ShiftCubit>().checkActiveShift(activeId);
+              }
+              context.read<BookingCubit>().startWatchingBookings(
+                loungeId: activeId,
+              );
+              _requestsCubit.startWatchingRequests(loungeId: activeId);
               final roleStr =
                   widget.user?.rawRole ?? widget.user?.role.name ?? 'staff';
-              context
-                  .read<PermissionsCubit>()
-                  .loadUserPermissions(roleStr, loungeId: activeId, userId: widget.user?.id);
+              context.read<PermissionsCubit>().ensureUserPermissions(
+                roleStr,
+                loungeId: activeId,
+                userId: widget.user?.id,
+              );
             }
           },
         ),
       ],
       child: BlocBuilder<AppStatusCubit, AppStatusCubitState>(
         builder: (context, appStatusState) {
-          final isMaintenanceActive = appStatusState.appStatus.isMaintenanceMode && !widget.isSuperAdmin;
+          final isMaintenanceActive =
+              appStatusState.appStatus.isMaintenanceMode &&
+              !widget.isSuperAdmin;
+
+          final colors = AppColorTokens.of(context);
+          final width = MediaQuery.sizeOf(context).width;
+          final showSidebar = width >= 1200;
+          final showRail = width >= 601 && width < 1200;
+          final showBottomNav = width <= 600;
 
           return Scaffold(
-            backgroundColor: AppColors.scaffoldBackground,
-            drawer: Responsive.isMobile(context)
-                ? Drawer(child: DashboardSidebar(activeRoute: widget.activeRoute))
+            backgroundColor: colors.canvas,
+            drawer: !showSidebar
+                ? Drawer(
+                    child: DashboardSidebar(activeRoute: widget.activeRoute),
+                  )
+                : null,
+            bottomNavigationBar: showBottomNav
+                ? Builder(
+                    builder: (navContext) => KazmoMobileBottomNav(
+                      activeRoute: widget.activeRoute,
+                      isSuperAdmin: widget.isSuperAdmin,
+                      onOpenMore: () => Scaffold.of(navContext).openDrawer(),
+                    ),
+                  )
                 : null,
             body: Stack(
               children: [
                 Row(
                   children: [
-                    if (!Responsive.isMobile(context))
-                      DashboardSidebar(activeRoute: widget.activeRoute),
+                    if (showSidebar)
+                      DashboardSidebar(activeRoute: widget.activeRoute)
+                    else if (showRail)
+                      Builder(
+                        builder: (railContext) => KazmoIconRail(
+                          activeRoute: widget.activeRoute,
+                          isSuperAdmin: widget.isSuperAdmin,
+                          onOpenDrawer: () =>
+                              Scaffold.of(railContext).openDrawer(),
+                        ),
+                      ),
                     Expanded(
                       child: Column(
                         children: [
                           DashboardTopBar(
                             title: widget.title,
-                            showMenuButton: Responsive.isMobile(context),
+                            showMenuButton: !showSidebar,
                             actions: widget.activeRoute == RouterKeys.profile
                                 ? [
                                     IconButton(
-                                      icon: const Icon(Icons.edit_outlined,
-                                          color: AppColors.textPrimary),
+                                      icon: Icon(
+                                        Icons.edit_outlined,
+                                        color: colors.ink,
+                                      ),
                                       onPressed: () {
-                                        ScaffoldMessenger.of(context).showSnackBar(
+                                        ScaffoldMessenger.of(
+                                          context,
+                                        ).showSnackBar(
                                           SnackBar(
-                                              content:
-                                                  Text(AppStrings.underConstruction)),
+                                            content: Text(
+                                              AppStrings.underConstruction,
+                                            ),
+                                          ),
                                         );
                                       },
                                     ),
@@ -261,7 +329,10 @@ class _DashboardShellContentState extends State<DashboardShellContent> {
                           ),
                           if (!widget.isSuperAdmin) const ShiftHeaderBanner(),
                           Expanded(
-                            child: widget.child,
+                            child: ColoredBox(
+                              color: colors.canvas,
+                              child: widget.child,
+                            ),
                           ),
                         ],
                       ),
@@ -293,9 +364,13 @@ class _DashboardShellContentState extends State<DashboardShellContent> {
       barrierDismissible: isDismissible,
       builder: (diagContext) => OpenShiftDialog(
         isDismissible: isDismissible,
-        onConfirm: (startingCash) {
-          shiftCubit.openShift(loungeId, startingCash);
-          Navigator.pop(diagContext);
+        onConfirm: (startingCash) async {
+          await shiftCubit.openShift(loungeId, startingCash);
+          if (diagContext.mounted &&
+              shiftCubit.state.activeShift != null &&
+              shiftCubit.state.status != ShiftStatus.error) {
+            Navigator.pop(diagContext);
+          }
         },
       ),
     );

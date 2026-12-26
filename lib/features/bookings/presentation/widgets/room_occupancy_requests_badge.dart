@@ -1,11 +1,12 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
-import 'package:play_spot_dashboard/features/requests/presentation/client_requests_cubit.dart';
-import 'package:play_spot_dashboard/features/requests/presentation/client_requests_state.dart';
-import 'package:play_spot_dashboard/features/rooms/domain/entities/room_entity.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/entities/booking.dart';
+import 'package:kazmo_dashboard/features/requests/presentation/client_requests_cubit.dart';
+import 'package:kazmo_dashboard/features/requests/presentation/client_requests_state.dart';
+import 'package:kazmo_dashboard/features/rooms/domain/entities/room_entity.dart';
 
 class RoomOccupancyRequestsBadge extends StatelessWidget {
   final Booking booking;
@@ -19,6 +20,7 @@ class RoomOccupancyRequestsBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
     return BlocBuilder<ClientRequestsCubit, ClientRequestsState>(
       buildWhen: (previous, current) => previous.requests != current.requests,
       builder: (context, requestsState) {
@@ -35,25 +37,27 @@ class RoomOccupancyRequestsBadge extends StatelessWidget {
           margin: EdgeInsets.only(top: 8.h),
           padding: EdgeInsets.all(8.r),
           decoration: BoxDecoration(
-            color: AppColors.warning.withValues(alpha: 0.15),
+            color: AppColorTokens.of(context).warning.withValues(alpha: 0.15),
             borderRadius: BorderRadius.circular(8.r),
-            border: Border.all(color: AppColors.warning),
+            border: Border.all(color: AppColorTokens.of(context).warning),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.notifications_active_rounded,
-                    color: AppColors.warning,
+                    color: AppColorTokens.of(context).warning,
                     size: 14,
                   ),
                   SizedBox(width: 4.w),
                   Text(
-                    'طلبات الجلسة (${sessionRequests.length})',
+                    'session_requests_count'.tr(
+                      args: [(sessionRequests.length).toString()],
+                    ),
                     style: TextStyle(
-                      color: AppColors.warning,
+                      color: AppColorTokens.of(context).warning,
                       fontSize: 11.sp,
                       fontWeight: FontWeight.bold,
                     ),
@@ -62,7 +66,9 @@ class RoomOccupancyRequestsBadge extends StatelessWidget {
               ),
               SizedBox(height: 4.h),
               ...sessionRequests.map((req) {
-                final title = req.titleAr.isNotEmpty ? req.titleAr : req.titleEn;
+                final title = req.titleAr.isNotEmpty
+                    ? req.titleAr
+                    : req.titleEn;
                 final body = req.bodyAr.isNotEmpty ? req.bodyAr : req.bodyEn;
                 return Padding(
                   padding: EdgeInsets.only(top: 4.h),
@@ -73,7 +79,7 @@ class RoomOccupancyRequestsBadge extends StatelessWidget {
                         child: Text(
                           '• $title ${body.isNotEmpty ? "($body)" : ""}',
                           style: TextStyle(
-                            color: AppColors.textPrimary,
+                            color: AppColorTokens.of(context).ink,
                             fontSize: 10.sp,
                           ),
                           maxLines: 2,
@@ -84,9 +90,9 @@ class RoomOccupancyRequestsBadge extends StatelessWidget {
                       InkWell(
                         onTap: () {
                           context.read<ClientRequestsCubit>().markAsAttended(
-                                req.id,
-                                isCanteenOrder: req.isCanteenOrder,
-                              );
+                            req.id,
+                            isCanteenOrder: req.isCanteenOrder,
+                          );
                         },
                         child: Container(
                           padding: EdgeInsets.symmetric(
@@ -94,11 +100,11 @@ class RoomOccupancyRequestsBadge extends StatelessWidget {
                             vertical: 2.h,
                           ),
                           decoration: BoxDecoration(
-                            color: AppColors.success,
+                            color: AppColorTokens.of(context).success,
                             borderRadius: BorderRadius.circular(4.r),
                           ),
                           child: Text(
-                            'تم التنفيذ',
+                            'request_fulfilled'.tr(),
                             style: TextStyle(
                               color: Colors.black,
                               fontSize: 9.sp,

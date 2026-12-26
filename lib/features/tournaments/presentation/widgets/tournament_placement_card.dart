@@ -1,7 +1,8 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../../domain/entities/tournament_prize_entity.dart';
 import '../../domain/entities/tournament_prize_reward_entity.dart';
@@ -13,7 +14,11 @@ class TournamentPlacementCard extends StatelessWidget {
   final bool canDeletePlacement;
   final VoidCallback onAddReward;
   final VoidCallback onRemovePlacement;
-  final void Function(int rewardIndex, TournamentPrizeRewardEntity updatedReward) onUpdateReward;
+  final void Function(
+    int rewardIndex,
+    TournamentPrizeRewardEntity updatedReward,
+  )
+  onUpdateReward;
   final void Function(int rewardIndex) onRemoveReward;
 
   const TournamentPlacementCard({
@@ -44,13 +49,14 @@ class TournamentPlacementCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
     return Container(
       margin: EdgeInsets.only(bottom: 16.h),
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: AppColors.cardBackground,
+        color: AppColorTokens.of(context).surface,
         borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: AppColors.borderDefault),
+        border: Border.all(color: AppColorTokens.of(context).border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -61,7 +67,7 @@ class TournamentPlacementCard extends StatelessWidget {
               Text(
                 _getPlacementLabel(prize.placement),
                 style: TextStyle(
-                  color: AppColors.neonBlue,
+                  color: AppColorTokens.of(context).accentInk,
                   fontSize: 16.sp,
                   fontWeight: FontWeight.bold,
                 ),
@@ -73,13 +79,20 @@ class TournamentPlacementCard extends StatelessWidget {
                     icon: Icons.add,
                     variant: AppButtonVariant.outlined,
                     fontSize: 11.sp,
-                    padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 8.w,
+                      vertical: 4.h,
+                    ),
                     onPressed: onAddReward,
                   ),
                   if (canDeletePlacement) ...[
                     SizedBox(width: 8.w),
                     IconButton(
-                      icon: const Icon(Icons.delete_outline, color: AppColors.danger, size: 20),
+                      icon: Icon(
+                        Icons.delete_outline,
+                        color: AppColorTokens.of(context).danger,
+                        size: 20,
+                      ),
                       tooltip: AppStrings.cancel,
                       onPressed: onRemovePlacement,
                     ),
@@ -93,8 +106,11 @@ class TournamentPlacementCard extends StatelessWidget {
             Padding(
               padding: EdgeInsets.symmetric(vertical: 8.h),
               child: Text(
-                'لا يوجد جوائز محددة لهذا المركز',
-                style: TextStyle(color: AppColors.textSecondary, fontSize: 12.sp),
+                'tournament_placement_no_prizes'.tr(),
+                style: TextStyle(
+                  color: AppColorTokens.of(context).ink2,
+                  fontSize: 12.sp,
+                ),
               ),
             )
           else

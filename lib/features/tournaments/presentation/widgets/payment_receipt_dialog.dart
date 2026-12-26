@@ -1,7 +1,8 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../../../../art_core/widgets/app_cached_image.dart';
 import '../../../../art_core/widgets/app_dialog.dart';
@@ -40,7 +41,7 @@ class _PaymentReceiptDialogState extends State<PaymentReceiptDialog> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(AppStrings.reasonRequired),
-          backgroundColor: AppColors.danger,
+          backgroundColor: AppColorTokens.of(context).danger,
         ),
       );
       return;
@@ -51,6 +52,7 @@ class _PaymentReceiptDialogState extends State<PaymentReceiptDialog> {
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
     final p = widget.participant;
 
     return AppDialog(
@@ -72,7 +74,7 @@ class _PaymentReceiptDialogState extends State<PaymentReceiptDialog> {
           SizedBox(width: 12.w),
           AppButton(
             text: AppStrings.approvePayment,
-            backgroundColor: AppColors.success,
+            backgroundColor: AppColorTokens.of(context).success,
             onPressed: () {
               widget.onApprove();
               Navigator.pop(context);
@@ -92,38 +94,70 @@ class _PaymentReceiptDialogState extends State<PaymentReceiptDialog> {
         children: [
           Row(
             children: [
-              Text('${AppStrings.customerName}: ', style: TextStyle(color: AppColors.textSecondary, fontSize: 14.sp)),
-              Text(p.userName, style: TextStyle(color: AppColors.textPrimary, fontSize: 14.sp, fontWeight: FontWeight.bold)),
+              Text(
+                '${AppStrings.customerName}: ',
+                style: TextStyle(
+                  color: AppColorTokens.of(context).ink2,
+                  fontSize: 14.sp,
+                ),
+              ),
+              Text(
+                p.userName,
+                style: TextStyle(
+                  color: AppColorTokens.of(context).ink,
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
               const Spacer(),
-              if (p.userPhone != null) Text(p.userPhone!, style: TextStyle(color: AppColors.textSecondary, fontSize: 14.sp)),
+              if (p.userPhone != null)
+                Text(
+                  p.userPhone ?? '',
+                  style: TextStyle(
+                    color: AppColorTokens.of(context).ink2,
+                    fontSize: 14.sp,
+                  ),
+                ),
             ],
           ),
           SizedBox(height: 16.h),
-          Text(AppStrings.reviewReceipt, style: TextStyle(color: AppColors.textPrimary, fontSize: 14.sp)),
+          Text(
+            AppStrings.reviewReceipt,
+            style: TextStyle(color: AppColorTokens.of(context).ink, fontSize: 14.sp),
+          ),
           SizedBox(height: 8.h),
           Container(
             height: 320.h,
             width: double.infinity,
             decoration: BoxDecoration(
-              color: AppColors.mutedBackground,
+              color: AppColorTokens.of(context).surfaceSubtle,
               borderRadius: BorderRadius.circular(12.r),
-              border: Border.all(color: AppColors.borderDefault),
+              border: Border.all(color: AppColorTokens.of(context).border),
             ),
             clipBehavior: Clip.antiAlias,
-            child: (p.signedReceiptUrl != null && p.signedReceiptUrl!.isNotEmpty)
+            child:
+                (p.signedReceiptUrl != null &&
+                    (p.signedReceiptUrl?.isNotEmpty ?? false))
                 ? AppCachedImage(
-                    imageUrl: p.signedReceiptUrl!,
+                    imageUrl: p.signedReceiptUrl ?? '',
                     fit: BoxFit.contain,
                   )
                 : Center(
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.receipt_long, size: 48.r, color: AppColors.textSecondary),
+                        Icon(
+                          Icons.receipt_long,
+                          size: 48.r,
+                          color: AppColorTokens.of(context).ink2,
+                        ),
                         SizedBox(height: 8.h),
                         Text(
-                          AppStrings.noPromotions,
-                          style: TextStyle(color: AppColors.textSecondary, fontSize: 14.sp),
+                          AppStrings.noReceiptImage,
+                          style: TextStyle(
+                            color: AppColorTokens.of(context).ink2,
+                            fontSize: 14.sp,
+                          ),
                         ),
                       ],
                     ),

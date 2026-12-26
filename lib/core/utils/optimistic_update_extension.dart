@@ -2,7 +2,7 @@
 
 import 'package:dartz/dartz.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
 
 extension OptimisticUpdateExtension<S> on Cubit<S> {
   /// Helper method for applying optimistic state updates before a server call,

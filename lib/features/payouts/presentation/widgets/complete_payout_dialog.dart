@@ -1,11 +1,12 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
-import 'package:play_spot_dashboard/core/di/di.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_dialog.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text_field.dart';
+import 'package:kazmo_dashboard/core/di/di.dart';
 import '../../domain/repositories/payout_repository.dart';
 
 class CompletePayoutDialog extends StatefulWidget {
@@ -54,8 +55,12 @@ class _CompletePayoutDialogState extends State<CompletePayoutDialog> {
       payoutId: widget.payoutId,
       transferMethod: _transferMethod,
       transferReference: _refController.text.trim(),
-      receiptUrl: _receiptController.text.trim().isEmpty ? null : _receiptController.text.trim(),
-      notes: _notesController.text.trim().isEmpty ? null : _notesController.text.trim(),
+      receiptUrl: _receiptController.text.trim().isEmpty
+          ? null
+          : _receiptController.text.trim(),
+      notes: _notesController.text.trim().isEmpty
+          ? null
+          : _notesController.text.trim(),
     );
 
     if (!mounted) return;
@@ -79,13 +84,14 @@ class _CompletePayoutDialogState extends State<CompletePayoutDialog> {
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
     return AppDialog(
       title: AppStrings.completePayoutPayment,
       actions: [
         AppButton(
           text: AppStrings.cancel,
-          backgroundColor: AppColors.mutedBackground,
-          foregroundColor: AppColors.textPrimary,
+          backgroundColor: AppColorTokens.of(context).surfaceSubtle,
+          foregroundColor: AppColorTokens.of(context).ink,
           onPressed: _isSubmitting ? null : () => Navigator.pop(context),
         ),
         AppButton(
@@ -98,14 +104,23 @@ class _CompletePayoutDialogState extends State<CompletePayoutDialog> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(AppStrings.transferMethod, style: const TextStyle(color: AppColors.textSecondary)),
+          Text(
+            AppStrings.transferMethod,
+            style: TextStyle(color: AppColorTokens.of(context).ink2),
+          ),
           DropdownButton<String>(
             value: _transferMethod,
-            dropdownColor: AppColors.cardBackground,
-            style: const TextStyle(color: AppColors.textPrimary),
-            items: ['bank_transfer', 'instapay', 'vodafone_cash', 'cash', 'other']
-                .map((m) => DropdownMenuItem(value: m, child: Text(m.toUpperCase())))
-                .toList(),
+            dropdownColor: AppColorTokens.of(context).surface,
+            style: TextStyle(color: AppColorTokens.of(context).ink),
+            items:
+                ['bank_transfer', 'instapay', 'vodafone_cash', 'cash', 'other']
+                    .map(
+                      (m) => DropdownMenuItem(
+                        value: m,
+                        child: Text(m.toUpperCase()),
+                      ),
+                    )
+                    .toList(),
             onChanged: _isSubmitting
                 ? null
                 : (val) {
@@ -113,16 +128,25 @@ class _CompletePayoutDialogState extends State<CompletePayoutDialog> {
                   },
           ),
           SizedBox(height: 16.h),
-          AppTextField(label: AppStrings.transferRefRequired, controller: _refController),
+          AppTextField(
+            label: AppStrings.transferRefRequired,
+            controller: _refController,
+          ),
           SizedBox(height: 16.h),
-          AppTextField(label: AppStrings.receiptUrlOptional, controller: _receiptController),
+          AppTextField(
+            label: AppStrings.receiptUrlOptional,
+            controller: _receiptController,
+          ),
           SizedBox(height: 16.h),
-          AppTextField(label: AppStrings.notesOptional, controller: _notesController),
+          AppTextField(
+            label: AppStrings.notesOptional,
+            controller: _notesController,
+          ),
           if (_errorMessage != null) ...[
             SizedBox(height: 12.h),
             Text(
               _errorMessage ?? '',
-              style: const TextStyle(color: AppColors.danger, fontSize: 13),
+              style: TextStyle(color: AppColorTokens.of(context).danger, fontSize: 13),
             ),
           ],
         ],

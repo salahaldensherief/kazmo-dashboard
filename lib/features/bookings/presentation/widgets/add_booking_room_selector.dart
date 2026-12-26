@@ -1,12 +1,13 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
-import 'package:play_spot_dashboard/features/rooms/domain/entities/room_entity.dart';
-import 'package:play_spot_dashboard/features/rooms/presentation/cubit/room_cubit.dart';
-import 'package:play_spot_dashboard/features/rooms/presentation/cubit/room_state.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text.dart';
+import 'package:kazmo_dashboard/features/rooms/domain/entities/room_entity.dart';
+import 'package:kazmo_dashboard/features/rooms/presentation/cubit/room_cubit.dart';
+import 'package:kazmo_dashboard/features/rooms/presentation/cubit/room_state.dart';
 
 class AddBookingRoomSelector extends StatelessWidget {
   final RoomEntity? initialRoom;
@@ -22,6 +23,7 @@ class AddBookingRoomSelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -32,19 +34,27 @@ class AddBookingRoomSelector extends StatelessWidget {
             width: double.infinity,
             padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
             decoration: BoxDecoration(
-              color: AppColors.cardBackground,
+              color: AppColorTokens.of(context).surface,
               borderRadius: BorderRadius.circular(8.r),
-              border: Border.all(color: AppColors.neonBlue.withValues(alpha: 0.5)),
+              border: Border.all(
+                color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.5),
+              ),
             ),
             child: Row(
               children: [
-                Icon(Icons.sports_esports_rounded, color: AppColors.neonBlue, size: 20.r),
+                Icon(
+                  Icons.sports_esports_rounded,
+                  color: AppColorTokens.of(context).accentInk,
+                  size: 20.r,
+                ),
                 SizedBox(width: 10.w),
                 Expanded(
                   child: Text(
-                    initialRoom!.nameAr.isNotEmpty ? initialRoom!.nameAr : initialRoom!.nameEn,
+                    initialRoom!.nameAr.isNotEmpty
+                        ? initialRoom!.nameAr
+                        : initialRoom!.nameEn,
                     style: TextStyle(
-                      color: AppColors.textPrimary,
+                      color: AppColorTokens.of(context).ink,
                       fontWeight: FontWeight.bold,
                       fontSize: 14.sp,
                     ),
@@ -52,15 +62,18 @@ class AddBookingRoomSelector extends StatelessWidget {
                 ),
                 if (initialRoom!.activityNames.isNotEmpty)
                   Container(
-                    padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 8.w,
+                      vertical: 4.h,
+                    ),
                     decoration: BoxDecoration(
-                      color: AppColors.neonBlue.withValues(alpha: 0.15),
+                      color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(6.r),
                     ),
                     child: Text(
                       initialRoom!.activityNames.first,
                       style: TextStyle(
-                        color: AppColors.neonBlue,
+                        color: AppColorTokens.of(context).accentInk,
                         fontSize: 11.sp,
                         fontWeight: FontWeight.w600,
                       ),
@@ -73,32 +86,45 @@ class AddBookingRoomSelector extends StatelessWidget {
           BlocBuilder<RoomCubit, RoomState>(
             builder: (context, state) {
               final rooms = state.rooms
-                  .where((r) => r.status == RoomStatusEnum.available || r.id == selectedRoom?.id)
+                  .where(
+                    (r) =>
+                        r.status == RoomStatusEnum.available ||
+                        r.id == selectedRoom?.id,
+                  )
                   .toList();
 
               final selectedRoomInList = rooms.cast<RoomEntity?>().firstWhere(
                 (r) => r?.id == selectedRoom?.id,
-                orElse: () => rooms.isNotEmpty ? rooms.first : null,
+                orElse: () => null,
               );
 
               return Container(
                 padding: EdgeInsets.symmetric(horizontal: 12.w),
                 decoration: BoxDecoration(
-                  color: AppColors.cardBackground,
+                  color: AppColorTokens.of(context).surface,
                   borderRadius: BorderRadius.circular(8.r),
-                  border: Border.all(color: AppColors.borderDefault),
+                  border: Border.all(color: AppColorTokens.of(context).border),
                 ),
                 child: DropdownButtonHideUnderline(
                   child: DropdownButton<RoomEntity>(
                     value: selectedRoomInList,
-                    hint: AppText.body(AppStrings.roomLabel, color: AppColors.textSecondary),
+                    hint: AppText.body(
+                      AppStrings.roomLabel,
+                      color: AppColorTokens.of(context).ink2,
+                    ),
                     isExpanded: true,
-                    dropdownColor: AppColors.cardBackground,
+                    dropdownColor: AppColorTokens.of(context).surface,
                     items: rooms
-                        .map((room) => DropdownMenuItem<RoomEntity>(
-                              value: room,
-                              child: AppText.body(room.nameAr.isNotEmpty ? room.nameAr : room.nameEn),
-                            ))
+                        .map(
+                          (room) => DropdownMenuItem<RoomEntity>(
+                            value: room,
+                            child: AppText.body(
+                              room.nameAr.isNotEmpty
+                                  ? room.nameAr
+                                  : room.nameEn,
+                            ),
+                          ),
+                        )
                         .toList(),
                     onChanged: onRoomSelected,
                   ),

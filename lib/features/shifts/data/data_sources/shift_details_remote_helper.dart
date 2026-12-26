@@ -49,56 +49,13 @@ class ShiftDetailsRemoteHelper {
   }
 
   Future<List<ShiftPaymentModel>> fetchShiftPayments(String shiftId) async {
-    try {
-      debugPrint(
-        '🔵 [ShiftDetailsRemoteHelper] Fetching shift payments for shiftId: $shiftId',
-      );
-      final response = await _supabase
-          .from('shift_payments')
-          .select('*')
-          .eq('shift_id', shiftId)
-          .order('created_at', ascending: false);
-
-      return (response as List)
-          .map(
-            (json) => ShiftPaymentModel.fromJson(
-              Map<String, dynamic>.from(json as Map),
-            ),
-          )
-          .toList();
-    } catch (e) {
-      debugPrint(
-        '⚠️ [ShiftDetailsRemoteHelper] fetchShiftPayments table query failed ($e), falling back to bookings',
-      );
-      try {
-        final response = await _supabase
-            .from('bookings')
-            .select('*')
-            .eq('shift_id', shiftId)
-            .order('created_at', ascending: false);
-
-        return (response as List).map((b) {
-          final amount = (b['total_price'] ?? b['price'] ?? 0).toDouble();
-          final method = (b['payment_method'] ?? 'cash').toString();
-          return ShiftPaymentModel(
-            id: (b['id'] ?? '').toString(),
-            shiftId: shiftId,
-            amount: amount,
-            paymentMethod: method,
-            category: 'play_time',
-            bookingId: (b['id'] ?? '').toString(),
-            createdAt: b['created_at'] != null
-                ? DateTime.parse(b['created_at'].toString())
-                : DateTime.now(),
-          );
-        }).toList();
-      } catch (fallbackErr) {
-        debugPrint(
-          '⚠️ [ShiftDetailsRemoteHelper] Fallback fetchShiftPayments failed: $fallbackErr',
-        );
-        return [];
-      }
-    }
+    // A booking price is not a receipt. Surface ledger errors to the caller.
+    final response = await _supabase
+        .from('shift_payments')
+        .select('*')
+        .eq('shift_id', shiftId)
+        .order('created_at', ascending: false);
+    return response.map(ShiftPaymentModel.fromJson).toList();
   }
 
   Future<List<Map<String, dynamic>>> fetchShiftBookings(String shiftId) async {

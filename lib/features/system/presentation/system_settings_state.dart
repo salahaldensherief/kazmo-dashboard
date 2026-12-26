@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:play_spot_dashboard/features/lounges/domain/entities/lounge.dart';
+import 'package:kazmo_dashboard/features/lounges/domain/entities/lounge.dart';
 import '../domain/entities/app_status_entity.dart';
 import '../domain/entities/announcement_entity.dart';
 
@@ -46,12 +46,12 @@ class SystemSettingsState extends Equatable {
 
   @override
   List<Object?> get props => [
-        status,
-        actionStatus,
-        appStatus,
-        announcements,
-        lounges,
-        errorMessage,
-        successMessage,
-      ];
+    status,
+    actionStatus,
+    appStatus,
+    announcements,
+    lounges,
+    errorMessage,
+    successMessage,
+  ];
 }

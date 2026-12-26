@@ -1,7 +1,8 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/section_container.dart';
 import '../../domain/entities/tournament_entity.dart';
 import 'tournament_card.dart';
@@ -26,6 +27,7 @@ class TournamentListTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
     if (tournaments.isEmpty) {
       return SectionContainer(
         title: AppStrings.tournaments,
@@ -33,7 +35,7 @@ class TournamentListTab extends StatelessWidget {
           Center(
             child: Text(
               AppStrings.noTournaments,
-              style: TextStyle(color: AppColors.textSecondary, fontSize: 16.sp),
+              style: TextStyle(color: AppColorTokens.of(context).ink2, fontSize: 16.sp),
             ),
           ),
         ],

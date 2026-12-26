@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:play_spot_dashboard/features/staff/domain/entities/staff_entity.dart';
+import 'package:kazmo_dashboard/features/staff/domain/entities/staff_entity.dart';
 
 enum StaffStatus {
   initial,
@@ -38,7 +38,7 @@ class StaffState extends Equatable {
     if (searchQuery.isEmpty) return staffList;
     return staffList.where((staff) {
       return staff.name.toLowerCase().contains(searchQuery.toLowerCase()) ||
-             staff.email.toLowerCase().contains(searchQuery.toLowerCase());
+          staff.email.toLowerCase().contains(searchQuery.toLowerCase());
     }).toList();
   }
 

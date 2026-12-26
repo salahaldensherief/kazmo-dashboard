@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/features/auth/domain/entities/user_entity.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/features/auth/domain/entities/user_entity.dart';
 
 abstract class AdminManagementRepository {
   Future<Either<Failure, UserEntity>> createLoungeAdmin({
@@ -10,8 +10,12 @@ abstract class AdminManagementRepository {
     required String loungeName,
     String? city,
   });
-  
+
   Future<Either<Failure, List<UserEntity>>> getAdmins();
   Future<Either<Failure, void>> deleteAdmin(String adminId);
-  Future<Either<Failure, void>> updateAdmin(String adminId, {String? name, String? email});
+  Future<Either<Failure, void>> updateAdmin(
+    String adminId, {
+    String? name,
+    String? email,
+  });
 }

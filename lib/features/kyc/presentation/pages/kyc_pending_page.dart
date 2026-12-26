@@ -1,160 +1,47 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
-import 'package:play_spot_dashboard/art_core/widgets/status_badge.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_state.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/assets_manager.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/widgets/kazmo/kazmo.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_cubit.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_state.dart';
 
 class KycPendingPage extends StatelessWidget {
   const KycPendingPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
+    final tokens = AppColorTokens.of(context);
     return Scaffold(
-      backgroundColor: AppColors.scaffoldBackground,
-      body: Center(
-        child: SingleChildScrollView(
-          padding: EdgeInsets.all(24.r),
-          child: Container(
-            width: 600.w,
-            padding: EdgeInsets.all(40.r),
-            decoration: BoxDecoration(
-              color: AppColors.cardBackground,
-              borderRadius: BorderRadius.circular(24.r),
-              border: Border.all(color: AppColors.borderDefault),
-              boxShadow: [
-                BoxShadow(
-                  color: AppColors.warning.withValues(alpha: 0.05),
-                  blurRadius: 32,
-                  spreadRadius: 2,
+      backgroundColor: tokens.canvas,
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsetsDirectional.all(AppSpacingTokens.s24),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 540),
+              child: Container(
+                padding: const EdgeInsetsDirectional.all(AppSpacingTokens.s32),
+                decoration: BoxDecoration(
+                  color: tokens.surface,
+                  borderRadius: AppRadiusTokens.dialogBorderRadius,
+                  border: Border.all(color: tokens.border),
                 ),
-              ],
-            ),
-            child: BlocBuilder<LoginCubit, LoginState>(
-              builder: (context, loginState) {
-                final lounge = loginState.userLounge;
-                final user = loginState.user;
-                final isLoading = loginState.status == LoginStatus.checking || loginState.status == LoginStatus.loading;
-
-                return Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    // Icon Header
-                    Container(
-                      width: 80.r,
-                      height: 80.r,
-                      decoration: BoxDecoration(
-                        color: AppColors.warning.withValues(alpha: 0.1),
-                        shape: BoxShape.circle,
-                        border: Border.all(color: AppColors.warning.withValues(alpha: 0.3)),
-                      ),
-                      child: Icon(
-                        Icons.hourglass_top_rounded,
-                        color: AppColors.warning,
-                        size: 40.r,
-                      ),
-                    ),
-                    SizedBox(height: 24.h),
-
-                    // Title & Status Badge
-                    AppText.heading(
-                      'بيانات الصالة قيد المراجعة',
-                      fontSize: 24.sp,
-                      textAlign: TextAlign.center,
-                    ),
-                    SizedBox(height: 12.h),
-                    StatusBadge.warning('قيد المراجعة والتدقيق'),
-                    SizedBox(height: 24.h),
-
-                    // Description Notice
-                    Container(
-                      padding: EdgeInsets.all(16.r),
-                      decoration: BoxDecoration(
-                        color: AppColors.mutedBackground,
-                        borderRadius: BorderRadius.circular(12.r),
-                        border: Border.all(color: AppColors.borderDefault),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              Icon(Icons.info_outline, color: AppColors.neonBlue, size: 20.r),
-                              SizedBox(width: 8.w),
-                              Expanded(
-                                child: AppText.subHeading(
-                                  lounge?.name.isNotEmpty == true ? lounge!.name : (user?.name ?? 'PlaySpot Lounge'),
-                                  fontSize: 14.sp,
-                                ),
-                              ),
-                            ],
-                          ),
-                          SizedBox(height: 8.h),
-                          AppText.body(
-                            'تم استلام مستندات الهوية وتفاصيل الصالة بنجاح. طلبك حالياً قيد المراجعة الفنية والأمنية من قِبل إدارة منصة PlaySpot. وسيتم تفعيل الصالة وإتاحتها للجمهور وفور اعتماد البيانات.',
-                            fontSize: 13.sp,
-                            color: AppColors.textSecondary,
-                          ),
-                        ],
-                      ),
-                    ),
-                    SizedBox(height: 24.h),
-
-                    // Verification Checklist
-                    _buildChecklistItem(
-                      title: 'مستندات الهوية والسجل التجاري',
-                      subtitle: 'تم الرفع • بانتظار اعتماد المراجع الأمني',
-                      isPending: true,
-                    ),
-                    SizedBox(height: 12.h),
-                    _buildChecklistItem(
-                      title: 'ظهور الصالة للجمهور والتطبيق',
-                      subtitle: 'معطل مؤقتاً • يتم التفعيل فور الاعتماد',
-                      isPending: true,
-                    ),
-                    SizedBox(height: 12.h),
-                    _buildChecklistItem(
-                      title: 'لوحة التحكم والعمليات المباشرة',
-                      subtitle: 'مغلقة مؤقتاً حتى قبول الطلب',
-                      isPending: true,
-                    ),
-
-                    SizedBox(height: 32.h),
-
-                    // Action Buttons
-                    Row(
-                      children: [
-                        Expanded(
-                          child: AppButton(
-                            text: 'إعادة فحص الحالة',
-                            variant: AppButtonVariant.primary,
-                            isLoading: isLoading,
-                            icon: Icons.refresh_rounded,
-                            onPressed: () {
-                              context.read<LoginCubit>().checkInitialAuth();
-                            },
-                          ),
-                        ),
-                        SizedBox(width: 12.w),
-                        Expanded(
-                          child: AppButton(
-                            text: AppStrings.logout,
-                            variant: AppButtonVariant.outlined,
-                            icon: Icons.logout,
-                            onPressed: () {
-                              context.read<LoginCubit>().logout();
-                            },
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                );
-              },
+                child: BlocBuilder<LoginCubit, LoginState>(
+                  buildWhen: (previous, current) =>
+                      previous.status != current.status ||
+                      previous.userLounge != current.userLounge ||
+                      previous.user != current.user,
+                  builder: (context, state) => _card(context, state),
+                ),
+              ),
             ),
           ),
         ),
@@ -162,37 +49,120 @@ class KycPendingPage extends StatelessWidget {
     );
   }
 
-  Widget _buildChecklistItem({
-    required String title,
-    required String subtitle,
-    required bool isPending,
-  }) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-      decoration: BoxDecoration(
-        color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(10.r),
-        border: Border.all(color: AppColors.borderDefault),
+  Widget _card(BuildContext context, LoginState state) {
+    final tokens = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
+    final status = _status(state);
+    final busy =
+        state.status == LoginStatus.checking ||
+        state.status == LoginStatus.loading;
+    final loungeName = state.userLounge?.name ?? '';
+
+    final (icon, tone, accentColor) = switch (status) {
+      'pending' => (
+        Icons.hourglass_top_rounded,
+        KazmoTone.warning,
+        tokens.warning,
       ),
-      child: Row(
-        children: [
-          Icon(
-            isPending ? Icons.pending_actions_rounded : Icons.check_circle_outline,
-            color: isPending ? AppColors.warning : AppColors.success,
-            size: 20.r,
+      'rejected' => (Icons.cancel_outlined, KazmoTone.danger, tokens.danger),
+      _ => (Icons.info_outline_rounded, KazmoTone.muted, tokens.ink2),
+    };
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ClipRRect(
+          borderRadius: AppRadiusTokens.controlBorderRadius,
+          child: Image.asset(
+            AssetsManager.logo,
+            width: 52,
+            height: 52,
+            fit: BoxFit.contain,
+            errorBuilder: (_, _, _) => Icon(
+              Icons.sports_esports_rounded,
+              size: 40,
+              color: tokens.accentInk,
+            ),
           ),
-          SizedBox(width: 12.w),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                AppText.body(title, fontSize: 13.sp, fontWeight: FontWeight.w600),
-                AppText.body(subtitle, fontSize: 11.sp, color: AppColors.textSecondary),
-              ],
+        ),
+        const SizedBox(height: AppSpacingTokens.s24),
+        Container(
+          width: 64,
+          height: 64,
+          decoration: BoxDecoration(
+            color: accentColor.withValues(alpha: tokens.isDark ? 0.14 : 0.10),
+            shape: BoxShape.circle,
+            border: Border.all(color: accentColor.withValues(alpha: 0.35)),
+          ),
+          child: Icon(icon, size: 32, color: accentColor),
+        ),
+        const SizedBox(height: AppSpacingTokens.s16),
+        KazmoTag(
+          label: 'kyc_pending.$status.title'.tr(),
+          tone: tone,
+          showDot: true,
+        ),
+        if (loungeName.isNotEmpty) ...[
+          const SizedBox(height: AppSpacingTokens.s12),
+          Text(
+            loungeName,
+            textAlign: TextAlign.center,
+            style: AppTypographyTokens.heading(
+              color: tokens.ink,
+              isArabic: isArabic,
             ),
           ),
         ],
-      ),
+        const SizedBox(height: AppSpacingTokens.s12),
+        Text(
+          'kyc_pending.$status.description'.tr(),
+          textAlign: TextAlign.center,
+          style: AppTypographyTokens.body(
+            color: tokens.ink2,
+            isArabic: isArabic,
+          ),
+        ),
+        const SizedBox(height: AppSpacingTokens.s24),
+        Divider(color: tokens.border, height: 1),
+        const SizedBox(height: AppSpacingTokens.s24),
+        Wrap(
+          spacing: AppSpacingTokens.s12,
+          runSpacing: AppSpacingTokens.s12,
+          alignment: WrapAlignment.center,
+          children: [
+            AppButton(
+              text: 'kyc_pending.refresh'.tr(),
+              icon: Icons.refresh_rounded,
+              variant: AppButtonVariant.primary,
+              isLoading: busy,
+              onPressed: busy
+                  ? null
+                  : () => context.read<LoginCubit>().checkInitialAuth(),
+            ),
+            AppButton(
+              text: AppStrings.logout,
+              icon: Icons.logout_rounded,
+              variant: AppButtonVariant.outlined,
+              onPressed: () => context.read<LoginCubit>().logout(),
+            ),
+          ],
+        ),
+      ],
     );
+  }
+
+  String _status(LoginState state) {
+    final user = state.user;
+    if (user != null &&
+        !user.isOwner &&
+        user.isStaff &&
+        user.loungeId == null) {
+      return 'unassigned';
+    }
+    final lounge = state.userLounge;
+    if (lounge == null) return 'unavailable';
+    if (lounge.status == 'pending') return 'pending';
+    if (lounge.status == 'rejected') return 'rejected';
+    return 'disabled';
   }
 }

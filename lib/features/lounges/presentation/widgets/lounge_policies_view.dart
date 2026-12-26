@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:play_spot_dashboard/core/di/di.dart';
+import 'package:kazmo_dashboard/core/di/di.dart';
 import '../cubit/lounge_payment_settings_cubit.dart';
 import 'lounge_policies_form.dart';
 

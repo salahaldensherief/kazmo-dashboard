@@ -1,12 +1,13 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
-import 'package:play_spot_dashboard/art_core/widgets/shimmer_loading.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text.dart';
+import 'package:kazmo_dashboard/art_core/widgets/shimmer_loading.dart';
 import '../dashboard_cubit.dart';
 import '../dashboard_state.dart';
 
@@ -19,7 +20,8 @@ class RevenueChart extends StatelessWidget {
       buildWhen: (prev, curr) =>
           prev.status != curr.status || prev.revenueChart != curr.revenueChart,
       builder: (context, state) {
-        if (state.status == FeatureStatus.loading && state.revenueChart.isEmpty) {
+        if (state.status == FeatureStatus.loading &&
+            state.revenueChart.isEmpty) {
           return Padding(
             padding: EdgeInsets.symmetric(vertical: 20.h),
             child: ShimmerLoading.rounded(
@@ -36,11 +38,15 @@ class RevenueChart extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.show_chart_rounded, size: 28.r, color: AppColors.textMuted),
+                  Icon(
+                    Icons.show_chart_rounded,
+                    size: 28.r,
+                    color: AppColorTokens.of(context).inkMuted,
+                  ),
                   SizedBox(height: 6.h),
                   AppText.body(
                     AppStrings.noResultsMatching.replaceFirst("\"{}\"", ""),
-                    color: AppColors.textSecondary,
+                    color: AppColorTokens.of(context).ink2,
                     fontSize: 12.sp,
                   ),
                   SizedBox(height: 8.h),
@@ -62,7 +68,8 @@ class RevenueChart extends StatelessWidget {
         double maxY = 1000;
 
         for (int i = 0; i < state.revenueChart.length; i++) {
-          final val = (state.revenueChart[i]['revenue'] as num?)?.toDouble() ?? 0.0;
+          final val =
+              (state.revenueChart[i]['revenue'] as num?)?.toDouble() ?? 0.0;
           spots.add(FlSpot(i.toDouble(), val));
           if (val > maxY) maxY = val;
         }
@@ -74,31 +81,51 @@ class RevenueChart extends StatelessWidget {
                 show: true,
                 drawVerticalLine: false,
                 getDrawingHorizontalLine: (value) => FlLine(
-                  color: AppColors.borderDefault.withValues(alpha: 0.5),
+                  color: AppColorTokens.of(context).border.withValues(alpha: 0.5),
                   strokeWidth: 1,
                   dashArray: [5, 5],
                 ),
               ),
               titlesData: FlTitlesData(
                 show: true,
-                rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                rightTitles: const AxisTitles(
+                  sideTitles: SideTitles(showTitles: false),
+                ),
+                topTitles: const AxisTitles(
+                  sideTitles: SideTitles(showTitles: false),
+                ),
                 bottomTitles: AxisTitles(
                   sideTitles: SideTitles(
                     showTitles: true,
+                    interval: state.revenueChart.length > 5
+                        ? (state.revenueChart.length / 5).ceilToDouble()
+                        : 1,
                     getTitlesWidget: (value, meta) {
+                      if (value != value.roundToDouble()) {
+                        return const SizedBox.shrink();
+                      }
                       final index = value.toInt();
-                      if (index >= 0 && index < state.revenueChart.length && index % 5 == 0) {
-                        final day = state.revenueChart[index]['day']?.toString() ?? '';
+                      if (index >= 0 &&
+                          index < state.revenueChart.length &&
+                          true) {
+                        final day =
+                            state.revenueChart[index]['day']?.toString() ?? '';
                         return Padding(
                           padding: EdgeInsets.only(top: 10.h),
                           child: Text(
-                            day.length > 5 ? day.substring(5) : day,
-                            style: TextStyle(color: AppColors.textSecondary, fontSize: 10.sp),
+                            DateTime.tryParse(day) == null
+                                ? day
+                                : DateFormat.MMMd(
+                                    context.locale.languageCode,
+                                  ).format(DateTime.parse(day)),
+                            style: TextStyle(
+                              color: AppColorTokens.of(context).ink2,
+                              fontSize: 10.sp,
+                            ),
                           ),
                         );
                       }
-                      return const SizedBox();
+                      return SizedBox();
                     },
                     reservedSize: 30.h,
                   ),
@@ -109,7 +136,10 @@ class RevenueChart extends StatelessWidget {
                     getTitlesWidget: (value, meta) {
                       return Text(
                         '${value.toInt()}',
-                        style: TextStyle(color: AppColors.textSecondary, fontSize: 9.sp),
+                        style: TextStyle(
+                          color: AppColorTokens.of(context).ink2,
+                          fontSize: 9.sp,
+                        ),
                       );
                     },
                     reservedSize: 40.w,
@@ -125,7 +155,9 @@ class RevenueChart extends StatelessWidget {
                 LineChartBarData(
                   spots: spots,
                   isCurved: true,
-                  gradient: const LinearGradient(colors: [AppColors.neonBlue, AppColors.neonCyan]),
+                  gradient: LinearGradient(
+                    colors: [AppColorTokens.of(context).accentInk, AppColorTokens.of(context).accentInk],
+                  ),
                   barWidth: 3.w,
                   isStrokeCapRound: true,
                   dotData: const FlDotData(show: false),
@@ -133,8 +165,8 @@ class RevenueChart extends StatelessWidget {
                     show: true,
                     gradient: LinearGradient(
                       colors: [
-                        AppColors.neonBlue.withValues(alpha: 0.2),
-                        AppColors.neonBlue.withValues(alpha: 0.0),
+                        AppColorTokens.of(context).accentInk.withValues(alpha: 0.2),
+                        AppColorTokens.of(context).accentInk.withValues(alpha: 0.0),
                       ],
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,

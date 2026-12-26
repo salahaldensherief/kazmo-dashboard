@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAZMO — الطلبات</title>
+<link rel="stylesheet" href="styles.css">
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search);
+    var theme = p.get('theme') === 'light' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = theme;
+    window.addEventListener('DOMContentLoaded', function () {
+      var f = document.getElementById('behind');
+      if (f) f.src = 'live-ops.html?theme=' + theme;
+      var empty = p.get('empty') === '1';
+      var mode = empty ? 'empty' : 'full';
+      document.querySelectorAll('[data-only]').forEach(function (el) {
+        el.hidden = el.getAttribute('data-only') !== mode;
+      });
+    });
+  })();
+</script>
+</head>
+<body>
+<script src="icons.js"></script>
+
+<iframe class="behind ib-behind" id="behind" title="" aria-hidden="true"></iframe>
+<div class="scrim ib-scrim"></div>
+
+<div class="ib-page">
+  <header class="ib-top">
+    <button class="iconbtn outline" aria-label="رجوع للوردية"><svg class="i sm"><use href="#i-chev-r"/></svg></button>
+    <div class="ttl">
+      <div class="kicker">فرع المعادي · وردية أحمد محمود</div>
+      <h1>الطلبات</h1>
+    </div>
+    <span class="conn"><span class="dot"></span> متصل</span>
+  </header>
+
+  <div class="ib-wrap">
+    <section class="ib-sheet" aria-label="الطلبات والتحويلات">
+      <div class="sheet-head">
+        <div class="title-wrap">
+          <div class="kicker">مركز الخدمة · فرع المعادي</div>
+          <h1>الطلبات والتحويلات</h1>
+        </div>
+        <span class="tag warn" data-only="full"><span class="dot dot-attn" style="width:6px;height:6px;border-radius:999px"></span> 5 بانتظار</span>
+        <span class="tag" data-only="empty" hidden>مفيش جديد</span>
+        <button class="iconbtn outline" aria-label="إغلاق"><svg class="i sm"><use href="#i-x"/></svg></button>
+      </div>
+
+      <div class="ib-filters" data-only="full">
+        <button class="pill active">الكل <span class="n">5</span></button>
+        <button class="pill"><span class="dot dot-attn"></span> نداء عامل <span class="n">1</span></button>
+        <button class="pill"><span class="dot dot-attn"></span> مقصف <span class="n">1</span></button>
+        <button class="pill"><span class="dot dot-up"></span> تمديد <span class="n">1</span></button>
+        <button class="pill"><span class="dot dot-run"></span> تحويلات <span class="n">2</span></button>
+      </div>
+
+      <!-- populated -->
+      <div class="ib-body" data-only="full">
+        <div class="panel">
+          <div class="panel-head">
+            <svg class="i sm warning"><use href="#i-coffee"/></svg>
+            <h3>طلبات الخدمة</h3>
+            <span class="count warn">3</span>
+          </div>
+          <div class="panel-body" style="padding:12px">
+            <div class="req">
+              <div class="req-top">
+                <span class="req-type warning"><svg class="i"><use href="#i-bell"/></svg> نداء عامل</span>
+                <span class="req-time">11:39 م</span>
+              </div>
+              <div class="req-room">غرفة <span class="num">3</span> — PS5</div>
+              <div class="req-meta">كريم السيد · <span class="num">01023456789</span></div>
+              <div class="req-note">طلب مناديل ورقية</div>
+              <div class="req-actions"><button class="btn btn-soft block"><svg class="i sm"><use href="#i-check"/></svg> تم التنفيذ</button></div>
+            </div>
+            <div class="req">
+              <div class="req-top">
+                <span class="req-type accent"><svg class="i"><use href="#i-extend"/></svg> تمديد جلسة</span>
+                <span class="req-time">11:36 م</span>
+              </div>
+              <div class="req-room">غرفة <span class="num">1</span> — PS5</div>
+              <div class="req-meta">مصطفى سالم · <span class="num">01114567890</span></div>
+              <div class="req-note">طلب تمديد الجلسة <span class="num">+30</span> دقيقة — <span class="num">75.00</span> ج.م</div>
+              <div class="req-actions">
+                <button class="btn btn-soft"><svg class="i sm"><use href="#i-check"/></svg> قبول</button>
+                <button class="btn btn-ghost">رفض</button>
+              </div>
+            </div>
+            <div class="req">
+              <div class="req-top">
+                <span class="req-type warning"><svg class="i"><use href="#i-coffee"/></svg> طلب مقصف</span>
+                <span class="req-time">11:34 م</span>
+              </div>
+              <div class="req-room">بلياردو <span class="num">1</span></div>
+              <div class="req-meta">نورهان مصطفى · <span class="num">01276543210</span></div>
+              <div class="req-note">شاي <span class="num">1×</span> · مياه <span class="num">1×</span> — <span class="num">45.00</span> ج.م</div>
+              <div class="req-actions"><button class="btn btn-soft block"><svg class="i sm"><use href="#i-check"/></svg> تم التجهيز</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <svg class="i sm accent"><use href="#i-transfer"/></svg>
+            <h3>تحويلات بانتظار المراجعة</h3>
+            <span class="count acc">2</span>
+          </div>
+          <div class="panel-body" style="padding:4px 12px 10px">
+            <div class="transfer">
+              <div class="grow">
+                <div class="amt"><span class="money"><span class="num">240.00</span><span class="cur">ج.م</span></span></div>
+                <div class="req-meta">غرفة <span class="num">2</span> · دينا رمزي</div>
+                <div class="t-cap muted2">إنستاباي · منذ <span class="num">4</span> دقائق</div>
+              </div>
+              <button class="btn sm">مراجعة</button>
+            </div>
+            <div class="transfer">
+              <div class="grow">
+                <div class="amt"><span class="money"><span class="num">120.00</span><span class="cur">ج.م</span></span></div>
+                <div class="req-meta">تنس طاولة <span class="num">2</span> · عمرو خالد</div>
+                <div class="t-cap muted2">محفظة إلكترونية · منذ <span class="num">9</span> دقائق</div>
+              </div>
+              <button class="btn sm">مراجعة</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ib-note">الطلب بيختفي من هنا لَمّا يتنفّذ أو يترفض، وبيفضل مسجّل في سجل الجلسة.</div>
+      </div>
+
+      <!-- empty -->
+      <div class="ib-body" data-only="empty" hidden>
+        <div class="empty" style="margin-top:6px">
+          <span class="ico"><svg class="i"><use href="#i-coffee"/></svg></span>
+          <h3>مفيش طلبات دلوقتي</h3>
+          <p>لما حد يطلب مقصف أو نداء عامل أو تمديد، أو تحويل محتاج مراجعة، هيظهر هنا على طول.</p>
+        </div>
+        <div class="ib-empty-meta"><span class="pulse" style="width:7px;height:7px;box-shadow:none"></span> آخر تحديث <span class="num">11:42 م</span> · متصل</div>
+        <div class="ib-note">الطلبات اللي بتتنفّذ بتختفي من هنا وبتفضل مسجّلة في سجل الجلسة.</div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<nav class="bottomnav">
+  <a href="#"><svg class="i"><use href="#i-pulse"/></svg> الوردية <span class="badge" data-only="full">2</span></a>
+  <a class="on" href="#"><svg class="i"><use href="#i-coffee"/></svg> الطلبات <span class="badge" data-only="full">3</span></a>
+  <a href="#"><svg class="i"><use href="#i-cash"/></svg> الصندوق</a>
+  <a href="#"><svg class="i"><use href="#i-more"/></svg> المزيد</a>
+</nav>
+</body>
+</html>

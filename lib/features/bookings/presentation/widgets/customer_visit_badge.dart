@@ -1,7 +1,8 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
 
 /// Redesigned Customer Visit Badge Component
 /// Displays:
@@ -20,6 +21,7 @@ class CustomerVisitBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
     if (visitNumber == null || visitNumber! <= 0) {
       return const SizedBox.shrink();
     }
@@ -104,9 +106,12 @@ class CustomerVisitBadge extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
       decoration: BoxDecoration(
-        color: AppColors.neonBlue.withValues(alpha: 0.12),
+        color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: AppColors.neonBlue.withValues(alpha: 0.25), width: 1.0),
+        border: Border.all(
+          color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.25),
+          width: 1.0,
+        ),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -114,13 +119,13 @@ class CustomerVisitBadge extends StatelessWidget {
           Icon(
             Icons.history_rounded,
             size: effectiveFontSize + 1.r,
-            color: AppColors.neonBlue,
+            color: AppColorTokens.of(context).accentInk,
           ),
           SizedBox(width: 3.w),
           Text(
             AppStrings.visitNumberCount(visitNumber!),
             style: TextStyle(
-              color: AppColors.neonBlue,
+              color: AppColorTokens.of(context).accentInk,
               fontSize: effectiveFontSize,
               fontWeight: FontWeight.w600,
               height: 1.1,

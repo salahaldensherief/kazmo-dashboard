@@ -1,14 +1,17 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_state.dart';
-import 'package:play_spot_dashboard/features/requests/presentation/client_requests_cubit.dart';
-import 'package:play_spot_dashboard/features/requests/presentation/client_requests_state.dart';
-import 'package:play_spot_dashboard/features/shifts/presentation/shift_management/shift_cubit.dart';
-import 'package:play_spot_dashboard/features/shifts/presentation/shift_management/shift_state.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/cubit/booking_state.dart';
+import 'package:kazmo_dashboard/features/requests/presentation/client_requests_cubit.dart';
+import 'package:kazmo_dashboard/features/requests/presentation/client_requests_state.dart';
+import 'package:kazmo_dashboard/features/shifts/presentation/shift_management/shift_cubit.dart';
+import 'package:kazmo_dashboard/features/shifts/presentation/shift_management/shift_state.dart';
 
 class BookingsCockpitTabs extends StatelessWidget {
   final TabController tabController;
@@ -28,6 +31,7 @@ class BookingsCockpitTabs extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
     return BlocBuilder<BookingCubit, BookingState>(
       buildWhen: (prev, curr) =>
           prev.bookings != curr.bookings || prev.status != curr.status,
@@ -39,88 +43,110 @@ class BookingsCockpitTabs extends StatelessWidget {
             final activeCount = bookingState.activeBookings.length;
             final pendingCount = bookingState.pendingBookings.length;
             final finishedCount = bookingState
-                .currentShiftBookings(activeShift: activeShift, userLounge: userLounge)
+                .currentShiftBookings(
+                  activeShift: activeShift,
+                  userLounge: userLounge,
+                )
                 .length;
             final cancelledCount = bookingState
-                .currentShiftCancelledBookings(activeShift: activeShift, userLounge: userLounge)
+                .currentShiftCancelledBookings(
+                  activeShift: activeShift,
+                  userLounge: userLounge,
+                )
                 .length;
 
+            final tokens = AppColorTokens.of(context);
+            final isArabic = Directionality.of(context) == TextDirection.rtl;
             return Row(
               children: [
                 Expanded(
                   child: Container(
-                    height: 48.h,
-                    padding: EdgeInsets.all(4.r),
+                    height: 48,
+                    padding: const EdgeInsetsDirectional.all(
+                      AppSpacingTokens.s4,
+                    ),
                     decoration: BoxDecoration(
-                      color: AppColors.cardBackground,
-                      borderRadius: BorderRadius.circular(14.r),
-                      border: Border.all(color: AppColors.borderDefault),
+                      color: tokens.surface,
+                      borderRadius: AppRadiusTokens.cardBorderRadius,
+                      border: Border.all(color: tokens.border),
                     ),
                     child: TabBar(
                       controller: tabController,
                       indicatorSize: TabBarIndicatorSize.tab,
                       dividerColor: Colors.transparent,
                       indicator: BoxDecoration(
-                        borderRadius: BorderRadius.circular(10.r),
-                        gradient: LinearGradient(
-                          colors: [
-                            AppColors.neonBlue.withValues(alpha: 0.3),
-                            AppColors.neonPurple.withValues(alpha: 0.3),
-                          ],
-                        ),
-                        border: Border.all(color: AppColors.neonBlue.withValues(alpha: 0.5)),
+                        borderRadius: AppRadiusTokens.controlBorderRadius,
+                        color: tokens.accentSoft,
+                        border: Border.all(color: tokens.accentBorder),
                       ),
-                      labelColor: AppColors.neonBlue,
-                      unselectedLabelColor: AppColors.textSecondary,
-                      labelStyle: TextStyle(fontWeight: FontWeight.bold, fontSize: 12.sp),
+                      labelColor: tokens.accentInk,
+                      unselectedLabelColor: tokens.ink2,
+                      labelStyle: AppTypographyTokens.label(
+                        color: tokens.accentInk,
+                        isArabic: isArabic,
+                      ),
                       tabs: [
-                        Tab(text: '${AppStrings.activeBookings} ($activeCount)'),
-                        Tab(text: '${AppStrings.pendingRequests} ($pendingCount)'),
-                        Tab(text: '${AppStrings.finishedToday} ($finishedCount)'),
+                        Tab(
+                          text: '${AppStrings.activeBookings} ($activeCount)',
+                        ),
+                        Tab(
+                          text: '${AppStrings.pendingRequests} ($pendingCount)',
+                        ),
+                        Tab(
+                          text: '${AppStrings.finishedToday} ($finishedCount)',
+                        ),
                         Tab(text: '${AppStrings.cancelled} ($cancelledCount)'),
                       ],
                     ),
                   ),
                 ),
-                SizedBox(width: 10.w),
+                const SizedBox(width: AppSpacingTokens.s12),
                 if (!isDesktop) ...[
                   BlocSelector<ClientRequestsCubit, ClientRequestsState, int>(
                     selector: (state) => state.unreadCount,
                     builder: (drawerContext, unreadRequestsCount) {
                       return Container(
-                        height: 48.h,
+                        height: 48,
                         decoration: BoxDecoration(
-                          color: AppColors.cardBackground,
-                          borderRadius: BorderRadius.circular(14.r),
-                          border: Border.all(color: AppColors.borderDefault),
+                          color: tokens.surface,
+                          borderRadius: AppRadiusTokens.controlBorderRadius,
+                          border: Border.all(color: tokens.border),
                         ),
                         child: IconButton(
                           tooltip: AppStrings.clientRequestsAndAlerts,
                           icon: Badge(
                             isLabelVisible: unreadRequestsCount > 0,
                             label: Text('$unreadRequestsCount'),
-                            backgroundColor: AppColors.warning,
-                            child: const Icon(Icons.bolt_rounded, color: AppColors.warning),
+                            backgroundColor: tokens.warning,
+                            child: Icon(
+                              Icons.bolt_rounded,
+                              color: tokens.warning,
+                            ),
                           ),
-                          onPressed: () => Scaffold.of(drawerContext).openEndDrawer(),
+                          onPressed: () =>
+                              Scaffold.of(drawerContext).openEndDrawer(),
                         ),
                       );
                     },
                   ),
-                  SizedBox(width: 8.w),
+                  const SizedBox(width: AppSpacingTokens.s8),
                 ],
                 Container(
-                  height: 48.h,
+                  height: 48,
                   decoration: BoxDecoration(
-                    color: AppColors.cardBackground,
-                    borderRadius: BorderRadius.circular(14.r),
-                    border: Border.all(color: AppColors.borderDefault),
+                    color: tokens.surface,
+                    borderRadius: AppRadiusTokens.controlBorderRadius,
+                    border: Border.all(color: tokens.border),
                   ),
                   child: IconButton(
-                    tooltip: isTableView ? 'عرض كبطاقات' : 'عرض كجدول',
+                    tooltip: isTableView
+                        ? AppStrings.showAsCards
+                        : AppStrings.showAsTable,
                     icon: Icon(
-                      isTableView ? Icons.grid_view_rounded : Icons.view_list_rounded,
-                      color: AppColors.neonBlue,
+                      isTableView
+                          ? Icons.grid_view_rounded
+                          : Icons.view_list_rounded,
+                      color: tokens.accentInk,
                     ),
                     onPressed: onToggleTableView,
                   ),

@@ -1,9 +1,10 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_text.dart';
-import '../../../../art_core/widgets/stat_card.dart';
+import '../../../../art_core/widgets/kazmo/kazmo_stat_tile.dart';
 import '../../data/models/loyalty_stats_model.dart';
 
 class LoyaltyStatsTab extends StatelessWidget {
@@ -13,73 +14,64 @@ class LoyaltyStatsTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(height: 16.h),
           // Top Stat Cards Grid
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final double width = constraints.maxWidth;
-              final int crossAxisCount = width > 1200 ? 5 : (width > 800 ? 3 : 2);
-
-              return GridView.count(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                crossAxisCount: crossAxisCount,
-                crossAxisSpacing: 16.w,
-                mainAxisSpacing: 16.h,
-                childAspectRatio: 1.5,
-                children: [
-                  StatCard(
-                    title: AppStrings.totalAddedPoints,
-                    value: '${stats.totalAddedPoints} ${AppStrings.pointsUnit}',
+          Builder(
+            builder: (context) {
+              final colors = AppColorTokens.of(context);
+              final formatter = NumberFormat('#,##0');
+              return KazmoStatStrip(
+                tiles: [
+                  KazmoStatTile(
+                    label: AppStrings.totalAddedPoints,
+                    value: formatter.format(stats.totalAddedPoints),
+                    unit: AppStrings.pointsUnit,
                     icon: Icons.stars_rounded,
-                    iconColor: AppColors.neonBlue,
-                    trendValue: 0.0,
+                    accentColor: colors.accentInk,
                   ),
-                  StatCard(
-                    title: AppStrings.totalReferrals,
-                    value: '${stats.totalReferrals}',
-                    icon: Icons.people_outline,
-                    iconColor: AppColors.neonPurple,
-                    trendValue: 0.0,
+                  KazmoStatTile(
+                    label: AppStrings.totalReferrals,
+                    value: formatter.format(stats.totalReferrals),
+                    icon: Icons.people_outline_rounded,
+                    accentColor: colors.cyan,
                   ),
-                  StatCard(
-                    title: AppStrings.completedReferrals,
-                    value: '${stats.completedReferrals}',
+                  KazmoStatTile(
+                    label: AppStrings.completedReferrals,
+                    value: formatter.format(stats.completedReferrals),
                     icon: Icons.task_alt_rounded,
-                    iconColor: AppColors.success,
-                    trendValue: 0.0,
+                    accentColor: colors.success,
                   ),
-                  StatCard(
-                    title: AppStrings.totalReferralPoints,
-                    value: '${stats.totalReferralPoints} ${AppStrings.pointsUnit}',
-                    icon: Icons.card_giftcard,
-                    iconColor: AppColors.warning,
-                    trendValue: 0.0,
+                  KazmoStatTile(
+                    label: AppStrings.totalReferralPoints,
+                    value: formatter.format(stats.totalReferralPoints),
+                    unit: AppStrings.pointsUnit,
+                    icon: Icons.card_giftcard_rounded,
+                    accentColor: colors.warning,
                   ),
-                  StatCard(
-                    title: AppStrings.totalVouchersIssued,
-                    value: '${stats.totalVouchersIssued}',
+                  KazmoStatTile(
+                    label: AppStrings.totalVouchersIssued,
+                    value: formatter.format(stats.totalVouchersIssued),
                     icon: Icons.confirmation_number_outlined,
-                    iconColor: AppColors.neonCyan,
-                    trendValue: 0.0,
+                    accentColor: colors.purple,
                   ),
                 ],
               );
             },
           ),
-          SizedBox(height: 32.h),
+          SizedBox(height: 24.h),
 
           // User Distribution Per Level Section
           Container(
             padding: EdgeInsets.all(24.r),
             decoration: BoxDecoration(
-              color: AppColors.cardBackground,
+              color: AppColorTokens.of(context).surface,
               borderRadius: BorderRadius.circular(16.r),
-              border: Border.all(color: AppColors.borderDefault),
+              border: Border.all(color: AppColorTokens.of(context).border),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -90,7 +82,10 @@ class LoyaltyStatsTab extends StatelessWidget {
                   Center(
                     child: Padding(
                       padding: EdgeInsets.symmetric(vertical: 24.h),
-                      child: AppText.body(AppStrings.noResultsMatching, color: AppColors.textSecondary),
+                      child: AppText.body(
+                        AppStrings.noResultsMatching,
+                        color: AppColorTokens.of(context).ink2,
+                      ),
                     ),
                   )
                 else
@@ -98,7 +93,7 @@ class LoyaltyStatsTab extends StatelessWidget {
                     spacing: 24.w,
                     runSpacing: 16.h,
                     children: stats.userCountByLevel.entries.map((entry) {
-                      return _buildLevelBadge(entry.key, entry.value);
+                      return _buildLevelBadge(context, entry.key, entry.value);
                     }).toList(),
                   ),
               ],
@@ -109,21 +104,29 @@ class LoyaltyStatsTab extends StatelessWidget {
     );
   }
 
-  Widget _buildLevelBadge(String levelName, int userCount) {
-    Color badgeColor = AppColors.neonBlue;
+  Widget _buildLevelBadge(
+    BuildContext context,
+    String levelName,
+    int userCount,
+  ) {
+    Color badgeColor = AppColorTokens.of(context).accentInk;
     String localizedName = levelName;
 
-    if (levelName.contains('برونزي') || levelName.toLowerCase().contains('bronze')) {
-      badgeColor = AppColors.bronzeTier;
+    if (levelName.contains('برونزي') ||
+        levelName.toLowerCase().contains('bronze')) {
+      badgeColor = AppColorTokens.bronzeTier;
       localizedName = AppStrings.levelBronze;
-    } else if (levelName.contains('فضي') || levelName.toLowerCase().contains('silver')) {
-      badgeColor = AppColors.silverTier;
+    } else if (levelName.contains('فضي') ||
+        levelName.toLowerCase().contains('silver')) {
+      badgeColor = AppColorTokens.silverTier;
       localizedName = AppStrings.levelSilver;
-    } else if (levelName.contains('ذهبي') || levelName.toLowerCase().contains('gold')) {
-      badgeColor = AppColors.goldTier;
+    } else if (levelName.contains('ذهبي') ||
+        levelName.toLowerCase().contains('gold')) {
+      badgeColor = AppColorTokens.goldTier;
       localizedName = AppStrings.levelGold;
-    } else if (levelName.contains('بلاتيني') || levelName.toLowerCase().contains('platinum')) {
-      badgeColor = AppColors.platinumTier;
+    } else if (levelName.contains('بلاتيني') ||
+        levelName.toLowerCase().contains('platinum')) {
+      badgeColor = AppColorTokens.platinumTier;
       localizedName = AppStrings.levelPlatinum;
     }
 
@@ -140,14 +143,26 @@ class LoyaltyStatsTab extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.workspace_premium_rounded, color: badgeColor, size: 24.r),
+              Icon(
+                Icons.workspace_premium_rounded,
+                color: badgeColor,
+                size: 24.r,
+              ),
               SizedBox(width: 8.w),
-              AppText.body(localizedName, fontWeight: FontWeight.bold, fontSize: 16.sp),
+              AppText.body(
+                localizedName,
+                fontWeight: FontWeight.bold,
+                fontSize: 16.sp,
+              ),
             ],
           ),
           SizedBox(height: 12.h),
           AppText.heading('$userCount', fontSize: 24.sp, color: badgeColor),
-          AppText.body(AppStrings.usersInLevel, fontSize: 12.sp, color: AppColors.textSecondary),
+          AppText.body(
+            AppStrings.usersInLevel,
+            fontSize: 12.sp,
+            color: AppColorTokens.of(context).ink2,
+          ),
         ],
       ),
     );

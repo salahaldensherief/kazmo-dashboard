@@ -1,10 +1,11 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_cached_image.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_cached_image.dart';
 import '../../domain/entities/extra_entity.dart';
 import '../cubit/extras_cubit.dart';
 import 'extra_dialog.dart';
@@ -24,17 +25,18 @@ class ExtraCardMobile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isOut = extra.isOutOfStock ||
-        (extra.trackStock && extra.stockQuantity <= 0);
+    EasyLocalization.of(context);
+    final isOut =
+        extra.isOutOfStock || (extra.trackStock && extra.stockQuantity <= 0);
 
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.cardBackground,
+        color: AppColorTokens.of(context).surface,
         borderRadius: BorderRadius.circular(16.r),
         border: Border.all(
           color: isOut
-              ? AppColors.danger.withValues(alpha: 0.3)
-              : AppColors.borderDefault,
+              ? AppColorTokens.of(context).danger.withValues(alpha: 0.3)
+              : AppColorTokens.of(context).border,
         ),
       ),
       padding: EdgeInsets.all(12.r),
@@ -45,21 +47,18 @@ class ExtraCardMobile extends StatelessWidget {
             width: 80.r,
             height: 80.r,
             decoration: BoxDecoration(
-              color: AppColors.mutedBackground.withValues(alpha: 0.5),
+              color: AppColorTokens.of(context).surfaceSubtle.withValues(alpha: 0.5),
               borderRadius: BorderRadius.circular(12.r),
             ),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(12.r),
               child: extra.imageUrl != null && extra.imageUrl!.trim().isNotEmpty
-                  ? AppCachedImage(
-                      imageUrl: extra.imageUrl,
-                      fit: BoxFit.cover,
-                    )
+                  ? AppCachedImage(imageUrl: extra.imageUrl, fit: BoxFit.cover)
                   : Center(
                       child: Icon(
                         Icons.restaurant_menu_outlined,
                         size: 32.r,
-                        color: AppColors.neonBlue,
+                        color: AppColorTokens.of(context).accentInk,
                       ),
                     ),
             ),
@@ -73,7 +72,7 @@ class ExtraCardMobile extends StatelessWidget {
                 Text(
                   extra.name,
                   style: TextStyle(
-                    color: AppColors.textPrimary,
+                    color: AppColorTokens.of(context).ink,
                     fontSize: 15.sp,
                     fontWeight: FontWeight.bold,
                   ),
@@ -84,7 +83,7 @@ class ExtraCardMobile extends StatelessWidget {
                 Text(
                   '${extra.price.toStringAsFixed(0)} ${AppStrings.egp}',
                   style: TextStyle(
-                    color: AppColors.neonGreen,
+                    color: AppColorTokens.of(context).success,
                     fontSize: 14.sp,
                     fontWeight: FontWeight.bold,
                   ),
@@ -103,11 +102,13 @@ class ExtraCardMobile extends StatelessWidget {
                   scale: 0.85,
                   child: Switch(
                     value: !extra.isOutOfStock,
-                    activeThumbColor: AppColors.neonBlue,
+                    activeThumbColor: AppColorTokens.of(context).accentInk,
                     onChanged: (val) {
-                      context
-                          .read<ExtrasCubit>()
-                          .toggleStock(extra.id, !val, loungeId);
+                      context.read<ExtrasCubit>().toggleStock(
+                        extra.id,
+                        !val,
+                        loungeId,
+                      );
                     },
                   ),
                 ),
@@ -115,8 +116,8 @@ class ExtraCardMobile extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     IconButton(
-                      icon: const Icon(Icons.edit_outlined, size: 20),
-                      color: AppColors.neonBlue,
+                      icon: Icon(Icons.edit_outlined, size: 20),
+                      color: AppColorTokens.of(context).accentInk,
                       padding: EdgeInsets.zero,
                       constraints: const BoxConstraints(),
                       onPressed: () {
@@ -125,14 +126,17 @@ class ExtraCardMobile extends StatelessWidget {
                           builder: (ctx) => ExtraDialog(
                             loungeId: loungeId,
                             extra: extra,
+                            onSave: (updatedExtra) => context
+                                .read<ExtrasCubit>()
+                                .updateExtra(updatedExtra),
                           ),
                         );
                       },
                     ),
                     SizedBox(width: 12.w),
                     IconButton(
-                      icon: const Icon(Icons.delete_outline, size: 20),
-                      color: AppColors.danger,
+                      icon: Icon(Icons.delete_outline, size: 20),
+                      color: AppColorTokens.of(context).danger,
                       padding: EdgeInsets.zero,
                       constraints: const BoxConstraints(),
                       onPressed: () => _confirmDelete(context),
@@ -152,9 +156,11 @@ class ExtraCardMobile extends StatelessWidget {
       context: context,
       useRootNavigator: false,
       builder: (dialogCtx) => AlertDialog(
-        backgroundColor: AppColors.cardBackground,
-        title: Text(AppStrings.deleteConfirmation,
-            style: const TextStyle(color: AppColors.textPrimary)),
+        backgroundColor: AppColorTokens.of(context).surface,
+        title: Text(
+          AppStrings.deleteConfirmation,
+          style: TextStyle(color: AppColorTokens.of(context).ink),
+        ),
         content: Text('${AppStrings.deleteWarning} "${extra.name}"?'),
         actions: [
           AppButton(

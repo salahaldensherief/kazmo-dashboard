@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:play_spot_dashboard/art_core/widgets/status_badge.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:kazmo_dashboard/art_core/widgets/status_badge.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
 
 class PayoutStatusBadge extends StatelessWidget {
   final String status;
@@ -15,7 +15,10 @@ class PayoutStatusBadge extends StatelessWidget {
       case 'approved':
         return StatusBadge.info('APPROVED');
       case 'processing':
-        return const StatusBadge(text: 'PROCESSING', color: Colors.purpleAccent);
+        return const StatusBadge(
+          text: 'PROCESSING',
+          color: Colors.purpleAccent,
+        );
       case 'paid':
         return StatusBadge.success('PAID');
       case 'failed':
@@ -27,7 +30,10 @@ class PayoutStatusBadge extends StatelessWidget {
       case 'needs_review':
         return const StatusBadge(text: 'NEEDS REVIEW', color: Colors.redAccent);
       default:
-        return StatusBadge(text: status.toUpperCase(), color: AppColors.textPrimary);
+        return StatusBadge(
+          text: status.toUpperCase(),
+          color: AppColorTokens.of(context).ink,
+        );
     }
   }
 }

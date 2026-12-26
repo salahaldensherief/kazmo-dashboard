@@ -1,34 +1,39 @@
+import 'package:kazmo_dashboard/core/utils/operational_branch.dart';
+import 'package:kazmo_dashboard/features/permissions/presentation/cubit/permissions_cubit.dart';
+import 'package:kazmo_dashboard/features/permissions/presentation/cubit/permissions_state.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../core/router/router_keys.dart';
+import '../../../../art_core/widgets/app_button.dart';
+import '../widgets/online_booking_status.dart';
+
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/layouts/dashboard_layout.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
-import 'package:play_spot_dashboard/art_core/widgets/shimmer_loading.dart';
-import 'package:play_spot_dashboard/core/responsive/app_breakpoints.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_state.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_state.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/add_booking_dialog.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/booking_details_dialog.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/booking_filter_bar.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/bookings_active_grid.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/bookings_cockpit_stats_bar.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/bookings_cockpit_tabs.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/bookings_collapsible_occupancy.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/bookings_requests_sidebar.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/session_ticker.dart';
-import 'package:play_spot_dashboard/features/lounges/presentation/cubit/extras_cubit.dart';
-import 'package:play_spot_dashboard/features/lounges/presentation/cubit/lounge_cubit.dart';
-import 'package:play_spot_dashboard/features/lounges/presentation/widgets/lounge_discount_banner.dart';
-import 'package:play_spot_dashboard/features/requests/presentation/client_requests_cubit.dart';
-import 'package:play_spot_dashboard/features/rooms/presentation/cubit/room_cubit.dart';
-import 'package:play_spot_dashboard/features/shifts/domain/entities/shift_entity.dart';
-import 'package:play_spot_dashboard/features/shifts/presentation/shift_management/shift_cubit.dart';
-import 'package:play_spot_dashboard/features/shifts/presentation/shift_management/shift_state.dart';
-import 'package:play_spot_dashboard/features/shifts/presentation/shift_management/widgets/shift_header_banner.dart';
+
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/shimmer_loading.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/entities/booking.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/cubit/booking_state.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/add_booking_dialog.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/booking_details_dialog.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/booking_filter_bar.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/bookings_active_grid.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/bookings_cockpit_tabs.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/bookings_requests_sidebar.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/kazmo_live_ops_board.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/pending_refunds_panel.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/session_clock_host.dart';
+import 'package:kazmo_dashboard/features/lounges/presentation/cubit/extras_cubit.dart';
+import 'package:kazmo_dashboard/features/lounges/presentation/cubit/lounge_cubit.dart';
+import 'package:kazmo_dashboard/features/lounges/presentation/widgets/lounge_discount_banner.dart';
+import 'package:kazmo_dashboard/features/requests/presentation/client_requests_cubit.dart';
+import 'package:kazmo_dashboard/features/rooms/presentation/cubit/room_cubit.dart';
+import 'package:kazmo_dashboard/features/shifts/domain/entities/shift_entity.dart';
+import 'package:kazmo_dashboard/features/shifts/presentation/shift_management/shift_cubit.dart';
+import 'package:kazmo_dashboard/features/shifts/presentation/shift_management/shift_state.dart';
 
 /// Redesigned Modern & Immersive Web Bookings & Live Sessions Page
 class BookingsPage extends StatefulWidget {
@@ -38,9 +43,9 @@ class BookingsPage extends StatefulWidget {
   State<BookingsPage> createState() => _BookingsPageState();
 }
 
-class _BookingsPageState extends State<BookingsPage> with SingleTickerProviderStateMixin {
+class _BookingsPageState extends State<BookingsPage>
+    with SingleTickerProviderStateMixin {
   late TabController _tabController;
-  late SessionTickerNotifier _sessionTickerNotifier;
   late ScrollController _mainScrollController;
 
   int _selectedTabIndex = 0;
@@ -52,7 +57,6 @@ class _BookingsPageState extends State<BookingsPage> with SingleTickerProviderSt
   void initState() {
     super.initState();
     _tabController = TabController(length: 4, vsync: this);
-    _sessionTickerNotifier = SessionTickerNotifier();
     _mainScrollController = ScrollController();
 
     _tabController.addListener(() {
@@ -63,8 +67,8 @@ class _BookingsPageState extends State<BookingsPage> with SingleTickerProviderSt
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      final user = context.read<LoginCubit>().state.user;
-      final loungeId = user?.loungeId;
+
+      final loungeId = context.operationalLoungeId();
       _initRealtimeStreams(loungeId);
     });
   }
@@ -72,17 +76,20 @@ class _BookingsPageState extends State<BookingsPage> with SingleTickerProviderSt
   @override
   void dispose() {
     _tabController.dispose();
-    _sessionTickerNotifier.dispose();
     _mainScrollController.dispose();
     super.dispose();
   }
 
   void _initRealtimeStreams(String? loungeId) {
-    final cleanLoungeId = (loungeId != null && loungeId.trim().isNotEmpty) ? loungeId.trim() : null;
+    final cleanLoungeId = (loungeId != null && loungeId.trim().isNotEmpty)
+        ? loungeId.trim()
+        : null;
 
     context.read<BookingCubit>().startWatchingBookings(loungeId: cleanLoungeId);
     if (cleanLoungeId != null) {
-      context.read<ClientRequestsCubit>().startWatchingRequests(loungeId: cleanLoungeId);
+      context.read<ClientRequestsCubit>().startWatchingRequests(
+        loungeId: cleanLoungeId,
+      );
       context.read<RoomCubit>().watchRooms(cleanLoungeId);
       context.read<ExtrasCubit>().loadExtras(cleanLoungeId);
     }
@@ -90,13 +97,20 @@ class _BookingsPageState extends State<BookingsPage> with SingleTickerProviderSt
   }
 
   Future<void> _handleRefresh() async {
-    final user = context.read<LoginCubit>().state.user;
-    final loungeId = user?.loungeId;
-    final cleanLoungeId = (loungeId != null && loungeId.trim().isNotEmpty) ? loungeId.trim() : null;
+    final loungeId = context.operationalLoungeId();
+    final cleanLoungeId = (loungeId != null && loungeId.trim().isNotEmpty)
+        ? loungeId.trim()
+        : null;
 
-    context.read<BookingCubit>().startWatchingBookings(loungeId: cleanLoungeId, forceRefresh: true);
+    context.read<BookingCubit>().startWatchingBookings(
+      loungeId: cleanLoungeId,
+      forceRefresh: true,
+    );
     if (cleanLoungeId != null) {
-      context.read<ClientRequestsCubit>().startWatchingRequests(loungeId: cleanLoungeId, forceRefresh: true);
+      context.read<ClientRequestsCubit>().startWatchingRequests(
+        loungeId: cleanLoungeId,
+        forceRefresh: true,
+      );
       context.read<RoomCubit>().watchRooms(cleanLoungeId, forceRefresh: true);
       context.read<ExtrasCubit>().loadExtras(cleanLoungeId, forceRefresh: true);
     }
@@ -113,17 +127,23 @@ class _BookingsPageState extends State<BookingsPage> with SingleTickerProviderSt
         final idMatch = b.id.toLowerCase().contains(q);
         if (!nameMatch && !phoneMatch && !roomMatch && !idMatch) return false;
       }
-      if (_filterState.selectedRoomId != null && b.roomId != _filterState.selectedRoomId) {
+      if (_filterState.selectedRoomId != null &&
+          b.roomId != _filterState.selectedRoomId) {
         return false;
       }
-      if (_filterState.selectedStatus != null && b.status != _filterState.selectedStatus) {
+      if (_filterState.selectedStatus != null &&
+          b.status != _filterState.selectedStatus) {
         return false;
       }
       if (_filterState.selectedTimeFilter == 'current_shift') {
-        if (!BookingState.isBookingInCurrentShiftOrToday(b, activeShift)) return false;
-      } else if (_filterState.selectedTimeFilter == 'morning' && b.date.hour >= 16) {
+        if (!BookingState.isBookingInCurrentShiftOrToday(b, activeShift)) {
+          return false;
+        }
+      } else if (_filterState.selectedTimeFilter == 'morning' &&
+          b.date.hour >= 16) {
         return false;
-      } else if (_filterState.selectedTimeFilter == 'evening' && b.date.hour < 16) {
+      } else if (_filterState.selectedTimeFilter == 'evening' &&
+          b.date.hour < 16) {
         return false;
       }
       return true;
@@ -141,7 +161,7 @@ class _BookingsPageState extends State<BookingsPage> with SingleTickerProviderSt
       builder: (_) => BookingDetailsDialog(
         booking: booking,
         onConfirmPayment: (amount, percent, reason) {
-          cubit.confirmCashPayment(
+          return cubit.confirmCashPayment(
             booking.id,
             shiftId: activeShiftId,
             discountAmount: amount,
@@ -165,40 +185,50 @@ class _BookingsPageState extends State<BookingsPage> with SingleTickerProviderSt
 
   @override
   Widget build(BuildContext context) {
-    final loginState = context.watch<LoginCubit>().state;
-    final user = loginState.user;
-    final loungeId = user?.loungeId ?? '';
-    final userLounge = loginState.userLounge;
-    final isDesktop = AppBreakpoints.isDesktop(context);
+    EasyLocalization.of(context);
+    final loungeId = context.operationalLoungeId(watch: true) ?? '';
+    final userLounge = context.operationalLounge();
+    // Show the permanent service rail alongside the board on desktop (>= 1200px),
+    // matching Figma Counter v3 (`Live-Ops-1440-AR-dark.png`).
+    final showRequestsSidebar = MediaQuery.sizeOf(context).width >= 1200;
 
-    return SessionTickerScope(
-      ticker: _sessionTickerNotifier,
+    final colors = AppColorTokens.of(context);
+    return SessionClockHost(
       child: Scaffold(
-        backgroundColor: AppColors.scaffoldBackground,
-        endDrawer: !isDesktop
+        backgroundColor: colors.canvas,
+        endDrawer: !showRequestsSidebar
             ? BookingsRequestsSidebar(
                 isDrawer: true,
                 onCloseDrawer: () => Navigator.of(context).pop(),
               )
             : null,
-        body: DashboardLayout(
-          title: AppStrings.bookings,
-          activeRoute: 'Bookings',
-          isScrollable: false,
+        body: Padding(
+          padding: EdgeInsetsDirectional.symmetric(
+            horizontal: showRequestsSidebar ? 0 : 16,
+            vertical: 0,
+          ),
           child: MultiBlocListener(
             listeners: [
-              BlocListener<LoginCubit, LoginState>(
-                listenWhen: (previous, current) => previous.user?.loungeId != current.user?.loungeId,
-                listener: (context, state) => _initRealtimeStreams(state.user?.loungeId),
+              BlocListener<PermissionsCubit, PermissionsState>(
+                listenWhen: (previous, current) =>
+                    previous.loungeId != current.loungeId,
+                listener: (context, state) =>
+                    _initRealtimeStreams(context.operationalLoungeId()),
               ),
               BlocListener<BookingCubit, BookingState>(
-                listenWhen: (previous, current) => previous.status != current.status,
+                listenWhen: (previous, current) =>
+                    previous.status != current.status ||
+                    previous.errorMessage != current.errorMessage,
                 listener: (context, state) {
-                  if (state.status == BookingStatusState.failure) {
-                    final errMsg = state.errorMessage ?? AppStrings.actionFailed;
+                  if (state.errorMessage != null) {
+                    final errMsg =
+                        state.errorMessage ?? AppStrings.actionFailed;
                     if (!context.mounted) return;
                     ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(errMsg), backgroundColor: AppColors.danger),
+                      SnackBar(
+                        content: Text(errMsg),
+                        backgroundColor: colors.danger,
+                      ),
                     );
                   }
                 },
@@ -206,69 +236,110 @@ class _BookingsPageState extends State<BookingsPage> with SingleTickerProviderSt
             ],
             child: RefreshIndicator(
               onRefresh: _handleRefresh,
-              color: AppColors.neonBlue,
-              backgroundColor: AppColors.cardBackground,
+              color: colors.accent,
+              backgroundColor: colors.surface,
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   // Main Operations Workspace
                   Expanded(
                     flex: 7,
-                    child: CustomScrollView(
-                      controller: _mainScrollController,
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      slivers: [
-                        SliverToBoxAdapter(child: LoungeDiscountBanner(lounge: userLounge)),
-                        const SliverToBoxAdapter(child: ShiftHeaderBanner()),
-                        SliverToBoxAdapter(child: SizedBox(height: 12.h)),
-                        SliverToBoxAdapter(
-                          child: BookingsCockpitStatsBar(
-                            loungeId: loungeId,
-                            userLounge: userLounge,
-                            onNewBooking: () => _showAddBookingModal(context, loungeId),
-                          ),
-                        ),
-                        SliverToBoxAdapter(child: SizedBox(height: 14.h)),
-                        SliverToBoxAdapter(
-                          child: BookingsCollapsibleOccupancy(
-                            loungeId: loungeId,
-                            initialExpanded: !AppBreakpoints.isMobile(context),
-                          ),
-                        ),
-                        SliverToBoxAdapter(child: SizedBox(height: 16.h)),
-                        SliverToBoxAdapter(
-                          child: BookingFilterBar(
-                            filterState: _filterState,
-                            onFilterChanged: (newState) => setState(() => _filterState = newState),
-                            onResetFilters: () => setState(() => _filterState = const BookingFilterState()),
-                          ),
-                        ),
-                        SliverToBoxAdapter(child: SizedBox(height: 14.h)),
-                        SliverToBoxAdapter(
-                          child: Container(
-                            color: AppColors.scaffoldBackground,
-                            padding: EdgeInsets.symmetric(vertical: 4.h),
-                            child: BookingsCockpitTabs(
-                              tabController: _tabController,
-                              userLounge: userLounge,
-                              isDesktop: isDesktop,
+                    child: Padding(
+                      padding: EdgeInsetsDirectional.only(
+                        end: showRequestsSidebar ? 40 : 0,
+                      ),
+                      child: CustomScrollView(
+                        controller: _mainScrollController,
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        slivers: [
+                          const SliverToBoxAdapter(child: SizedBox(height: 16)),
+                          if (loungeId.isNotEmpty)
+                            SliverToBoxAdapter(
+                              child: BlocBuilder<ShiftCubit, ShiftState>(
+                                buildWhen: (prev, curr) =>
+                                    prev.activeShift?.id !=
+                                    curr.activeShift?.id,
+                                builder: (context, shiftState) {
+                                  return PendingRefundsPanel(
+                                    loungeId: loungeId,
+                                    activeShiftId: shiftState.activeShift?.id,
+                                  );
+                                },
+                              ),
+                            ),
+                          SliverToBoxAdapter(
+                            child: KazmoLiveOpsBoard(
+                              loungeId: loungeId,
                               isTableView: _isTableView,
-                              onToggleTableView: () => setState(() => _isTableView = !_isTableView),
+                              onToggleTableView: () =>
+                                  setState(() => _isTableView = !_isTableView),
+                              onNewBooking: () =>
+                                  _showAddBookingModal(context, loungeId),
+                              onOpenBooking: (b) =>
+                                  _showBookingDetails(context, b),
                             ),
                           ),
-                        ),
-                        SliverToBoxAdapter(child: SizedBox(height: 14.h)),
-                        ..._buildActiveBookingsView(context, userLounge),
-                        SliverToBoxAdapter(child: SizedBox(height: 40.h)),
-                      ],
+                          const SliverToBoxAdapter(child: SizedBox(height: 24)),
+                          SliverToBoxAdapter(
+                            child: Align(
+                              alignment: AlignmentDirectional.centerStart,
+                              child: AppButton(
+                                text: 'offline_workspace.title'.tr(),
+                                icon: Icons.cloud_off,
+                                onPressed: loungeId.isEmpty
+                                    ? null
+                                    : () => context.push(
+                                        RouterKeys.loungeAdminOffline,
+                                      ),
+                              ),
+                            ),
+                          ),
+
+                          SliverToBoxAdapter(
+                            child: OnlineBookingStatus(loungeId: loungeId),
+                          ),
+                          SliverToBoxAdapter(
+                            child: LoungeDiscountBanner(lounge: userLounge),
+                          ),
+                          SliverToBoxAdapter(child: SizedBox(height: 12)),
+
+                          SliverToBoxAdapter(
+                            child: BookingFilterBar(
+                              filterState: _filterState,
+                              onFilterChanged: (newState) =>
+                                  setState(() => _filterState = newState),
+                              onResetFilters: () => setState(
+                                () => _filterState = const BookingFilterState(),
+                              ),
+                            ),
+                          ),
+                          SliverToBoxAdapter(child: SizedBox(height: 14)),
+                          SliverToBoxAdapter(
+                            child: Container(
+                              color: colors.canvas,
+                              padding: EdgeInsets.symmetric(vertical: 4),
+                              child: BookingsCockpitTabs(
+                                tabController: _tabController,
+                                userLounge: userLounge,
+                                isDesktop: showRequestsSidebar,
+                                isTableView: _isTableView,
+                                onToggleTableView: () => setState(
+                                  () => _isTableView = !_isTableView,
+                                ),
+                              ),
+                            ),
+                          ),
+                          SliverToBoxAdapter(child: SizedBox(height: 14)),
+                          ..._buildActiveBookingsView(context, userLounge),
+                          SliverToBoxAdapter(child: SizedBox(height: 40)),
+                        ],
+                      ),
                     ),
                   ),
 
-                  // Desktop Realtime Sidebar
-                  if (isDesktop) ...[
-                    SizedBox(width: 16.w),
-                    const Expanded(
-                      flex: 3,
+                  if (showRequestsSidebar) ...[
+                    const SizedBox(
+                      width: 328,
                       child: BookingsRequestsSidebar(),
                     ),
                   ],
@@ -281,17 +352,22 @@ class _BookingsPageState extends State<BookingsPage> with SingleTickerProviderSt
     );
   }
 
-  List<Widget> _buildActiveBookingsView(BuildContext context, dynamic userLounge) {
+  List<Widget> _buildActiveBookingsView(
+    BuildContext context,
+    dynamic userLounge,
+  ) {
     return [
       BlocBuilder<BookingCubit, BookingState>(
-        buildWhen: (prev, curr) => prev.bookings != curr.bookings || prev.status != curr.status,
+        buildWhen: (prev, curr) =>
+            prev.bookings != curr.bookings || prev.status != curr.status,
         builder: (context, bookingState) {
           return BlocBuilder<ShiftCubit, ShiftState>(
             buildWhen: (prev, curr) => prev.activeShift != curr.activeShift,
             builder: (context, shiftState) {
               final activeShift = shiftState.activeShift;
 
-              if (bookingState.status == BookingStatusState.loading && bookingState.bookings.isEmpty) {
+              if (bookingState.status == BookingStatusState.loading &&
+                  bookingState.bookings.isEmpty) {
                 return const SliverToBoxAdapter(
                   child: GridShimmer(itemCount: 4, aspectRatio: 1.3),
                 );
@@ -300,10 +376,16 @@ class _BookingsPageState extends State<BookingsPage> with SingleTickerProviderSt
               final List<Booking> list = _selectedTabIndex == 0
                   ? bookingState.activeBookings
                   : (_selectedTabIndex == 1
-                      ? bookingState.pendingBookings
-                      : (_selectedTabIndex == 2
-                          ? bookingState.currentShiftBookings(activeShift: activeShift, userLounge: userLounge)
-                          : bookingState.currentShiftCancelledBookings(activeShift: activeShift, userLounge: userLounge)));
+                        ? bookingState.pendingBookings
+                        : (_selectedTabIndex == 2
+                              ? bookingState.currentShiftBookings(
+                                  activeShift: activeShift,
+                                  userLounge: userLounge,
+                                )
+                              : bookingState.currentShiftCancelledBookings(
+                                  activeShift: activeShift,
+                                  userLounge: userLounge,
+                                )));
 
               final filtered = _applyFilters(list, activeShift);
 
@@ -311,9 +393,12 @@ class _BookingsPageState extends State<BookingsPage> with SingleTickerProviderSt
                 child: BookingsActiveGrid(
                   bookings: filtered,
                   isTableView: _isTableView,
+                  prioritizeOperations: _selectedTabIndex == 0,
                   onShowDetails: (b) => _showBookingDetails(context, b),
-                  onApprove: (id) => context.read<BookingCubit>().approveBooking(id),
-                  onReject: (id) => context.read<BookingCubit>().rejectBooking(id),
+                  onApprove: (id) =>
+                      context.read<BookingCubit>().approveBooking(id),
+                  onReject: (id) =>
+                      context.read<BookingCubit>().rejectBooking(id),
                 ),
               );
             },

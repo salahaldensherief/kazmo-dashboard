@@ -1,18 +1,19 @@
-import 'dart:ui' as ui;
-import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/user_role_label.dart';
 import '../../core/responsive/responsive.dart';
-import '../../features/permissions/presentation/cubit/permissions_cubit.dart';
-import '../../features/permissions/presentation/cubit/permissions_state.dart';
-import '../app_strings.dart';
-import '../assets_manager.dart';
-import '../theme/app_colors.dart';
-import '../widgets/app_dialog.dart';
 import '../../features/auth/domain/entities/user_entity.dart';
 import '../../features/auth/presentation/login/login_cubit.dart';
 import '../../features/auth/presentation/login/login_state.dart';
+import '../../features/permissions/presentation/cubit/permissions_cubit.dart';
+import '../../features/permissions/presentation/cubit/permissions_state.dart';
+import '../app_strings.dart';
+import '../theme/app_color_tokens.dart';
+import '../theme/app_radius_tokens.dart';
+import '../theme/app_spacing_tokens.dart';
+import '../widgets/app_dialog.dart';
+import '../widgets/logo/logo_widget.dart';
 import 'sidebar/sidebar_item.dart';
 import 'sidebar/sidebar_navigation_items.dart';
 
@@ -33,28 +34,28 @@ class DashboardSidebar extends StatelessWidget {
               prev.status != curr.status ||
               prev.userPermissions != curr.userPermissions,
           builder: (context, permState) {
-            double sidebarWidth = double.infinity;
-            if (Responsive.isDesktop(context)) {
-              sidebarWidth = 260.0;
-            } else if (Responsive.isTablet(context)) {
-              sidebarWidth = 220.0;
-            }
+            final tokens = AppColorTokens.of(context);
+            final double sidebarWidth = Responsive.isDesktop(context)
+                ? 264.0
+                : 280.0;
 
             return Container(
               width: sidebarWidth,
-              decoration: const BoxDecoration(
-                color: AppColors.sidebarBackground,
+              decoration: BoxDecoration(
+                color: tokens.surface,
                 border: BorderDirectional(
-                    end: BorderSide(color: AppColors.borderDefault)),
+                  end: BorderSide(color: tokens.border),
+                ),
               ),
               child: Column(
                 children: [
-                  SizedBox(height: 24.h),
-                  _buildLogo(user),
-                  SizedBox(height: 20.h),
+                  const SizedBox(height: AppSpacingTokens.s24),
+                  _buildLogo(context, user),
+                  const SizedBox(height: AppSpacingTokens.s16),
                   Expanded(
                     child: SingleChildScrollView(
                       physics: const BouncingScrollPhysics(),
+                      padding: const EdgeInsets.only(bottom: 12),
                       child: SidebarNavigationItems(
                         isSuperAdmin: isSuperAdmin,
                         user: user,
@@ -62,9 +63,10 @@ class DashboardSidebar extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const Divider(color: AppColors.borderDefault, height: 1),
+                  Divider(color: tokens.border, height: 1),
+                  const SizedBox(height: AppSpacingTokens.s8),
                   SidebarItem(
-                    icon: Icons.language,
+                    icon: Icons.language_rounded,
                     label: context.locale.languageCode == 'en'
                         ? 'العربية'
                         : 'English',
@@ -77,13 +79,7 @@ class DashboardSidebar extends StatelessWidget {
                       }
                     },
                   ),
-                  SidebarItem(
-                    icon: Icons.logout,
-                    label: AppStrings.logout,
-                    isActive: false,
-                    onTap: () => _showLogoutConfirmation(context),
-                  ),
-                  SizedBox(height: 16.h),
+                  _buildUserFooter(context, user, tokens),
                 ],
               ),
             );
@@ -99,7 +95,7 @@ class DashboardSidebar extends StatelessWidget {
       title: AppStrings.logoutConfirmation,
       message: AppStrings.logoutWarning,
       confirmText: AppStrings.logout,
-      confirmColor: AppColors.danger,
+      confirmColor: AppColorTokens.of(context).danger,
     );
 
     if (confirmed == true && context.mounted) {
@@ -107,70 +103,145 @@ class DashboardSidebar extends StatelessWidget {
     }
   }
 
-  String _getRoleLabel(UserEntity user) {
-    if (user.role == UserRole.superAdmin) return AppStrings.superAdmin;
-    if (user.role == UserRole.owner) return AppStrings.loungeOwnerLabel;
-    if (user.role == UserRole.manager) return AppStrings.loungeManager;
-    if (user.role == UserRole.cashier) return AppStrings.cashierLabel;
-    return AppStrings.roleStaff;
-  }
-
-  Widget _buildLogo(UserEntity? user) {
-    final String roleLabel = user != null ? _getRoleLabel(user) : AppStrings.roleStaff;
+  Widget _buildLogo(BuildContext context, UserEntity? user) {
+    final colors = AppColorTokens.of(context);
+    final String roleLabel = user != null
+        ? userRoleLabel(user)
+        : AppStrings.roleStaff;
 
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 24.w),
-      child: Directionality(
-        textDirection: ui.TextDirection.ltr,
+      padding: const EdgeInsetsDirectional.symmetric(
+        horizontal: AppSpacingTokens.s16,
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 38,
+            height: 38,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(AppRadiusTokens.control),
+              color: colors.accentSoft,
+              border: Border.all(color: colors.accentBorder),
+            ),
+            child: Text(
+              'K',
+              textDirection: TextDirection.ltr,
+              style: TextStyle(
+                color: colors.accentInk,
+                fontSize: 18,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                LogoWidget(fontSize: 19, color: colors.ink),
+                const SizedBox(height: 1),
+                Text(
+                  roleLabel,
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 1,
+                  style: TextStyle(
+                    color: colors.inkSecondary,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildUserFooter(
+    BuildContext context,
+    UserEntity? user,
+    AppColorTokens tokens,
+  ) {
+    final name = (user?.name.trim().isNotEmpty ?? false)
+        ? user!.name.trim()
+        : AppStrings.roleStaff;
+    final roleLabel = user != null ? userRoleLabel(user) : AppStrings.roleStaff;
+    final initials = name
+        .split(RegExp(r'\s+'))
+        .where((p) => p.isNotEmpty)
+        .take(2)
+        .map((p) => p.characters.first.toUpperCase())
+        .join();
+
+    return Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(12, 6, 12, 14),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        decoration: BoxDecoration(
+          color: tokens.surfaceSubtle,
+          borderRadius: BorderRadius.circular(AppRadiusTokens.control),
+          border: Border.all(color: tokens.border),
+        ),
         child: Row(
           children: [
             Container(
-              padding: EdgeInsets.all(4.r),
+              width: 34,
+              height: 34,
+              alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: AppColors.neonPurple.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(8.r),
+                color: tokens.accentSoft,
+                shape: BoxShape.circle,
+                border: Border.all(color: tokens.accentBorder),
               ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(6.r),
-                child: Image.asset(
-                  AssetsManager.logo,
-                  width: 32.r,
-                  height: 32.r,
-                  fit: BoxFit.contain,
-                  errorBuilder: (context, error, stackTrace) => Icon(
-                    Icons.sports_esports,
-                    color: AppColors.neonBlue,
-                    size: 24.r,
-                  ),
+              child: Text(
+                initials.isEmpty ? 'K' : initials,
+                style: TextStyle(
+                  color: tokens.accentInk,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ),
-            SizedBox(width: 12.w),
+            const SizedBox(width: 10),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    AppStrings.appName,
-                    overflow: TextOverflow.ellipsis,
+                    name,
                     maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      color: AppColors.textPrimary,
-                      fontSize: 18.sp,
-                      fontWeight: FontWeight.bold,
-                      letterSpacing: 0.5,
-                      fontFamily: 'Orbitron',
+                      color: tokens.ink,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                   Text(
                     roleLabel,
-                    overflow: TextOverflow.ellipsis,
                     maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                        color: AppColors.textSecondary, fontSize: 12.sp),
+                      color: tokens.inkSecondary,
+                      fontSize: 11.5,
+                    ),
                   ),
                 ],
               ),
+            ),
+            IconButton(
+              tooltip: AppStrings.logout,
+              onPressed: () => _showLogoutConfirmation(context),
+              icon: Icon(
+                Icons.logout_rounded,
+                size: 18,
+                color: tokens.inkSecondary,
+              ),
+              constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
             ),
           ],
         ),

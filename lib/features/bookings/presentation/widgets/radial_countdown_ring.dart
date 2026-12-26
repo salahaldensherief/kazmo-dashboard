@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
 
 /// Reusable animated radial progress ring widget for active gaming session timers.
 /// Displays dynamic real-time progress & color-coded status feedback.
@@ -67,19 +67,19 @@ class _RadialCountdownRingState extends State<RadialCountdownRing>
 
   Color get _statusColor {
     if (widget.isExpired) {
-      return AppColors.danger;
+      return AppColorTokens.of(context).danger;
     }
     if (widget.isOpenEnded) {
-      return AppColors.neonPurple;
+      return AppColorTokens.of(context).accentInk;
     }
     final remainingMinutes = widget.remainingDuration.inMinutes;
     if (remainingMinutes <= 10) {
-      return AppColors.warning;
+      return AppColorTokens.of(context).warning;
     }
     if (remainingMinutes <= 30) {
-      return AppColors.neonBlue;
+      return AppColorTokens.of(context).accentInk;
     }
-    return AppColors.success;
+    return AppColorTokens.of(context).success;
   }
 
   double get _progress {
@@ -89,7 +89,8 @@ class _RadialCountdownRingState extends State<RadialCountdownRing>
     if (widget.isExpired) {
       return 0.0;
     }
-    final ratio = widget.remainingDuration.inSeconds / widget.totalDuration.inSeconds;
+    final ratio =
+        widget.remainingDuration.inSeconds / widget.totalDuration.inSeconds;
     return ratio.clamp(0.0, 1.0);
   }
 
@@ -119,8 +120,12 @@ class _RadialCountdownRingState extends State<RadialCountdownRing>
     return AnimatedBuilder(
       animation: _pulseController,
       builder: (context, child) {
-        final scale = widget.isExpired ? 1.0 + (_pulseController.value * 0.06) : 1.0;
-        final opacity = widget.isExpired ? 0.7 + (_pulseController.value * 0.3) : 1.0;
+        final scale = widget.isExpired
+            ? 1.0 + (_pulseController.value * 0.06)
+            : 1.0;
+        final opacity = widget.isExpired
+            ? 0.7 + (_pulseController.value * 0.3)
+            : 1.0;
 
         return Transform.scale(
           scale: scale,
@@ -137,7 +142,7 @@ class _RadialCountdownRingState extends State<RadialCountdownRing>
                     painter: _RingPainter(
                       progress: progress,
                       ringColor: ringColor,
-                      trackColor: AppColors.mutedBackground,
+                      trackColor: AppColorTokens.of(context).surfaceSubtle,
                       strokeWidth: widget.strokeWidth.r,
                     ),
                   ),
@@ -154,17 +159,30 @@ class _RadialCountdownRingState extends State<RadialCountdownRing>
   Widget _buildCenterWidget(Color ringColor) {
     if (!widget.showText) {
       if (widget.isOpenEnded) {
-        return Icon(Icons.all_inclusive, size: (widget.size * 0.45).r, color: ringColor);
+        return Icon(
+          Icons.all_inclusive,
+          size: (widget.size * 0.45).r,
+          color: ringColor,
+        );
       }
       if (widget.isExpired) {
-        return Icon(Icons.warning_amber_rounded, size: (widget.size * 0.45).r, color: ringColor);
+        return Icon(
+          Icons.warning_amber_rounded,
+          size: (widget.size * 0.45).r,
+          color: ringColor,
+        );
       }
-      return Icon(Icons.access_time_rounded, size: (widget.size * 0.45).r, color: ringColor);
+      return Icon(
+        Icons.access_time_rounded,
+        size: (widget.size * 0.45).r,
+        color: ringColor,
+      );
     }
 
     return Text(
       _centerText,
-      style: widget.textStyle ??
+      style:
+          widget.textStyle ??
           TextStyle(
             color: ringColor,
             fontSize: 10.sp,

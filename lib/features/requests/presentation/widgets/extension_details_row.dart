@@ -1,9 +1,10 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
-import 'package:play_spot_dashboard/features/requests/domain/entities/notification_metadata.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text.dart';
+import 'package:kazmo_dashboard/features/requests/domain/entities/notification_metadata.dart';
 
 class ExtensionDetailsRow extends StatelessWidget {
   final NotificationMetadata metadata;
@@ -12,13 +13,15 @@ class ExtensionDetailsRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
     final firstMetadataItem = metadata.items.isNotEmpty
         ? metadata.items.first
         : <String, dynamic>{};
 
-    final int requestedMinutes = (firstMetadataItem['requested_minutes'] ??
-            firstMetadataItem['minutes'] as num?)
-        ?.toInt() ??
+    final int requestedMinutes =
+        (firstMetadataItem['requested_minutes'] ??
+                firstMetadataItem['minutes'] as num?)
+            ?.toInt() ??
         30;
 
     final int currentDuration =
@@ -29,18 +32,22 @@ class ExtensionDetailsRow extends StatelessWidget {
         Container(
           padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
           decoration: BoxDecoration(
-            color: AppColors.mutedBackground,
+            color: AppColorTokens.of(context).surfaceSubtle,
             borderRadius: BorderRadius.circular(6.r),
-            border: Border.all(color: AppColors.borderDefault),
+            border: Border.all(color: AppColorTokens.of(context).border),
           ),
           child: Row(
             children: [
-              Icon(Icons.add_circle_outline, size: 14.r, color: AppColors.neonBlue),
+              Icon(
+                Icons.add_circle_outline,
+                size: 14.r,
+                color: AppColorTokens.of(context).accentInk,
+              ),
               SizedBox(width: 4.w),
               AppText.subHeading(
                 '+$requestedMinutes ${AppStrings.minutesUnit}',
                 fontSize: 12.sp,
-                color: AppColors.neonBlue,
+                color: AppColorTokens.of(context).accentInk,
                 fontWeight: FontWeight.bold,
               ),
             ],
@@ -50,7 +57,7 @@ class ExtensionDetailsRow extends StatelessWidget {
         AppText.body(
           '${AppStrings.remainingTime}: $currentDuration ${AppStrings.minutesUnit}',
           fontSize: 11.sp,
-          color: AppColors.textMuted,
+          color: AppColorTokens.of(context).inkMuted,
         ),
       ],
     );

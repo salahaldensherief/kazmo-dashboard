@@ -1,11 +1,12 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
-import 'package:play_spot_dashboard/core/di/di.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_dialog.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text_field.dart';
+import 'package:kazmo_dashboard/core/di/di.dart';
 import '../../domain/repositories/payout_repository.dart';
 
 class CreatePayoutDialog extends StatefulWidget {
@@ -73,7 +74,7 @@ class _CreatePayoutDialogState extends State<CreatePayoutDialog> {
           messenger.showSnackBar(
             SnackBar(
               content: Text(
-                '${AppStrings.payoutCreatedSuccess} \$${result['amount']} (${result['payment_count']} ${AppStrings.paymentsCount})',
+                '${AppStrings.payoutCreatedSuccess} ${result['amount']} ${AppStrings.egp} (${result['payment_count']} ${AppStrings.paymentsCount})',
               ),
             ),
           );
@@ -85,13 +86,14 @@ class _CreatePayoutDialogState extends State<CreatePayoutDialog> {
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
     return AppDialog(
       title: AppStrings.createPayoutFor(widget.loungeName),
       actions: [
         AppButton(
           text: AppStrings.cancel,
-          backgroundColor: AppColors.mutedBackground,
-          foregroundColor: AppColors.textPrimary,
+          backgroundColor: AppColorTokens.of(context).surfaceSubtle,
+          foregroundColor: AppColorTokens.of(context).ink,
           onPressed: _isSubmitting ? null : () => Navigator.pop(context),
         ),
         AppButton(
@@ -104,14 +106,17 @@ class _CreatePayoutDialogState extends State<CreatePayoutDialog> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          AppTextField(label: AppStrings.periodStart, controller: _startController),
+          AppTextField(
+            label: AppStrings.periodStart,
+            controller: _startController,
+          ),
           SizedBox(height: 16.h),
           AppTextField(label: AppStrings.periodEnd, controller: _endController),
           if (_errorMessage != null) ...[
             SizedBox(height: 12.h),
             Text(
               _errorMessage ?? '',
-              style: const TextStyle(color: AppColors.danger, fontSize: 13),
+              style: TextStyle(color: AppColorTokens.of(context).danger, fontSize: 13),
             ),
           ],
         ],

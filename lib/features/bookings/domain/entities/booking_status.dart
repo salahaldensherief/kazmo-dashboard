@@ -1,4 +1,13 @@
-enum BookingStatus { pending, pendingVerification, upcoming, completed, cancelled, rejected, inProgress }
+enum BookingStatus {
+  pending,
+  pendingVerification,
+  upcoming,
+  completed,
+  cancelled,
+  rejected,
+  inProgress,
+  noShow,
+}
 
 extension BookingStatusX on BookingStatus {
   String toDbString() {
@@ -17,6 +26,8 @@ extension BookingStatusX on BookingStatus {
         return 'rejected';
       case BookingStatus.inProgress:
         return 'in_progress';
+      case BookingStatus.noShow:
+        return 'no_show';
     }
   }
 
@@ -36,9 +47,10 @@ extension BookingStatusX on BookingStatus {
         return BookingStatus.rejected;
       case 'cancelled':
       case 'canceled':
+        return BookingStatus.cancelled;
       case 'no_show':
       case 'noshow':
-        return BookingStatus.cancelled;
+        return BookingStatus.noShow;
       case 'in_progress':
       case 'inprogress':
       case 'active':

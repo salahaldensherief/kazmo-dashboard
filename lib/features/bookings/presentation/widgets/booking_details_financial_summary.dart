@@ -1,39 +1,69 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
-import 'package:play_spot_dashboard/art_core/widgets/status_badge.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/kazmo/kazmo.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/entities/booking.dart';
 import 'booking_products_preview.dart';
+import 'booking_refund_dialog.dart';
+import 'session_financial_summary.dart';
 
 class BookingDetailsFinancialSummary extends StatelessWidget {
   final Booking booking;
 
   const BookingDetailsFinancialSummary({super.key, required this.booking});
 
-  Widget _buildBillRow(String label, String value,
-      {bool isTotal = false, Color? color}) {
+  Widget _buildBillRow(
+    BuildContext context,
+    String label,
+    String amount, {
+    bool isTotal = false,
+    bool formatted = false,
+    Color? color,
+  }) {
+    final tokens = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 4.h),
+      padding: const EdgeInsetsDirectional.symmetric(
+        vertical: AppSpacingTokens.s4,
+      ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            label,
-            style: TextStyle(
-              color: isTotal ? AppColors.textPrimary : AppColors.textSecondary,
-              fontWeight: isTotal ? FontWeight.bold : FontWeight.normal,
-              fontSize: isTotal ? 13.sp : 12.sp,
+          Flexible(
+            child: Text(
+              label,
+              style: isTotal
+                  ? AppTypographyTokens.label(
+                      color: tokens.ink,
+                      isArabic: isArabic,
+                    )
+                  : AppTypographyTokens.caption(
+                      color: tokens.ink2,
+                      isArabic: isArabic,
+                    ),
             ),
           ),
-          Text(
-            value,
-            style: TextStyle(
-              color: color ?? AppColors.textPrimary,
-              fontWeight: isTotal ? FontWeight.bold : FontWeight.w600,
-              fontSize: isTotal ? 15.sp : 12.sp,
-            ),
+          const SizedBox(width: AppSpacingTokens.s8),
+          Flexible(
+            child: formatted
+                ? Text(
+                    amount,
+                    textDirection: TextDirection.ltr,
+                    style: AppTypographyTokens.bodyStrong(
+                      color: color ?? tokens.ink,
+                      isArabic: isArabic,
+                    ),
+                  )
+                : KazmoMoneyText(
+                    amount: amount,
+                    currency: AppStrings.egp,
+                    size: isTotal ? 18 : 13,
+                    color: color ?? tokens.ink,
+                  ),
           ),
         ],
       ),
@@ -42,27 +72,28 @@ class BookingDetailsFinancialSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    double extrasTotal = 0.0;
-    for (final item in booking.extras) {
-      final q = (item['quantity'] ?? item['qty'] ?? 1) as num;
-      final p = (item['price'] ?? item['unit_price'] ?? 0.0) as num;
-      extrasTotal += (q * p).toDouble();
-    }
-    if (extrasTotal == 0.0 &&
-        booking.addonsPrice != null &&
-        booking.addonsPrice! > 0) {
-      extrasTotal = booking.addonsPrice!;
-    }
-    final roomBasePrice =
-        (booking.totalPrice - extrasTotal).clamp(0.0, double.infinity);
-    final hasExtras = extrasTotal > 0 || booking.extras.isNotEmpty;
+    EasyLocalization.of(context);
+    final tokens = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
+    final roomBasePrice = booking.roomPrice;
+    final extrasTotal = booking.addonsPrice;
+    final discountAmount = booking.discountAmount;
+    final hasExtras = booking.extras.isNotEmpty;
+    final refundedText = SessionFinancialSummary.formatRefunded(booking);
+
+    final (statusLabel, statusTone) = switch (booking.paymentStatus) {
+      PaymentStatus.paid => (AppStrings.paid, KazmoTone.success),
+      PaymentStatus.partial => (AppStrings.partial, KazmoTone.warning),
+      PaymentStatus.refunded => (AppStrings.refunded, KazmoTone.danger),
+      _ => (AppStrings.unpaid, KazmoTone.warning),
+    };
 
     return Container(
-      padding: EdgeInsets.all(16.r),
+      padding: const EdgeInsetsDirectional.all(AppSpacingTokens.s16),
       decoration: BoxDecoration(
-        color: AppColors.mutedBackground,
-        borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: AppColors.borderDefault),
+        color: tokens.surfaceSubtle,
+        borderRadius: AppRadiusTokens.controlBorderRadius,
+        border: Border.all(color: tokens.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -70,43 +101,81 @@ class BookingDetailsFinancialSummary extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              AppText.subHeading('ملخص الحساب والفاتورة', fontSize: 13.sp),
-              StatusBadge(
-                text: booking.paymentStatus == PaymentStatus.paid
-                    ? AppStrings.paid
-                    : AppStrings.unpaid,
-                color: booking.paymentStatus == PaymentStatus.paid
-                    ? AppColors.success
-                    : AppColors.warning,
+              Text(
+                AppStrings.financialSummary,
+                style: AppTypographyTokens.label(
+                  color: tokens.ink,
+                  isArabic: isArabic,
+                ),
+              ),
+              KazmoTag(
+                label: isArabic ? statusLabel : statusLabel.toUpperCase(),
+                tone: statusTone,
+                showDot: true,
               ),
             ],
           ),
-          SizedBox(height: 12.h),
-          _buildBillRow(
-              'سعر الغرفة الأساسي',
-              '${roomBasePrice.toStringAsFixed(0)} ${AppStrings.egp}'),
-          _buildBillRow(
-              AppStrings.extrasTotal,
-              '${extrasTotal.toStringAsFixed(0)} ${AppStrings.egp}',
-              color: hasExtras ? AppColors.warning : null),
-          if (booking.discountAmount != null && booking.discountAmount! > 0)
+          const SizedBox(height: AppSpacingTokens.s12),
+          if (roomBasePrice != null)
             _buildBillRow(
-                AppStrings.discount,
-                '-${booking.discountAmount!.toStringAsFixed(0)} ${AppStrings.egp}',
-                color: AppColors.danger),
-          const Divider(color: AppColors.borderDefault),
+              context,
+              AppStrings.roomBasePrice,
+              roomBasePrice.toStringAsFixed(2),
+            ),
+          if (extrasTotal != null)
+            _buildBillRow(
+              context,
+              AppStrings.extrasTotal,
+              extrasTotal.toStringAsFixed(2),
+            ),
+          if (discountAmount != null && discountAmount > 0)
+            _buildBillRow(
+              context,
+              AppStrings.discount,
+              '-${discountAmount.toStringAsFixed(2)}',
+              color: tokens.danger,
+            ),
+          Divider(color: tokens.border, height: AppSpacingTokens.s16),
           _buildBillRow(
-            'الإجمالي النهائي المطلوب',
-            '${booking.totalPrice.toStringAsFixed(0)} ${AppStrings.egp}',
+            context,
+            AppStrings.totalAmount,
+            booking.totalPrice.toStringAsFixed(2),
             isTotal: true,
-            color: AppColors.neonGreen,
+          ),
+          if (booking.creditApplied > 0)
+            _buildBillRow(
+              context,
+              AppStrings.loungeCreditApplied,
+              '-${booking.creditApplied.toStringAsFixed(2)}',
+              color: tokens.success,
+            ),
+          _buildBillRow(
+            context,
+            'cashier.collected'.tr(),
+            SessionFinancialSummary.formatCollected(booking),
+            formatted: true,
+          ),
+          if (refundedText != null)
+            _buildBillRow(
+              context,
+              'refund_returned'.tr(),
+              refundedText,
+              formatted: true,
+              color: tokens.danger,
+            ),
+          _buildBillRow(
+            context,
+            'cashier.due'.tr(),
+            SessionFinancialSummary.formatDue(booking),
+            formatted: true,
           ),
           if (hasExtras) ...[
-            SizedBox(height: 12.h),
-            const Divider(color: AppColors.borderDefault, height: 1),
-            SizedBox(height: 10.h),
+            const SizedBox(height: AppSpacingTokens.s12),
+            Divider(color: tokens.border, height: 1),
+            const SizedBox(height: AppSpacingTokens.s8),
             BookingProductsPreview(booking: booking, maxVisibleItems: 10),
           ],
+          BookingRefundButton(booking: booking),
         ],
       ),
     );

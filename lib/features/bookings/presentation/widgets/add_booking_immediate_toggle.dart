@@ -1,8 +1,9 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text.dart';
 
 class AddBookingImmediateToggle extends StatelessWidget {
   final bool isImmediate;
@@ -16,13 +17,16 @@ class AddBookingImmediateToggle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
       decoration: BoxDecoration(
-        color: AppColors.cardBackground,
+        color: AppColorTokens.of(context).surface,
         borderRadius: BorderRadius.circular(10.r),
         border: Border.all(
-          color: isImmediate ? AppColors.neonBlue.withValues(alpha: 0.5) : AppColors.borderDefault,
+          color: isImmediate
+              ? AppColorTokens.of(context).accentInk.withValues(alpha: 0.5)
+              : AppColorTokens.of(context).border,
         ),
       ),
       child: Row(
@@ -33,7 +37,7 @@ class AddBookingImmediateToggle extends StatelessWidget {
               children: [
                 Icon(
                   Icons.play_circle_fill_rounded,
-                  color: isImmediate ? AppColors.neonBlue : AppColors.textMuted,
+                  color: isImmediate ? AppColorTokens.of(context).accentInk : AppColorTokens.of(context).inkMuted,
                   size: 22.r,
                 ),
                 SizedBox(width: 8.w),
@@ -49,7 +53,7 @@ class AddBookingImmediateToggle extends StatelessWidget {
                       AppText.body(
                         AppStrings.startSessionImmediatelySub,
                         fontSize: 11.sp,
-                        color: AppColors.textMuted,
+                        color: AppColorTokens.of(context).inkMuted,
                       ),
                     ],
                   ),
@@ -59,8 +63,8 @@ class AddBookingImmediateToggle extends StatelessWidget {
           ),
           Switch(
             value: isImmediate,
-            activeTrackColor: AppColors.neonBlue.withValues(alpha: 0.4),
-            activeThumbColor: AppColors.neonBlue,
+            activeTrackColor: AppColorTokens.of(context).accentInk.withValues(alpha: 0.4),
+            activeThumbColor: AppColorTokens.of(context).accentInk,
             onChanged: onChanged,
           ),
         ],

@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:play_spot_dashboard/features/staff/data/data_source/remote/staff_remote_data_source.dart';
-import 'package:play_spot_dashboard/features/staff/data/models/staff_params.dart';
+import 'package:kazmo_dashboard/features/staff/data/data_source/remote/staff_remote_data_source.dart';
+import 'package:kazmo_dashboard/features/staff/data/models/staff_params.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 void main() {
@@ -21,7 +21,9 @@ void main() {
         httpClient: MockClient((request) async {
           requests.add(request);
           return http.Response(
-            'null',
+            request.url.path.contains('/functions/')
+                ? '{"success":true,"user_id":"staff-a","role":"manager"}'
+                : 'null',
             200,
             headers: {'content-type': 'application/json'},
             request: request,

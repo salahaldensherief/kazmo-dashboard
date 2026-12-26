@@ -1,11 +1,12 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
-import 'package:play_spot_dashboard/core/di/di.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_dialog.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text_field.dart';
+import 'package:kazmo_dashboard/core/di/di.dart';
 import '../../domain/repositories/payout_repository.dart';
 
 class PayoutReasonDialog extends StatefulWidget {
@@ -50,8 +51,8 @@ class _PayoutReasonDialogState extends State<PayoutReasonDialog> {
     final result = widget.rpcName == 'approve_payout'
         ? await repo.approvePayout(payoutId: widget.payoutId, notes: reason)
         : widget.rpcName == 'fail_payout'
-            ? await repo.failPayout(payoutId: widget.payoutId, reason: reason)
-            : await repo.cancelPayout(payoutId: widget.payoutId, reason: reason);
+        ? await repo.failPayout(payoutId: widget.payoutId, reason: reason)
+        : await repo.cancelPayout(payoutId: widget.payoutId, reason: reason);
 
     if (!mounted) return;
 
@@ -64,7 +65,9 @@ class _PayoutReasonDialogState extends State<PayoutReasonDialog> {
       },
       (_) {
         Navigator.pop(context);
-        messenger.showSnackBar(SnackBar(content: Text(AppStrings.actionExecutedSuccess)));
+        messenger.showSnackBar(
+          SnackBar(content: Text(AppStrings.actionExecutedSuccess)),
+        );
         widget.onSuccess();
       },
     );
@@ -72,13 +75,14 @@ class _PayoutReasonDialogState extends State<PayoutReasonDialog> {
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
     return AppDialog(
       title: widget.title,
       actions: [
         AppButton(
           text: AppStrings.cancel,
-          backgroundColor: AppColors.mutedBackground,
-          foregroundColor: AppColors.textPrimary,
+          backgroundColor: AppColorTokens.of(context).surfaceSubtle,
+          foregroundColor: AppColorTokens.of(context).ink,
           onPressed: _isSubmitting ? null : () => Navigator.pop(context),
         ),
         AppButton(
@@ -91,12 +95,15 @@ class _PayoutReasonDialogState extends State<PayoutReasonDialog> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          AppTextField(label: AppStrings.reasonNotes, controller: _reasonController),
+          AppTextField(
+            label: AppStrings.reasonNotes,
+            controller: _reasonController,
+          ),
           if (_errorMessage != null) ...[
             SizedBox(height: 12.h),
             Text(
               _errorMessage ?? '',
-              style: const TextStyle(color: AppColors.danger, fontSize: 13),
+              style: TextStyle(color: AppColorTokens.of(context).danger, fontSize: 13),
             ),
           ],
         ],

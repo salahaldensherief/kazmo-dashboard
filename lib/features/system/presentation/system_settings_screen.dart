@@ -1,10 +1,12 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/art_core/widgets/shimmer_loading.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/widgets/kazmo/kazmo_page_header.dart';
+import 'package:kazmo_dashboard/art_core/widgets/shimmer_loading.dart';
 import 'system_settings_cubit.dart';
 import 'system_settings_state.dart';
 import 'widgets/maintenance_mode_card.dart';
@@ -28,6 +30,7 @@ class _SystemSettingsScreenState extends State<SystemSettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
     return BlocConsumer<SystemSettingsCubit, SystemSettingsState>(
       listenWhen: (prev, curr) =>
           curr.actionStatus != prev.actionStatus ||
@@ -38,15 +41,16 @@ class _SystemSettingsScreenState extends State<SystemSettingsScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(state.errorMessage!),
-              backgroundColor: AppColors.danger,
+              backgroundColor: AppColorTokens.of(context).danger,
             ),
           );
           context.read<SystemSettingsCubit>().clearMessages();
-        } else if (state.successMessage != null && state.successMessage!.isNotEmpty) {
+        } else if (state.successMessage != null &&
+            state.successMessage!.isNotEmpty) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(state.successMessage!),
-              backgroundColor: AppColors.success,
+              backgroundColor: AppColorTokens.of(context).success,
             ),
           );
           context.read<SystemSettingsCubit>().clearMessages();
@@ -54,10 +58,11 @@ class _SystemSettingsScreenState extends State<SystemSettingsScreen> {
       },
       builder: (context, state) {
         final isLoading = state.status == SystemSettingsStatus.loading;
-        final isActionLoading = state.actionStatus == SystemSettingsStatus.loading;
+        final isActionLoading =
+            state.actionStatus == SystemSettingsStatus.loading;
 
         return Scaffold(
-          backgroundColor: AppColors.scaffoldBackground,
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           body: Padding(
             padding: EdgeInsets.all(24.r),
             child: Column(
@@ -68,56 +73,91 @@ class _SystemSettingsScreenState extends State<SystemSettingsScreen> {
                 Expanded(
                   child: isLoading && state.appStatus.id == null
                       ? _buildShimmerLoading()
-                      : state.status == SystemSettingsStatus.failure && state.appStatus.id == null
-                          ? _buildErrorState(context, state.errorMessage)
-                          : SingleChildScrollView(
-                              physics: const BouncingScrollPhysics(),
-                              child: Column(
-                                children: [
-                                  MaintenanceModeCard(
+                      : state.status == SystemSettingsStatus.failure &&
+                            state.appStatus.id == null
+                      ? _buildErrorState(context, state.errorMessage)
+                      : SingleChildScrollView(
+                          physics: const BouncingScrollPhysics(),
+                          child: Column(
+                            children: [
+                              LayoutBuilder(
+                                builder: (context, constraints) {
+                                  final maintenance = MaintenanceModeCard(
                                     appStatus: state.appStatus,
                                     isLoading: isActionLoading,
-                                    onSave: ({
-                                      required isMaintenanceMode,
-                                      required maintenanceMessageAr,
-                                      required maintenanceMessageEn,
-                                      expectedEndTime,
-                                    }) {
-                                      context.read<SystemSettingsCubit>().updateMaintenanceMode(
-                                            isMaintenanceMode: isMaintenanceMode,
-                                            maintenanceMessageAr: maintenanceMessageAr,
-                                            maintenanceMessageEn: maintenanceMessageEn,
-                                            expectedEndTime: expectedEndTime,
-                                          );
-                                    },
-                                  ),
-                                  SizedBox(height: 24.h),
-                                  AppVersionsCard(
+                                    onSave:
+                                        ({
+                                          required isMaintenanceMode,
+                                          required maintenanceMessageAr,
+                                          required maintenanceMessageEn,
+                                          expectedEndTime,
+                                        }) {
+                                          context
+                                              .read<SystemSettingsCubit>()
+                                              .updateMaintenanceMode(
+                                                isMaintenanceMode:
+                                                    isMaintenanceMode,
+                                                maintenanceMessageAr:
+                                                    maintenanceMessageAr,
+                                                maintenanceMessageEn:
+                                                    maintenanceMessageEn,
+                                                expectedEndTime:
+                                                    expectedEndTime,
+                                              );
+                                        },
+                                  );
+                                  final versions = AppVersionsCard(
                                     appStatus: state.appStatus,
                                     isLoading: isActionLoading,
                                     onSave: (updated) {
-                                      context.read<SystemSettingsCubit>().updateAppVersions(updated);
+                                      context
+                                          .read<SystemSettingsCubit>()
+                                          .updateAppVersions(updated);
                                     },
-                                  ),
-                                  SizedBox(height: 24.h),
-                                  CreateAnnouncementCard(
-                                    lounges: state.lounges,
-                                    isLoading: isActionLoading,
-                                    onSubmit: (announcement) {
-                                      context.read<SystemSettingsCubit>().createAnnouncement(announcement);
-                                    },
-                                  ),
-                                  SizedBox(height: 24.h),
-                                  AnnouncementsTable(
-                                    announcements: state.announcements,
-                                    onDeactivate: (id) {
-                                      context.read<SystemSettingsCubit>().deactivateAnnouncement(id);
-                                    },
-                                  ),
-                                  SizedBox(height: 40.h),
-                                ],
+                                  );
+                                  if (constraints.maxWidth < 1040) {
+                                    return Column(
+                                      children: [
+                                        maintenance,
+                                        const SizedBox(height: 18),
+                                        versions,
+                                      ],
+                                    );
+                                  }
+                                  return Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Expanded(child: maintenance),
+                                      const SizedBox(width: 18),
+                                      Expanded(child: versions),
+                                    ],
+                                  );
+                                },
                               ),
-                            ),
+                              const SizedBox(height: 18),
+                              CreateAnnouncementCard(
+                                lounges: state.lounges,
+                                isLoading: isActionLoading,
+                                onSubmit: (announcement) {
+                                  context
+                                      .read<SystemSettingsCubit>()
+                                      .createAnnouncement(announcement);
+                                },
+                              ),
+                              SizedBox(height: 24.h),
+                              AnnouncementsTable(
+                                announcements: state.announcements,
+                                onDeactivate: (id) {
+                                  context
+                                      .read<SystemSettingsCubit>()
+                                      .deactivateAnnouncement(id);
+                                },
+                              ),
+                              SizedBox(height: 40.h),
+                            ],
+                          ),
+                        ),
                 ),
               ],
             ),
@@ -128,34 +168,13 @@ class _SystemSettingsScreenState extends State<SystemSettingsScreen> {
   }
 
   Widget _buildHeader(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              AppStrings.systemSettingsAndAnnouncements,
-              style: TextStyle(
-                color: AppColors.textPrimary,
-                fontSize: 24.sp,
-                fontWeight: FontWeight.bold,
-                fontFamily: 'Orbitron',
-              ),
-            ),
-            SizedBox(height: 4.h),
-            Text(
-              AppStrings.systemSettingsDesc,
-              style: TextStyle(
-                color: AppColors.textSecondary,
-                fontSize: 14.sp,
-              ),
-            ),
-          ],
-        ),
+    return KazmoPageHeader(
+      title: AppStrings.systemSettingsAndAnnouncements,
+      subtitle: AppStrings.systemSettingsDesc,
+      actions: [
         AppButton(
           text: AppStrings.refreshData,
-          icon: Icons.refresh,
+          icon: Icons.refresh_rounded,
           variant: AppButtonVariant.outlined,
           onPressed: () => context.read<SystemSettingsCubit>().loadData(),
         ),
@@ -180,11 +199,11 @@ class _SystemSettingsScreenState extends State<SystemSettingsScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.error_outline, color: AppColors.danger, size: 48.r),
+          Icon(Icons.error_outline, color: AppColorTokens.of(context).danger, size: 48.r),
           SizedBox(height: 16.h),
           Text(
             message ?? AppStrings.error,
-            style: TextStyle(color: AppColors.textPrimary, fontSize: 16.sp),
+            style: TextStyle(color: AppColorTokens.of(context).ink, fontSize: 16.sp),
           ),
           SizedBox(height: 16.h),
           AppButton(

@@ -1,16 +1,19 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/assets_manager.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/art_core/widgets/logo/logo_widget.dart';
-import 'package:play_spot_dashboard/core/responsive/responsive.dart';
-import 'package:play_spot_dashboard/core/utils/app_validator.dart';
+import 'package:go_router/go_router.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text_field.dart';
+import 'package:kazmo_dashboard/core/router/router_keys.dart';
+import 'package:kazmo_dashboard/core/utils/app_validator.dart';
 import 'login_cubit.dart';
 import 'login_state.dart';
+import 'widgets/login_brand_mark.dart';
+import 'widgets/login_brand_pane.dart';
+import 'widgets/login_toolbar.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -20,6 +23,9 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
+  static const double _splitBreakpoint = 960;
+  static const double _compactBrandBreakpoint = 1200;
+
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
@@ -31,8 +37,21 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
+  void _submitLogin() {
+    if (_formKey.currentState?.validate() == true) {
+      context.read<LoginCubit>().login(
+        _emailController.text.trim(),
+        _passwordController.text.trim(),
+        context: context,
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
+    final colors = AppColorTokens.of(context);
+
     return BlocListener<LoginCubit, LoginState>(
       listenWhen: (prev, curr) => prev.status != curr.status,
       listener: (context, state) {
@@ -43,144 +62,209 @@ class _LoginScreenState extends State<LoginScreen> {
         }
       },
       child: Scaffold(
-        backgroundColor: AppColors.scaffoldBackground,
-        body: Stack(
-          children: [
-            _buildBackgroundGlows(),
-            Center(
-              child: SingleChildScrollView(
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 24.w),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      _buildLogo(),
-                      SizedBox(height: 48.h),
-                      _buildLoginCard(),
-                    ],
+        backgroundColor: colors.canvas,
+        body: SafeArea(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final isWide = constraints.maxWidth >= _splitBreakpoint;
+              if (!isWide) {
+                return _buildFormPane(
+                  context,
+                  isWide: false,
+                  isMobile: constraints.maxWidth < 600,
+                );
+              }
+              final compactBrand =
+                  constraints.maxWidth < _compactBrandBreakpoint;
+              return Row(
+                children: [
+                  Expanded(
+                    flex: compactBrand ? 10 : 11,
+                    child: RepaintBoundary(
+                      child: LoginBrandPane(compact: compactBrand),
+                    ),
                   ),
-                ),
-              ),
-            ),
-          ],
+                  Expanded(
+                    flex: 10,
+                    child: _buildFormPane(
+                      context,
+                      isWide: true,
+                      isMobile: false,
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
         ),
       ),
     );
   }
 
-  Widget _buildBackgroundGlows() {
-    return Stack(
-      children: [
-        Positioned(
-          top: -100.h,
-          left: -100.w,
-          child: Container(
-            width: 300.r,
-            height: 300.r,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: AppColors.neonBlue.withValues(alpha: 0.05),
-            ),
-          ),
-        ),
-        Positioned(
-          bottom: -100.h,
-          right: -100.w,
-          child: Container(
-            width: 300.r,
-            height: 300.r,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: AppColors.neonPurple.withValues(alpha: 0.05),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
+  Widget _buildFormPane(
+    BuildContext context, {
+    required bool isWide,
+    required bool isMobile,
+  }) {
+    final colors = AppColorTokens.of(context);
 
-  Widget _buildLogo() {
-    return Column(
-      children: [
-        Image.asset(
-          AssetsManager.logo,
-          width: 90.r,
-          height: 90.r,
-          fit: BoxFit.contain,
-          errorBuilder: (context, error, stackTrace) => LogoWidget(
-            fontSize: 48.sp,
-            width: 50.w,
-            height: 50.h,
-            color: AppColors.neonBlue,
-          ),
-        ),
-        SizedBox(height: 16.h),
-        Text(
-          AppStrings.appName,
-          style: TextStyle(
-            fontSize: 14.sp,
-            color: AppColors.textSecondary,
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildLoginCard() {
-    return Container(
-      width: Responsive.isMobile(context) ? double.infinity : 450.w,
-      padding: EdgeInsets.all(32.r),
+    return DecoratedBox(
       decoration: BoxDecoration(
-        color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: AppColors.borderDefault),
+        gradient: RadialGradient(
+          center: AlignmentDirectional.topEnd.resolve(
+            Directionality.of(context),
+          ),
+          radius: 1.1,
+          colors: [
+            colors.accent.withValues(alpha: colors.isDark ? 0.08 : 0.045),
+            colors.canvas,
+          ],
+        ),
+      ),
+      child: Stack(
+        children: [
+          PositionedDirectional(
+            top: isMobile ? 12 : 20,
+            end: isMobile ? 16 : 24,
+            child: const LoginToolbar(),
+          ),
+          Center(
+            child: SingleChildScrollView(
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              padding: EdgeInsetsDirectional.fromSTEB(
+                isMobile ? 18 : 40,
+                isMobile ? 76 : 80,
+                isMobile ? 18 : 40,
+                32,
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (!isWide) ...[
+                    LoginBrandMark(subtitle: 'login_mobile_subtitle'.tr()),
+                    const SizedBox(height: 24),
+                  ],
+                  _buildLoginCard(context, isMobile: isMobile),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildLoginCard(BuildContext context, {required bool isMobile}) {
+    final colors = AppColorTokens.of(context);
+
+    return Container(
+      width: double.infinity,
+      constraints: const BoxConstraints(maxWidth: 420),
+      padding: EdgeInsets.all(isMobile ? 22 : 32),
+      decoration: BoxDecoration(
+        color: colors.surface,
+        borderRadius: BorderRadius.circular(AppRadiusTokens.card + 4),
+        border: Border.all(color: colors.border),
+        boxShadow: colors.isDark
+            ? null
+            : [
+                BoxShadow(
+                  color: colors.ink.withValues(alpha: 0.05),
+                  blurRadius: 28,
+                  offset: const Offset(0, 12),
+                ),
+              ],
       ),
       child: Form(
         key: _formKey,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Center(
-              child: Text(
-                AppStrings.welcomeBack,
-                style: TextStyle(
-                  fontSize: 24.sp,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.textPrimary,
-                ),
+            Text(
+              'login_card_title'.tr(),
+              style: TextStyle(
+                fontSize: isMobile ? 21 : 23,
+                fontWeight: FontWeight.w700,
+                color: colors.ink,
+                letterSpacing: -0.2,
               ),
             ),
-            SizedBox(height: 8.h),
-            Center(
-              child: Text(
-                AppStrings.signInAccount,
-                style: TextStyle(
-                  fontSize: 14.sp,
-                  color: AppColors.textSecondary,
-                ),
+            const SizedBox(height: 6),
+            Text(
+              'login_card_subtitle'.tr(),
+              style: TextStyle(
+                fontSize: 13.5,
+                color: colors.inkSecondary,
+                height: 1.45,
               ),
             ),
-            SizedBox(height: 32.h),
+            const SizedBox(height: 24),
             AppTextField(
               label: AppStrings.email,
               hintText: AppStrings.emailHint,
               controller: _emailController,
               prefixIcon: Icons.email_outlined,
+              keyboardType: TextInputType.emailAddress,
               validator: AppValidator.validateEmail,
             ),
-            SizedBox(height: 24.h),
+            const SizedBox(height: 18),
             AppTextField(
               label: AppStrings.password,
               hintText: AppStrings.passwordHint,
               controller: _passwordController,
               isPassword: true,
-              prefixIcon: Icons.lock_outline,
+              prefixIcon: Icons.lock_outline_rounded,
               validator: AppValidator.validatePassword,
             ),
-            SizedBox(height: 32.h),
+            const SizedBox(height: 24),
             _buildLoginButton(),
+            const SizedBox(height: 16),
+            _buildSecurityNote(colors),
+            const SizedBox(height: 18),
+            Divider(height: 1, color: colors.border),
+            const SizedBox(height: 12),
+            AppButton(
+              text: 'join_kazmo_cta'.tr(),
+              variant: AppButtonVariant.text,
+              width: double.infinity,
+              icon: Icons.storefront_outlined,
+              onPressed: () => context.go(RouterKeys.join),
+            ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildSecurityNote(AppColorTokens colors) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: colors.accentSoft,
+        borderRadius: BorderRadius.circular(AppRadiusTokens.control),
+        border: Border.all(color: colors.accentBorder),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(
+            Icons.verified_user_outlined,
+            size: 16,
+            color: colors.accentInk,
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              'login_security_note'.tr(),
+              style: TextStyle(
+                color: colors.inkSecondary,
+                fontSize: 12,
+                height: 1.4,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -191,18 +275,10 @@ class _LoginScreenState extends State<LoginScreen> {
       builder: (context, isLoading) {
         return AppButton(
           text: AppStrings.signIn,
-          variant: AppButtonVariant.gradient,
+          variant: AppButtonVariant.primary,
           width: double.infinity,
           isLoading: isLoading,
-          onPressed: () {
-            if (_formKey.currentState?.validate() == true) {
-              context.read<LoginCubit>().login(
-                _emailController.text.trim(),
-                _passwordController.text.trim(),
-                context: context,
-              );
-            }
-          },
+          onPressed: _submitLogin,
         );
       },
     );

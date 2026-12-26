@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAZMO — إدارة الجلسة</title>
+<link rel="stylesheet" href="styles.css">
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search);
+    var theme = p.get('theme') === 'light' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = theme;
+    window.addEventListener('DOMContentLoaded', function () {
+      var f = document.getElementById('behind');
+      if (f) f.src = 'live-ops.html?theme=' + theme;
+    });
+  })();
+</script>
+</head>
+<body>
+<script src="icons.js"></script>
+
+<iframe class="behind ib-behind" id="behind" title="" aria-hidden="true"></iframe>
+<div class="scrim ib-scrim"></div>
+
+<aside class="close-sheet" role="dialog" aria-label="إدارة الجلسة">
+  <div class="sheet-head">
+    <div class="title-wrap">
+      <div class="kicker">إدارة الجلسة · غرفة <span class="num">3</span> — PS5 · وردية أحمد محمود</div>
+      <h1>كريم السيد</h1>
+      <div class="id"><span class="num">#BK-261216-0087</span> · <span class="num">10:00 م</span> – <span class="num">12:00 ص</span></div>
+    </div>
+    <button class="iconbtn outline" aria-label="إغلاق"><svg class="i sm"><use href="#i-x"/></svg></button>
+  </div>
+
+  <div class="ctx mctx" style="border-bottom:1px solid var(--border)">
+    <div class="avatar sm">كس</div>
+    <div class="grow">
+      <div class="t-label">كريم السيد</div>
+      <div class="t-cap muted2"><span class="num">01023456789</span> · <span class="num">2</span> لاعب</div>
+    </div>
+    <span class="tag warn"><svg class="i"><use href="#i-alert"/></svg> غير مدفوع</span>
+    <div class="vr"></div>
+    <div class="timer">
+      <div class="col">
+        <span class="t-overline muted2">متبقّي</span>
+        <span class="t-cap muted">ينتهي <span class="num">12:00 ص</span></span>
+      </div>
+      <span class="val ok">00:18:14</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on">الجلسة</button>
+    <button class="tab">بيانات الحجز</button>
+    <button class="tab">الإيصال والتحويل</button>
+    <button class="tab">سجل العملية</button>
+  </div>
+
+  <div class="close-body">
+    <!-- session facts -->
+    <div class="card">
+      <div class="card-head">
+        <svg class="i sm"><use href="#i-clock"/></svg>
+        <h2>الجلسة الحالية</h2>
+        <div class="right"><span class="tag">وقت محدد</span></div>
+      </div>
+      <div class="kv"><span class="k">النوع</span><span class="v">جماعي · <span class="num">2</span> لاعب</span></div>
+      <div class="kv"><span class="k">بدأت</span><span class="v"><span class="num">10:00</span> م</span></div>
+      <div class="kv"><span class="k">تنتهي</span><span class="v"><span class="num">12:00</span> ص · مدة ساعتان</span></div>
+      <div class="kv"><span class="k">سعر الساعة</span><span class="v"><span class="money"><span class="num">120.00</span><span class="cur">ج.م</span></span></span></div>
+      <div style="margin-top:8px;display:flex;flex-direction:column;gap:5px">
+        <div class="meter"><span style="width:85%"></span></div>
+        <div class="between">
+          <span class="t-cap muted">فات <span class="num">1:42</span> من <span class="num">2:00</span></span>
+          <span class="t-cap muted2">فاضل <span class="num">18</span> دقيقة</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- actions -->
+    <div class="card">
+      <div class="card-head">
+        <svg class="i sm"><use href="#i-grid2"/></svg>
+        <h2>إجراءات الجلسة</h2>
+      </div>
+      <div class="act-list">
+        <button class="act-row">
+          <span class="ico"><svg class="i sm"><use href="#i-extend"/></svg></span>
+          <span class="grow"><b>تمديد الجلسة</b><small><span class="num">+30</span> دقيقة · <span class="num">60.00</span> ج.م — يتسجّل على الحساب</small></span>
+          <svg class="i sm chev"><use href="#i-chev-r"/></svg>
+        </button>
+        <button class="act-row">
+          <span class="ico"><svg class="i sm"><use href="#i-coffee"/></svg></span>
+          <span class="grow"><b>إضافة طلب مقصف</b><small>شاي، مياه، سناكس… يتضاف على الحساب</small></span>
+          <svg class="i sm chev"><use href="#i-chev-r"/></svg>
+        </button>
+        <button class="act-row">
+          <span class="ico"><svg class="i sm"><use href="#i-transfer"/></svg></span>
+          <span class="grow"><b>تغيير الغرفة</b><small>انقل الجلسة لغرفة تانية فاضية</small></span>
+          <svg class="i sm chev"><use href="#i-chev-r"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- extras + estimate -->
+    <div class="card">
+      <div class="card-head">
+        <svg class="i sm"><use href="#i-cup"/></svg>
+        <h2>الإضافات والطلبات</h2>
+        <div class="right"><span class="tag"><span class="num">2</span> عنصر</span></div>
+      </div>
+      <div class="billline">
+        <div class="what">
+          <b>يد تحكم إضافية × <span class="num">1</span></b>
+          <small>أُضيفت <span class="num">10:04</span> م</small>
+        </div>
+        <span class="amt"><span class="money"><span class="num">45.00</span><span class="cur">ج.م</span></span></span>
+      </div>
+      <div class="billline">
+        <div class="what">
+          <b>طلب المقصف: شاي × <span class="num">1</span> · مياه × <span class="num">1</span></b>
+          <small>سُلّم <span class="num">11:34</span> م</small>
+        </div>
+        <span class="amt"><span class="money"><span class="num">45.00</span><span class="cur">ج.م</span></span></span>
+      </div>
+      <div class="totalrow"><span>إجمالي الإضافات</span><b><span class="money"><span class="num">90.00</span><span class="cur">ج.م</span></span></b></div>
+      <div class="duebox">
+        <div class="label">
+          <b>المبلغ الحالي</b>
+          <small>تقديري لحد ما الفاتورة تبقى نهائية</small>
+        </div>
+        <span class="v"><span class="money"><span class="num">330.00</span><span class="cur">ج.م</span></span></span>
+      </div>
+    </div>
+
+    <div class="note">
+      <svg class="i"><use href="#i-info"/></svg>
+      <span>المبلغ النهائي يحسبه الخادم بعد إنهاء الجلسة، والتعديلات على الحساب بتتسجّل باسمك في سجل العملية.</span>
+    </div>
+  </div>
+
+  <footer class="sheet-foot">
+    <div class="foot-row">
+      <button class="btn btn-primary lg grow"><svg class="i sm"><use href="#i-receipt"/></svg> إنهاء الجلسة والفاتورة</button>
+      <button class="btn lg" disabled style="opacity:.5"><svg class="i sm"><use href="#i-cash"/></svg> تحصيل</button>
+    </div>
+    <div class="reason-line" style="margin-top:0"><svg class="i"><use href="#i-lock"/></svg> التحصيل بيفتح بعد إنهاء الجلسة — الفاتورة لسه تقديرية (<span class="num">330.00</span> ج.م)</div>
+    <div class="foot-row">
+      <button class="link-danger">إلغاء الحجز</button>
+      <span class="foot-meta end">الإلغاء لوحده مش معناه إن العربون رجع</span>
+    </div>
+  </footer>
+</aside>
+</body>
+</html>

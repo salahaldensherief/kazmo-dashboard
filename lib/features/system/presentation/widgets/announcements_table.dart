@@ -1,12 +1,13 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart' as intl;
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/art_core/widgets/data_table_widget.dart';
-import 'package:play_spot_dashboard/art_core/widgets/section_container.dart';
-import 'package:play_spot_dashboard/art_core/widgets/status_badge.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/widgets/data_table_widget.dart';
+import 'package:kazmo_dashboard/art_core/widgets/section_container.dart';
+import 'package:kazmo_dashboard/art_core/widgets/status_badge.dart';
 import '../../domain/entities/announcement_entity.dart';
 
 class AnnouncementsTable extends StatelessWidget {
@@ -44,6 +45,7 @@ class AnnouncementsTable extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
     return SectionContainer(
       title: AppStrings.announcementsLog,
       children: [
@@ -53,11 +55,18 @@ class AnnouncementsTable extends StatelessWidget {
             alignment: Alignment.center,
             child: Column(
               children: [
-                Icon(Icons.campaign_outlined, color: AppColors.textMuted, size: 48.r),
+                Icon(
+                  Icons.campaign_outlined,
+                  color: AppColorTokens.of(context).inkMuted,
+                  size: 48.r,
+                ),
                 SizedBox(height: 12.h),
                 Text(
                   AppStrings.noAnnouncementsFound,
-                  style: TextStyle(color: AppColors.textSecondary, fontSize: 14.sp),
+                  style: TextStyle(
+                    color: AppColorTokens.of(context).ink2,
+                    fontSize: 14.sp,
+                  ),
                 ),
               ],
             ),
@@ -73,7 +82,9 @@ class AnnouncementsTable extends StatelessWidget {
               AppStrings.actions,
             ],
             rows: announcements.map((announcement) {
-              final formattedDate = intl.DateFormat('yyyy/MM/dd - hh:mm a').format(announcement.createdAt);
+              final formattedDate = intl.DateFormat(
+                'yyyy/MM/dd - hh:mm a',
+              ).format(announcement.createdAt);
 
               return DataRow(
                 cells: [
@@ -81,7 +92,7 @@ class AnnouncementsTable extends StatelessWidget {
                     Text(
                       _formatAudience(announcement),
                       style: TextStyle(
-                        color: AppColors.textPrimary,
+                        color: AppColorTokens.of(context).ink,
                         fontSize: 13.sp,
                         fontWeight: FontWeight.w500,
                       ),
@@ -95,7 +106,7 @@ class AnnouncementsTable extends StatelessWidget {
                         Text(
                           announcement.titleAr,
                           style: TextStyle(
-                            color: AppColors.textPrimary,
+                            color: AppColorTokens.of(context).ink,
                             fontSize: 13.sp,
                             fontWeight: FontWeight.bold,
                           ),
@@ -105,7 +116,7 @@ class AnnouncementsTable extends StatelessWidget {
                           Text(
                             announcement.titleEn,
                             style: TextStyle(
-                              color: AppColors.textSecondary,
+                              color: AppColorTokens.of(context).ink2,
                               fontSize: 11.sp,
                             ),
                             overflow: TextOverflow.ellipsis,
@@ -122,7 +133,10 @@ class AnnouncementsTable extends StatelessWidget {
                   DataCell(
                     Text(
                       formattedDate,
-                      style: TextStyle(color: AppColors.textSecondary, fontSize: 12.sp),
+                      style: TextStyle(
+                        color: AppColorTokens.of(context).ink2,
+                        fontSize: 12.sp,
+                      ),
                     ),
                   ),
                   DataCell(
@@ -130,14 +144,20 @@ class AnnouncementsTable extends StatelessWidget {
                         ? AppButton(
                             text: AppStrings.deactivate,
                             variant: AppButtonVariant.outlined,
-                            foregroundColor: AppColors.danger,
+                            foregroundColor: AppColorTokens.of(context).danger,
                             fontSize: 11.sp,
-                            padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 10.w,
+                              vertical: 4.h,
+                            ),
                             onPressed: () => onDeactivate(announcement.id),
                           )
                         : Text(
                             AppStrings.completed,
-                            style: TextStyle(color: AppColors.textMuted, fontSize: 12.sp),
+                            style: TextStyle(
+                              color: AppColorTokens.of(context).inkMuted,
+                              fontSize: 12.sp,
+                            ),
                           ),
                   ),
                 ],

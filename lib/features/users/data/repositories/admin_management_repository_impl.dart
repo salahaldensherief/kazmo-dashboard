@@ -1,8 +1,8 @@
 import 'package:dartz/dartz.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/features/auth/domain/entities/user_entity.dart';
-import 'package:play_spot_dashboard/features/users/domain/repositories/admin_management_repository.dart';
-import 'package:play_spot_dashboard/features/users/data/datasources/admin_management_remote_data_source.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/features/auth/domain/entities/user_entity.dart';
+import 'package:kazmo_dashboard/features/users/domain/repositories/admin_management_repository.dart';
+import 'package:kazmo_dashboard/features/users/data/datasources/admin_management_remote_data_source.dart';
 
 class AdminManagementRepositoryImpl implements AdminManagementRepository {
   final AdminManagementRemoteDataSource remoteDataSource;
@@ -52,12 +52,16 @@ class AdminManagementRepositoryImpl implements AdminManagementRepository {
   }
 
   @override
-  Future<Either<Failure, void>> updateAdmin(String adminId, {String? name, String? email}) async {
+  Future<Either<Failure, void>> updateAdmin(
+    String adminId, {
+    String? name,
+    String? email,
+  }) async {
     try {
       final data = <String, dynamic>{};
       if (name != null) data['full_name'] = name;
       if (email != null) data['email'] = email;
-      
+
       await remoteDataSource.updateAdmin(adminId, data);
       return const Right(null);
     } catch (e) {

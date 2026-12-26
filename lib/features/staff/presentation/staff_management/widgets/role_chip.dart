@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
 
 class RoleChip extends StatelessWidget {
   final String label;
@@ -21,14 +21,18 @@ class RoleChip extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.neonBlue.withValues(alpha: 0.1) : AppColors.mutedBackground,
+          color: isSelected
+              ? AppColorTokens.of(context).accentInk.withValues(alpha: 0.1)
+              : AppColorTokens.of(context).surfaceSubtle,
           borderRadius: BorderRadius.circular(8.r),
-          border: Border.all(color: isSelected ? AppColors.neonBlue : AppColors.borderDefault),
+          border: Border.all(
+            color: isSelected ? AppColorTokens.of(context).accentInk : AppColorTokens.of(context).border,
+          ),
         ),
         child: Text(
           label,
           style: TextStyle(
-            color: isSelected ? AppColors.neonBlue : AppColors.textSecondary,
+            color: isSelected ? AppColorTokens.of(context).accentInk : AppColorTokens.of(context).ink2,
             fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
           ),
         ),

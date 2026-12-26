@@ -1,25 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
 
 class StarRatingBar extends StatelessWidget {
   final double rating;
   final double size;
   final Color filledColor;
-  final Color unfilledColor;
+  final Color? unfilledColor;
   final int maxRating;
 
   const StarRatingBar({
     super.key,
     required this.rating,
     this.size = 18.0,
-    this.filledColor = AppColors.starRating,
-    this.unfilledColor = AppColors.textMuted,
+    this.filledColor = AppColorTokens.starRating,
+    this.unfilledColor,
     this.maxRating = 5,
   });
 
   @override
   Widget build(BuildContext context) {
+    final resolvedUnfilled =
+        unfilledColor ?? AppColorTokens.of(context).inkMuted;
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: List.generate(maxRating, (index) {
@@ -35,16 +37,12 @@ class StarRatingBar extends StatelessWidget {
           iconColor = filledColor;
         } else {
           iconData = Icons.star_outline_rounded;
-          iconColor = unfilledColor;
+          iconColor = resolvedUnfilled;
         }
 
         return Padding(
           padding: EdgeInsets.only(right: 2.w),
-          child: Icon(
-            iconData,
-            size: size.r,
-            color: iconColor,
-          ),
+          child: Icon(iconData, size: size.r, color: iconColor),
         );
       }),
     );

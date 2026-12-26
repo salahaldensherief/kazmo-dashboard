@@ -1,7 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../theme/app_colors.dart';
+import '../theme/app_color_tokens.dart';
 
 class AppCachedImage extends StatelessWidget {
   final String? imageUrl;
@@ -42,7 +42,11 @@ class AppCachedImage extends StatelessWidget {
   });
 
   /// Helper to return a CachedNetworkImageProvider for CircleAvatar / DecorationImage
-  static ImageProvider? provider(String? url, {int? maxCacheWidth = 400, int? maxCacheHeight = 400}) {
+  static ImageProvider? provider(
+    String? url, {
+    int? maxCacheWidth = 400,
+    int? maxCacheHeight = 400,
+  }) {
     if (url == null || url.trim().isEmpty) return null;
     return CachedNetworkImageProvider(
       url.trim(),
@@ -56,7 +60,7 @@ class AppCachedImage extends StatelessWidget {
     final cleanUrl = imageUrl?.trim() ?? '';
 
     if (cleanUrl.isEmpty) {
-      return _buildErrorWidget();
+      return _buildErrorWidget(context);
     }
 
     Widget imageWidget = CachedNetworkImage(
@@ -66,8 +70,9 @@ class AppCachedImage extends StatelessWidget {
       fit: fit,
       memCacheWidth: memCacheWidth,
       memCacheHeight: memCacheHeight,
-      placeholder: (context, url) => placeholder ?? _buildPlaceholder(),
-      errorWidget: (context, url, error) => errorWidget ?? _buildErrorWidget(),
+      placeholder: (context, url) => placeholder ?? _buildPlaceholder(context),
+      errorWidget: (context, url, error) =>
+          errorWidget ?? _buildErrorWidget(context),
     );
 
     if (borderRadius > 0) {
@@ -80,32 +85,34 @@ class AppCachedImage extends StatelessWidget {
     return imageWidget;
   }
 
-  Widget _buildPlaceholder() {
+  Widget _buildPlaceholder(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
     return Container(
       width: width,
       height: height,
-      color: AppColors.mutedBackground,
+      color: tokens.surfaceSubtle,
       child: Center(
         child: SizedBox(
           width: 20.r,
           height: 20.r,
           child: CircularProgressIndicator(
             strokeWidth: 2.r,
-            color: AppColors.neonBlue,
+            color: tokens.accent,
           ),
         ),
       ),
     );
   }
 
-  Widget _buildErrorWidget() {
+  Widget _buildErrorWidget(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
     return Container(
       width: width,
       height: height,
-      color: AppColors.mutedBackground,
+      color: tokens.surfaceSubtle,
       child: Icon(
         Icons.image_not_supported_outlined,
-        color: AppColors.textSecondary,
+        color: tokens.ink2,
         size: 24.r,
       ),
     );

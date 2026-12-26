@@ -1,12 +1,15 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
-import 'package:play_spot_dashboard/features/requests/presentation/client_requests_cubit.dart';
-import 'package:play_spot_dashboard/features/requests/presentation/client_requests_state.dart';
-import 'package:play_spot_dashboard/features/requests/presentation/widgets/live_requests_feed.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/kazmo/kazmo.dart';
+import 'package:kazmo_dashboard/features/requests/presentation/client_requests_cubit.dart';
+import 'package:kazmo_dashboard/features/requests/presentation/client_requests_state.dart';
+import 'package:kazmo_dashboard/features/requests/presentation/widgets/live_requests_feed.dart';
 
 class BookingsRequestsSidebar extends StatelessWidget {
   final bool isDrawer;
@@ -20,26 +23,39 @@ class BookingsRequestsSidebar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
+    final tokens = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
     if (isDrawer) {
       return Drawer(
-        backgroundColor: AppColors.cardBackground,
+        backgroundColor: tokens.surface,
         child: SafeArea(
           child: Column(
             children: [
               Padding(
-                padding: EdgeInsets.all(16.r),
+                padding: const EdgeInsetsDirectional.all(AppSpacingTokens.s16),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    AppText.heading(AppStrings.clientRequestsAndAlerts, fontSize: 16.sp),
+                    Expanded(
+                      child: Text(
+                        AppStrings.clientRequestsAndAlerts,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTypographyTokens.title(
+                          color: tokens.ink,
+                          isArabic: isArabic,
+                        ),
+                      ),
+                    ),
                     IconButton(
-                      icon: const Icon(Icons.close, color: AppColors.textSecondary),
+                      icon: Icon(Icons.close, color: tokens.ink2),
                       onPressed: onCloseDrawer,
                     ),
                   ],
                 ),
               ),
-              const Divider(color: AppColors.borderDefault),
+              Divider(color: tokens.border, height: 1),
               const Expanded(child: RepaintBoundary(child: LiveRequestsFeed())),
             ],
           ),
@@ -49,63 +65,64 @@ class BookingsRequestsSidebar extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: AppColors.borderDefault),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.1),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        color: tokens.surface,
+        borderRadius: AppRadiusTokens.cardBorderRadius,
+        border: Border.all(color: tokens.border),
       ),
       child: Column(
         children: [
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+            padding: const EdgeInsetsDirectional.symmetric(
+              horizontal: AppSpacingTokens.s16,
+              vertical: AppSpacingTokens.s12,
+            ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Row(
-                  children: [
-                    Container(
-                      padding: EdgeInsets.all(6.r),
-                      decoration: BoxDecoration(
-                        color: AppColors.warning.withValues(alpha: 0.15),
-                        borderRadius: BorderRadius.circular(8.r),
+                Expanded(
+                  child: Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsetsDirectional.all(6),
+                        decoration: BoxDecoration(
+                          color: tokens.warningSoft,
+                          borderRadius: AppRadiusTokens.controlBorderRadius,
+                        ),
+                        child: Icon(
+                          Icons.bolt_rounded,
+                          color: tokens.warning,
+                          size: 18,
+                        ),
                       ),
-                      child: const Icon(Icons.bolt_rounded, color: AppColors.warning, size: 18),
-                    ),
-                    SizedBox(width: 8.w),
-                    AppText.subHeading(AppStrings.clientRequestsAndAlerts, fontSize: 13.sp),
-                  ],
+                      const SizedBox(width: AppSpacingTokens.s8),
+                      Expanded(
+                        child: Text(
+                          AppStrings.clientRequestsAndAlerts,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTypographyTokens.label(
+                            color: tokens.ink,
+                            isArabic: isArabic,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
                 BlocSelector<ClientRequestsCubit, ClientRequestsState, int>(
                   selector: (state) => state.unreadCount,
                   builder: (context, unreadCount) {
                     if (unreadCount == 0) return const SizedBox.shrink();
-                    return Container(
-                      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
-                      decoration: BoxDecoration(
-                        color: AppColors.warning,
-                        borderRadius: BorderRadius.circular(12.r),
-                      ),
-                      child: Text(
-                        '$unreadCount',
-                        style: TextStyle(
-                          color: Colors.black,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 11.sp,
-                        ),
-                      ),
+                    return KazmoTag(
+                      label: '$unreadCount',
+                      tone: KazmoTone.warning,
                     );
                   },
                 ),
               ],
             ),
           ),
-          const Divider(color: AppColors.borderDefault, height: 1),
+          Divider(color: tokens.border, height: 1),
           const Expanded(child: RepaintBoundary(child: LiveRequestsFeed())),
         ],
       ),
