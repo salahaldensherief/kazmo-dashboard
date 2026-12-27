@@ -25,6 +25,7 @@ const int kRefundFallbackPollSeconds = 45;
 /// unanswered refunds survive logout, shift close, and page reload. Re-asks on
 /// a fixed 30-minute interval and whenever a new shift starts until answered.
 class PendingRefundsPanel extends StatefulWidget {
+  final Future<dynamic> Function(String, Map<String, dynamic>)? rpc;
   final String loungeId;
   final String? activeShiftId;
 
@@ -32,6 +33,7 @@ class PendingRefundsPanel extends StatefulWidget {
     super.key,
     required this.loungeId,
     this.activeShiftId,
+    this.rpc,
   });
 
   @override
@@ -45,6 +47,13 @@ class _PendingRefundsPanelState extends State<PendingRefundsPanel> {
   List<Map<String, dynamic>> _requests = const [];
   String? _busyRequestId;
   String? _lastShiftId;
+  bool _needsRefresh = false;
+  int _scope = 0;
+  int _loadId = 0;
+
+  Future<dynamic> _rpc(String name, Map<String, dynamic> params) =>
+      widget.rpc?.call(name, params) ??
+      Supabase.instance.client.rpc(name, params: params);
 
   @override
   void initState() {
@@ -64,7 +73,7 @@ class _PendingRefundsPanelState extends State<PendingRefundsPanel> {
 
   void _subscribeRealtime() {
     final loungeId = widget.loungeId.trim();
-    if (loungeId.isEmpty) return;
+    if (loungeId.isEmpty || widget.rpc != null) return;
     try {
       final client = Supabase.instance.client;
       _refundChannel = client
@@ -104,6 +113,11 @@ class _PendingRefundsPanelState extends State<PendingRefundsPanel> {
     final shiftChanged =
         widget.activeShiftId != null && widget.activeShiftId != _lastShiftId;
     if (widget.loungeId != oldWidget.loungeId) {
+      _scope++;
+      _loadId++;
+      _requests = const [];
+      _needsRefresh = false;
+      _busyRequestId = null;
       _unsubscribeRealtime();
       _subscribeRealtime();
     }
@@ -122,22 +136,30 @@ class _PendingRefundsPanelState extends State<PendingRefundsPanel> {
   }
 
   Future<void> _loadPendingRefunds({required bool isNewShift}) async {
-    if (widget.loungeId.trim().isEmpty) return;
+    final loadId = ++_loadId;
+    final lounge = widget.loungeId;
+    if (lounge.trim().isEmpty) return;
     try {
-      final response = await Supabase.instance.client.rpc(
-        'list_pending_lounge_refund_requests',
-        params: {'p_lounge_id': widget.loungeId, 'p_is_new_shift': isNewShift},
-      );
-      if (!mounted) return;
+      final response = await _rpc('list_pending_lounge_refund_requests', {
+        'p_lounge_id': lounge,
+        'p_is_new_shift': isNewShift,
+      });
+      if (!mounted || loadId != _loadId) return;
       if (response is Map && response['items'] is List) {
         final items = (response['items'] as List)
             .whereType<Map>()
+            .where((item) => item['lounge_id'] == lounge)
             .map((e) => Map<String, dynamic>.from(e))
             .toList(growable: false);
-        setState(() => _requests = items);
+        setState(() {
+          _requests = items;
+          _needsRefresh = false;
+        });
+      } else {
+        setState(() => _needsRefresh = true);
       }
     } on Object {
-      // Keep existing state if RPC is not yet deployed on older environments.
+      if (mounted && loadId == _loadId) setState(() => _needsRefresh = true);
     }
   }
 
@@ -146,27 +168,39 @@ class _PendingRefundsPanelState extends State<PendingRefundsPanel> {
     String action, {
     String? rejectionReason,
   }) async {
-    if (_busyRequestId != null) return;
+    if (_busyRequestId != null || requestId.isEmpty) return;
+    final scope = _scope;
     setState(() => _busyRequestId = requestId);
     try {
-      await Supabase.instance.client.rpc(
-        'respond_to_refund_request',
-        params: {
-          'p_request_id': requestId,
-          'p_action': action,
-          if (rejectionReason != null && rejectionReason.trim().isNotEmpty)
-            'p_rejection_reason': rejectionReason.trim(),
-        },
-      );
+      final result = await _rpc('respond_to_refund_request', {
+        'p_request_id': requestId,
+        'p_action': action,
+        if (rejectionReason != null && rejectionReason.trim().isNotEmpty)
+          'p_rejection_reason': rejectionReason.trim(),
+      });
+      if (!mounted || scope != _scope) return;
+      final expected = switch (action) {
+        'yes' => 'returned',
+        'reject' => 'rejected',
+        _ => 'pending_cashier_confirmation',
+      };
+      if (result is! Map ||
+          result['request_id'] != requestId ||
+          result['status'] != expected) {
+        throw const FormatException();
+      }
       await _loadPendingRefunds(isNewShift: false);
     } on Object {
-      // Surface failure silently without closing the open refund request.
+      if (!mounted || scope != _scope) return;
+      _loadId++;
+      setState(() => _needsRefresh = true);
     } finally {
-      if (mounted) setState(() => _busyRequestId = null);
+      if (mounted && scope == _scope) setState(() => _busyRequestId = null);
     }
   }
 
   Future<void> _promptRejectReason(String requestId) async {
+    final scope = _scope;
     final controller = TextEditingController();
     final reason = await showDialog<String>(
       context: context,
@@ -203,13 +237,13 @@ class _PendingRefundsPanelState extends State<PendingRefundsPanel> {
       ),
     );
     controller.dispose();
-    if (!mounted || reason == null || reason.isEmpty) return;
+    if (!mounted || scope != _scope || reason == null || reason.isEmpty) return;
     await _respond(requestId, 'reject', rejectionReason: reason);
   }
 
   @override
   Widget build(BuildContext context) {
-    if (_requests.isEmpty) return const SizedBox.shrink();
+    if (_requests.isEmpty && !_needsRefresh) return const SizedBox.shrink();
     final tokens = AppColorTokens.of(context);
 
     return Container(
@@ -236,16 +270,31 @@ class _PendingRefundsPanelState extends State<PendingRefundsPanel> {
             ],
           ),
           const SizedBox(height: AppSpacingTokens.s8),
-          for (final req in _requests) ...[
-            _RefundRequestRow(
-              request: req,
-              busy: _busyRequestId == req['id']?.toString(),
-              onYes: () => _respond(req['id']?.toString() ?? '', 'yes'),
-              onNo: () => _respond(req['id']?.toString() ?? '', 'no'),
-              onReject: () => _promptRejectReason(req['id']?.toString() ?? ''),
+          if (_needsRefresh) ...[
+            Semantics(
+              liveRegion: true,
+              child: Text(
+                AppStrings.refundRefreshRequired,
+                style: AppTypographyTokens.bodyStrong(color: tokens.danger),
+              ),
             ),
-            const SizedBox(height: AppSpacingTokens.s8),
-          ],
+            AppButton(
+              text: AppStrings.refreshRefunds,
+              variant: AppButtonVariant.outlined,
+              onPressed: () => _loadPendingRefunds(isNewShift: false),
+            ),
+          ] else
+            for (final req in _requests) ...[
+              _RefundRequestRow(
+                request: req,
+                busy: _busyRequestId == req['id']?.toString(),
+                onYes: () => _respond(req['id']?.toString() ?? '', 'yes'),
+                onNo: () => _respond(req['id']?.toString() ?? '', 'no'),
+                onReject: () =>
+                    _promptRejectReason(req['id']?.toString() ?? ''),
+              ),
+              const SizedBox(height: AppSpacingTokens.s8),
+            ],
         ],
       ),
     );
