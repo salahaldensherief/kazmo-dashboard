@@ -6,6 +6,27 @@ import 'package:kazmo_dashboard/core/streams/refreshing_stream.dart';
 Future<void> _flush() => Future<void>.delayed(const Duration(milliseconds: 10));
 
 void main() {
+  testWidgets('continuous events cannot postpone the 30 second poll', (
+    tester,
+  ) async {
+    final events = StreamController<Object?>(sync: true);
+    var calls = 0;
+    final delivered = <int>[];
+    final subscription = refreshingStream<int>(
+      fetch: () async => ++calls,
+      invalidations: () => events.stream,
+    ).listen(delivered.add);
+    await tester.pump();
+    for (var i = 0; i < 150; i++) {
+      events.add(null);
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    unawaited(subscription.cancel());
+    unawaited(events.close());
+    await tester.pump();
+    expect(delivered, [1, 2]);
+  });
+
   test(
     'bursts during an initial fetch produce one serialized follow-up',
     () async {

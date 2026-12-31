@@ -47,7 +47,9 @@ Stream<T> refreshingStream<T>({
 
   void startPolling() {
     pollTimer?.cancel();
-    pollTimer = Timer.periodic(pollInterval, (_) => scheduleRefresh());
+    // Continuous invalidations can keep resetting the debounce timer.
+    // The periodic poll still shares the single in-flight fetch.
+    pollTimer = Timer.periodic(pollInterval, (_) => unawaited(refresh()));
   }
 
   controller = StreamController<T>(
