@@ -28,7 +28,7 @@ Stream<T> refreshingStream<T>({
         try {
           final result = await fetch();
           if (active && !paused) controller.add(result);
-        } catch (error, stack) {
+        } on Object catch (error, stack) {
           if (active && !paused) controller.addError(error, stack);
         }
       }
@@ -59,7 +59,7 @@ Stream<T> refreshingStream<T>({
           (_) => scheduleRefresh(),
           onError: (Object error) => onRealtimeError?.call(error),
         );
-      } catch (error) {
+      } on Object catch (error) {
         onRealtimeError?.call(error);
       }
       startPolling();

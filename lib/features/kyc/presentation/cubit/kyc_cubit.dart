@@ -128,7 +128,7 @@ class KycCubit extends Cubit<KycState> {
   ) async {
     try {
       return await operation();
-    } catch (error) {
+    } on Object catch (error) {
       return Left(ServerFailure(error.toString()));
     } finally {
       _mutationInFlight = false;

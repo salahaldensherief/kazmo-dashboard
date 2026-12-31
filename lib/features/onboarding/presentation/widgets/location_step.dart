@@ -119,7 +119,7 @@ class _LocationStepState extends State<LocationStep> {
           _statusMessage = 'onboarding_location.unavailable';
         });
       }
-    } catch (_) {
+    } on Object catch (_) {
       if (!mounted || revision != _revision) return;
       setState(() {
         _statusMessage = 'onboarding_location.unavailable';

@@ -153,7 +153,7 @@ class CanteenItemExtractor {
         } else if (decoded is Map) {
           processItem(Map<String, dynamic>.from(decoded));
         }
-      } catch (_) {}
+      } on Object catch (_) {}
     } else if (rawItems is List) {
       for (var i in rawItems) {
         if (i is Map) {

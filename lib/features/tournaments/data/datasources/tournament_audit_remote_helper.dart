@@ -18,7 +18,7 @@ class TournamentAuditRemoteHelper {
         return Map<String, dynamic>.from(response);
       }
       return {'status': 'success'};
-    } catch (e) {
+    } on Object catch (e) {
       AppLogger.warning('award_tournament_prizes RPC error', e);
       return {'status': 'error', 'message': e.toString()};
     }
@@ -39,7 +39,7 @@ class TournamentAuditRemoteHelper {
           Map<String, dynamic>.from(json),
         );
       }).toList();
-    } catch (e) {
+    } on Object catch (e) {
       AppLogger.warning('getAuditLogs error', e);
       final plainResponse = await client
           .from('tournament_audit_logs')
@@ -87,7 +87,7 @@ class TournamentAuditRemoteHelper {
         requestedPage: validPage,
         requestedPageSize: clampedPageSize,
       );
-    } catch (e) {
+    } on Object catch (e) {
       AppLogger.warning(
         'get_tournament_audit_logs_page RPC error, falling back',
         e,

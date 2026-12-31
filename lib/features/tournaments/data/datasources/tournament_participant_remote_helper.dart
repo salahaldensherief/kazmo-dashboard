@@ -41,7 +41,7 @@ class TournamentParticipantRemoteHelper {
                   .from('tournament-receipts')
                   .createSignedUrl(p.receiptPath!, 3600);
               return p.copyWithSignedUrl(signedUrl);
-            } catch (storageErr) {
+            } on Object catch (storageErr) {
               AppLogger.error(
                 'Failed to generate signed URL for receipt',
                 storageErr,

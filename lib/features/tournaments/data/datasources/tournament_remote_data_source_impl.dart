@@ -63,7 +63,7 @@ class TournamentRemoteDataSourceImpl implements TournamentRemoteDataSource {
       return (response as List).map((json) {
         return TournamentModel.fromJson(Map<String, dynamic>.from(json));
       }).toList();
-    } catch (e) {
+    } on Object catch (e) {
       AppLogger.warning('getTournaments query error', e);
       var plainQuery = client.from('tournaments').select();
       if (loungeId != null && loungeId.trim().isNotEmpty) {
@@ -94,7 +94,7 @@ class TournamentRemoteDataSourceImpl implements TournamentRemoteDataSource {
         if (loungeData != null && loungeData['city_id'] != null) {
           cityId = loungeData['city_id'].toString();
         }
-      } catch (e) {
+      } on Object catch (e) {
         AppLogger.error('Failed to fetch city_id for lounge', e);
       }
     }

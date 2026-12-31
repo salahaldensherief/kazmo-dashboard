@@ -43,7 +43,7 @@ class KycDocumentPreview extends StatelessWidget {
           await launchUrl(uri, mode: LaunchMode.externalApplication)) {
         return;
       }
-    } catch (_) {
+    } on Object catch (_) {
       /* Report failure below while keeping the review open. */
     }
     if (context.mounted) {

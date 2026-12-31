@@ -93,7 +93,7 @@ class RoomRemoteDataSourceImpl implements RoomRemoteDataSource {
       return (response as List)
           .map((json) => RoomModel.fromJson(json))
           .toList();
-    } catch (e) {
+    } on Object catch (e) {
       debugPrint(
         '⚠️ [ROOM_DATA_SOURCE] Joint query failed ($e), falling back to plain rooms query...',
       );
@@ -114,7 +114,7 @@ class RoomRemoteDataSourceImpl implements RoomRemoteDataSource {
     try {
       final initialRooms = await getRooms(loungeId);
       yield initialRooms;
-    } catch (e) {
+    } on Object catch (e) {
       debugPrint('⚠️ [ROOM_DATA_SOURCE] Initial REST getRooms failed: $e');
     }
 
@@ -129,14 +129,14 @@ class RoomRemoteDataSourceImpl implements RoomRemoteDataSource {
       await for (final rooms in stream) {
         yield rooms;
       }
-    } catch (e) {
+    } on Object catch (e) {
       debugPrint(
         '⚠️ [ROOM_DATA_SOURCE] Realtime stream failed ($e). Falling back to REST data.',
       );
       try {
         final fallbackRooms = await getRooms(loungeId);
         yield fallbackRooms;
-      } catch (_) {}
+      } on Object catch (_) {}
     }
   }
 

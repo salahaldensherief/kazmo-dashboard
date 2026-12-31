@@ -57,7 +57,7 @@ class LoungeExtrasRepositoryHelper {
         models.map((m) => m.toJson()).toList(),
       );
       return Right(extras);
-    } catch (e) {
+    } on Object catch (e) {
       final cached = localCacheService.getJson(cacheKey);
       if (cached is List && cached.isNotEmpty) {
         final extras = cached
@@ -99,7 +99,7 @@ class LoungeExtrasRepositoryHelper {
         cacheKey,
         models.map((m) => m.toJson()).toList(),
       );
-    } catch (_) {}
+    } on Object catch (_) {}
   }
 
   Future<Either<Failure, void>> addExtra(ExtraEntity extra) async {
@@ -122,7 +122,7 @@ class LoungeExtrasRepositoryHelper {
       await remoteDataSource.addExtra(model);
       await localCacheService.remove('cache_extras_${extra.loungeId}');
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -147,7 +147,7 @@ class LoungeExtrasRepositoryHelper {
       await remoteDataSource.updateExtra(model);
       await localCacheService.remove('cache_extras_${extra.loungeId}');
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -156,7 +156,7 @@ class LoungeExtrasRepositoryHelper {
     try {
       await remoteDataSource.deleteExtra(extraId);
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -168,7 +168,7 @@ class LoungeExtrasRepositoryHelper {
     try {
       await remoteDataSource.toggleExtraStock(extraId, isOutOfStock);
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }

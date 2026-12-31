@@ -23,7 +23,7 @@ class CanteenRepositoryImpl implements CanteenRepository {
     try {
       final combos = await remoteDataSource.getCombos(loungeId: loungeId);
       return Right(combos);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -67,7 +67,7 @@ class CanteenRepositoryImpl implements CanteenRepository {
 
       final saved = await remoteDataSource.saveCombo(model);
       return Right(saved);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -77,7 +77,7 @@ class CanteenRepositoryImpl implements CanteenRepository {
     try {
       await remoteDataSource.deleteCombo(id);
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -90,7 +90,7 @@ class CanteenRepositoryImpl implements CanteenRepository {
     try {
       final rules = await remoteDataSource.getUpsellRules(loungeId: loungeId);
       return Right(rules);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -115,7 +115,7 @@ class CanteenRepositoryImpl implements CanteenRepository {
 
       final saved = await remoteDataSource.saveUpsellRule(model);
       return Right(saved);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -125,7 +125,7 @@ class CanteenRepositoryImpl implements CanteenRepository {
     try {
       await remoteDataSource.deleteUpsellRule(id);
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -139,7 +139,7 @@ class CanteenRepositoryImpl implements CanteenRepository {
         loungeId: loungeId,
       );
       return Right(conversions);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -153,7 +153,7 @@ class CanteenRepositoryImpl implements CanteenRepository {
         loungeId: loungeId,
       );
       return Right(alerts);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }

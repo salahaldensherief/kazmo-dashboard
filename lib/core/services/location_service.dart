@@ -39,7 +39,7 @@ class LocationServiceImpl implements LocationService {
       }
 
       return true;
-    } catch (e) {
+    } on Object catch (e) {
       debugPrint(
         '⚠️ [LOCATION_SERVICE] Permission check error: ${e.runtimeType}',
       );
@@ -54,7 +54,7 @@ class LocationServiceImpl implements LocationService {
 
     try {
       return await Geolocator.getCurrentPosition();
-    } catch (e) {
+    } on Object catch (e) {
       debugPrint('${AppConstants.currentPositionError}${e.runtimeType}');
       return null;
     }
@@ -88,7 +88,7 @@ class LocationServiceImpl implements LocationService {
         if (locale != null && locale.languageCode.isNotEmpty) {
           try {
             await setLocaleIdentifier(locale.languageCode);
-          } catch (e) {
+          } on Object catch (e) {
             debugPrint('${AppConstants.geocodingFailed}${e.runtimeType}');
           }
         }
@@ -108,7 +108,7 @@ class LocationServiceImpl implements LocationService {
             return city.trim();
           }
         }
-      } catch (e) {
+      } on Object catch (e) {
         debugPrint('${AppConstants.cityFromPositionError}${e.runtimeType}');
       }
 
@@ -122,7 +122,7 @@ class LocationServiceImpl implements LocationService {
         return fallbackCity.trim();
       }
       return null;
-    } catch (e) {
+    } on Object catch (e) {
       debugPrint(
         '⚠️ [LOCATION_SERVICE] getCityFromPosition Error: ${e.runtimeType}',
       );
@@ -153,7 +153,7 @@ class LocationServiceImpl implements LocationService {
           }
         }
       }
-    } catch (e) {
+    } on Object catch (e) {
       debugPrint(
         '⚠️ [LOCATION_SERVICE] BigDataCloud API Error: ${e.runtimeType}',
       );
@@ -184,7 +184,7 @@ class LocationServiceImpl implements LocationService {
           }
         }
       }
-    } catch (e) {
+    } on Object catch (e) {
       debugPrint('⚠️ [LOCATION_SERVICE] Nominatim API Error: ${e.runtimeType}');
     }
 

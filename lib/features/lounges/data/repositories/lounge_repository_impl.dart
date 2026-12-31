@@ -50,7 +50,7 @@ class LoungeRepositoryImpl implements LoungeRepository {
         await _cacheHelper.cacheLounges(lounges);
       }
       return Right(lounges.map((e) => e as Lounge).toList());
-    } catch (e) {
+    } on Object catch (e) {
       final cached = _cacheHelper.getCachedLounges();
       if (cached != null) return Right(cached);
       return Left(ServerFailure(e.toString()));
@@ -65,7 +65,7 @@ class LoungeRepositoryImpl implements LoungeRepository {
     try {
       final branches = await remoteDataSource.getOwnerBranches(ownerId);
       return Right(branches.map((e) => e as Lounge).toList());
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -78,7 +78,7 @@ class LoungeRepositoryImpl implements LoungeRepository {
       final res = await remoteDataSource.addLoungeBranch(branchData);
       final newId = res['id']?.toString() ?? res['lounge_id']?.toString() ?? '';
       return Right(newId);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -96,7 +96,7 @@ class LoungeRepositoryImpl implements LoungeRepository {
         endDate: endDate,
       );
       return Right(overview);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -120,7 +120,7 @@ class LoungeRepositoryImpl implements LoungeRepository {
         await _cacheHelper.cacheLoungeById(id, lounge);
       }
       return Right(lounge);
-    } catch (e) {
+    } on Object catch (e) {
       final cached = _cacheHelper.getCachedLoungeById(id);
       if (cached != null) return Right(cached);
       return Left(ServerFailure(e.toString()));
@@ -134,7 +134,7 @@ class LoungeRepositoryImpl implements LoungeRepository {
       final id = await remoteDataSource.createLounge(model);
       await _cacheHelper.invalidateLounge(id);
       return Right(id);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -154,7 +154,7 @@ class LoungeRepositoryImpl implements LoungeRepository {
         loungeId: loungeId,
       );
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -166,7 +166,7 @@ class LoungeRepositoryImpl implements LoungeRepository {
       await remoteDataSource.updateLounge(lounge.id, model.toJson());
       await _cacheHelper.invalidateLounge(lounge.id);
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -195,7 +195,7 @@ class LoungeRepositoryImpl implements LoungeRepository {
       );
       await _cacheHelper.invalidateLounge(loungeId);
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -221,7 +221,7 @@ class LoungeRepositoryImpl implements LoungeRepository {
       await remoteDataSource.updateLounge(loungeId, updateData);
       await _cacheHelper.invalidateLounge(loungeId);
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -238,7 +238,7 @@ class LoungeRepositoryImpl implements LoungeRepository {
       });
       await _cacheHelper.invalidateLounge(loungeId);
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -268,7 +268,7 @@ class LoungeRepositoryImpl implements LoungeRepository {
       final loungeId = res['lounge_id']?.toString() ?? '';
       await _cacheHelper.invalidateLounge(loungeId);
       return Right(loungeId);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -325,7 +325,7 @@ class LoungeRepositoryImpl implements LoungeRepository {
       await remoteDataSource.toggleLoungeOpenStatus(loungeId, isOpen);
       await _cacheHelper.invalidateLounge(loungeId);
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -347,7 +347,7 @@ class LoungeRepositoryImpl implements LoungeRepository {
         );
       }).toList();
       return Right(activities);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -369,7 +369,7 @@ class LoungeRepositoryImpl implements LoungeRepository {
           )
           .toList();
       return Right(rooms);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -380,7 +380,7 @@ class LoungeRepositoryImpl implements LoungeRepository {
       await remoteDataSource.deleteLounge(id);
       await _cacheHelper.invalidateLounge(id);
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       await _cacheHelper.invalidateLounge(id);
       return Left(ServerFailure(e.toString()));
     }

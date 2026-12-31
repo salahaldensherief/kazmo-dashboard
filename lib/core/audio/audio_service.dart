@@ -37,7 +37,7 @@ class AudioServiceImpl extends ChangeNotifier implements AudioService {
 
       _urgentPlayer.setPlayerMode(PlayerMode.mediaPlayer);
       _urgentPlayer.setReleaseMode(ReleaseMode.loop);
-    } catch (e) {
+    } on Object catch (e) {
       debugPrint('AudioPlayer init error: $e');
     }
   }
@@ -47,7 +47,7 @@ class AudioServiceImpl extends ChangeNotifier implements AudioService {
       final prefs = await SharedPreferences.getInstance();
       _isMuted = prefs.getBool(_prefMuteKey) ?? false;
       notifyListeners();
-    } catch (e) {
+    } on Object catch (e) {
       debugPrint('Failed to load audio preference: $e');
     }
   }
@@ -56,7 +56,7 @@ class AudioServiceImpl extends ChangeNotifier implements AudioService {
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setBool(_prefMuteKey, muted);
-    } catch (e) {
+    } on Object catch (e) {
       debugPrint('Failed to save audio preference: $e');
     }
   }
@@ -90,13 +90,13 @@ class AudioServiceImpl extends ChangeNotifier implements AudioService {
       if (kIsWeb) {
         try {
           await _player.play(AssetSource('audio/notification.wav'));
-        } catch (_) {
+        } on Object catch (_) {
           await _player.play(UrlSource('assets/assets/audio/notification.wav'));
         }
       } else {
         await _player.play(AssetSource('audio/notification.wav'));
       }
-    } catch (e) {
+    } on Object catch (e) {
       debugPrint('Audio playback error: $e');
     }
   }
@@ -111,7 +111,7 @@ class AudioServiceImpl extends ChangeNotifier implements AudioService {
       if (kIsWeb) {
         try {
           await _urgentPlayer.play(AssetSource('audio/notification.wav'));
-        } catch (_) {
+        } on Object catch (_) {
           await _urgentPlayer.play(
             UrlSource('assets/assets/audio/notification.wav'),
           );
@@ -119,7 +119,7 @@ class AudioServiceImpl extends ChangeNotifier implements AudioService {
       } else {
         await _urgentPlayer.play(AssetSource('audio/notification.wav'));
       }
-    } catch (e) {
+    } on Object catch (e) {
       _isUrgentPlaying = false;
       debugPrint('Urgent audio playback error: $e');
     }
@@ -131,7 +131,7 @@ class AudioServiceImpl extends ChangeNotifier implements AudioService {
     try {
       _isUrgentPlaying = false;
       await _urgentPlayer.stop();
-    } catch (e) {
+    } on Object catch (e) {
       debugPrint('Error stopping urgent audio: $e');
     }
   }

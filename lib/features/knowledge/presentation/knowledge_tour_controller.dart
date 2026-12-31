@@ -27,7 +27,7 @@ class KnowledgeTourController extends ValueNotifier<KnowledgeTourState> {
         }
       }
       value = value.copyWith(completedTours: completed);
-    } catch (_) {
+    } on Object catch (_) {
       // Safe fallback when local storage is unavailable in constrained environments.
     }
   }
@@ -79,10 +79,7 @@ class KnowledgeTourController extends ValueNotifier<KnowledgeTourState> {
 
   Future<void> markCompletedForRole(UserRole role) async {
     final tourId = KnowledgeToursCatalog.tourIdForRole(role);
-    final updatedCompleted = <KnowledgeTourId>{
-      ...value.completedTours,
-      tourId,
-    };
+    final updatedCompleted = <KnowledgeTourId>{...value.completedTours, tourId};
     value = value.copyWith(
       isActive: false,
       currentStepIndex: 0,
@@ -103,7 +100,7 @@ class KnowledgeTourController extends ValueNotifier<KnowledgeTourState> {
       final prefs = _preferences ?? await SharedPreferences.getInstance();
       _preferences = prefs;
       await prefs.setBool(storageKeyForTour(tourId), true);
-    } catch (_) {
+    } on Object catch (_) {
       // Ignore storage persistence errors safely.
     }
   }

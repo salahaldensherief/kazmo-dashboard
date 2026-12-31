@@ -28,7 +28,7 @@ class CanteenState extends Equatable {
   UpsellConversionEntity? getConversionForRule(String ruleId) {
     try {
       return conversions.firstWhere((c) => c.ruleId == ruleId);
-    } catch (_) {
+    } on Object catch (_) {
       return null;
     }
   }

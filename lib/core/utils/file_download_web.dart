@@ -20,5 +20,5 @@ void downloadFileFromBytes(List<int> bytes, String filename, String mimeType) {
       })();
     ''';
     _jsEval(script);
-  } catch (_) {}
+  } on Object catch (_) {}
 }

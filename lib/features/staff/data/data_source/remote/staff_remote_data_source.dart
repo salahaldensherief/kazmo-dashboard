@@ -46,7 +46,7 @@ class StaffRemoteSourceImpl implements StaffRemoteSource {
           return staffMap.values.toList();
         }
       }
-    } catch (e) {
+    } on Object catch (e) {
       AppLogger.warning('RPC get_lounge_staff error ($e)');
     }
 
@@ -87,7 +87,7 @@ class StaffRemoteSourceImpl implements StaffRemoteSource {
           staffMap[id] = model;
         }
       }
-    } catch (e) {
+    } on Object catch (e) {
       AppLogger.warning('lounge_staff join query error ($e)');
     }
 
@@ -109,7 +109,7 @@ class StaffRemoteSourceImpl implements StaffRemoteSource {
             staffMap[model.id] = model;
           }
         }
-      } catch (e) {
+      } on Object catch (e) {
         AppLogger.warning('profiles query error ($e)');
       }
     }

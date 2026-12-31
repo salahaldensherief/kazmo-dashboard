@@ -24,7 +24,7 @@ class ClientRequestsRepositoryImpl implements ClientRequestsRepository {
     try {
       final list = await remoteDataSource.getClientRequests(loungeId: loungeId);
       return Right(list);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -43,7 +43,7 @@ class ClientRequestsRepositoryImpl implements ClientRequestsRepository {
         pageSize: pageSize,
       );
       return Right(result);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -59,7 +59,7 @@ class ClientRequestsRepositoryImpl implements ClientRequestsRepository {
         isCanteenOrder: isCanteenOrder,
       );
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }

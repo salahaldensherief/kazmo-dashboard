@@ -66,7 +66,7 @@ class _GeolocationHandlerState extends State<GeolocationHandler> {
           '${AppConstants.locationCaptureSuccess}${position.latitude}, ${position.longitude}, $safeCity',
         );
       }
-    } catch (e) {
+    } on Object catch (e) {
       debugPrint('${AppConstants.locationCaptureError}$e');
     }
   }

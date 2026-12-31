@@ -63,7 +63,7 @@ class LoungeReviewModel extends LoungeReviewEntity {
       parsedDate = json['created_at'] != null
           ? DateTime.parse(json['created_at'].toString())
           : DateTime.now();
-    } catch (_) {
+    } on Object catch (_) {
       parsedDate = DateTime.now();
     }
 

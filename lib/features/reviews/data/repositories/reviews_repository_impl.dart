@@ -26,7 +26,7 @@ class ReviewsRepositoryImpl implements ReviewsRepository {
         loungeId: loungeId,
       );
       return Right(reviews);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -52,7 +52,7 @@ class ReviewsRepositoryImpl implements ReviewsRepository {
           pageSize: result.pageSize,
         ),
       );
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }

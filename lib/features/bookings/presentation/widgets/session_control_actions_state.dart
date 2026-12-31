@@ -29,7 +29,7 @@ class _SessionControlActionsState extends State<SessionControlActions> {
       if (mounted) {
         setState(() => _error = success ? null : 'cashier.actionFailed'.tr());
       }
-    } catch (_) {
+    } on Object catch (_) {
       if (mounted) setState(() => _error = 'cashier.actionFailed'.tr());
     } finally {
       if (mounted) setState(() => _busy = false);

@@ -172,7 +172,7 @@ class CashierStoreFactoryImpl implements CashierStoreFactory {
     for (final repository in opening) {
       try {
         await (await repository).close();
-      } catch (_) {}
+      } on Object catch (_) {}
     }
   }
 

@@ -37,7 +37,7 @@ class ModerationCubit extends Cubit<ModerationState> {
       emit(
         state.copyWith(status: ModerationStatus.success, banRequests: requests),
       );
-    } catch (error) {
+    } on Object catch (error) {
       if (isClosed || generation != _loadGeneration) return;
       emit(
         state.copyWith(
@@ -61,7 +61,7 @@ class ModerationCubit extends Cubit<ModerationState> {
           pendingRequests: requests,
         ),
       );
-    } catch (error) {
+    } on Object catch (error) {
       if (isClosed || generation != _loadGeneration) return;
       emit(
         state.copyWith(
@@ -118,7 +118,7 @@ class ModerationCubit extends Cubit<ModerationState> {
       if (isClosed) return;
       emit(state.copyWith(isSubmitting: false, successMessage: successKey));
       if (reloadQueue) await loadPendingBanRequests();
-    } catch (error) {
+    } on Object catch (error) {
       if (isClosed) return;
       emit(
         state.copyWith(

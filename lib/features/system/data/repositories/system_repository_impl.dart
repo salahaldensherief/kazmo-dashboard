@@ -20,7 +20,7 @@ class SystemRepositoryImpl implements SystemRepository {
       return Right(status);
     } on PostgrestException catch (e) {
       return Left(ServerFailure(e.message));
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -47,7 +47,7 @@ class SystemRepositoryImpl implements SystemRepository {
       return const Right(null);
     } on PostgrestException catch (e) {
       return Left(ServerFailure(e.message));
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -62,7 +62,7 @@ class SystemRepositoryImpl implements SystemRepository {
       return const Right(null);
     } on PostgrestException catch (e) {
       return Left(ServerFailure(e.message));
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -74,7 +74,7 @@ class SystemRepositoryImpl implements SystemRepository {
       return Right(announcements);
     } on PostgrestException catch (e) {
       return Left(ServerFailure(e.message));
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -89,7 +89,7 @@ class SystemRepositoryImpl implements SystemRepository {
       return const Right(null);
     } on PostgrestException catch (e) {
       return Left(ServerFailure(e.message));
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -101,7 +101,7 @@ class SystemRepositoryImpl implements SystemRepository {
       return const Right(null);
     } on PostgrestException catch (e) {
       return Left(ServerFailure(e.message));
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }

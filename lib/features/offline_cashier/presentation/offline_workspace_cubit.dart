@@ -35,7 +35,7 @@ class OfflineWorkspaceCubit extends Cubit<OfflineWorkspaceState> {
       _device = device;
       _repository = repository;
       await _read(epoch);
-    } catch (_) {
+    } on Object catch (_) {
       if (!isClosed && epoch == _epoch) {
         emit(
           const OfflineWorkspaceState(
@@ -81,7 +81,7 @@ class OfflineWorkspaceCubit extends Cubit<OfflineWorkspaceState> {
     try {
       final result = await action(repo);
       result.fold((failure) => error = failure.message, (_) => null);
-    } catch (_) {
+    } on Object catch (_) {
       error = 'offline_cashier.operation_failed';
     }
     if (isClosed || epoch != _epoch) return;

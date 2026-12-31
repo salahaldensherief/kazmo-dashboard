@@ -63,7 +63,7 @@ String resolveItemName(
           ? matched.nameAr
           : (matched.name.isNotEmpty ? matched.name : matched.nameEn);
       if (matchedName.isNotEmpty) return matchedName;
-    } catch (_) {}
+    } on Object catch (_) {}
   }
 
   return 'صنف';

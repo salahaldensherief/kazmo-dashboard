@@ -33,7 +33,7 @@ class LoungePaymentSettingsRepositoryImpl
         Map<String, dynamic>.from(response),
       );
       return Right(model);
-    } catch (e) {
+    } on Object catch (e) {
       AppLogger.error('getPaymentSettings Error: $e');
       return Left(ServerFailure(e.toString()));
     }
@@ -90,7 +90,7 @@ class LoungePaymentSettingsRepositoryImpl
         'updatePaymentSettings PostgrestException: ${e.message} (code: ${e.code})',
       );
       return Left(ServerFailure(e.message));
-    } catch (e) {
+    } on Object catch (e) {
       AppLogger.error('updatePaymentSettings Error: $e');
       return Left(ServerFailure(e.toString()));
     }

@@ -59,7 +59,7 @@ class ShiftRealtimeSubscriptionManager {
             },
           )
           .subscribe();
-    } catch (e) {
+    } on Object catch (e) {
       debugPrint('⚠️ [ShiftRealtime] Subscription error: $e');
     }
   }

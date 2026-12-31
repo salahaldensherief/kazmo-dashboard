@@ -123,7 +123,7 @@ class TournamentMatchRemoteHelper {
         if (!controller.isClosed && requestRevision == revision) {
           controller.add(matches.where((m) => m.isDisputed).toList());
         }
-      } catch (error, stack) {
+      } on Object catch (error, stack) {
         if (!controller.isClosed && requestRevision == revision) {
           controller.addError(error, stack);
         }

@@ -150,7 +150,10 @@ class _TournamentFormDialogState extends State<TournamentFormDialog> {
 
   void _showError(String message) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message), backgroundColor: AppColorTokens.of(context).danger),
+      SnackBar(
+        content: Text(message),
+        backgroundColor: AppColorTokens.of(context).danger,
+      ),
     );
   }
 
@@ -199,7 +202,7 @@ class _TournamentFormDialogState extends State<TournamentFormDialog> {
         final saved = await widget.onSubmit(entity, _bannerBytes, _bannerName);
         if (mounted && saved) Navigator.pop(context);
       }
-    } catch (e) {
+    } on Object catch (e) {
       if (mounted) {
         _showError('${AppStrings.error}: $e');
       }

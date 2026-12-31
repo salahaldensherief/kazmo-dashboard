@@ -30,7 +30,7 @@ class BookingCardScheduleBox extends StatelessWidget {
       final now = DateTime.now();
       final dt = DateTime(now.year, now.month, now.day, time.hour, time.minute);
       return DateFormat('hh:mm a', localeCode).format(dt);
-    } catch (_) {
+    } on Object catch (_) {
       return timeStr;
     }
   }
@@ -83,7 +83,9 @@ class BookingCardScheduleBox extends StatelessWidget {
                           ? Icons.warning_amber_rounded
                           : Icons.schedule_rounded,
                       size: 15.r,
-                      color: isOverdue ? AppColorTokens.of(context).danger : accent,
+                      color: isOverdue
+                          ? AppColorTokens.of(context).danger
+                          : accent,
                     ),
                     SizedBox(width: 4.w),
                     AppText.subHeading(

@@ -54,7 +54,7 @@ class OfflineCashierRepositoryImpl implements OfflineCashierRepository {
               : fallback,
         ),
       );
-    } catch (_) {
+    } on Object catch (_) {
       return Left(CacheFailure(fallback));
     }
   }

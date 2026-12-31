@@ -17,7 +17,7 @@ class DashboardRepositoryImpl implements DashboardRepository {
     try {
       final stats = await remoteDataSource.fetchLoungeStats(loungeId);
       return Right(stats);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -40,7 +40,7 @@ class DashboardRepositoryImpl implements DashboardRepository {
         additionalCost: additionalCost,
       );
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       final msg = e.toString().replaceFirst('Exception: ', '');
       return Left(ServerFailure(msg));
     }
@@ -59,7 +59,7 @@ class DashboardRepositoryImpl implements DashboardRepository {
         additionalCost,
       );
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -69,7 +69,7 @@ class DashboardRepositoryImpl implements DashboardRepository {
     try {
       await remoteDataSource.endSession(bookingId);
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -93,7 +93,7 @@ class DashboardRepositoryImpl implements DashboardRepository {
         currentDurationMinutes: currentDurationMinutes,
       );
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString().replaceFirst('Exception: ', '')));
     }
   }
@@ -119,7 +119,7 @@ class DashboardRepositoryImpl implements DashboardRepository {
         extraCost: extraCost,
       );
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -139,7 +139,7 @@ class DashboardRepositoryImpl implements DashboardRepository {
         playMode: playMode,
       );
       return Right(result);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString().replaceFirst('Exception: ', '')));
     }
   }

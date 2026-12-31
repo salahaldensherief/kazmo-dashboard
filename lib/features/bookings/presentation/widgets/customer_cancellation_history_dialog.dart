@@ -21,7 +21,7 @@ class CustomerCancellationHistoryDialog extends StatelessWidget {
     if (dt == null) return '-';
     try {
       return DateFormat('yyyy/MM/dd hh:mm a').format(dt);
-    } catch (_) {
+    } on Object catch (_) {
       return dt.toString();
     }
   }
@@ -30,7 +30,7 @@ class CustomerCancellationHistoryDialog extends StatelessWidget {
     if (dt == null) return '-';
     try {
       return DateFormat('yyyy/MM/dd').format(dt);
-    } catch (_) {
+    } on Object catch (_) {
       return dt.toString();
     }
   }
@@ -54,7 +54,10 @@ class CustomerCancellationHistoryDialog extends StatelessWidget {
         children: [
           Text(
             'customer_name_label'.tr(args: [userName]),
-            style: TextStyle(color: AppColorTokens.of(context).ink2, fontSize: 12.sp),
+            style: TextStyle(
+              color: AppColorTokens.of(context).ink2,
+              fontSize: 12.sp,
+            ),
           ),
           SizedBox(height: 12.h),
           if (history.isEmpty)
@@ -94,9 +97,13 @@ class CustomerCancellationHistoryDialog extends StatelessWidget {
                 return Container(
                   padding: EdgeInsets.all(12.r),
                   decoration: BoxDecoration(
-                    color: AppColorTokens.of(context).surfaceSubtle.withValues(alpha: 0.4),
+                    color: AppColorTokens.of(
+                      context,
+                    ).surfaceSubtle.withValues(alpha: 0.4),
                     borderRadius: BorderRadius.circular(10.r),
-                    border: Border.all(color: AppColorTokens.of(context).border),
+                    border: Border.all(
+                      color: AppColorTokens.of(context).border,
+                    ),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -128,10 +135,14 @@ class CustomerCancellationHistoryDialog extends StatelessWidget {
                               vertical: 2.h,
                             ),
                             decoration: BoxDecoration(
-                              color: AppColorTokens.of(context).danger.withValues(alpha: 0.15),
+                              color: AppColorTokens.of(
+                                context,
+                              ).danger.withValues(alpha: 0.15),
                               borderRadius: BorderRadius.circular(6.r),
                               border: Border.all(
-                                color: AppColorTokens.of(context).danger.withValues(alpha: 0.3),
+                                color: AppColorTokens.of(
+                                  context,
+                                ).danger.withValues(alpha: 0.3),
                               ),
                             ),
                             child: Text(

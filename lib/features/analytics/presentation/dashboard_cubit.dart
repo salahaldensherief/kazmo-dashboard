@@ -435,7 +435,7 @@ class DashboardCubit extends Cubit<DashboardState> {
           emit(newState.copyWith(status: FeatureStatus.success));
         },
       );
-    } catch (e) {
+    } on Object catch (e) {
       if (!isClosed && generation == _dashboardGeneration) {
         emit(
           state.copyWith(

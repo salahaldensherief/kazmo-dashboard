@@ -36,7 +36,7 @@ class AuditRepositoryImpl implements AuditRepository {
           nextCursorCreatedAt: nextCreatedAt,
         ),
       );
-    } catch (e) {
+    } on Object catch (e) {
       return Left(auditFailure(e));
     }
   }
@@ -48,7 +48,7 @@ class AuditRepositoryImpl implements AuditRepository {
     try {
       final logs = await remoteDataSource.getTimelineLogs(params);
       return Right(logs);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(auditFailure(e));
     }
   }
@@ -60,7 +60,7 @@ class AuditRepositoryImpl implements AuditRepository {
     try {
       final csv = await remoteDataSource.exportAuditLogsCsv(params);
       return Right(csv);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(auditFailure(e));
     }
   }

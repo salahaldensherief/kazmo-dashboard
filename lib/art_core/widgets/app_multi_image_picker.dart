@@ -67,7 +67,7 @@ class _AppMultiImagePickerState extends State<AppMultiImagePicker> {
         });
         widget.onImagesSelected(_selectedImages);
       }
-    } catch (e) {
+    } on Object catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -140,10 +140,7 @@ class _AppMultiImagePickerState extends State<AppMultiImagePicker> {
                       height: 100.h,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(8.r),
-                        border: Border.all(
-                          color: colors.accent,
-                          width: 1.5,
-                        ),
+                        border: Border.all(color: colors.accent, width: 1.5),
                         image: DecorationImage(
                           image: MemoryImage(_selectedImages[index].bytes),
                           fit: BoxFit.cover,

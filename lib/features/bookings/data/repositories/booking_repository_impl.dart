@@ -30,7 +30,7 @@ class BookingRepositoryImpl implements BookingRepository {
         offset: offset,
       );
       return Right(bookings);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -55,7 +55,7 @@ class BookingRepositoryImpl implements BookingRepository {
           pageSize: result.pageSize,
         ),
       );
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -72,7 +72,7 @@ class BookingRepositoryImpl implements BookingRepository {
         userId: userId,
       );
       return Right(summary);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(_mapBookingErrorMessage(e.toString())));
     }
   }
@@ -204,7 +204,7 @@ class BookingRepositoryImpl implements BookingRepository {
     try {
       final res = await remoteDataSource.validateVoucherByCode(voucherCode);
       return Right(res);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(_mapBookingErrorMessage(e.toString())));
     }
   }
@@ -217,7 +217,7 @@ class BookingRepositoryImpl implements BookingRepository {
     try {
       await remoteDataSource.consumeVoucherByCode(voucherCode, bookingId);
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(_mapBookingErrorMessage(e.toString())));
     }
   }
@@ -239,7 +239,7 @@ class BookingRepositoryImpl implements BookingRepository {
         manualDiscountReason: manualDiscountReason,
       );
       return Right(res);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(_mapBookingErrorMessage(e.toString())));
     }
   }
@@ -261,7 +261,7 @@ class BookingRepositoryImpl implements BookingRepository {
         holdMinutes: holdMinutes,
       );
       return Right(res);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(_mapBookingErrorMessage(e.toString())));
     }
   }
@@ -310,7 +310,7 @@ class BookingRepositoryImpl implements BookingRepository {
               : 'booking_extension_failed',
         ),
       );
-    } catch (_) {
+    } on Object catch (_) {
       return const Left(ServerFailure('booking_extension_failed'));
     }
   }
@@ -360,7 +360,7 @@ class BookingRepositoryImpl implements BookingRepository {
     try {
       await remoteDataSource.autoCancelExpiredBookings();
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(_mapBookingErrorMessage(e.toString())));
     }
   }
@@ -395,7 +395,7 @@ class BookingRepositoryImpl implements BookingRepository {
         expectedAmountMinor: expectedAmountMinor,
       );
       return const Right(null);
-    } catch (_) {
+    } on Object catch (_) {
       return const Left(ServerFailure('transfer_settlement_unconfirmed'));
     }
   }

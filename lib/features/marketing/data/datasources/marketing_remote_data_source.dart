@@ -210,7 +210,7 @@ class MarketingRemoteDataSourceImpl implements MarketingRemoteDataSource {
       return (response as List)
           .map((json) => NotificationModel.fromJson(json))
           .toList();
-    } catch (e) {
+    } on Object catch (e) {
       debugPrint('⚠️ [MARKETING_REMOTE] getNotifications query error: $e');
       return [];
     }
@@ -236,7 +236,7 @@ class MarketingRemoteDataSourceImpl implements MarketingRemoteDataSource {
             )
             .toList();
       }
-    } catch (e) {
+    } on Object catch (e) {
       debugPrint(
         '⚠️ [MARKETING_REMOTE] get_notifications RPC error: $e, falling back to direct select',
       );
@@ -264,7 +264,7 @@ class MarketingRemoteDataSourceImpl implements MarketingRemoteDataSource {
         requestedPage: validPage,
         requestedPageSize: clampedPageSize,
       );
-    } catch (e) {
+    } on Object catch (e) {
       debugPrint(
         '⚠️ [MARKETING_REMOTE] get_notifications_page RPC error: $e, falling back',
       );
@@ -329,7 +329,7 @@ class MarketingRemoteDataSourceImpl implements MarketingRemoteDataSource {
           .eq('user_id', userId)
           .maybeSingle();
       return response != null ? Map<String, dynamic>.from(response) : null;
-    } catch (e) {
+    } on Object catch (e) {
       debugPrint(
         '⚠️ [MARKETING_DATA_SOURCE] getUserNotificationSettings error: $e',
       );

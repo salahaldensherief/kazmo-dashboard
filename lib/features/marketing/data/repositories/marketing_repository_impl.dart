@@ -26,7 +26,7 @@ class MarketingRepositoryImpl implements MarketingRepository {
         city: city,
       );
       return Right(promos);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(marketingFailure(e));
     }
   }
@@ -56,7 +56,7 @@ class MarketingRepositoryImpl implements MarketingRepository {
         ),
       );
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(marketingFailure(e));
     }
   }
@@ -86,7 +86,7 @@ class MarketingRepositoryImpl implements MarketingRepository {
         ),
       );
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(marketingFailure(e));
     }
   }
@@ -96,7 +96,7 @@ class MarketingRepositoryImpl implements MarketingRepository {
     try {
       await remoteDataSource.deletePromotion(id);
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(marketingFailure(e));
     }
   }
@@ -106,7 +106,7 @@ class MarketingRepositoryImpl implements MarketingRepository {
     try {
       await remoteDataSource.resharePromotion(id);
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(marketingFailure(e));
     }
   }
@@ -124,7 +124,7 @@ class MarketingRepositoryImpl implements MarketingRepository {
         loungeId,
       );
       return Right(url);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -148,7 +148,7 @@ class MarketingRepositoryImpl implements MarketingRepository {
         ),
       );
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -158,7 +158,7 @@ class MarketingRepositoryImpl implements MarketingRepository {
     try {
       final notifications = await remoteDataSource.getNotifications();
       return Right(notifications);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -176,7 +176,7 @@ class MarketingRepositoryImpl implements MarketingRepository {
         offset: offset,
       );
       return Right(notifications);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -190,7 +190,7 @@ class MarketingRepositoryImpl implements MarketingRepository {
         pageSize: pageSize,
       );
       return Right(result);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -202,7 +202,7 @@ class MarketingRepositoryImpl implements MarketingRepository {
     try {
       await remoteDataSource.markNotificationRead(notificationId);
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -212,7 +212,7 @@ class MarketingRepositoryImpl implements MarketingRepository {
     try {
       await remoteDataSource.markAllNotificationsRead();
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }

@@ -64,9 +64,7 @@ class _ActivityTypeDialogState extends State<ActivityTypeDialog> {
     _iconController = TextEditingController(
       text: activity?.iconName ?? 'sports_esports',
     );
-    _imageUrlController = TextEditingController(
-      text: activity?.imageUrl ?? '',
-    );
+    _imageUrlController = TextEditingController(text: activity?.imageUrl ?? '');
     _sortController = TextEditingController(
       text: (activity?.sortOrder ?? 0).toString(),
     );
@@ -123,7 +121,7 @@ class _ActivityTypeDialogState extends State<ActivityTypeDialog> {
           requiresControllers: _requiresControllers,
         ),
       );
-    } catch (_) {
+    } on Object catch (_) {
       saved = null;
     }
     if (!mounted) return;

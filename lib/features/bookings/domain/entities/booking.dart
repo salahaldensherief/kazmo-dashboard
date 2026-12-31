@@ -484,7 +484,7 @@ class Booking extends Equatable {
           end = end.add(const Duration(days: 1));
         }
         return end;
-      } catch (_) {}
+      } on Object catch (_) {}
     }
 
     if (start == null) return null;

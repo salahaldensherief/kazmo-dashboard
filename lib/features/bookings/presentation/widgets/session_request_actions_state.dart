@@ -26,7 +26,7 @@ class _SessionRequestActionsState extends State<SessionRequestActions> {
       if (mounted && cubit.state.status == ClientRequestsStatus.failure) {
         setState(() => _error = 'cashier.actionFailed'.tr());
       }
-    } catch (_) {
+    } on Object catch (_) {
       if (mounted) setState(() => _error = 'cashier.actionFailed'.tr());
     } finally {
       if (mounted) setState(() => _busy = false);

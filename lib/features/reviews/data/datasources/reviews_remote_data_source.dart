@@ -52,7 +52,7 @@ class ReviewsRemoteDataSourceImpl implements ReviewsRemoteDataSource {
           final id = data['user_id']?.toString();
           if (id != null && userIds.contains(id)) profilesMap[id] = data;
         }
-      } catch (e) {
+      } on Object catch (e) {
         debugPrint('[REVIEWS_DATA_SOURCE] Profiles batch fetch failed: $e');
       }
     }
@@ -167,7 +167,7 @@ class ReviewsRemoteDataSourceImpl implements ReviewsRemoteDataSource {
         page: paginated.page,
         pageSize: paginated.pageSize,
       );
-    } catch (e) {
+    } on Object catch (e) {
       debugPrint(
         '⚠️ [REVIEWS_DATA_SOURCE] get_lounge_reviews_page RPC error ($e), falling back',
       );

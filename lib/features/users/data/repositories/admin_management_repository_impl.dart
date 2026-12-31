@@ -26,7 +26,7 @@ class AdminManagementRepositoryImpl implements AdminManagementRepository {
         city: city,
       );
       return Right(result);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -36,7 +36,7 @@ class AdminManagementRepositoryImpl implements AdminManagementRepository {
     try {
       final result = await remoteDataSource.getAdmins();
       return Right(result);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -46,7 +46,7 @@ class AdminManagementRepositoryImpl implements AdminManagementRepository {
     try {
       await remoteDataSource.deleteAdmin(adminId);
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -64,7 +64,7 @@ class AdminManagementRepositoryImpl implements AdminManagementRepository {
 
       await remoteDataSource.updateAdmin(adminId, data);
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }

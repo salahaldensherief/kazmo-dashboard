@@ -36,7 +36,7 @@ class CashierWriterHeartbeat {
         deviceId: authority['device_id'] as String,
         mode: CashierConnectionMode.online,
       );
-    } catch (_) {
+    } on Object catch (_) {
       // The server expires the heartbeat. Keep saved work and its permissions.
       // An explicit confirmed offline bootstrap is required before local writes.
     } finally {

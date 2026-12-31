@@ -22,7 +22,7 @@ class AuthRepositoryImpl implements AuthRepository {
         password: password,
       );
       return Right(user);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -36,7 +36,7 @@ class AuthRepositoryImpl implements AuthRepository {
         await localCacheService.clearAll();
       }
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       if (e is StateError && e.message == 'cache.remove_failed') {
         return const Left(CacheFailure('cache.remove_failed'));
       }
@@ -49,7 +49,7 @@ class AuthRepositoryImpl implements AuthRepository {
     try {
       final user = await remoteDataSource.getCurrentUser();
       return Right(user);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -59,7 +59,7 @@ class AuthRepositoryImpl implements AuthRepository {
     try {
       final status = await remoteDataSource.checkSetupStatus(loungeId);
       return Right(status);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -75,7 +75,7 @@ class AuthRepositoryImpl implements AuthRepository {
         longitude: longitude,
       );
       return Right(user);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }

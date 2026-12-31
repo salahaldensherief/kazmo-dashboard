@@ -24,7 +24,7 @@ class BucketUploadStrategy {
             .from(bucket)
             .uploadBinary(path, fileBytes, fileOptions: fileOptions);
         return _supabase.storage.from(bucket).getPublicUrl(path);
-      } catch (e) {
+      } on Object catch (e) {
         final errStr = e.toString().toLowerCase();
         if (errStr.contains('network') ||
             errStr.contains('socket') ||

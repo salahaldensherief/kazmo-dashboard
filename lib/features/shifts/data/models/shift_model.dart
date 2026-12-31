@@ -31,7 +31,7 @@ class ShiftModel extends ShiftEntity {
       if (dateStr == null) return null;
       try {
         return DateTime.parse(dateStr.toString());
-      } catch (_) {
+      } on Object catch (_) {
         return null;
       }
     }

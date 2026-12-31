@@ -20,7 +20,7 @@ class CashierConflictRepositoryImpl implements CashierConflictRepository {
               : 'offline_conflicts.failed',
         ),
       );
-    } catch (_) {
+    } on Object catch (_) {
       return const Left(ServerFailure('offline_conflicts.failed'));
     }
   }

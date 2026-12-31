@@ -81,7 +81,7 @@ Stream<Object?> watchRequestInvalidations(
                 );
               }
             });
-      } catch (error, stack) {
+      } on Object catch (error, stack) {
         controller.addError(error, stack);
       }
     },

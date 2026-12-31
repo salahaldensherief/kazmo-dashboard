@@ -41,7 +41,7 @@ class BookingFinancialsCanteenOrders extends StatelessWidget {
           if (rawItems is String && rawItems.trim().isNotEmpty) {
             try {
               rawItems = jsonDecode(rawItems);
-            } catch (_) {}
+            } on Object catch (_) {}
           }
           if (rawItems is List) {
             orderItems = rawItems

@@ -60,7 +60,7 @@ class AppStatusCubit extends Cubit<AppStatusCubitState> {
             callback: (_) => checkAppStatus(),
           )
           .subscribe();
-    } catch (e) {
+    } on Object catch (e) {
       AppLogger.warning('AppStatus Realtime subscription failed: $e');
     }
 

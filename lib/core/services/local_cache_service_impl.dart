@@ -29,7 +29,7 @@ class LocalCacheServiceImpl implements LocalCacheService {
       await _queue.run(() async {
         await _prefs.setString(owned, encoded);
       });
-    } catch (_) {}
+    } on Object catch (_) {}
   }
 
   @override
@@ -52,7 +52,7 @@ class LocalCacheServiceImpl implements LocalCacheService {
     if (owned == null) return;
     try {
       await _queue.run(() => _removeOwned(owned));
-    } catch (_) {}
+    } on Object catch (_) {}
   }
 
   @override
@@ -66,7 +66,7 @@ class LocalCacheServiceImpl implements LocalCacheService {
   Future<void> _removeOwned(String key) async {
     try {
       if (await _prefs.remove(key)) return;
-    } catch (_) {}
+    } on Object catch (_) {}
     throw StateError('cache.remove_failed');
   }
 }

@@ -85,7 +85,7 @@ class TournamentCubit extends Cubit<TournamentState> {
           userLat = position.latitude;
           userLng = position.longitude;
         }
-      } catch (e) {
+      } on Object catch (e) {
         AppLogger.warning('Location request error: $e');
       }
     }
@@ -176,7 +176,7 @@ class TournamentCubit extends Cubit<TournamentState> {
               (saved) => entity = saved,
             );
           }
-        } catch (e) {
+        } on Object catch (e) {
           final cleanMsg = e.toString().replaceFirst('Exception: ', '');
           // Keep the authorized draft so the operator can retry its banner from Edit.
           // A failed image upload must never create duplicate tournaments on retry.
@@ -185,7 +185,8 @@ class TournamentCubit extends Cubit<TournamentState> {
               status: TournamentCubitStatus.failure,
               tournaments: [created, ...state.tournaments],
               selectedTournament: created,
-              errorMessage: '${AppStrings.tournamentBannerRetryError} $cleanMsg',
+              errorMessage:
+                  '${AppStrings.tournamentBannerRetryError} $cleanMsg',
             ),
           );
           return true;
@@ -221,7 +222,7 @@ class TournamentCubit extends Cubit<TournamentState> {
       if (bannerUrl != null) {
         entity = entity.copyWith(bannerUrl: bannerUrl);
       }
-    } catch (e) {
+    } on Object catch (e) {
       final cleanMsg = e.toString().replaceFirst('Exception: ', '');
       emit(
         state.copyWith(

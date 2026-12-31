@@ -18,7 +18,7 @@ class OnboardingRepositoryImpl implements OnboardingRepository {
   ) async {
     try {
       return Right(await remoteDataSource.getSavedDraft(loungeId));
-    } catch (error) {
+    } on Object catch (error) {
       return Left(ServerFailure(error.toString()));
     }
   }
@@ -28,7 +28,7 @@ class OnboardingRepositoryImpl implements OnboardingRepository {
     try {
       final result = await remoteDataSource.setupLounge(lounge);
       return Right(result);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -48,7 +48,7 @@ class OnboardingRepositoryImpl implements OnboardingRepository {
         extras: extras,
       );
       return Right(result);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -70,7 +70,7 @@ class OnboardingRepositoryImpl implements OnboardingRepository {
         'images': images,
       });
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -89,7 +89,7 @@ class OnboardingRepositoryImpl implements OnboardingRepository {
         'weekly_holidays': weeklyHolidays,
       });
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -104,7 +104,7 @@ class OnboardingRepositoryImpl implements OnboardingRepository {
     try {
       // Logic for adding extra
       return Right(extra);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }

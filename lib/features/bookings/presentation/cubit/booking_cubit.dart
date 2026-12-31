@@ -98,7 +98,7 @@ class BookingCubit extends Cubit<BookingState>
             );
             try {
               audioService.playNotificationSound();
-            } catch (e) {
+            } on Object catch (e) {
               AppLogger.debug('فشل تشغيل صوت التنبيه: $e');
             }
           }

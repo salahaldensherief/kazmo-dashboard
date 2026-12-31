@@ -62,7 +62,7 @@ class _BookingDetailsActionPanelState extends State<BookingDetailsActionPanel> {
           ),
         );
       }
-    } catch (_) {
+    } on Object catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -77,7 +77,9 @@ class _BookingDetailsActionPanelState extends State<BookingDetailsActionPanel> {
   }
 
   Future<void> _finish() async {
-    if (isLoading || _confirming || !context.hasPermission('sessions_control')) {
+    if (isLoading ||
+        _confirming ||
+        !context.hasPermission('sessions_control')) {
       return;
     }
     _confirming = true;
@@ -183,7 +185,9 @@ class _BookingDetailsActionPanelState extends State<BookingDetailsActionPanel> {
     final bookings = context.read<BookingCubit>();
     final login = context.read<LoginCubit>();
     final existingRooms = context.read<RoomCubit?>();
-    final rooms = existingRooms ?? (sl.isRegistered<RoomCubit>() ? sl<RoomCubit>() : null);
+    final rooms =
+        existingRooms ??
+        (sl.isRegistered<RoomCubit>() ? sl<RoomCubit>() : null);
     if (rooms == null) return;
     showDialog<void>(
       context: context,
@@ -236,7 +240,9 @@ class _BookingDetailsActionPanelState extends State<BookingDetailsActionPanel> {
       return Center(
         child: Padding(
           padding: EdgeInsets.all(8.0),
-          child: CircularProgressIndicator(color: AppColorTokens.of(context).accentInk),
+          child: CircularProgressIndicator(
+            color: AppColorTokens.of(context).accentInk,
+          ),
         ),
       );
     }

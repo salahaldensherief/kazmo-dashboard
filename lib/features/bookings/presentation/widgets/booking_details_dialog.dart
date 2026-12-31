@@ -159,7 +159,7 @@ class _BookingDetailsDialogState extends State<BookingDetailsDialog> {
           ),
         );
       }
-    } catch (_) {
+    } on Object catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -244,10 +244,7 @@ class _BookingDetailsDialogState extends State<BookingDetailsDialog> {
 
     return Dialog(
       backgroundColor: tokens.surface,
-      insetPadding: const EdgeInsets.symmetric(
-        horizontal: 20,
-        vertical: 24,
-      ),
+      insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
       shape: RoundedRectangleBorder(
         borderRadius: AppRadiusTokens.dialogBorderRadius,
         side: BorderSide(color: tokens.border),
@@ -333,10 +330,11 @@ class _BookingDetailsDialogState extends State<BookingDetailsDialog> {
                                       controller: _rightScrollController,
                                       child: SingleChildScrollView(
                                         controller: _rightScrollController,
-                                        padding: const EdgeInsetsDirectional.only(
-                                          end: 8,
-                                          bottom: 12,
-                                        ),
+                                        padding:
+                                            const EdgeInsetsDirectional.only(
+                                              end: 8,
+                                              bottom: 12,
+                                            ),
                                         child: BookingDetailsFinancialSummary(
                                           booking: currentBooking,
                                         ),

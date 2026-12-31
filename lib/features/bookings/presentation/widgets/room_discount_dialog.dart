@@ -114,7 +114,7 @@ class _RoomDiscountDialogState extends State<RoomDiscountDialog> {
           context,
         ).showSnackBar(SnackBar(content: Text(AppStrings.actionFailed)));
       }
-    } catch (_) {
+    } on Object catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(
           context,
@@ -170,9 +170,7 @@ class _RoomDiscountDialogState extends State<RoomDiscountDialog> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'room_discount_title'.tr(
-                            args: [widget.roomName],
-                          ),
+                          'room_discount_title'.tr(args: [widget.roomName]),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: AppTypographyTokens.title(

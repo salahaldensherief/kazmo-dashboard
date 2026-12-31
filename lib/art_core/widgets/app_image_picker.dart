@@ -54,7 +54,7 @@ class _AppImagePickerState extends State<AppImagePicker> {
         });
         widget.onImageSelected(file.bytes, file.name);
       }
-    } catch (e) {
+    } on Object catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(

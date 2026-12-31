@@ -77,7 +77,7 @@ class _IconRendererState extends State<IconRenderer> {
 
       setState(() => _status = '✅ Success!\nAssets saved to web folder.');
       debugPrint('🟢 Assets Generated Successfully');
-    } catch (e) {
+    } on Object catch (e) {
       setState(() => _status = '❌ Error: $e');
       debugPrint('🔴 Error: $e');
     }

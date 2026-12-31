@@ -43,13 +43,10 @@ void main() {
     final router = GoRouter(
       initialLocation: RouterKeys.login,
       routes: [
-        GoRoute(
-          path: RouterKeys.login,
-          builder: (_, __) => const LoginScreen(),
-        ),
+        GoRoute(path: RouterKeys.login, builder: (_, _) => const LoginScreen()),
         GoRoute(
           path: RouterKeys.join,
-          builder: (_, __) {
+          builder: (_, _) {
             onJoinTapped?.call();
             return const Scaffold(body: Text('JOIN_PAGE'));
           },
@@ -72,7 +69,7 @@ void main() {
         child: Builder(
           builder: (context) => ScreenUtilInit(
             designSize: size,
-            builder: (_, __) => BlocProvider<LoginCubit>.value(
+            builder: (_, _) => BlocProvider<LoginCubit>.value(
               value: loginCubit,
               child: MaterialApp.router(
                 routerConfig: router,

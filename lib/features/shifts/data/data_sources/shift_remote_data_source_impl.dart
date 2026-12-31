@@ -140,7 +140,7 @@ class ShiftRemoteDataSourceImpl implements ShiftRemoteDataSource {
               );
             }
           }
-        } catch (profileErr) {
+        } on Object catch (profileErr) {
           debugPrint(
             '⚠️ [ShiftRemoteDataSource] Cashier name profile lookup failed: $profileErr',
           );

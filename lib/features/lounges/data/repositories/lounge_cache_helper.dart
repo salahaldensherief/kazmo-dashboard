@@ -68,7 +68,7 @@ class LoungeCacheHelper {
             .map((e) => e as Lounge)
             .toList();
         if (list.isNotEmpty) return list;
-      } catch (_) {
+      } on Object catch (_) {
         localCacheService.remove(cacheLoungesKey);
       }
     }
@@ -87,7 +87,7 @@ class LoungeCacheHelper {
     try {
       final lounges = await remoteDataSource.getLounges();
       await cacheLounges(lounges);
-    } catch (_) {}
+    } on Object catch (_) {}
   }
 
   Lounge? getCachedLoungeById(String id) {
@@ -95,7 +95,7 @@ class LoungeCacheHelper {
     if (cached is Map) {
       try {
         return LoungeModel.fromJson(Map<String, dynamic>.from(cached));
-      } catch (_) {
+      } on Object catch (_) {
         localCacheService.remove(_loungeKey(id));
       }
     }
@@ -113,7 +113,7 @@ class LoungeCacheHelper {
       if (lounge != null) {
         await cacheLoungeById(id, lounge);
       }
-    } catch (_) {}
+    } on Object catch (_) {}
   }
 
   Future<void> invalidateLounge(String id) async {

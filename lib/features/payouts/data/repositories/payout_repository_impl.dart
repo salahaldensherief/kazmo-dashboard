@@ -34,7 +34,7 @@ class PayoutRepositoryImpl implements PayoutRepository {
       return Right(
         await remoteDataSource.getPaymentFundsReview(offset: offset),
       );
-    } catch (error) {
+    } on Object catch (error) {
       return Left(_payoutFailure(error));
     }
   }
@@ -52,7 +52,7 @@ class PayoutRepositoryImpl implements PayoutRepository {
         evidenceReference: evidenceReference,
       );
       return const Right(null);
-    } catch (error) {
+    } on Object catch (error) {
       return Left(_payoutFailure(error));
     }
   }
@@ -63,7 +63,7 @@ class PayoutRepositoryImpl implements PayoutRepository {
     try {
       final overviews = await remoteDataSource.getPendingPayoutsOverview();
       return Right(overviews);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(_payoutFailure(e));
     }
   }
@@ -79,7 +79,7 @@ class PayoutRepositoryImpl implements PayoutRepository {
         pageSize: pageSize,
       );
       return Right(payouts);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(_payoutFailure(e));
     }
   }
@@ -100,7 +100,7 @@ class PayoutRepositoryImpl implements PayoutRepository {
         return Left(ServerFailure(AppStrings.payoutNoPositiveBalance));
       }
       return Right(result);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(_payoutFailure(e));
     }
   }
@@ -113,7 +113,7 @@ class PayoutRepositoryImpl implements PayoutRepository {
     try {
       await remoteDataSource.approvePayout(payoutId: payoutId, notes: notes);
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(_payoutFailure(e));
     }
   }
@@ -125,7 +125,7 @@ class PayoutRepositoryImpl implements PayoutRepository {
     try {
       await remoteDataSource.startPayoutProcessing(payoutId: payoutId);
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(_payoutFailure(e));
     }
   }
@@ -147,7 +147,7 @@ class PayoutRepositoryImpl implements PayoutRepository {
         notes: notes,
       );
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(_payoutFailure(e));
     }
   }
@@ -160,7 +160,7 @@ class PayoutRepositoryImpl implements PayoutRepository {
     try {
       await remoteDataSource.markPayoutPaid(payoutId: payoutId, notes: notes);
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(_payoutFailure(e));
     }
   }
@@ -173,7 +173,7 @@ class PayoutRepositoryImpl implements PayoutRepository {
     try {
       await remoteDataSource.failPayout(payoutId: payoutId, reason: reason);
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(_payoutFailure(e));
     }
   }
@@ -186,7 +186,7 @@ class PayoutRepositoryImpl implements PayoutRepository {
     try {
       await remoteDataSource.cancelPayout(payoutId: payoutId, reason: reason);
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(_payoutFailure(e));
     }
   }
@@ -204,7 +204,7 @@ class PayoutRepositoryImpl implements PayoutRepository {
         reason: reason,
       );
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(_payoutFailure(e));
     }
   }
@@ -218,7 +218,7 @@ class PayoutRepositoryImpl implements PayoutRepository {
         payoutId: payoutId,
       );
       return Right(details);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(_payoutFailure(e));
     }
   }
@@ -236,7 +236,7 @@ class PayoutRepositoryImpl implements PayoutRepository {
         pageSize: pageSize,
       );
       return Right(payouts);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(_payoutFailure(e));
     }
   }

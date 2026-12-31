@@ -129,7 +129,7 @@ class _StartSessionButtonState extends State<StartSessionButton> {
         );
         widget.onError?.call(errorMsg);
       }
-    } catch (e) {
+    } on Object catch (e) {
       if (!mounted) return;
       final errorMsg = e.toString().isEmpty
           ? AppStrings.sessionStartFailed
@@ -137,7 +137,7 @@ class _StartSessionButtonState extends State<StartSessionButton> {
       messenger.showSnackBar(
         SnackBar(
           content: Text(errorMsg),
-          backgroundColor: AppColorTokens.of(context).danger,
+          backgroundColor: tokens.danger,
           duration: const Duration(seconds: 3),
         ),
       );

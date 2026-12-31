@@ -35,7 +35,7 @@ class TournamentRepositoryImpl implements TournamentRepository {
         offset: offset,
       );
       return Right(result);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -48,7 +48,7 @@ class TournamentRepositoryImpl implements TournamentRepository {
       final model = TournamentModel.fromEntity(tournament);
       final result = await remoteDataSource.createTournament(model);
       return Right(result);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -61,7 +61,7 @@ class TournamentRepositoryImpl implements TournamentRepository {
       final model = TournamentModel.fromEntity(tournament);
       final result = await remoteDataSource.updateTournament(model);
       return Right(result);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -77,7 +77,7 @@ class TournamentRepositoryImpl implements TournamentRepository {
           .toList();
       await remoteDataSource.saveTournamentPrizes(tournamentId, models);
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -87,7 +87,7 @@ class TournamentRepositoryImpl implements TournamentRepository {
     try {
       await remoteDataSource.publishTournament(tournamentId);
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -100,7 +100,7 @@ class TournamentRepositoryImpl implements TournamentRepository {
     try {
       await remoteDataSource.cancelTournament(tournamentId, reason);
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -112,7 +112,7 @@ class TournamentRepositoryImpl implements TournamentRepository {
     try {
       await remoteDataSource.deleteDraftTournament(tournamentId);
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -122,7 +122,7 @@ class TournamentRepositoryImpl implements TournamentRepository {
     try {
       await remoteDataSource.deleteTournament(tournamentId);
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -134,7 +134,7 @@ class TournamentRepositoryImpl implements TournamentRepository {
     try {
       final result = await remoteDataSource.getParticipants(tournamentId);
       return Right(result);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -144,7 +144,7 @@ class TournamentRepositoryImpl implements TournamentRepository {
     try {
       await remoteDataSource.approvePayment(participantId);
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -157,7 +157,7 @@ class TournamentRepositoryImpl implements TournamentRepository {
     try {
       await remoteDataSource.rejectPayment(participantId, reason);
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -167,7 +167,7 @@ class TournamentRepositoryImpl implements TournamentRepository {
     try {
       await remoteDataSource.recordCashPayment(participantId);
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -177,7 +177,7 @@ class TournamentRepositoryImpl implements TournamentRepository {
     try {
       await remoteDataSource.promoteWaitlist(tournamentId);
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -187,7 +187,7 @@ class TournamentRepositoryImpl implements TournamentRepository {
     try {
       await remoteDataSource.checkInParticipant(participantId);
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -199,7 +199,7 @@ class TournamentRepositoryImpl implements TournamentRepository {
     try {
       await remoteDataSource.withdrawParticipant(participantId);
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -211,7 +211,7 @@ class TournamentRepositoryImpl implements TournamentRepository {
     try {
       final result = await remoteDataSource.drawBracket(tournamentId);
       return Right(result);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -223,7 +223,7 @@ class TournamentRepositoryImpl implements TournamentRepository {
     try {
       final result = await remoteDataSource.getMatches(tournamentId);
       return Right(result);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -236,7 +236,7 @@ class TournamentRepositoryImpl implements TournamentRepository {
     try {
       await remoteDataSource.startMatch(matchId, roomId: roomId);
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -258,7 +258,7 @@ class TournamentRepositoryImpl implements TournamentRepository {
         resolutionNotes: resolutionNotes,
       );
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -268,7 +268,7 @@ class TournamentRepositoryImpl implements TournamentRepository {
     try {
       await remoteDataSource.completeTournament(tournamentId);
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -280,7 +280,7 @@ class TournamentRepositoryImpl implements TournamentRepository {
     try {
       final result = await remoteDataSource.awardPrizes(tournamentId);
       return Right(result);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -292,7 +292,7 @@ class TournamentRepositoryImpl implements TournamentRepository {
     try {
       final result = await remoteDataSource.getAuditLogs(tournamentId);
       return Right(result);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -318,7 +318,7 @@ class TournamentRepositoryImpl implements TournamentRepository {
           pageSize: result.pageSize,
         ),
       );
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }

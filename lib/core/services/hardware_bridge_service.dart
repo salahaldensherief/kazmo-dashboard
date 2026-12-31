@@ -47,7 +47,7 @@ class HardwareBridgeService {
           );
           return true;
         }
-      } catch (e) {
+      } on Object catch (e) {
         debugPrint(
           '⚠️ [HARDWARE_BRIDGE] Bridge ping failed at $endpoint: ${e.runtimeType}',
         );

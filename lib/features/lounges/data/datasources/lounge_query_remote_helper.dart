@@ -75,7 +75,7 @@ class LoungeQueryRemoteHelper {
             };
           }
         }
-      } catch (profileErr) {
+      } on Object catch (profileErr) {
         AppLogger.warning(
           'Failed to batch fetch owner profiles for lounges: $profileErr',
         );
@@ -117,7 +117,7 @@ class LoungeQueryRemoteHelper {
           }
         }
       }
-    } catch (e) {
+    } on Object catch (e) {
       AppLogger.warning(
         'get_lounge_details RPC failed ($e), falling back to direct table query',
       );
@@ -179,7 +179,7 @@ class LoungeQueryRemoteHelper {
             )
             .toList();
       }
-    } catch (e, stackTrace) {
+    } on Object catch (e, stackTrace) {
       AppLogger.warning(
         'get_owner_branches RPC failed ($e), falling back to select query...',
         e,
@@ -198,7 +198,7 @@ class LoungeQueryRemoteHelper {
       return (response as List)
           .map((e) => LoungeModel.fromJson(Map<String, dynamic>.from(e as Map)))
           .toList();
-    } catch (e) {
+    } on Object catch (e) {
       AppLogger.error('Fallback query for owner branches failed: $e');
       return [];
     }

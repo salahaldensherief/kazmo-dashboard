@@ -39,7 +39,7 @@ class LiveSessionTimerBox extends StatelessWidget {
         return DateFormat('hh:mm a').format(dt);
       }
       return timeStr;
-    } catch (_) {
+    } on Object catch (_) {
       return timeStr;
     }
   }
@@ -140,21 +140,24 @@ class LiveSessionTimerBox extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: _buildExtendChip(context, 
+                child: _buildExtendChip(
+                  context,
                   label: 'extend_15_minutes_short'.tr(),
                   minutes: 15,
                 ),
               ),
               SizedBox(width: 6.w),
               Expanded(
-                child: _buildExtendChip(context, 
+                child: _buildExtendChip(
+                  context,
                   label: 'extend_30_minutes_short'.tr(),
                   minutes: 30,
                 ),
               ),
               SizedBox(width: 6.w),
               Expanded(
-                child: _buildExtendChip(context, 
+                child: _buildExtendChip(
+                  context,
                   label: 'extend_1_hour_short'.tr(),
                   minutes: 60,
                 ),
@@ -166,7 +169,11 @@ class LiveSessionTimerBox extends StatelessWidget {
     );
   }
 
-  Widget _buildExtendChip(BuildContext context, {required String label, required int minutes}) {
+  Widget _buildExtendChip(
+    BuildContext context, {
+    required String label,
+    required int minutes,
+  }) {
     return InkWell(
       borderRadius: BorderRadius.circular(8.r),
       onTap: () => onExtendMinutes(minutes),
@@ -175,13 +182,19 @@ class LiveSessionTimerBox extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.08),
           borderRadius: BorderRadius.circular(8.r),
-          border: Border.all(color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.25)),
+          border: Border.all(
+            color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.25),
+          ),
         ),
         alignment: Alignment.center,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.add_rounded, size: 12.sp, color: AppColorTokens.of(context).accentInk),
+            Icon(
+              Icons.add_rounded,
+              size: 12.sp,
+              color: AppColorTokens.of(context).accentInk,
+            ),
             SizedBox(width: 2.w),
             Text(
               label,

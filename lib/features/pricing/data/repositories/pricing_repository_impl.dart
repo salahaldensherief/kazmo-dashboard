@@ -18,7 +18,7 @@ class PricingRepositoryImpl implements PricingRepository {
     try {
       final rules = await remoteDataSource.getPricingRules(loungeId: loungeId);
       return Right(rules);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -49,7 +49,7 @@ class PricingRepositoryImpl implements PricingRepository {
       );
       final saved = await remoteDataSource.savePricingRule(model);
       return Right(saved);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -59,7 +59,7 @@ class PricingRepositoryImpl implements PricingRepository {
     try {
       await remoteDataSource.deletePricingRule(id);
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -90,7 +90,7 @@ class PricingRepositoryImpl implements PricingRepository {
       );
       final conflicts = await remoteDataSource.checkRuleConflicts(model);
       return Right(conflicts);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -116,7 +116,7 @@ class PricingRepositoryImpl implements PricingRepository {
         couponCode: couponCode,
       );
       return Right(quote);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -132,7 +132,7 @@ class PricingRepositoryImpl implements PricingRepository {
         date: date,
       );
       return Right(slots);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -146,7 +146,7 @@ class PricingRepositoryImpl implements PricingRepository {
         loungeId: loungeId,
       );
       return Right(range);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }

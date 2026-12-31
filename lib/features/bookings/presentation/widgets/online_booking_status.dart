@@ -53,7 +53,7 @@ class _OnlineBookingStatusState extends State<OnlineBookingStatus> {
       if (mounted && loungeId == widget.loungeId) {
         setState(() => _status = data);
       }
-    } catch (_) {
+    } on Object catch (_) {
       if (mounted && loungeId == widget.loungeId) {
         setState(() => _status = null);
       }

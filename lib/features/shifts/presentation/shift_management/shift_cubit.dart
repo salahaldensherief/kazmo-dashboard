@@ -133,7 +133,7 @@ class ShiftCubit extends Cubit<ShiftState> {
           getLiveShiftOverview(loungeId);
         },
       );
-    } catch (e) {
+    } on Object catch (e) {
       if (isClosed || generation != _shiftGeneration) return;
       emit(
         state.copyWith(status: ShiftStatus.error, errorMessage: e.toString()),
@@ -211,7 +211,7 @@ class ShiftCubit extends Cubit<ShiftState> {
           ),
         );
       }, (_) => _verifyAndSyncShift(loungeId, scopeGeneration));
-    } catch (e) {
+    } on Object catch (e) {
       if (isClosed || scopeGeneration != _scopeGeneration) return;
       if (e.toString().contains('مفتوح') ||
           e.toString().contains('already') ||
@@ -269,7 +269,7 @@ class ShiftCubit extends Cubit<ShiftState> {
         );
         return false;
       }, (_) => _verifyAndSyncShift(loungeId, scopeGeneration));
-    } catch (e) {
+    } on Object catch (e) {
       if (isClosed || scopeGeneration != _scopeGeneration) return false;
       if (e.toString().contains('مفتوح') ||
           e.toString().contains('already') ||
@@ -323,7 +323,7 @@ class ShiftCubit extends Cubit<ShiftState> {
           getLiveShiftOverview(loungeId);
         },
       );
-    } catch (e) {
+    } on Object catch (e) {
       if (isClosed || scopeGeneration != _scopeGeneration) return;
       emit(
         state.copyWith(status: ShiftStatus.error, errorMessage: e.toString()),
@@ -463,8 +463,9 @@ class ShiftCubit extends Cubit<ShiftState> {
       shift: shift,
       currentState: state,
     );
-    if (!isClosed && state.selectedShiftDetails?.id == shift.id)
+    if (!isClosed && state.selectedShiftDetails?.id == shift.id) {
       emit(updatedState);
+    }
   }
 
   Future<void> fetchShiftExpenses(String shiftId) async {

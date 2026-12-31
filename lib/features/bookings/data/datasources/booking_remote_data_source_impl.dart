@@ -121,7 +121,7 @@ class BookingRemoteDataSourceImpl implements BookingRemoteDataSource {
         requestedPage: validPage,
         requestedPageSize: clampedPageSize,
       );
-    } catch (e) {
+    } on Object catch (e) {
       debugPrint(
         '⚠️ [DATA_SOURCE] get_lounge_bookings_page RPC error ($e), falling back',
       );
@@ -162,7 +162,7 @@ class BookingRemoteDataSourceImpl implements BookingRemoteDataSource {
         );
       }
       return CustomerCancellationSummary.empty();
-    } catch (e) {
+    } on Object catch (e) {
       debugPrint(
         '⚠️ [DATA_SOURCE] get_booking_cancellation_summary error ($e)',
       );
@@ -733,7 +733,7 @@ class BookingRemoteDataSourceImpl implements BookingRemoteDataSource {
       return (response as List)
           .map((item) => Map<String, dynamic>.from(item))
           .toList();
-    } catch (e) {
+    } on Object catch (e) {
       debugPrint('⚠️ [DATA_SOURCE] getBookingItems query failed: $e');
       return [];
     }

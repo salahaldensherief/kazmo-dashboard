@@ -30,7 +30,7 @@ class KycRepositoryImpl implements KycRepository {
         businessDocName: businessDocName,
       );
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -48,7 +48,7 @@ class KycRepositoryImpl implements KycRepository {
               : error.toString(),
         ),
       );
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -68,7 +68,7 @@ class KycRepositoryImpl implements KycRepository {
         notes: notes,
       );
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }

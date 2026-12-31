@@ -86,7 +86,7 @@ class BookingSessionScheduler {
                     ),
                   ),
                 );
-              } catch (e) {
+              } on Object catch (e) {
                 AppLogger.debug('Audio alert error: $e');
               }
             }

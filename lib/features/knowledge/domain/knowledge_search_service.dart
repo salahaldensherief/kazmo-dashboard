@@ -170,7 +170,7 @@ class KnowledgeSearchService {
     try {
       final value = translate(key);
       return value == key ? '' : value;
-    } catch (_) {
+    } on Object catch (_) {
       return '';
     }
   }

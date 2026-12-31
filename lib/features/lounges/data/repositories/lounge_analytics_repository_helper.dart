@@ -13,7 +13,7 @@ class LoungeAnalyticsRepositoryHelper {
     try {
       final stats = await remoteDataSource.getDashboardStats(loungeId);
       return Right(stats);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -22,7 +22,7 @@ class LoungeAnalyticsRepositoryHelper {
     try {
       final overview = await remoteDataSource.getDashboardOverview();
       return Right(overview);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -33,7 +33,7 @@ class LoungeAnalyticsRepositoryHelper {
     try {
       final chart = await remoteDataSource.getRevenueOverTime(period);
       return Right(chart);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -44,7 +44,7 @@ class LoungeAnalyticsRepositoryHelper {
     try {
       final top = await remoteDataSource.getTopLoungesByRevenue(limitCount);
       return Right(top);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
