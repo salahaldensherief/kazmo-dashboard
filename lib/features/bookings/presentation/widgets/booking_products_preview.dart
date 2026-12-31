@@ -33,28 +33,42 @@ class BookingProductsPreview extends StatelessWidget {
     List<ExtraEntity> availableExtras,
   ) {
     final List<Map<String, dynamic>> items = [];
+    final isCancelledBooking =
+        booking.status == BookingStatus.cancelled ||
+        booking.status == BookingStatus.rejected ||
+        booking.status == BookingStatus.noShow;
 
-    for (final extra in booking.extras) {
-      final name = _resolveItemName(extra, availableExtras);
-      final qty =
-          (extra['quantity'] ?? extra['qty'] ?? extra['count'] as num?)
-              ?.toInt() ??
-          1;
-      final unitPrice =
-          (extra['unit_price'] ?? extra['price'] as num?)?.toDouble() ?? 0.0;
-      final totalPrice =
-          (extra['total_price'] as num?)?.toDouble() ?? (unitPrice * qty);
-      items.add({
-        'name': name,
-        'qty': qty,
-        'unit_price': unitPrice,
-        'price': unitPrice,
-        'total_price': totalPrice,
-        'type': 'extra',
-      });
+    // BookingJsonParser.parseExtras already reconciles booking_items and
+    // canteen_orders without double-counting mirrors OR collapsing repeated
+    // identical orders. Prefer booking.extras when populated.
+    if (booking.extras.isNotEmpty) {
+      for (final extra in booking.extras) {
+        final status = extra['status']?.toString().toLowerCase();
+        if (!isCancelledBooking && status == 'cancelled') continue;
+        final name = _resolveItemName(extra, availableExtras);
+        final qty =
+            (extra['quantity'] ?? extra['qty'] ?? extra['count'] as num?)
+                ?.toInt() ??
+            1;
+        final unitPrice =
+            (extra['unit_price'] ?? extra['price'] as num?)?.toDouble() ?? 0.0;
+        final totalPrice =
+            (extra['total_price'] as num?)?.toDouble() ?? (unitPrice * qty);
+        items.add({
+          'name': name,
+          'qty': qty,
+          'unit_price': unitPrice,
+          'price': unitPrice,
+          'total_price': totalPrice,
+          'type': 'extra',
+        });
+      }
+      return items;
     }
 
     for (final order in booking.canteenOrders) {
+      final orderStatus = order['status']?.toString().toLowerCase();
+      if (!isCancelledBooking && orderStatus == 'cancelled') continue;
       final List<dynamic> sourceLists = [
         order['items'],
         order['canteen_order_items'],
@@ -65,11 +79,14 @@ class BookingProductsPreview extends StatelessWidget {
         if (rawItems is String && rawItems.trim().isNotEmpty) {
           try {
             rawItems = jsonDecode(rawItems);
-          } catch (_) {}
+          } on FormatException {
+            /* Ignore malformed legacy JSON. */
+          }
         }
-        if (rawItems is List) {
+        if (rawItems is List && rawItems.whereType<Map>().isNotEmpty) {
           for (final item in rawItems) {
             if (item is Map) {
+              if (item['line_kind']?.toString() == 'combo_component') continue;
               final name = _resolveItemName(item, availableExtras);
               final qty =
                   (item['quantity'] ?? item['qty'] ?? item['count'] as num?)
@@ -81,25 +98,17 @@ class BookingProductsPreview extends StatelessWidget {
               final totalPrice =
                   (item['total_price'] as num?)?.toDouble() ??
                   (unitPrice * qty);
-
-              final alreadyExists = items.any(
-                (existing) =>
-                    existing['name'].toString().toLowerCase() ==
-                        name.toLowerCase() &&
-                    existing['qty'] == qty,
-              );
-              if (!alreadyExists) {
-                items.add({
-                  'name': name,
-                  'qty': qty,
-                  'unit_price': unitPrice,
-                  'price': unitPrice,
-                  'total_price': totalPrice,
-                  'type': 'canteen',
-                });
-              }
+              items.add({
+                'name': name,
+                'qty': qty,
+                'unit_price': unitPrice,
+                'price': unitPrice,
+                'total_price': totalPrice,
+                'type': 'canteen',
+              });
             }
           }
+          break;
         }
       }
     }
@@ -166,7 +175,9 @@ class BookingProductsPreview extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColorTokens.of(context).surfaceSubtle.withValues(alpha: 0.5),
         borderRadius: BorderRadius.circular(8.r),
-        border: Border.all(color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.3)),
+        border: Border.all(
+          color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.3),
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -205,12 +216,11 @@ class BookingProductsPreview extends StatelessWidget {
                 children: visibleItems.map((item) {
                   final String name = item['name'];
                   final int qty = item['qty'];
-                  final double price = item['price'];
-                  final double itemTotal = price * qty;
+                  final double itemTotal = item['total_price'];
                   final IconData itemIcon = _getItemIcon(name);
 
                   return Padding(
-                    padding: EdgeInsets.symmetric(vertical: 1.h),
+                    padding: const EdgeInsets.symmetric(vertical: 2),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -219,16 +229,16 @@ class BookingProductsPreview extends StatelessWidget {
                             children: [
                               Icon(
                                 itemIcon,
-                                size: 10.r,
+                                size: 13,
                                 color: AppColorTokens.of(context).accentInk,
                               ),
-                              SizedBox(width: 4.w),
+                              const SizedBox(width: 6),
                               Expanded(
                                 child: Text(
                                   '${qty}x $name',
                                   style: TextStyle(
                                     color: AppColorTokens.of(context).ink,
-                                    fontSize: 9.5.sp,
+                                    fontSize: 12,
                                     fontWeight: FontWeight.w500,
                                   ),
                                   maxLines: 1,
@@ -238,17 +248,20 @@ class BookingProductsPreview extends StatelessWidget {
                             ],
                           ),
                         ),
-                        if (itemTotal > 0)
+                        if (itemTotal > 0) ...[
+                          const SizedBox(width: 8),
                           Text(
-                            'amount_egp'.tr(
-                              args: [(itemTotal.toStringAsFixed(0)).toString()],
-                            ),
+                            '${itemTotal.toStringAsFixed(itemTotal % 1 == 0 ? 0 : 2)} ${AppStrings.egp}',
                             style: TextStyle(
                               color: AppColorTokens.of(context).success,
-                              fontSize: 9.sp,
-                              fontWeight: FontWeight.bold,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                              fontFeatures: const [
+                                FontFeature.tabularFigures(),
+                              ],
                             ),
                           ),
+                        ],
                       ],
                     ),
                   );

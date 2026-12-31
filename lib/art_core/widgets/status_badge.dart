@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
 import '../theme/app_color_tokens.dart';
 
 enum _StatusBadgeVariant { success, warning, danger, info, neutral, secondary }
@@ -36,7 +38,8 @@ class StatusBadge extends StatelessWidget {
     final colors = AppColorTokens.of(context);
     final resolvedColor =
         color ??
-        switch (_variant!) {
+        switch (_variant) {
+          null => colors.ink,
           _StatusBadgeVariant.success => colors.success,
           _StatusBadgeVariant.warning => colors.warning,
           _StatusBadgeVariant.danger => colors.danger,
@@ -55,21 +58,22 @@ class StatusBadge extends StatelessWidget {
     };
 
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+      padding: const EdgeInsetsDirectional.symmetric(
+        horizontal: AppSpacingTokens.s8,
+        vertical: AppSpacingTokens.s4,
+      ),
       decoration: BoxDecoration(
         color: bgColor,
-        borderRadius: BorderRadius.circular(20.r),
+        borderRadius: AppRadiusTokens.pillBorderRadius,
         border: Border.all(color: resolvedColor.withValues(alpha: 0.4)),
       ),
       child: Text(
         text.toUpperCase(),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        style: TextStyle(
+        style: AppTypographyTokens.chip(
           color: resolvedColor,
-          fontSize: 14,
-          fontWeight: FontWeight.bold,
-          letterSpacing: 0.5,
+          isArabic: Directionality.of(context) == TextDirection.rtl,
         ),
       ),
     );

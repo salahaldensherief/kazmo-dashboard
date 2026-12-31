@@ -1,3 +1,5 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/core/responsive/app_breakpoints.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kazmo_dashboard/art_core/app_strings.dart';
@@ -39,7 +41,7 @@ class RoomSpecsForm extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isOpenArea = selectedSpaceTypeId == 'open_area';
-    final isCompact = MediaQuery.sizeOf(context).width < 600;
+    final isCompact = AppBreakpoints.isMobile(context);
 
     final statusDropdown = CustomDropdown<RoomStatusEnum>(
       label: AppStrings.status,
@@ -54,7 +56,7 @@ class RoomSpecsForm extends StatelessWidget {
       },
       onChanged: status == RoomStatusEnum.occupied || onStatusChanged == null
           ? null
-          : (val) => onStatusChanged!(val),
+          : onStatusChanged,
     );
 
     final extraPriceField = AppTextField(
@@ -92,20 +94,26 @@ class RoomSpecsForm extends StatelessWidget {
       children: [
         if (isCompact) ...[
           statusDropdown,
-          SizedBox(height: 16.h),
-          if (requiresControllers) ...[extraPriceField, SizedBox(height: 16.h)],
+          SizedBox(height: AppSpacingTokens.s16.h),
+          if (requiresControllers) ...[
+            extraPriceField,
+            SizedBox(height: AppSpacingTokens.s16.h),
+          ],
           capacityField,
           if (requiresControllers) ...[
-            SizedBox(height: 16.h),
+            SizedBox(height: AppSpacingTokens.s16.h),
             controllersField,
           ],
-          if (requiresScreen) ...[SizedBox(height: 16.h), screenSizeField],
+          if (requiresScreen) ...[
+            SizedBox(height: AppSpacingTokens.s16.h),
+            screenSizeField,
+          ],
         ] else ...[
           Row(
             children: [
               Expanded(child: statusDropdown),
               if (requiresControllers) ...[
-                SizedBox(width: 16.w),
+                SizedBox(width: AppSpacingTokens.s16.w),
                 Expanded(child: extraPriceField),
               ],
             ],
@@ -115,18 +123,18 @@ class RoomSpecsForm extends StatelessWidget {
             children: [
               Expanded(child: capacityField),
               if (requiresControllers) ...[
-                SizedBox(width: 16.w),
+                SizedBox(width: AppSpacingTokens.s16.w),
                 Expanded(child: controllersField),
               ],
               if (requiresScreen) ...[
-                SizedBox(width: 16.w),
+                SizedBox(width: AppSpacingTokens.s16.w),
                 Expanded(child: screenSizeField),
               ],
             ],
           ),
         ],
         if (!isOpenArea) ...[
-          SizedBox(height: 24.h),
+          SizedBox(height: AppSpacingTokens.s24.h),
           Text(
             AppStrings.specs,
             style: TextStyle(
@@ -135,19 +143,32 @@ class RoomSpecsForm extends StatelessWidget {
               fontWeight: FontWeight.w500,
             ),
           ),
-          SizedBox(height: 12.h),
+          SizedBox(height: AppSpacingTokens.s12.h),
           Wrap(
             spacing: 24.w,
             runSpacing: 12.h,
             children: [
-              _buildFeatureCheckbox(context, 
+              _buildFeatureCheckbox(
+                context,
                 AppStrings.airConditioning,
                 'Air Conditioning',
               ),
-              _buildFeatureCheckbox(context, AppStrings.soundproof, 'Soundproof'),
-              _buildFeatureCheckbox(context, AppStrings.soundSystem, 'Sound System'),
+              _buildFeatureCheckbox(
+                context,
+                AppStrings.soundproof,
+                'Soundproof',
+              ),
+              _buildFeatureCheckbox(
+                context,
+                AppStrings.soundSystem,
+                'Sound System',
+              ),
               if (requiresScreen)
-                _buildFeatureCheckbox(context, AppStrings.screen4k, '4K Screen'),
+                _buildFeatureCheckbox(
+                  context,
+                  AppStrings.screen4k,
+                  '4K Screen',
+                ),
             ],
           ),
         ],
@@ -155,7 +176,11 @@ class RoomSpecsForm extends StatelessWidget {
     );
   }
 
-  Widget _buildFeatureCheckbox(BuildContext context, String label, String value) {
+  Widget _buildFeatureCheckbox(
+    BuildContext context,
+    String label,
+    String value,
+  ) {
     final isSelected = featuresEn.contains(value);
     return InkWell(
       onTap: () => onFeatureChanged(value, !isSelected),
@@ -169,7 +194,10 @@ class RoomSpecsForm extends StatelessWidget {
           ),
           Text(
             label,
-            style: TextStyle(color: AppColorTokens.of(context).ink, fontSize: 13.sp),
+            style: TextStyle(
+              color: AppColorTokens.of(context).ink,
+              fontSize: 13.sp,
+            ),
           ),
         ],
       ),

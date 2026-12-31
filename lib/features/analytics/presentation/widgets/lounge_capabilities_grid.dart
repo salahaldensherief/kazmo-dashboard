@@ -1,9 +1,11 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:kazmo_dashboard/art_core/app_strings.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
 import 'package:kazmo_dashboard/core/router/router_keys.dart';
 import 'planned_module_dialog.dart';
 
@@ -42,7 +44,7 @@ class LoungeCapabilitiesGrid extends StatelessWidget {
         title: AppStrings.smartRebookTitle,
         description: AppStrings.smartRebookDesc,
         icon: Icons.sync_rounded,
-        color: colors.accent,
+        color: colors.accentInk,
         isActive: false,
       ),
       _ModuleItem(
@@ -70,7 +72,7 @@ class LoungeCapabilitiesGrid extends StatelessWidget {
         title: AppStrings.gamerCrmTitle,
         description: AppStrings.gamerCrmDesc,
         icon: Icons.group_add_outlined,
-        color: colors.accent,
+        color: colors.accentInk,
         isActive: false,
       ),
       _ModuleItem(
@@ -105,8 +107,9 @@ class LoungeCapabilitiesGrid extends StatelessWidget {
   }
 
   void _onModuleTap(BuildContext context, _ModuleItem item) {
-    if (item.isActive && item.route != null) {
-      context.go(item.route!);
+    final route = item.route;
+    if (item.isActive && route != null) {
+      context.go(route);
     } else {
       showDialog(
         context: context,
@@ -124,42 +127,47 @@ class LoungeCapabilitiesGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
     final colors = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
     final modules = _getModules(colors);
 
     return Container(
       width: double.infinity,
-      padding: EdgeInsetsDirectional.all(16.r),
+      padding: const EdgeInsets.all(AppSpacingTokens.s16),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(12.r),
+        borderRadius: AppRadiusTokens.cardBorderRadius,
         border: Border.all(color: colors.border),
+        boxShadow: colors.cardShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildHeader(colors),
-          SizedBox(height: 16.h),
+          _buildHeader(colors, isArabic),
+          const SizedBox(height: AppSpacingTokens.s16),
           LayoutBuilder(
             builder: (context, constraints) {
-              final double crossAxisCount = constraints.maxWidth >= 1300
+              final int crossAxisCount = constraints.maxWidth >= 1220
                   ? 5
-                  : constraints.maxWidth >= 1000
+                  : constraints.maxWidth >= 860
                   ? 3
-                  : constraints.maxWidth >= 600
+                  : constraints.maxWidth >= 460
                   ? 2
-                  : (constraints.maxWidth > 400 ? 2 : 1);
-              final double spacing = 12.w;
+                  : 1;
+              const double spacing = 10.0;
               final double itemWidth =
                   (constraints.maxWidth - (crossAxisCount - 1) * spacing) /
                   crossAxisCount;
 
               return Wrap(
                 spacing: spacing,
-                runSpacing: 12.h,
+                runSpacing: spacing,
                 children: modules.map((m) {
                   return SizedBox(
                     width: itemWidth,
-                    child: _buildModuleTile(context, m),
+                    child: _ModuleTile(
+                      item: m,
+                      onTap: () => _onModuleTap(context, m),
+                    ),
                   );
                 }).toList(),
               );
@@ -170,40 +178,38 @@ class LoungeCapabilitiesGrid extends StatelessWidget {
     );
   }
 
-  Widget _buildHeader(AppColorTokens colors) {
+  Widget _buildHeader(AppColorTokens colors, bool isArabic) {
     return Row(
       children: [
         Container(
-          padding: EdgeInsetsDirectional.all(8.r),
+          width: 34,
+          height: 34,
+          alignment: Alignment.center,
           decoration: BoxDecoration(
             color: colors.purpleSoft,
-            borderRadius: BorderRadius.circular(8.r),
+            borderRadius: BorderRadius.circular(9),
+            border: Border.all(color: colors.purple.withValues(alpha: 0.3)),
           ),
-          child: Icon(
-            Icons.apps_rounded,
-            color: colors.purple,
-            size: 20.r,
-          ),
+          child: Icon(Icons.apps_rounded, color: colors.purple, size: 18),
         ),
-        SizedBox(width: 10.w),
+        const SizedBox(width: 10),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 AppStrings.loungeOsModules,
-                style: TextStyle(
+                style: AppTypographyTokens.title(
                   color: colors.ink,
-                  fontSize: 15.sp,
-                  fontWeight: FontWeight.bold,
-                ),
+                  isArabic: isArabic,
+                ).copyWith(fontSize: 16),
               ),
-              SizedBox(height: 2.h),
+              const SizedBox(height: 2),
               Text(
                 AppStrings.loungeOsModulesSubtitle,
-                style: TextStyle(
+                style: AppTypographyTokens.caption(
                   color: colors.inkSecondary,
-                  fontSize: 12.sp,
+                  isArabic: isArabic,
                 ),
               ),
             ],
@@ -212,67 +218,119 @@ class LoungeCapabilitiesGrid extends StatelessWidget {
       ],
     );
   }
+}
 
-  Widget _buildModuleTile(BuildContext context, _ModuleItem item) {
+class _ModuleTile extends StatefulWidget {
+  const _ModuleTile({required this.item, required this.onTap});
+
+  final _ModuleItem item;
+  final VoidCallback onTap;
+
+  @override
+  State<_ModuleTile> createState() => _ModuleTileState();
+}
+
+class _ModuleTileState extends State<_ModuleTile> {
+  bool _hovered = false;
+
+  @override
+  Widget build(BuildContext context) {
     final colors = AppColorTokens.of(context);
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: () => _onModuleTap(context, item),
-        borderRadius: BorderRadius.circular(10.r),
-        child: Container(
-          constraints: BoxConstraints(minHeight: 110.h),
-          padding: EdgeInsetsDirectional.all(12.r),
-          decoration: BoxDecoration(
-            color: colors.surfaceSunken,
-            borderRadius: BorderRadius.circular(10.r),
-            border: Border.all(
-              color: item.isActive
-                  ? item.color.withValues(alpha: 0.4)
-                  : colors.border,
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
+    final item = widget.item;
+
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) {
+        if (mounted && !_hovered) setState(() => _hovered = true);
+      },
+      onExit: (_) {
+        if (mounted && _hovered) setState(() => _hovered = false);
+      },
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: widget.onTap,
+          borderRadius: AppRadiusTokens.controlBorderRadius,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 150),
+            constraints: const BoxConstraints(minHeight: 112),
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              gradient: (item.isActive || _hovered)
+                  ? LinearGradient(
+                      begin: AlignmentDirectional.topStart,
+                      end: AlignmentDirectional.bottomEnd,
+                      colors: [
+                        Color.alphaBlend(
+                          item.color.withValues(
+                            alpha: item.isActive
+                                ? (colors.isDark ? 0.14 : 0.08)
+                                : (colors.isDark ? 0.1 : 0.05),
+                          ),
+                          colors.surfaceSubtle,
+                        ),
+                        colors.surfaceSubtle,
+                      ],
+                    )
+                  : null,
+              color: (item.isActive || _hovered) ? null : colors.surfaceSubtle,
+              borderRadius: AppRadiusTokens.controlBorderRadius,
+              border: Border.all(
+                color: _hovered
+                    ? item.color.withValues(alpha: 0.6)
+                    : item.isActive
+                    ? item.color.withValues(alpha: 0.45)
+                    : colors.border,
+              ),
             ),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Container(
-                    padding: EdgeInsetsDirectional.all(6.r),
-                    decoration: BoxDecoration(
-                      color: item.color.withValues(alpha: 0.14),
-                      borderRadius: BorderRadius.circular(8.r),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Container(
+                      width: 32,
+                      height: 32,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: item.color.withValues(
+                          alpha: colors.isDark ? 0.18 : 0.13,
+                        ),
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(
+                          color: item.color.withValues(alpha: 0.28),
+                        ),
+                      ),
+                      child: Icon(item.icon, size: 17, color: item.color),
                     ),
-                    child: Icon(item.icon, size: 18.r, color: item.color),
-                  ),
-                  _buildStatusChip(colors, item),
-                ],
-              ),
-              SizedBox(height: 8.h),
-              Text(
-                item.title,
-                style: TextStyle(
-                  color: colors.ink,
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.bold,
+                    _buildStatusChip(colors, item),
+                  ],
                 ),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-              SizedBox(height: 4.h),
-              Text(
-                item.description,
-                style: TextStyle(
-                  color: colors.inkSecondary,
-                  fontSize: 10.sp,
-                  height: 1.25,
+                const SizedBox(height: 10),
+                Text(
+                  item.title,
+                  style: AppTypographyTokens.label(
+                    color: colors.ink,
+                    isArabic: isArabic,
+                  ).copyWith(fontWeight: FontWeight.w700, fontSize: 13),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ],
+                const SizedBox(height: 3),
+                Text(
+                  item.description,
+                  style: AppTypographyTokens.caption(
+                    color: colors.inkSecondary,
+                    isArabic: isArabic,
+                  ).copyWith(fontSize: 11.5, height: 1.3),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -282,38 +340,36 @@ class LoungeCapabilitiesGrid extends StatelessWidget {
   Widget _buildStatusChip(AppColorTokens colors, _ModuleItem item) {
     if (item.isActive) {
       return Container(
-        padding: EdgeInsetsDirectional.symmetric(
-          horizontal: 6.w,
-          vertical: 2.h,
-        ),
+        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
         decoration: BoxDecoration(
           color: colors.successSoft,
-          borderRadius: BorderRadius.circular(4.r),
+          borderRadius: AppRadiusTokens.pillBorderRadius,
+          border: Border.all(color: colors.success.withValues(alpha: 0.3)),
         ),
         child: Text(
           AppStrings.moduleStatusActive,
           style: TextStyle(
             color: colors.success,
-            fontSize: 10.sp,
-            fontWeight: FontWeight.bold,
+            fontSize: 10.5,
+            fontWeight: FontWeight.w700,
           ),
         ),
       );
     }
 
     return Container(
-      padding: EdgeInsetsDirectional.symmetric(horizontal: 6.w, vertical: 2.h),
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(4.r),
+        borderRadius: AppRadiusTokens.pillBorderRadius,
         border: Border.all(color: colors.border),
       ),
       child: Text(
         AppStrings.moduleStatusPlanned,
         style: TextStyle(
-          color: colors.inkSecondary,
-          fontSize: 10.sp,
-          fontWeight: FontWeight.w500,
+          color: colors.inkMuted,
+          fontSize: 10.5,
+          fontWeight: FontWeight.w600,
         ),
       ),
     );

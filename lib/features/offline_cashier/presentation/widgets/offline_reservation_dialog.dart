@@ -1,3 +1,5 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
@@ -72,7 +74,7 @@ class _OfflineReservationDialogState extends State<OfflineReservationDialog> {
           onPressed: busy ? null : () => Navigator.of(context).pop(),
           variant: AppButtonVariant.outlined,
         ),
-        SizedBox(width: 12.w),
+        SizedBox(width: AppSpacingTokens.s12.w),
         AppButton(
           text: 'offline_workspace.save_local'.tr(),
           isLoading: busy,
@@ -85,44 +87,33 @@ class _OfflineReservationDialogState extends State<OfflineReservationDialog> {
           Container(
             padding: EdgeInsets.all(10.r),
             decoration: BoxDecoration(
-              color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.1),
+              color: AppColorTokens.of(
+                context,
+              ).accentInk.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(8.r),
             ),
             child: Text(
               'offline_workspace.fixed_only'.tr(),
-              style: TextStyle(color: AppColorTokens.of(context).accentInk, fontSize: 13.sp),
-            ),
-          ),
-          SizedBox(height: 16.h),
-          TextField(
-            controller: name,
-            maxLength: 120,
-            style: TextStyle(color: AppColorTokens.of(context).ink, fontSize: 14.sp),
-            decoration: InputDecoration(
-              labelText: 'offline_workspace.customer'.tr(),
-              filled: true,
-              fillColor: AppColorTokens.of(context).canvas,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8.r),
+              style: TextStyle(
+                color: AppColorTokens.of(context).accentInk,
+                fontSize: 13.sp,
               ),
             ),
           ),
-          SizedBox(height: 12.h),
-          TextField(
+          SizedBox(height: AppSpacingTokens.s16.h),
+          AppTextField(
+            controller: name,
+            maxLength: 120,
+            label: 'offline_workspace.customer'.tr(),
+          ),
+          SizedBox(height: AppSpacingTokens.s12.h),
+          AppTextField(
             controller: phone,
             maxLength: 32,
             keyboardType: TextInputType.phone,
-            style: TextStyle(color: AppColorTokens.of(context).ink, fontSize: 14.sp),
-            decoration: InputDecoration(
-              labelText: 'offline_workspace.phone'.tr(),
-              filled: true,
-              fillColor: AppColorTokens.of(context).canvas,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8.r),
-              ),
-            ),
+            label: 'offline_workspace.phone'.tr(),
           ),
-          SizedBox(height: 12.h),
+          SizedBox(height: AppSpacingTokens.s12.h),
           DropdownButtonFormField<String>(
             initialValue: room,
             isExpanded: true,
@@ -153,7 +144,7 @@ class _OfflineReservationDialogState extends State<OfflineReservationDialog> {
                 .toList(),
             onChanged: busy ? null : (value) => setState(() => room = value),
           ),
-          SizedBox(height: 16.h),
+          SizedBox(height: AppSpacingTokens.s16.h),
           DropdownButtonFormField<String>(
             initialValue: mode,
             isExpanded: true,
@@ -178,7 +169,7 @@ class _OfflineReservationDialogState extends State<OfflineReservationDialog> {
                 ? null
                 : (value) => setState(() => mode = value ?? 'single'),
           ),
-          SizedBox(height: 16.h),
+          SizedBox(height: AppSpacingTokens.s16.h),
           DropdownButtonFormField<int>(
             initialValue: minutes,
             isExpanded: true,
@@ -206,10 +197,13 @@ class _OfflineReservationDialogState extends State<OfflineReservationDialog> {
                 : (value) => setState(() => minutes = value ?? 60),
           ),
           if (error != null) ...[
-            SizedBox(height: 12.h),
+            SizedBox(height: AppSpacingTokens.s12.h),
             Text(
               error?.tr() ?? '',
-              style: TextStyle(color: AppColorTokens.of(context).danger, fontSize: 13.sp),
+              style: TextStyle(
+                color: AppColorTokens.of(context).danger,
+                fontSize: 13.sp,
+              ),
             ),
           ],
         ],

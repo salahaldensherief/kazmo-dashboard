@@ -33,11 +33,12 @@ class CashierSessionDetails extends StatelessWidget {
     final booking = summary.booking;
     final customerNotes = <String>{
       for (final request in requests)
-        if (request.metadata.notes?.trim().isNotEmpty == true)
-          request.metadata.notes!.trim(),
+        if (request.metadata.notes?.trim() case final note? when note.isNotEmpty)
+          note,
       for (final order in booking.canteenOrders)
-        if (order['note']?.toString().trim().isNotEmpty == true)
-          order['note'].toString().trim(),
+        if (order['note']?.toString().trim() case final note?
+            when note.isNotEmpty)
+          note,
     };
     final colors = AppColorTokens.of(context);
     final panelDecoration = BoxDecoration(

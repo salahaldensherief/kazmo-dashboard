@@ -42,7 +42,7 @@ class _KycReviewsPageState extends State<KycReviewsPage> {
     return DashboardLayout(
       title: AppStrings.kycReviews,
       activeRoute: 'KYC',
-      isScrollable: false,
+      isScrollable: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -88,29 +88,63 @@ class _KycReviewsPageState extends State<KycReviewsPage> {
             },
           ),
           const SizedBox(height: 16),
-          Expanded(
-            child: BlocBuilder<KycCubit, KycState>(
-              bloc: kycCubit,
-              builder: (context, state) {
-                if (state.status == KycStatus.loading) {
-                  return const SingleChildScrollView(
-                    child: TableShimmer(rows: 4, columns: 5),
-                  );
-                }
-                if (state.status == KycStatus.failure) {
-                  return Center(
-                    child: AppText.body(
-                      state.errorMessage ?? AppStrings.error,
-                      color: AppColorTokens.of(context).danger,
+          BlocBuilder<KycCubit, KycState>(
+            bloc: kycCubit,
+            buildWhen: (prev, curr) =>
+                prev.status != curr.status ||
+                prev.requests != curr.requests ||
+                prev.errorMessage != curr.errorMessage,
+            builder: (context, state) {
+              if (state.status == KycStatus.loading) {
+                return const TableShimmer(rows: 4, columns: 5);
+              }
+              if (state.status == KycStatus.failure) {
+                final colors = AppColorTokens.of(context);
+                return Center(
+                  child: Container(
+                    constraints: const BoxConstraints(maxWidth: 420),
+                    padding: const EdgeInsets.all(24),
+                    decoration: BoxDecoration(
+                      color: colors.surface,
+                      borderRadius: BorderRadius.circular(AppRadiusTokens.card),
+                      border: Border.all(
+                        color: colors.danger.withValues(alpha: 0.35),
+                      ),
                     ),
-                  );
-                }
-                if (state.requests.isEmpty) {
-                  return _buildEmptyState();
-                }
-                return _KycDataTable(requests: state.requests, cubit: kycCubit);
-              },
-            ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.error_outline_rounded,
+                          color: colors.danger,
+                          size: 32,
+                        ),
+                        const SizedBox(height: 12),
+                        AppText.body(
+                          state.errorMessage ?? AppStrings.error,
+                          color: colors.ink,
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 16),
+                        AppButton(
+                          text: AppStrings.retry,
+                          icon: Icons.refresh_rounded,
+                          variant: AppButtonVariant.outlined,
+                          onPressed: () => kycCubit.loadPendingReviews(),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              }
+              if (state.requests.isEmpty) {
+                return Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 24),
+                  child: _buildEmptyState(),
+                );
+              }
+              return _KycDataTable(requests: state.requests, cubit: kycCubit);
+            },
           ),
         ],
       ),
@@ -225,7 +259,10 @@ class _KycDataTable extends StatelessWidget {
                 SizedBox(height: 4.h),
                 Text(
                   req.ownerPhone,
-                  style: TextStyle(color: AppColorTokens.of(context).accentInk, fontSize: 12.sp),
+                  style: TextStyle(
+                    color: AppColorTokens.of(context).accentInk,
+                    fontSize: 12.sp,
+                  ),
                 ),
               ],
               SizedBox(height: 12.h),

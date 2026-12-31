@@ -1,6 +1,8 @@
 import '../../features/knowledge/presentation/contextual_knowledge_button.dart';
 import 'package:flutter/material.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
 import 'package:kazmo_dashboard/core/responsive/app_breakpoints.dart';
+import '../theme/app_radius_tokens.dart';
 import '../theme/app_typography_tokens.dart';
 import '../theme/app_color_tokens.dart';
 import '../theme/theme_mode_controller.dart';
@@ -8,7 +10,6 @@ import 'top_bar/top_bar_audio_toggle.dart';
 import 'top_bar/top_bar_branch_switcher.dart';
 import 'top_bar/top_bar_lounge_status_toggle.dart';
 import 'top_bar/top_bar_notification_bell.dart';
-import 'top_bar/top_bar_shift_indicator.dart';
 import 'top_bar/top_bar_user_profile.dart';
 
 class DashboardTopBar extends StatelessWidget implements PreferredSizeWidget {
@@ -61,10 +62,8 @@ class DashboardTopBar extends StatelessWidget implements PreferredSizeWidget {
                     children: [
                       if (showMenuButton)
                         IconButton(
-                          icon: Icon(
-                            Icons.menu,
-                            color: colors.ink,
-                          ),
+                          tooltip: AppStrings.openMenu,
+                          icon: Icon(Icons.menu_rounded, color: colors.ink),
                           onPressed: () => Scaffold.of(context).openDrawer(),
                         ),
                       ?leading,
@@ -95,7 +94,6 @@ class DashboardTopBar extends StatelessWidget implements PreferredSizeWidget {
                       if (actions != null)
                         ...actions!
                       else ...[
-                        const TopBarShiftIndicator(),
                         const TopBarLoungeStatusToggle(),
                         const TopBarAudioToggle(),
                         const TopBarNotificationBell(),
@@ -109,74 +107,75 @@ class DashboardTopBar extends StatelessWidget implements PreferredSizeWidget {
               ),
             )
           : Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                // Left Side: Title & Menu/Leading & Branch Switcher
-                Expanded(
+                // Start Side: Title & Menu/Leading & Branch Switcher
+                Flexible(
+                  flex: 0,
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       if (showMenuButton) ...[
                         IconButton(
-                          icon: Icon(
-                            Icons.menu,
-                            color: colors.ink,
-                          ),
+                          tooltip: AppStrings.openMenu,
+                          icon: Icon(Icons.menu_rounded, color: colors.ink),
                           onPressed: () => Scaffold.of(context).openDrawer(),
                         ),
                         const SizedBox(width: 8),
                       ],
                       if (leading != null) ...[
                         leading!,
-                        const SizedBox(width: 16),
+                        const SizedBox(width: 14),
                       ],
-                      Flexible(
+                      ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 220),
                         child: Text(
                           title,
                           overflow: TextOverflow.ellipsis,
                           maxLines: 1,
                           style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
+                            fontSize: 19,
+                            fontWeight: FontWeight.w700,
                             color: colors.ink,
-                            fontFamily: 'IBMPlexSansArabic',
+                            fontFamily: AppTypographyTokens.uiFontFamily,
                           ),
                         ),
                       ),
-                      const SizedBox(width: 16),
+                      const SizedBox(width: 14),
                       const TopBarBranchSwitcher(),
                     ],
                   ),
                 ),
 
-                const SizedBox(width: 8),
+                const SizedBox(width: 16),
 
-                // Right Side: Actions & User Info
-                Flexible(
-                  child: SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    reverse: true,
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        if (actions != null) ...[
-                          ...actions!,
-                          const SizedBox(width: 12),
-                        ] else ...[
-                          const TopBarShiftIndicator(),
+                // End Side: Actions & User Info
+                Expanded(
+                  child: Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          if (actions != null) ...[
+                            ...actions!,
+                            const SizedBox(width: 10),
+                          ] else ...[
+                            const TopBarLoungeStatusToggle(),
+                            const SizedBox(width: 8),
+                            const TopBarAudioToggle(),
+                            const SizedBox(width: 8),
+                            const TopBarNotificationBell(),
+                            const SizedBox(width: 8),
+                          ],
+                          const _ThemeModeButton(),
+                          const SizedBox(width: 4),
+                          const ContextualKnowledgeButton(),
                           const SizedBox(width: 8),
-                          const TopBarLoungeStatusToggle(),
-                          const SizedBox(width: 8),
-                          const TopBarAudioToggle(),
-                          const SizedBox(width: 8),
-                          const TopBarNotificationBell(),
-                          const SizedBox(width: 12),
+                          const TopBarUserProfile(),
                         ],
-                        const _ThemeModeButton(),
-                      const ContextualKnowledgeButton(),
-                        const TopBarUserProfile(),
-                      ],
+                      ),
                     ),
                   ),
                 ),
@@ -194,23 +193,41 @@ class _ThemeModeButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
     return AnimatedBuilder(
       animation: ThemeModeController.instance,
       builder: (context, _) {
         final mode = ThemeModeController.instance.mode;
         final (icon, label) = switch (mode) {
-          ThemeMode.system => (Icons.brightness_auto, 'System theme'),
-          ThemeMode.light => (Icons.light_mode, 'Light theme'),
-          ThemeMode.dark => (Icons.dark_mode, 'Dark theme'),
+          ThemeMode.system => (
+            Icons.brightness_auto_rounded,
+            AppStrings.systemTheme,
+          ),
+          ThemeMode.light => (Icons.light_mode_rounded, AppStrings.lightTheme),
+          ThemeMode.dark => (Icons.dark_mode_rounded, AppStrings.darkTheme),
         };
-        return IconButton(
-          tooltip: label,
-          onPressed: () => ThemeModeController.instance.cycle(),
-          icon: Icon(icon),
+        return Tooltip(
+          message: label,
+          child: Material(
+            color: tokens.surfaceSubtle,
+            borderRadius: AppRadiusTokens.controlBorderRadius,
+            child: InkWell(
+              borderRadius: AppRadiusTokens.controlBorderRadius,
+              onTap: () => ThemeModeController.instance.cycle(),
+              child: Container(
+                width: 40,
+                height: 40,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  borderRadius: AppRadiusTokens.controlBorderRadius,
+                  border: Border.all(color: tokens.border),
+                ),
+                child: Icon(icon, size: 18, color: tokens.ink2),
+              ),
+            ),
+          ),
         );
       },
     );
   }
 }
-
-

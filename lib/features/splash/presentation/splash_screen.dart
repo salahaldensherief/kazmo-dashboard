@@ -1,8 +1,9 @@
+import 'dart:async';
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../art_core/assets_manager.dart';
 import '../../../../art_core/theme/app_color_tokens.dart';
-import '../../../../art_core/widgets/logo/logo_widget.dart';
+import '../../../../art_core/widgets/logo/impact_painter.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -13,30 +14,30 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-  late Animation<double> _fadeAnim;
-  late Animation<double> _scaleAnim;
+  late final AnimationController _controller;
 
   @override
   void initState() {
     super.initState();
-
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 800),
+      duration: const Duration(milliseconds: 1750),
     );
+    unawaited(_playReveal());
+  }
 
-    _fadeAnim = Tween<double>(
-      begin: 0.0,
-      end: 1.0,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeIn));
-
-    _scaleAnim = Tween<double>(
-      begin: 0.85,
-      end: 1.0,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutBack));
-
-    _controller.forward();
+  Future<void> _playReveal() async {
+    await WidgetsBinding.instance.endOfFrame;
+    if (!mounted) return;
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _controller.value = 1;
+      return;
+    }
+    try {
+      await _controller.forward().orCancel;
+    } on TickerCanceled {
+      // Disposed while another route took over.
+    }
   }
 
   @override
@@ -47,43 +48,12 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      body: Center(
-        child: FadeTransition(
-          opacity: _fadeAnim,
-          child: ScaleTransition(
-            scale: _scaleAnim,
-            child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 20.r, vertical: 16.r),
-              decoration: BoxDecoration(
-                color: Colors.black,
-                borderRadius: BorderRadius.circular(24.r),
-                border: Border.all(color: AppColorTokens.of(context).accentInk, width: 2.5),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.35),
-                    blurRadius: 30,
-                    spreadRadius: 2,
-                  ),
-                ],
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(16.r),
-                child: Image.asset(
-                  AssetsManager.logo,
-                  width: 240.r,
-                  height: 150.r,
-                  fit: BoxFit.contain,
-                  errorBuilder: (context, error, stackTrace) => LogoWidget(
-                    color: AppColorTokens.of(context).accentInk,
-                    fontSize: 40.sp,
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
+    final tokens = AppColorTokens.of(context);
+    return Directionality(
+      textDirection: ui.TextDirection.ltr,
+      child: Scaffold(
+        backgroundColor: tokens.canvas,
+        body: Center(child: ImpactReveal(animation: _controller)),
       ),
     );
   }

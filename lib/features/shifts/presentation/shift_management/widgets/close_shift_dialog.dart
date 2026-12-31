@@ -15,11 +15,7 @@ import 'package:kazmo_dashboard/art_core/widgets/kazmo/kazmo.dart';
 class CloseShiftDialog extends StatefulWidget {
   final Function(double actualCash, String? notes) onConfirm;
 
-  const CloseShiftDialog({
-    super.key,
-    required this.onConfirm,
-    double? expectedCash, // Ignored for blind closing compliance
-  });
+  const CloseShiftDialog({super.key, required this.onConfirm});
 
   @override
   State<CloseShiftDialog> createState() => _CloseShiftDialogState();
@@ -56,7 +52,7 @@ class _CloseShiftDialogState extends State<CloseShiftDialog> {
           text: AppStrings.closeShift,
           variant: AppButtonVariant.danger,
           onPressed: () {
-            if (_formKey.currentState!.validate()) {
+            if (_formKey.currentState?.validate() == true) {
               final countedCash =
                   double.tryParse(_cashController.text.trim()) ?? 0.0;
               final notes = _notesController.text.trim().isEmpty
@@ -105,7 +101,8 @@ class _CloseShiftDialogState extends State<CloseShiftDialog> {
                 if (val == null || val.trim().isEmpty) {
                   return AppStrings.fieldRequired;
                 }
-                if (double.tryParse(val.trim()) == null) {
+                final amount = double.tryParse(val.trim());
+                if (amount == null || !amount.isFinite || amount < 0) {
                   return AppStrings.invalidNumber;
                 }
                 return null;

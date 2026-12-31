@@ -12,6 +12,7 @@ abstract class AudioService extends ChangeNotifier {
   Future<void> playCanteenOrderSound();
   Future<void> playServiceCallSound();
   Future<void> playReceiptVerificationSound();
+  Future<void> playSessionTimeUpAlarm();
 }
 
 class AudioServiceImpl extends ChangeNotifier implements AudioService {
@@ -153,6 +154,13 @@ class AudioServiceImpl extends ChangeNotifier implements AudioService {
   Future<void> playReceiptVerificationSound() async {
     if (_isMuted) return;
     debugPrint('🔔 [AUDIO] Playing Receipt Verification chime sound');
+    await playNotificationSound();
+  }
+
+  @override
+  Future<void> playSessionTimeUpAlarm() async {
+    if (_isMuted) return;
+    debugPrint('⏰ [AUDIO] Playing Session Time-Up alarm sound');
     await playNotificationSound();
   }
 }

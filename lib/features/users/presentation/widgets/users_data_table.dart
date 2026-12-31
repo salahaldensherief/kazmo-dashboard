@@ -1,3 +1,4 @@
+import 'package:kazmo_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -112,7 +113,10 @@ class _UsersDataTableState extends State<UsersDataTable> {
                   Text(
                     AppStrings.noResultsMatching.replaceFirst('"{}"', _query),
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: tokens.inkSecondary, fontSize: 13.5),
+                    style: TextStyle(
+                      color: tokens.inkSecondary,
+                      fontSize: 13.5,
+                    ),
                   ),
                 ],
               ),
@@ -129,8 +133,18 @@ class _UsersDataTableState extends State<UsersDataTable> {
                       if (i > 0 || !isCompact)
                         Divider(height: 1, color: tokens.border),
                       isCompact
-                          ? _buildCompactRow(context, items[i], tokens, isArabic)
-                          : _buildDesktopRow(context, items[i], tokens, isArabic),
+                          ? _buildCompactRow(
+                              context,
+                              items[i],
+                              tokens,
+                              isArabic,
+                            )
+                          : _buildDesktopRow(
+                              context,
+                              items[i],
+                              tokens,
+                              isArabic,
+                            ),
                     ],
                   ],
                 );
@@ -184,7 +198,7 @@ class _UsersDataTableState extends State<UsersDataTable> {
             child: Row(
               children: [
                 _avatar(admin, tokens),
-                const SizedBox(width: 12),
+                const SizedBox(width: AppSpacingTokens.s12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -243,7 +257,7 @@ class _UsersDataTableState extends State<UsersDataTable> {
                       size: 14,
                       color: tokens.accentInk,
                     ),
-                    const SizedBox(width: 4),
+                    const SizedBox(width: AppSpacingTokens.s4),
                     KazmoNumText(
                       '${admin.referralCount}',
                       size: 12.5,
@@ -287,7 +301,8 @@ class _UsersDataTableState extends State<UsersDataTable> {
                     size: 18,
                     color: tokens.danger,
                   ),
-                  onPressed: () => _confirmDelete(context, admin.id, admin.name),
+                  onPressed: () =>
+                      _confirmDelete(context, admin.id, admin.name),
                 ),
               ],
             ),
@@ -311,7 +326,7 @@ class _UsersDataTableState extends State<UsersDataTable> {
           Row(
             children: [
               _avatar(admin, tokens),
-              const SizedBox(width: 12),
+              const SizedBox(width: AppSpacingTokens.s12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -412,22 +427,8 @@ class _UsersDataTableState extends State<UsersDataTable> {
 
     showDialog(
       context: context,
-      builder: (diagContext) => AlertDialog(
-        backgroundColor: tokens.surface,
-        title: Text(
-          AppStrings.deleteConfirmation,
-          style: AppTypographyTokens.title(
-            color: tokens.ink,
-            isArabic: isArabic,
-          ),
-        ),
-        content: Text(
-          '${AppStrings.deleteWarning} "$name"?',
-          style: AppTypographyTokens.body(
-            color: tokens.ink2,
-            isArabic: isArabic,
-          ),
-        ),
+      builder: (diagContext) => AppDialog(
+        title: AppStrings.deleteConfirmation,
         actions: [
           AppButton(
             text: AppStrings.cancel,
@@ -447,6 +448,13 @@ class _UsersDataTableState extends State<UsersDataTable> {
             },
           ),
         ],
+        child: Text(
+          '${AppStrings.deleteWarning} "$name"?',
+          style: AppTypographyTokens.body(
+            color: tokens.ink2,
+            isArabic: isArabic,
+          ),
+        ),
       ),
     );
   }

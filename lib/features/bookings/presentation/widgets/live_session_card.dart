@@ -3,9 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/di/provider_scope.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/core/di/di.dart';
 import 'package:kazmo_dashboard/features/analytics/presentation/dashboard_cubit.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_cubit.dart';
 import 'package:kazmo_dashboard/features/bookings/domain/entities/booking.dart';
+import 'package:kazmo_dashboard/features/rooms/presentation/cubit/room_cubit.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/entities/extension_availability.dart';
 import 'package:kazmo_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
 import 'package:kazmo_dashboard/features/bookings/presentation/widgets/booking_card_customer_row.dart';
 import 'package:kazmo_dashboard/features/bookings/presentation/widgets/booking_card_financial_row.dart';
@@ -51,12 +56,25 @@ class _LiveSessionCardState extends State<LiveSessionCard> {
   }
 
   void _showSwapRoomDialog(BuildContext context) {
-    showDialog(
+    final bookings = context.read<BookingCubit>();
+    final login = context.read<LoginCubit>();
+    final existingRooms = context.read<RoomCubit?>();
+    final rooms =
+        existingRooms ?? (sl.isRegistered<RoomCubit>() ? sl<RoomCubit>() : null);
+    if (rooms == null) return;
+    showDialog<void>(
       context: context,
       useRootNavigator: false,
-      builder: (_) => SwapRoomDialog(
-        bookingId: widget.booking.id,
-        currentRoomId: widget.booking.roomId,
+      builder: (_) => MultiBlocProviderScope(
+        providers: [
+          BlocProvider.value(value: bookings),
+          BlocProvider.value(value: login),
+          BlocProvider.value(value: rooms),
+        ],
+        child: SwapRoomDialog(
+          bookingId: widget.booking.id,
+          currentRoomId: widget.booking.roomId,
+        ),
       ),
     );
   }
@@ -89,6 +107,30 @@ class _LiveSessionCardState extends State<LiveSessionCard> {
       return;
     }
 
+    final bookingCubit = context.read<BookingCubit>();
+    final localCheck = ExtensionAvailability.checkLocal(
+      current: widget.booking,
+      additionalMinutes: minutes,
+      roomBookings: bookingCubit.state.bookings,
+    );
+    if (!localCheck.available) {
+      final conflictTime = localCheck.nextStartTime ?? '--:--';
+      final maxMins = localCheck.maxAvailableMinutes;
+      final detail = (maxMins != null && maxMins > 0)
+          ? ' ${AppStrings.extensionConflictMaxMinutes(maxMins)}'
+          : ' ${AppStrings.extensionConflictNoMinutes}';
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            '${AppStrings.extensionConflictBlocked(conflictTime)}$detail',
+          ),
+          backgroundColor: AppColorTokens.of(context).danger,
+          duration: const Duration(seconds: 4),
+        ),
+      );
+      return;
+    }
+
     final dashboardCubit = context.read<DashboardCubit>();
     final success = await dashboardCubit.extendSession(
       widget.booking.id,
@@ -97,7 +139,7 @@ class _LiveSessionCardState extends State<LiveSessionCard> {
     if (!mounted) return;
 
     if (success) {
-      context.read<BookingCubit>().startWatchingBookings(
+      bookingCubit.startWatchingBookings(
         loungeId: widget.booking.loungeId,
         forceRefresh: true,
       );
@@ -208,7 +250,10 @@ class _LiveSessionCardState extends State<LiveSessionCard> {
                     child: SingleChildScrollView(
                       physics: const BouncingScrollPhysics(),
                       child: Padding(
-                        padding: EdgeInsets.fromLTRB(12.w, 12.h, 12.w, 12.h),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 12.w,
+                          vertical: 12.h,
+                        ),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.start,

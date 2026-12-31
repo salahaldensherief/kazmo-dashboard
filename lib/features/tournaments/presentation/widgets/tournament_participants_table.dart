@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import '../../../../art_core/app_strings.dart';
 import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
+import '../../../../art_core/widgets/app_dialog.dart';
+import '../../../../art_core/widgets/app_text_field.dart';
 import '../../../../art_core/widgets/data_table_widget.dart';
 import '../../../../art_core/widgets/status_badge.dart';
 import '../../domain/entities/tournament_participant_entity.dart';
@@ -45,6 +47,7 @@ class TournamentParticipantsTable extends StatelessWidget {
         ),
         child: Center(
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
               Icon(
                 Icons.people_outline,
@@ -68,6 +71,7 @@ class TournamentParticipantsTable extends StatelessWidget {
     final dateFormat = DateFormat('yyyy/MM/dd hh:mm a');
     final waitlistCount = participants.where((p) => p.isWaitlist).length;
     final isCompact = MediaQuery.sizeOf(context).width < 700;
+    final promoteWaitlist = onPromoteWaitlist;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -118,7 +122,7 @@ class TournamentParticipantsTable extends StatelessWidget {
                     ],
                   ],
                 ),
-                if (onPromoteWaitlist != null && waitlistCount > 0)
+                if (promoteWaitlist != null && waitlistCount > 0)
                   AppButton(
                     text: 'promote_from_waitlist'.tr(),
                     icon: Icons.arrow_upward_rounded,
@@ -128,7 +132,7 @@ class TournamentParticipantsTable extends StatelessWidget {
                       horizontal: 12.w,
                       vertical: 6.h,
                     ),
-                    onPressed: onPromoteWaitlist!,
+                    onPressed: promoteWaitlist,
                   ),
               ],
             ),
@@ -280,7 +284,7 @@ class TournamentParticipantsTable extends StatelessWidget {
                                 ],
                               )
                             : Text(
-                                AppStrings.unread,
+                                AppStrings.notCheckedIn,
                                 style: TextStyle(
                                   color: AppColorTokens.of(context).ink2,
                                   fontSize: 13.sp,
@@ -308,11 +312,20 @@ class TournamentParticipantsTable extends StatelessWidget {
   }
 
   Widget _buildActions(BuildContext context, TournamentParticipantEntity p) {
+    final receiptPath = p.receiptPath;
+    final hasReceipt = receiptPath != null && receiptPath.isNotEmpty;
+    final withdrawCallback = onWithdraw;
+    final isPaymentActionable =
+        !p.isPaymentApproved &&
+        !p.isWithdrawn &&
+        !p.isExpired &&
+        p.participantStatus != ParticipantStatus.cancelled;
+
     return Wrap(
       spacing: 8.w,
       runSpacing: 8.h,
       children: [
-        if (p.receiptPath != null && p.receiptPath!.isNotEmpty)
+        if (hasReceipt)
           AppButton(
             text: AppStrings.reviewReceipt,
             variant: AppButtonVariant.outlined,
@@ -326,23 +339,35 @@ class TournamentParticipantsTable extends StatelessWidget {
                 onReject: (reason) => onRejectPayment(p, reason),
               ),
             ),
-          ),
-        if (p.canRecordCash)
+          )
+        else if (isPaymentActionable) ...[
           AppButton(
-            text: AppStrings.cashPayment,
+            text: p.canRecordCash
+                ? AppStrings.cashPayment
+                : AppStrings.approvePayment,
+            variant: AppButtonVariant.success,
             fontSize: 12.sp,
             padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
-            onPressed: () => onRecordCash(p),
+            onPressed: () =>
+                p.canRecordCash ? onRecordCash(p) : onApprovePayment(p),
           ),
+          AppButton(
+            text: AppStrings.rejectPayment,
+            variant: AppButtonVariant.danger,
+            fontSize: 12.sp,
+            padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+            onPressed: () => _showRejectPaymentDialog(context, p),
+          ),
+        ],
         if (p.isPaymentApproved && p.isConfirmed && !p.isCheckedIn)
           AppButton(
             text: AppStrings.checkIn,
-            backgroundColor: AppColorTokens.of(context).success,
+            variant: AppButtonVariant.success,
             fontSize: 12.sp,
             padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
             onPressed: () => onCheckIn(p),
           ),
-        if (onWithdraw != null &&
+        if (withdrawCallback != null &&
             p.canWithdraw &&
             tournamentStatus != null &&
             const {
@@ -358,9 +383,47 @@ class TournamentParticipantsTable extends StatelessWidget {
             variant: AppButtonVariant.danger,
             fontSize: 12.sp,
             padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
-            onPressed: () => onWithdraw!(p),
+            onPressed: () => withdrawCallback(p),
           ),
       ],
+    );
+  }
+
+  void _showRejectPaymentDialog(
+    BuildContext context,
+    TournamentParticipantEntity participant,
+  ) {
+    var reason = '';
+    showDialog(
+      context: context,
+      builder: (ctx) => AppDialog(
+        title: '${AppStrings.rejectPayment} - ${participant.userName}',
+        width: 440.w,
+        actions: [
+          AppButton(
+            text: AppStrings.cancel,
+            variant: AppButtonVariant.outlined,
+            onPressed: () => Navigator.pop(ctx),
+          ),
+          SizedBox(width: 12.w),
+          AppButton(
+            text: AppStrings.rejectPayment,
+            variant: AppButtonVariant.danger,
+            onPressed: () {
+              final trimmed = reason.trim();
+              if (trimmed.isEmpty) return;
+              Navigator.pop(ctx);
+              onRejectPayment(participant, trimmed);
+            },
+          ),
+        ],
+        child: AppTextField(
+          label: AppStrings.reasonOrNote,
+          hintText: AppStrings.reasonHint,
+          maxLines: 2,
+          onChanged: (value) => reason = value,
+        ),
+      ),
     );
   }
 

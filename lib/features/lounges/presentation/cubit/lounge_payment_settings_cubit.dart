@@ -10,7 +10,11 @@ class LoungePaymentSettingsCubit extends Cubit<LoungePaymentSettingsState> {
     : super(const LoungePaymentSettingsState());
 
   Future<void> loadSettings(String loungeId) async {
-    if (loungeId.isEmpty) return;
+    if (isClosed ||
+        loungeId.isEmpty ||
+        state.status == LoungePaymentSettingsStatus.loading) {
+      return;
+    }
 
     emit(
       state.copyWith(
@@ -42,6 +46,11 @@ class LoungePaymentSettingsCubit extends Cubit<LoungePaymentSettingsState> {
 
   Future<bool> saveSettings(LoungePaymentSettings newSettings) async {
     final previousSettings = state.settings;
+    if (isClosed ||
+        state.status == LoungePaymentSettingsStatus.saving ||
+        previousSettings?.loungeId != newSettings.loungeId) {
+      return false;
+    }
 
     // Optimistic UI update with explicit rollback
     emit(

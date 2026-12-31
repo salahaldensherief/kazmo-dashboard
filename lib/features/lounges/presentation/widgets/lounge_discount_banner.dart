@@ -1,3 +1,4 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -56,7 +57,7 @@ class LoungeDiscountBanner extends StatelessWidget {
         discountPercentage = (lounge.discountPercentage ?? 0) as num;
         titleAr = (lounge.discountTitleAr ?? '').toString();
         titleEn = (lounge.discountTitleEn ?? '').toString();
-      } catch (_) {}
+      } on Object catch (_) {}
     }
 
     if (!hasDiscount || discountPercentage <= 0) {
@@ -104,7 +105,7 @@ class LoungeDiscountBanner extends StatelessWidget {
                   ),
                   child: Icon(
                     Icons.celebration_rounded,
-                    color: Colors.black,
+                    color: AppColorTokens.light.ink,
                     size: 16.r,
                   ),
                 ),
@@ -121,7 +122,7 @@ class LoungeDiscountBanner extends StatelessWidget {
                             color: AppColorTokens.of(context).ink,
                             fontWeight: FontWeight.bold,
                           ),
-                          SizedBox(width: 8.w),
+                          SizedBox(width: AppSpacingTokens.s8.w),
                           Container(
                             padding: EdgeInsets.symmetric(
                               horizontal: 6.w,
@@ -140,7 +141,7 @@ class LoungeDiscountBanner extends StatelessWidget {
                                 ],
                               ),
                               style: TextStyle(
-                                color: Colors.black,
+                                color: AppColorTokens.light.ink,
                                 fontSize: 10.sp,
                                 fontWeight: FontWeight.bold,
                               ),

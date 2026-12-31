@@ -120,7 +120,6 @@ flutter:
     - assets/translations/
     - assets/audio/
     - assets/images/
-    - assets/images/categories/
     - assets/equipment/
     - assets/kazmo/
     - assets/fonts/Orbitron/

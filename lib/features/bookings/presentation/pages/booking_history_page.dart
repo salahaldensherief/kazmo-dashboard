@@ -1,8 +1,13 @@
+import 'package:kazmo_dashboard/art_core/widgets/app_adaptive_page_header.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_empty_state_widget.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_field_pair.dart';
+import 'package:kazmo_dashboard/art_core/widgets/stat_card.dart';
+import 'package:kazmo_dashboard/art_core/widgets/shimmer_loading.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
 import 'package:kazmo_dashboard/core/utils/operational_branch.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kazmo_dashboard/art_core/app_strings.dart';
 import 'package:kazmo_dashboard/art_core/layouts/dashboard_layout.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
@@ -10,7 +15,6 @@ import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
 import 'package:kazmo_dashboard/art_core/widgets/app_text.dart';
 import 'package:kazmo_dashboard/art_core/widgets/data_table_widget.dart';
 import 'package:kazmo_dashboard/art_core/widgets/status_badge.dart';
-import 'package:kazmo_dashboard/core/responsive/app_breakpoints.dart';
 import '../../domain/entities/booking.dart';
 import '../cubit/booking_cubit.dart';
 import '../cubit/booking_state.dart';
@@ -29,6 +33,7 @@ class _BookingHistoryPageState extends State<BookingHistoryPage> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
       context.read<BookingCubit>().startWatchingBookings(
         loungeId: context.operationalLoungeId(),
       );
@@ -64,10 +69,32 @@ class _BookingHistoryPageState extends State<BookingHistoryPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _buildHeader(context),
-              SizedBox(height: 32.h),
-              _buildStatsGrid(monthlyBookings.length, totalRevenue),
-              SizedBox(height: 32.h),
-              _buildHistoryTable(monthlyBookings),
+              const SizedBox(height: AppSpacingTokens.s24),
+              if (state.status == BookingStatusState.loading ||
+                  state.status == BookingStatusState.initial)
+                const TableShimmer(rows: 4, columns: 2)
+              else if (state.status == BookingStatusState.failure)
+                AppEmptyStateWidget(
+                  title: AppStrings.actionFailed,
+                  icon: Icons.error_outline,
+                  actionText: AppStrings.retry,
+                  onActionTextPressed: () =>
+                      context.read<BookingCubit>().startWatchingBookings(
+                        loungeId: context.operationalLoungeId(),
+                        forceRefresh: true,
+                      ),
+                )
+              else ...[
+                _buildStatsGrid(monthlyBookings.length, totalRevenue),
+                const SizedBox(height: AppSpacingTokens.s24),
+                if (monthlyBookings.isEmpty)
+                  AppEmptyStateWidget(
+                    title: AppStrings.noFinishedBookings,
+                    icon: Icons.event_busy_outlined,
+                  )
+                else
+                  _buildHistoryTable(monthlyBookings),
+              ],
             ],
           );
         },
@@ -75,147 +102,33 @@ class _BookingHistoryPageState extends State<BookingHistoryPage> {
     );
   }
 
-  Widget _buildHeader(BuildContext context) {
-    final isMobile = AppBreakpoints.isMobile(context);
-
-    if (isMobile) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          AppText.heading(
-            DateFormat('MMMM yyyy').format(_selectedDate),
-            fontSize: 22.sp,
-          ),
-          SizedBox(height: 4.h),
-          AppText.body(AppStrings.selectMonth, fontSize: 13.sp),
-          SizedBox(height: 12.h),
-          SizedBox(
-            width: double.infinity,
-            child: AppButton(
-              text: AppStrings.selectMonth,
-              icon: Icons.calendar_month,
-              variant: AppButtonVariant.primary,
-              onPressed: () => _selectDate(context),
-            ),
-          ),
-        ],
-      );
-    }
-
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            AppText.heading(
-              DateFormat('MMMM yyyy').format(_selectedDate),
-              fontSize: 28.sp,
-            ),
-            AppText.body(AppStrings.selectMonth),
-          ],
-        ),
-        AppButton(
-          text: AppStrings.selectMonth,
-          icon: Icons.calendar_month,
-          variant: AppButtonVariant.primary,
-          onPressed: () => _selectDate(context),
-        ),
-      ],
-    );
-  }
-
+  Widget _buildHeader(BuildContext context) => AppAdaptivePageHeader(
+    title: DateFormat(
+      'MMMM yyyy',
+      context.locale.languageCode,
+    ).format(_selectedDate),
+    primaryAction: AppButton(
+      text: AppStrings.selectMonth,
+      icon: Icons.calendar_month,
+      onPressed: () => _selectDate(context),
+    ),
+  );
   Widget _buildStatsGrid(int count, double revenue) {
-    final isMobile = AppBreakpoints.isMobile(context);
     final colors = AppColorTokens.of(context);
-
-    if (isMobile) {
-      return Column(
-        children: [
-          _buildStatCard(
-            colors,
-            AppStrings.totalBookings,
-            count.toString(),
-            Icons.confirmation_number_outlined,
-            colors.accent,
-          ),
-          SizedBox(height: 12.h),
-          _buildStatCard(
-            colors,
-            AppStrings.totalRevenue,
-            "${revenue.toStringAsFixed(0)} ${AppStrings.egp}",
-            Icons.payments_outlined,
-            colors.success,
-          ),
-        ],
-      );
-    }
-
-    return Row(
-      children: [
-        Expanded(
-          child: _buildStatCard(
-            colors,
-            AppStrings.totalBookings,
-            count.toString(),
-            Icons.confirmation_number_outlined,
-            colors.accent,
-          ),
-        ),
-        SizedBox(width: 20.w),
-        Expanded(
-          child: _buildStatCard(
-            colors,
-            AppStrings.totalRevenue,
-            "${revenue.toStringAsFixed(0)} ${AppStrings.egp}",
-            Icons.payments_outlined,
-            colors.success,
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildStatCard(
-    AppColorTokens colors,
-    String label,
-    String value,
-    IconData icon,
-    Color color,
-  ) {
-    return Container(
-      padding: EdgeInsets.all(24.r),
-      decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: colors.border),
-        boxShadow: colors.cardShadow,
+    return AppFieldPair(
+      first: StatCard(
+        title: AppStrings.totalBookings,
+        value: count.toString(),
+        icon: Icons.confirmation_number_outlined,
+        iconColor: colors.accent,
+        valueTextDirection: TextDirection.ltr,
       ),
-      child: Row(
-        children: [
-          Container(
-            padding: EdgeInsets.all(12.r),
-            decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(12.r),
-            ),
-            child: Icon(icon, color: color, size: 28.r),
-          ),
-          SizedBox(width: 12.w),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                AppText.body(
-                  label,
-                  color: colors.inkSecondary,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                AppText.heading(value, fontSize: 24.sp, color: color),
-              ],
-            ),
-          ),
-        ],
+      second: StatCard(
+        title: AppStrings.totalRevenue,
+        value: "${revenue.toStringAsFixed(0)} ${AppStrings.egp}",
+        icon: Icons.payments_outlined,
+        iconColor: colors.accent,
+        valueTextDirection: TextDirection.ltr,
       ),
     );
   }
@@ -223,88 +136,6 @@ class _BookingHistoryPageState extends State<BookingHistoryPage> {
   Widget _buildHistoryTable(List<Booking> bookings) {
     final colors = AppColorTokens.of(context);
     return DataTableWidget(
-      mobileCardBuilder: (context, index) {
-        final b = bookings[index];
-        return Container(
-          padding: EdgeInsets.all(14.r),
-          decoration: BoxDecoration(
-            color: colors.surface,
-            borderRadius: BorderRadius.circular(12.r),
-            border: Border.all(color: colors.border),
-            boxShadow: colors.cardShadow,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Row(
-                    children: [
-                      Icon(
-                        Icons.person_outline,
-                        size: 16,
-                        color: colors.accent,
-                      ),
-                      SizedBox(width: 6.w),
-                      Text(
-                        b.userName ?? AppStrings.anonymous,
-                        style: TextStyle(
-                          color: colors.ink,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 14.sp,
-                        ),
-                      ),
-                    ],
-                  ),
-                  StatusBadge.success(AppStrings.completed),
-                ],
-              ),
-              SizedBox(height: 8.h),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    DateFormat('MMM dd, hh:mm a').format(b.date),
-                    style: TextStyle(
-                      color: colors.inkSecondary,
-                      fontSize: 12.sp,
-                    ),
-                  ),
-                  Text(
-                    b.roomName,
-                    style: TextStyle(
-                      color: colors.inkSecondary,
-                      fontSize: 12.sp,
-                    ),
-                  ),
-                ],
-              ),
-              Divider(color: colors.border, height: 16),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    AppStrings.totalPrice,
-                    style: TextStyle(
-                      color: colors.inkSecondary,
-                      fontSize: 12.sp,
-                    ),
-                  ),
-                  Text(
-                    "${b.totalPrice} ${AppStrings.egp}",
-                    style: TextStyle(
-                      color: colors.accent,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 14.sp,
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        );
-      },
       columns: [
         AppStrings.date,
         AppStrings.customerName,
@@ -316,14 +147,24 @@ class _BookingHistoryPageState extends State<BookingHistoryPage> {
           .map(
             (b) => DataRow(
               cells: [
-                DataCell(AppText.body(DateFormat('MMM dd').format(b.date))),
+                DataCell(
+                  AppText.body(
+                    DateFormat(
+                      'MMM dd, hh:mm a',
+                      context.locale.languageCode,
+                    ).format(b.date),
+                  ),
+                ),
                 DataCell(AppText.body(b.userName ?? AppStrings.anonymous)),
                 DataCell(AppText.body(b.roomName)),
                 DataCell(
-                  AppText.body(
-                    "${b.totalPrice} ${AppStrings.egp}",
-                    color: colors.accent,
-                    fontWeight: FontWeight.bold,
+                  Directionality(
+                    textDirection: TextDirection.ltr,
+                    child: AppText.body(
+                      "${b.totalPrice} ${AppStrings.egp}",
+                      color: colors.ink,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
                 DataCell(StatusBadge.success(AppStrings.completed)),
@@ -340,14 +181,8 @@ class _BookingHistoryPageState extends State<BookingHistoryPage> {
       initialDate: _selectedDate,
       firstDate: DateTime(2023),
       lastDate: DateTime.now(),
-      builder: (context, child) {
-        return Theme(
-          data: Theme.of(context),
-          child: child!,
-        );
-      },
     );
-    if (picked != null && picked != _selectedDate) {
+    if (mounted && picked != null && picked != _selectedDate) {
       setState(() {
         _selectedDate = picked;
       });

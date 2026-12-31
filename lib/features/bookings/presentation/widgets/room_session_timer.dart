@@ -16,14 +16,14 @@ class RoomSessionTimer extends StatelessWidget {
     builder: (context, now) {
       final reading = SessionTimerReading.at(booking, now);
       final value = reading.text;
-      final expired = reading.kind == SessionTimerKind.overtime;
+      final expired = reading.kind == SessionTimerKind.timeUp;
       final label = switch (reading.kind) {
         SessionTimerKind.elapsed => [
           AppStrings.openTime,
           AppStrings.elapsedTime,
         ].join(' · '),
         SessionTimerKind.remaining => AppStrings.remainingTime,
-        SessionTimerKind.overtime => 'cashier.overtime'.tr(),
+        SessionTimerKind.timeUp => AppStrings.timeUp,
         SessionTimerKind.unavailable => 'cashier.unavailable'.tr(),
       };
       return Semantics(
@@ -40,7 +40,9 @@ class RoomSessionTimer extends StatelessWidget {
                   height: 1.15,
                   fontWeight: FontWeight.w800,
                   fontFeatures: const [FontFeature.tabularFigures()],
-                  color: expired ? AppColorTokens.of(context).warning : Colors.white,
+                  color: expired
+                      ? AppColorTokens.of(context).warning
+                      : Colors.white,
                 ),
               ),
               const SizedBox(height: 3),
@@ -50,7 +52,9 @@ class RoomSessionTimer extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 11,
                   height: 1.3,
-                  color: Color(0xffc8d8ee),
+                  color: AppColorTokens.of(
+                    context,
+                  ).onAccent.withValues(alpha: 0.8),
                 ),
               ),
             ],

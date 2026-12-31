@@ -1,3 +1,5 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/core/responsive/app_breakpoints.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -8,6 +10,7 @@ import '../../../../art_core/theme/app_radius_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../../../../art_core/widgets/app_text.dart';
 import '../../../../art_core/widgets/kazmo/kazmo_page_header.dart';
+import '../../../../art_core/widgets/shimmer_loading.dart';
 import '../../../marketing/domain/entities/redemption_option_entity.dart';
 import '../cubit/loyalty_cubit.dart';
 import '../cubit/loyalty_state.dart';
@@ -84,7 +87,7 @@ class _LoyaltyPageState extends State<LoyaltyPage>
         mainAxisSize: MainAxisSize.min,
         children: [
           Text('dashboard_data_unavailable'.tr(), textAlign: TextAlign.center),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacingTokens.s16),
           AppButton(
             text: AppStrings.retry,
             onPressed: () => cubit.loadLoyaltyData(),
@@ -128,7 +131,7 @@ class _LoyaltyPageState extends State<LoyaltyPage>
 
                 // Filters Bar
                 const LoyaltyFiltersBar(),
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSpacingTokens.s16),
 
                 // Custom Styled Segmented TabBar
                 Container(
@@ -142,48 +145,60 @@ class _LoyaltyPageState extends State<LoyaltyPage>
                       color: AppColorTokens.of(context).border,
                     ),
                   ),
-                  child: TabBar(
-                    isScrollable: MediaQuery.sizeOf(context).width < 900,
-                    controller: _tabController,
-                    dividerColor: Colors.transparent,
-                    indicatorSize: TabBarIndicatorSize.tab,
-                    indicator: BoxDecoration(
-                      color: AppColorTokens.of(context).surface,
-                      borderRadius: BorderRadius.circular(
-                        AppRadiusTokens.control - 2,
-                      ),
-                      border: Border.all(
-                        color: AppColorTokens.of(context).accentBorder,
-                      ),
-                    ),
-                    labelColor: AppColorTokens.of(context).accentInk,
-                    unselectedLabelColor: AppColorTokens.of(context).ink2,
-                    labelStyle: const TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                    ),
-                    tabs: [
-                      Tab(
-                        text: AppStrings.loyaltyStatsTab,
-                        icon: Icon(Icons.insights_rounded),
-                      ),
-                      Tab(
-                        text: AppStrings.referralsTab,
-                        icon: Icon(Icons.people_alt_outlined),
-                      ),
-                      Tab(
-                        text: AppStrings.tasksTab,
-                        icon: Icon(Icons.assignment_turned_in_outlined),
-                      ),
-                      Tab(
-                        text: AppStrings.levelsTab,
-                        icon: Icon(Icons.workspace_premium_outlined),
-                      ),
-                      Tab(
-                        text: AppStrings.redemptionsTab,
-                        icon: Icon(Icons.card_giftcard_outlined),
-                      ),
-                    ],
+                  child: Builder(
+                    builder: (context) {
+                      final scrollable = !AppBreakpoints.isDesktop(context);
+                      return TabBar(
+                        isScrollable: scrollable,
+                        tabAlignment: scrollable
+                            ? TabAlignment.start
+                            : TabAlignment.fill,
+                        controller: _tabController,
+                        dividerColor: AppColorTokens.of(
+                          context,
+                        ).surface.withAlpha(0),
+                        indicatorSize: TabBarIndicatorSize.tab,
+                        indicator: BoxDecoration(
+                          color: AppColorTokens.of(context).surface,
+                          borderRadius: BorderRadius.circular(
+                            AppRadiusTokens.control - 2,
+                          ),
+                          border: Border.all(
+                            color: AppColorTokens.of(context).accentBorder,
+                          ),
+                        ),
+                        labelColor: AppColorTokens.of(context).accentInk,
+                        unselectedLabelColor: AppColorTokens.of(context).ink2,
+                        labelStyle: const TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                        ),
+                        tabs: [
+                          Tab(
+                            text: AppStrings.loyaltyStatsTab,
+                            icon: const Icon(Icons.insights_rounded),
+                          ),
+                          Tab(
+                            text: AppStrings.referralsTab,
+                            icon: const Icon(Icons.people_alt_outlined),
+                          ),
+                          Tab(
+                            text: AppStrings.tasksTab,
+                            icon: const Icon(
+                              Icons.assignment_turned_in_outlined,
+                            ),
+                          ),
+                          Tab(
+                            text: AppStrings.levelsTab,
+                            icon: const Icon(Icons.workspace_premium_outlined),
+                          ),
+                          Tab(
+                            text: AppStrings.redemptionsTab,
+                            icon: const Icon(Icons.card_giftcard_outlined),
+                          ),
+                        ],
+                      );
+                    },
                   ),
                 ),
                 SizedBox(height: 20.h),
@@ -192,12 +207,12 @@ class _LoyaltyPageState extends State<LoyaltyPage>
           ),
         ],
         body: BlocBuilder<LoyaltyCubit, LoyaltyState>(
+          buildWhen: (a, b) => a != b,
           builder: (context, state) {
+            final stats = state.stats;
             if (state.status == LoyaltyStatus.loading && state.stats == null) {
-              return Center(
-                child: CircularProgressIndicator(
-                  color: AppColorTokens.of(context).accentInk,
-                ),
+              return const SingleChildScrollView(
+                child: TableShimmer(rows: 4, columns: 4),
               );
             }
 
@@ -207,11 +222,11 @@ class _LoyaltyPageState extends State<LoyaltyPage>
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     AppText.body(
-                      state.errorMessage ?? AppStrings.error,
+                      AppStrings.actionFailed,
                       color: AppColorTokens.of(context).danger,
                       fontSize: 16.sp,
                     ),
-                    SizedBox(height: 16.h),
+                    SizedBox(height: AppSpacingTokens.s16.h),
                     AppButton(
                       text: AppStrings.retry,
                       onPressed: () => loyaltyCubit.loadLoyaltyData(),
@@ -227,8 +242,8 @@ class _LoyaltyPageState extends State<LoyaltyPage>
                 // Tab 0: Stats
                 state.sectionErrors.containsKey('stats')
                     ? _sectionUnavailable(loyaltyCubit)
-                    : state.stats != null
-                    ? LoyaltyStatsTab(stats: state.stats!)
+                    : stats != null
+                    ? LoyaltyStatsTab(stats: stats)
                     : _sectionUnavailable(loyaltyCubit),
 
                 // Tab 1: Referrals

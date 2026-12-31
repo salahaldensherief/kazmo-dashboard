@@ -25,10 +25,14 @@ class CanteenRequestParser {
         ClientRequestParser.parseBool(json['attended']);
 
     final bookingObj = ClientRequestParser.parseMap(json['bookings']);
+    final nestedRoom = ClientRequestParser.parseMap(bookingObj?['rooms']);
     final String roomName =
         (json['room_name'] ??
                 json['roomName'] ??
                 json['room'] ??
+                nestedRoom?['name_ar'] ??
+                nestedRoom?['name_en'] ??
+                nestedRoom?['name'] ??
                 bookingObj?['room_name'] ??
                 metadataObj.roomName ??
                 '')
@@ -41,7 +45,8 @@ class CanteenRequestParser {
                 bookingObj?['user_name'] ??
                 metadataObj.userName ??
                 '')
-            .toString();
+            .toString()
+            .trim();
     final userPhone =
         (json['user_phone'] ??
                 json['userPhone'] ??
@@ -94,9 +99,19 @@ class CanteenRequestParser {
       titleAr: 'طلب كافيتريا ($roomName)',
       titleEn: 'Canteen Order ($roomName)',
       bodyAr: parsedItems.isNotEmpty
-          ? 'العميل $userName طلب أصناف من المنيو (${parsedItems.length} صنف)'
-          : 'العميل $userName طلب أصناف من المنيو',
-      bodyEn: 'Client $userName ordered menu items',
+          ? (userName.isNotEmpty
+                ? 'العميل $userName طلب أصناف من المنيو (${parsedItems.length} صنف)'
+                : 'العميل طلب أصناف من المنيو (${parsedItems.length} صنف)')
+          : (userName.isNotEmpty
+                ? 'العميل $userName طلب أصناف من المنيو'
+                : 'العميل طلب أصناف من المنيو'),
+      bodyEn: parsedItems.isNotEmpty
+          ? (userName.isNotEmpty
+                ? '$userName ordered menu items (${parsedItems.length})'
+                : 'Customer ordered menu items (${parsedItems.length})')
+          : (userName.isNotEmpty
+                ? '$userName ordered menu items'
+                : 'Customer ordered menu items'),
       type: ClientRequestType.canteenOrder,
       isRead: isAttended,
       isAttended: isAttended,

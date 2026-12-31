@@ -11,6 +11,46 @@ import '../shift_state.dart';
 class ShiftBookingsTab extends StatelessWidget {
   const ShiftBookingsTab({super.key});
 
+  String _localizedBookingStatus(String? raw) {
+    switch ((raw ?? '').trim().toLowerCase()) {
+      case 'pending':
+        return AppStrings.pending;
+      case 'confirmed':
+        return AppStrings.approved;
+      case 'in_progress':
+      case 'active':
+        return AppStrings.active;
+      case 'completed':
+        return AppStrings.completed;
+      case 'cancelled':
+      case 'canceled':
+        return AppStrings.cancelled;
+      default:
+        return (raw == null || raw.trim().isEmpty)
+            ? AppStrings.notAvailable
+            : raw.replaceAll('_', ' ');
+    }
+  }
+
+  String _localizedPaymentStatus(String? raw) {
+    switch ((raw ?? '').trim().toLowerCase()) {
+      case 'paid':
+        return AppStrings.paid;
+      case 'unpaid':
+        return AppStrings.unpaid;
+      case 'partial':
+      case 'partially_paid':
+        return AppStrings.partial;
+      case 'pending':
+      case 'pending_verification':
+        return AppStrings.pending;
+      default:
+        return (raw == null || raw.trim().isEmpty)
+            ? AppStrings.notAvailable
+            : raw.replaceAll('_', ' ');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
@@ -44,16 +84,29 @@ class ShiftBookingsTab extends StatelessWidget {
               Divider(color: AppColorTokens.of(context).border, height: 1.h),
           itemBuilder: (context, index) {
             final b = state.shiftBookings[index];
+            final isArabic = context.locale.languageCode == 'ar';
             final customerName =
                 b['profiles']?['full_name']?.toString() ??
+                b['customer_name']?.toString() ??
                 AppStrings.walkInCustomer;
-            final roomName =
-                b['rooms']?['name']?.toString() ?? AppStrings.rooms;
-            final price = (b['total_price'] ?? b['price'] ?? 0).toDouble();
+            final roomMap = b['rooms'] is Map
+                ? Map<String, dynamic>.from(b['rooms'] as Map)
+                : null;
+            final localizedRoom = isArabic
+                ? (roomMap?['name_ar'] ?? roomMap?['name_en'] ?? roomMap?['name'])
+                : (roomMap?['name_en'] ?? roomMap?['name_ar'] ?? roomMap?['name']);
+            final roomName = (localizedRoom?.toString().trim().isNotEmpty == true)
+                ? localizedRoom.toString().trim()
+                : AppStrings.rooms;
+            final price = double.tryParse(
+              (b['total_price'] ?? b['price'])?.toString() ?? '',
+            );
 
             return ListTile(
               leading: CircleAvatar(
-                backgroundColor: AppColorTokens.of(context).accentInk.withValues(alpha: 0.15),
+                backgroundColor: AppColorTokens.of(
+                  context,
+                ).accentInk.withValues(alpha: 0.15),
                 child: Icon(
                   Icons.videogame_asset,
                   color: AppColorTokens.of(context).accentInk,
@@ -68,14 +121,16 @@ class ShiftBookingsTab extends StatelessWidget {
                 ),
               ),
               subtitle: Text(
-                '${AppStrings.statusLabel(b['status']?.toString() ?? "N/A")} | ${AppStrings.paymentStatusLabel(b['payment_status']?.toString() ?? "N/A")}',
+                '${AppStrings.statusLabel(_localizedBookingStatus(b['status']?.toString()))} | ${AppStrings.paymentStatusLabel(_localizedPaymentStatus(b['payment_status']?.toString()))}',
                 style: TextStyle(
                   color: AppColorTokens.of(context).ink2,
-                  fontSize: 12,
+                  fontSize: 13,
                 ),
               ),
               trailing: Text(
-                '${price.toStringAsFixed(2)} ${AppStrings.egp}',
+                price != null && price.isFinite
+                    ? '${price.toStringAsFixed(2)} ${AppStrings.egp}'
+                    : AppStrings.notAvailable,
                 style: TextStyle(
                   color: AppColorTokens.of(context).accentInk,
                   fontWeight: FontWeight.bold,

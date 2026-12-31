@@ -44,6 +44,23 @@ class CanteenCombosTab extends StatelessWidget {
           prev.combos != curr.combos ||
           prev.isSaving != curr.isSaving,
       builder: (context, state) {
+        if (state.status == CanteenStatus.failure) {
+          return Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(AppStrings.actionFailed),
+                AppButton(
+                  text: AppStrings.retry,
+                  onPressed: () => context.read<CanteenCubit>().loadAll(
+                    loungeId,
+                    forceRefresh: true,
+                  ),
+                ),
+              ],
+            ),
+          );
+        }
         if (state.status == CanteenStatus.loading && state.combos.isEmpty) {
           return Padding(
             padding: EdgeInsets.symmetric(vertical: 24.h),

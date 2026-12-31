@@ -8,21 +8,6 @@ extension _LoungeSetupSections on _LoungeSetupViewState {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        ClipRRect(
-          borderRadius: AppRadiusTokens.controlBorderRadius,
-          child: Image.asset(
-            AssetsManager.logo,
-            width: 44,
-            height: 44,
-            fit: BoxFit.contain,
-            errorBuilder: (_, _, _) => Icon(
-              Icons.sports_esports_rounded,
-              color: tokens.accentInk,
-              size: 32,
-            ),
-          ),
-        ),
-        const SizedBox(width: AppSpacingTokens.s12),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

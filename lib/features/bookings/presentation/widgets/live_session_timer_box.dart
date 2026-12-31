@@ -51,7 +51,7 @@ class LiveSessionTimerBox extends StatelessWidget {
       booking,
       SessionTickerScope.nowOf(context),
     );
-    final isExpired = reading.kind == SessionTimerKind.overtime;
+    final isExpired = reading.kind == SessionTimerKind.timeUp;
     final remaining = reading.duration;
     final formattedTime = reading.text;
     final String durationHrs = (booking.durationMinutes / 60.0)
@@ -60,7 +60,7 @@ class LiveSessionTimerBox extends StatelessWidget {
 
     final String timerHeaderTitle = switch (reading.kind) {
       SessionTimerKind.elapsed => AppStrings.elapsedTime,
-      SessionTimerKind.overtime => 'cashier.overtime'.tr(),
+      SessionTimerKind.timeUp => AppStrings.timeUp,
       SessionTimerKind.remaining => AppStrings.remainingTime,
       SessionTimerKind.unavailable => 'cashier.unavailable'.tr(),
     };

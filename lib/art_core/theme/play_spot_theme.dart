@@ -52,17 +52,17 @@ class PlaySpotColors extends ThemeExtension<PlaySpotColors> {
   }
 
   static const dark = PlaySpotColors(
-    canvas: Color(0xFF0B0F17),
-    surface: Color(0xFF121826),
-    surfaceRaised: Color(0xFF202A3D),
-    surfaceSunken: Color(0xFF1A2233),
-    border: Color(0xFF273244),
-    borderStrong: Color(0xFF3A4A63),
+    canvas: Color(0xFF080B14),
+    surface: Color(0xFF101625),
+    surfaceRaised: Color(0xFF1E2842),
+    surfaceSunken: Color(0xFF161E31),
+    border: Color(0xFF222E47),
+    borderStrong: Color(0xFF334366),
     ink: Color(0xFFF8FAFC),
     inkSecondary: Color(0xFF94A3B8),
-    inkMuted: Color(0xFF64748B),
+    inkMuted: Color(0xFF8D9BB1),
     accent: Color(0xFF6265F1),
-    accentSoft: Color(0x296265F1),
+    accentSoft: Color(0x266265F1),
     success: Color(0xFF34D399),
     warning: Color(0xFFFBBF24),
     danger: Color(0xFFF87171),
@@ -70,17 +70,17 @@ class PlaySpotColors extends ThemeExtension<PlaySpotColors> {
   );
 
   static const light = PlaySpotColors(
-    canvas: Color(0xFFF8F9FB),
+    canvas: Color(0xFFF3F5FA),
     surface: Color(0xFFFFFFFF),
-    surfaceRaised: Color(0xFFFBFCFE),
-    surfaceSunken: Color(0xFFF1F3F6),
-    border: Color(0xFFC0C9D6),
-    borderStrong: Color(0xFF868F9D),
-    ink: Color(0xFF111827),
-    inkSecondary: Color(0xFF5B6472),
-    inkMuted: Color(0xFF9CA3AF),
+    surfaceRaised: Color(0xFFFFFFFF),
+    surfaceSunken: Color(0xFFF6F8FC),
+    border: Color(0xFFDCE3EE),
+    borderStrong: Color(0xFF9AA5B8),
+    ink: Color(0xFF0F172A),
+    inkSecondary: Color(0xFF475569),
+    inkMuted: Color(0xFF64748B),
     accent: Color(0xFF4338CA),
-    accentSoft: Color(0xFFEEF0FF),
+    accentSoft: Color(0xFFEEF2FF),
     success: Color(0xFF059669),
     warning: Color(0xFFD97706),
     danger: Color(0xFFDC2626),
@@ -103,12 +103,12 @@ class PlaySpotColors extends ThemeExtension<PlaySpotColors> {
       isDark ? purple.withValues(alpha: 0.16) : const Color(0xFFF5F3FF);
   LinearGradient get primaryGradient => LinearGradient(
     colors: isDark
-        ? [accent, const Color(0xFF7C7FF5)]
-        : [accent, const Color(0xFF3730A3)],
-    begin: AlignmentDirectional.centerStart,
-    end: AlignmentDirectional.centerEnd,
+        ? [accent, const Color(0xFF818CF8)]
+        : [accent, const Color(0xFF4F46E5)],
+    begin: AlignmentDirectional.topStart,
+    end: AlignmentDirectional.bottomEnd,
   );
-  List<BoxShadow> get cardShadow => AppElevationTokens.none;
+  List<BoxShadow> get cardShadow => AppElevationTokens.cardShadow(isDark);
 
   @override
   PlaySpotColors copyWith({
@@ -350,6 +350,55 @@ class PlaySpotTheme {
           shape: const RoundedRectangleBorder(
             borderRadius: AppRadiusTokens.controlBorderRadius,
           ),
+        ),
+      ),
+      tooltipTheme: TooltipThemeData(
+        decoration: BoxDecoration(
+          color: tokens.isDark ? tokens.surfaceRaised : tokens.ink,
+          borderRadius: AppRadiusTokens.controlBorderRadius,
+          border: tokens.isDark ? Border.all(color: tokens.borderStrong) : null,
+        ),
+        textStyle: TextStyle(
+          color: tokens.isDark ? tokens.ink : tokens.surface,
+          fontSize: 12,
+          fontWeight: FontWeight.w500,
+          fontFamily: AppTypographyTokens.uiFontFamily,
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        waitDuration: const Duration(milliseconds: 350),
+      ),
+      scrollbarTheme: ScrollbarThemeData(
+        thickness: const WidgetStatePropertyAll(6),
+        radius: const Radius.circular(999),
+        thumbColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.hovered) ||
+              states.contains(WidgetState.dragged)) {
+            return tokens.borderStrong;
+          }
+          return tokens.border;
+        }),
+      ),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: tokens.isDark ? tokens.surfaceRaised : tokens.ink,
+        contentTextStyle: TextStyle(
+          color: tokens.isDark ? tokens.ink : tokens.surface,
+          fontFamily: AppTypographyTokens.uiFontFamily,
+          fontSize: 13,
+          fontWeight: FontWeight.w500,
+        ),
+        shape: RoundedRectangleBorder(
+          borderRadius: AppRadiusTokens.controlBorderRadius,
+          side: tokens.isDark
+              ? BorderSide(color: tokens.borderStrong)
+              : BorderSide.none,
+        ),
+      ),
+      switchTheme: SwitchThemeData(
+        trackOutlineColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? Colors.transparent
+              : tokens.borderControl,
         ),
       ),
     );

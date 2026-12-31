@@ -1,3 +1,5 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_field_pair.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -53,7 +55,7 @@ class _CreateAnnouncementCardState extends State<CreateAnnouncementCard> {
   Future<void> _submit() async {
     if (_isSubmitting || widget.isLoading) return;
 
-    if (_formKey.currentState!.validate()) {
+    if (_formKey.currentState?.validate() == true) {
       if (_targetAudience == 'specific_lounge' && _selectedLounge == null) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -80,7 +82,7 @@ class _CreateAnnouncementCardState extends State<CreateAnnouncementCard> {
               variant: AppButtonVariant.outlined,
               onPressed: () => Navigator.of(ctx).pop(false),
             ),
-            SizedBox(width: 12.w),
+            SizedBox(width: AppSpacingTokens.s12.w),
             AppButton(
               text: 'confirm_announcement_send'.tr(),
               variant: AppButtonVariant.gradient,
@@ -98,7 +100,7 @@ class _CreateAnnouncementCardState extends State<CreateAnnouncementCard> {
                   fontSize: 14.sp,
                 ),
               ),
-              SizedBox(height: 12.h),
+              SizedBox(height: AppSpacingTokens.s12.h),
               Container(
                 padding: EdgeInsets.all(12.w),
                 decoration: BoxDecoration(
@@ -119,7 +121,7 @@ class _CreateAnnouncementCardState extends State<CreateAnnouncementCard> {
                         fontSize: 13.sp,
                       ),
                     ),
-                    SizedBox(height: 4.h),
+                    SizedBox(height: AppSpacingTokens.s4.h),
                     Text(
                       'announcement_body_preview'.tr(namedArgs: {'body': body}),
                       style: TextStyle(
@@ -198,7 +200,7 @@ class _CreateAnnouncementCardState extends State<CreateAnnouncementCard> {
                   fontWeight: FontWeight.w500,
                 ),
               ),
-              SizedBox(height: 8.h),
+              SizedBox(height: AppSpacingTokens.s8.h),
               Row(
                 children: [
                   Expanded(
@@ -212,7 +214,7 @@ class _CreateAnnouncementCardState extends State<CreateAnnouncementCard> {
                       }),
                     ),
                   ),
-                  SizedBox(width: 12.w),
+                  SizedBox(width: AppSpacingTokens.s12.w),
                   Expanded(
                     child: AudienceOptionChip(
                       label: AppStrings.audienceOwners,
@@ -224,7 +226,7 @@ class _CreateAnnouncementCardState extends State<CreateAnnouncementCard> {
                       }),
                     ),
                   ),
-                  SizedBox(width: 12.w),
+                  SizedBox(width: AppSpacingTokens.s12.w),
                   Expanded(
                     child: AudienceOptionChip(
                       label: AppStrings.audienceSpecificLounge,
@@ -236,7 +238,7 @@ class _CreateAnnouncementCardState extends State<CreateAnnouncementCard> {
                   ),
                 ],
               ),
-              SizedBox(height: 16.h),
+              SizedBox(height: AppSpacingTokens.s16.h),
 
               if (_targetAudience == 'specific_lounge') ...[
                 CustomDropdown<Lounge>(
@@ -247,7 +249,7 @@ class _CreateAnnouncementCardState extends State<CreateAnnouncementCard> {
                   onChanged: (lounge) =>
                       setState(() => _selectedLounge = lounge),
                 ),
-                SizedBox(height: 16.h),
+                SizedBox(height: AppSpacingTokens.s16.h),
               ],
 
               Text(
@@ -258,7 +260,7 @@ class _CreateAnnouncementCardState extends State<CreateAnnouncementCard> {
                   fontWeight: FontWeight.w500,
                 ),
               ),
-              SizedBox(height: 8.h),
+              SizedBox(height: AppSpacingTokens.s8.h),
               Wrap(
                 spacing: 12,
                 runSpacing: 8,
@@ -285,65 +287,51 @@ class _CreateAnnouncementCardState extends State<CreateAnnouncementCard> {
               ),
               SizedBox(height: 20.h),
 
-              Row(
-                children: [
-                  Expanded(
-                    child: AppTextField(
-                      textLanguage: TextFieldLanguage.arabic,
-                      label: AppStrings.announcementTitleAr,
-                      hintText: AppStrings.announcementTitleArHint,
-                      controller: _titleArController,
-                      validator: (val) => val == null || val.trim().isEmpty
-                          ? AppStrings.fieldRequired
-                          : null,
-                    ),
-                  ),
-                  SizedBox(width: 16.w),
-                  Expanded(
-                    child: AppTextField(
-                      textLanguage: TextFieldLanguage.english,
-                      label: AppStrings.announcementTitleEn,
-                      hintText: AppStrings.announcementTitleEnHint,
-                      controller: _titleEnController,
-                      validator: (val) => val == null || val.trim().isEmpty
-                          ? AppStrings.fieldRequired
-                          : null,
-                    ),
-                  ),
-                ],
+              AppFieldPair(
+                first: AppTextField(
+                  textLanguage: TextFieldLanguage.arabic,
+                  label: AppStrings.announcementTitleAr,
+                  hintText: AppStrings.announcementTitleArHint,
+                  controller: _titleArController,
+                  validator: (val) => val == null || val.trim().isEmpty
+                      ? AppStrings.fieldRequired
+                      : null,
+                ),
+                second: AppTextField(
+                  textLanguage: TextFieldLanguage.english,
+                  label: AppStrings.announcementTitleEn,
+                  hintText: AppStrings.announcementTitleEnHint,
+                  controller: _titleEnController,
+                  validator: (val) => val == null || val.trim().isEmpty
+                      ? AppStrings.fieldRequired
+                      : null,
+                ),
               ),
-              SizedBox(height: 16.h),
+              SizedBox(height: AppSpacingTokens.s16.h),
 
-              Row(
-                children: [
-                  Expanded(
-                    child: AppTextField(
-                      textLanguage: TextFieldLanguage.arabic,
-                      label: AppStrings.announcementBodyAr,
-                      hintText: AppStrings.announcementBodyArHint,
-                      controller: _bodyArController,
-                      maxLines: 3,
-                      validator: (val) => val == null || val.trim().isEmpty
-                          ? AppStrings.fieldRequired
-                          : null,
-                    ),
-                  ),
-                  SizedBox(width: 16.w),
-                  Expanded(
-                    child: AppTextField(
-                      textLanguage: TextFieldLanguage.english,
-                      label: AppStrings.announcementBodyEn,
-                      hintText: AppStrings.announcementBodyEnHint,
-                      controller: _bodyEnController,
-                      maxLines: 3,
-                      validator: (val) => val == null || val.trim().isEmpty
-                          ? AppStrings.fieldRequired
-                          : null,
-                    ),
-                  ),
-                ],
+              AppFieldPair(
+                first: AppTextField(
+                  textLanguage: TextFieldLanguage.arabic,
+                  label: AppStrings.announcementBodyAr,
+                  hintText: AppStrings.announcementBodyArHint,
+                  controller: _bodyArController,
+                  maxLines: 3,
+                  validator: (val) => val == null || val.trim().isEmpty
+                      ? AppStrings.fieldRequired
+                      : null,
+                ),
+                second: AppTextField(
+                  textLanguage: TextFieldLanguage.english,
+                  label: AppStrings.announcementBodyEn,
+                  hintText: AppStrings.announcementBodyEnHint,
+                  controller: _bodyEnController,
+                  maxLines: 3,
+                  validator: (val) => val == null || val.trim().isEmpty
+                      ? AppStrings.fieldRequired
+                      : null,
+                ),
               ),
-              SizedBox(height: 24.h),
+              SizedBox(height: AppSpacingTokens.s24.h),
 
               Align(
                 alignment: AlignmentDirectional.centerEnd,

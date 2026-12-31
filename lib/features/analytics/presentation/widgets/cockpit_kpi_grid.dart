@@ -183,7 +183,7 @@ class _LoungeOwnerKpiGrid extends StatelessWidget {
                             value: '$endingSoonCount',
                             subtitle: endingSoonCount > 0
                                 ? AppStrings.sessionsNeedAttention
-                                : AppStrings.systemHealth,
+                                : AppStrings.allClearLabel,
                             trendValue: 0.0,
                             icon: Icons.alarm_on_rounded,
                             iconColor: endingSoonCount > 0
@@ -214,8 +214,8 @@ class _LoungeOwnerKpiGrid extends StatelessWidget {
                             title: AppStrings.pendingPaymentProofs,
                             value: '$pendingProofsCount',
                             subtitle: pendingProofsCount > 0
-                                ? AppStrings.pendingRequests
-                                : AppStrings.systemHealth,
+                                ? AppStrings.pendingReviewLabel
+                                : AppStrings.allClearLabel,
                             trendValue: 0.0,
                             icon: Icons.receipt_long_outlined,
                             iconColor: pendingProofsCount > 0
@@ -229,7 +229,7 @@ class _LoungeOwnerKpiGrid extends StatelessWidget {
                             value: '$unattendedRequestsCount',
                             subtitle: unattendedRequestsCount > 0
                                 ? AppStrings.needsAttention
-                                : AppStrings.systemHealth,
+                                : AppStrings.allClearLabel,
                             trendValue: 0.0,
                             icon: Icons.notifications_active_outlined,
                             iconColor: unattendedRequestsCount > 0
@@ -243,7 +243,7 @@ class _LoungeOwnerKpiGrid extends StatelessWidget {
                             value: '$cancellationsCount',
                             subtitle: cancellationsCount > 0
                                 ? AppStrings.cancelled
-                                : AppStrings.systemHealth,
+                                : AppStrings.allClearLabel,
                             trendValue: 0.0,
                             icon: Icons.event_busy_outlined,
                             iconColor: cancellationsCount > 0
@@ -283,7 +283,9 @@ class _LoungeOwnerKpiGrid extends StatelessWidget {
                           StatCard(
                             title: AppStrings.activeSessions,
                             value: '$activeCount',
-                            subtitle: AppStrings.openSessionsCount(activeCount),
+                            subtitle: endingSoonCount > 0
+                                ? '${AppStrings.sessionsEndingSoon}: $endingSoonCount'
+                                : AppStrings.liveOpsRunning,
                             trendValue: 0.0,
                             icon: Icons.sports_esports_outlined,
                             iconColor: colors.accent,
@@ -294,8 +296,8 @@ class _LoungeOwnerKpiGrid extends StatelessWidget {
                             title: AppStrings.pendingPaymentProofs,
                             value: '$pendingProofsCount',
                             subtitle: pendingProofsCount > 0
-                                ? AppStrings.pendingRequests
-                                : AppStrings.systemHealth,
+                                ? AppStrings.pendingReviewLabel
+                                : AppStrings.allClearLabel,
                             trendValue: 0.0,
                             icon: Icons.receipt_long_outlined,
                             iconColor: pendingProofsCount > 0
@@ -309,7 +311,7 @@ class _LoungeOwnerKpiGrid extends StatelessWidget {
                             value: '$cancellationsCount',
                             subtitle: cancellationsCount > 0
                                 ? AppStrings.cancelled
-                                : AppStrings.systemHealth,
+                                : AppStrings.allClearLabel,
                             trendValue: 0.0,
                             icon: Icons.event_busy_outlined,
                             iconColor: cancellationsCount > 0
@@ -323,7 +325,7 @@ class _LoungeOwnerKpiGrid extends StatelessWidget {
                             value: '$unattendedRequestsCount',
                             subtitle: unattendedRequestsCount > 0
                                 ? AppStrings.needsAttention
-                                : AppStrings.systemHealth,
+                                : AppStrings.allClearLabel,
                             trendValue: 0.0,
                             icon: Icons.notifications_active_outlined,
                             iconColor: unattendedRequestsCount > 0
@@ -349,11 +351,11 @@ class _KpiGridShimmer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
-    final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
+
     return DashboardKpiLayout(
       children: [
         for (var index = 0; index < itemCount; index++)
-          ShimmerLoading.rounded(height: 128 * scale),
+          ShimmerLoading.rounded(height: DashboardKpiLayout.minHeight(context)),
       ],
     );
   }
@@ -378,11 +380,7 @@ class _KpiErrorCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(
-            Icons.error_outline_rounded,
-            color: colors.danger,
-            size: 28.r,
-          ),
+          Icon(Icons.error_outline_rounded, color: colors.danger, size: 28.r),
           SizedBox(width: 14.w),
           Expanded(
             child: Text(

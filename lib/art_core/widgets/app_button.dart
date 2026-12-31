@@ -4,7 +4,7 @@ import '../theme/app_radius_tokens.dart';
 import '../theme/app_spacing_tokens.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
 
-enum AppButtonVariant { primary, gradient, outlined, danger, text }
+enum AppButtonVariant { primary, gradient, outlined, success, danger, text }
 
 class AppButton extends StatelessWidget {
   final String text;
@@ -47,6 +47,7 @@ class AppButton extends StatelessWidget {
     final colors = AppColorTokens.of(context);
     final bool isGradient = variant == AppButtonVariant.gradient;
     final bool isPrimary = variant == AppButtonVariant.primary;
+    final bool isSuccess = variant == AppButtonVariant.success;
     final bool isDanger = variant == AppButtonVariant.danger;
     final bool isOutlined = variant == AppButtonVariant.outlined;
     final bool isText = variant == AppButtonVariant.text;
@@ -55,6 +56,8 @@ class AppButton extends StatelessWidget {
         backgroundColor ??
         (isPrimary
             ? colors.accent
+            : isSuccess
+            ? colors.success
             : isDanger
             ? colors.danger
             : Colors.transparent);
@@ -65,8 +68,10 @@ class AppButton extends StatelessWidget {
         : (foregroundColor ??
               (isPrimary && effectiveBg == colors.accent
                   ? colors.onAccent
-                  : isPrimary || isDanger || isGradient
-                  ? (isDanger ? Colors.white : colors.onAccent)
+                  : isSuccess || isDanger
+                  ? Colors.white
+                  : isPrimary || isGradient
+                  ? colors.onAccent
                   : isText
                   ? colors.accent
                   : colors.ink));
@@ -110,7 +115,7 @@ class AppButton extends StatelessWidget {
         padding ?? EdgeInsets.symmetric(horizontal: 14, vertical: 10);
 
     final bool useRichGradient =
-        isGradient || (isPrimary && backgroundColor == null && !colors.isDark);
+        isGradient || (isPrimary && backgroundColor == null);
 
     if (useRichGradient) {
       final Gradient effectiveGradient = gradient ?? colors.primaryGradient;
@@ -126,12 +131,21 @@ class AppButton extends StatelessWidget {
                 ? (disabledBackgroundColor ?? colors.surfaceSunken)
                 : null,
             borderRadius: BorderRadius.circular(effectiveRadius),
-            boxShadow: isDisabled || colors.isDark
+            border: isDisabled
+                ? Border.all(color: colors.border)
+                : Border.all(
+                    color: colors.onAccent.withValues(
+                      alpha: colors.isDark ? 0.16 : 0.12,
+                    ),
+                  ),
+            boxShadow: isDisabled
                 ? null
                 : [
                     BoxShadow(
-                      color: colors.accent.withValues(alpha: 0.28),
-                      blurRadius: 12,
+                      color: colors.accent.withValues(
+                        alpha: colors.isDark ? 0.36 : 0.28,
+                      ),
+                      blurRadius: colors.isDark ? 16 : 12,
                       offset: const Offset(0, 4),
                     ),
                   ],

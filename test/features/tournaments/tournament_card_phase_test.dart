@@ -38,8 +38,6 @@ void main() {
                 isSelected: false,
                 onSelect: () => selected++,
                 onEdit: () {},
-                onDelete: () {},
-                onManagePrizes: () {},
               ),
             ),
           ),
@@ -51,35 +49,15 @@ void main() {
         TournamentStatus.published,
         TournamentStatus.registrationOpen,
       ].contains(status);
-      final locked = [
-        TournamentStatus.inProgress,
-        TournamentStatus.completed,
-        TournamentStatus.cancelled,
-      ].contains(status);
       expect(
         find.text(AppStrings.edit),
         editable ? findsOneWidget : findsNothing,
       );
-      expect(
-        find.text(AppStrings.managePrizes),
-        locked ? findsNothing : findsOneWidget,
-      );
+      expect(find.text(AppStrings.managePrizes), findsNothing);
       expect(find.text(AppStrings.deleteTournament), findsNothing);
-      expect(
-        find.text(AppStrings.deleteDraft),
-        status == TournamentStatus.draft ? findsOneWidget : findsNothing,
-      );
-      expect(
-        find.text(AppStrings.cancelTournament),
-        ![
-              TournamentStatus.draft,
-              TournamentStatus.completed,
-              TournamentStatus.cancelled,
-            ].contains(status)
-            ? findsOneWidget
-            : findsNothing,
-      );
-      await tester.tap(find.text(AppStrings.viewAll));
+      expect(find.text(AppStrings.deleteDraft), findsNothing);
+      expect(find.text(AppStrings.cancelTournament), findsNothing);
+      await tester.tap(find.text(AppStrings.manageTournament));
       expect(selected, 1);
       expect(tester.takeException(), isNull);
     });

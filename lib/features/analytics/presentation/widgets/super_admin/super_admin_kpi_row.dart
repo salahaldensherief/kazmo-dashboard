@@ -220,8 +220,10 @@ class _KpiMetricCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = AppColorTokens.of(context);
-    final hasTrend = trend != null && trend!.abs() >= 0.1;
-    final isPositive = (trend ?? 0) >= 0;
+    final trendValue = trend;
+    final unitValue = unit;
+    final hasTrend = trendValue != null && trendValue.abs() >= 0.1;
+    final isPositive = (trendValue ?? 0) >= 0;
 
     return Container(
       padding: const EdgeInsets.all(18),
@@ -281,10 +283,10 @@ class _KpiMetricCard extends StatelessWidget {
                   ),
                 ),
               ),
-              if (unit != null) ...[
+              if (unitValue != null) ...[
                 const SizedBox(width: 6),
                 Text(
-                  unit!,
+                  unitValue,
                   style: TextStyle(
                     color: colors.inkSecondary,
                     fontSize: 13,
@@ -321,7 +323,7 @@ class _KpiMetricCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(999),
                   ),
                   child: Text(
-                    '${isPositive ? '+' : ''}${trend!.toStringAsFixed(1)}%',
+                    '${isPositive ? '+' : ''}${trendValue.toStringAsFixed(1)}%',
                     textDirection: TextDirection.ltr,
                     style: TextStyle(
                       color: isPositive ? colors.success : colors.danger,

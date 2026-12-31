@@ -1,3 +1,4 @@
+import 'payment_destination_validation.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
@@ -83,15 +84,17 @@ class _EditLoungeDialogState extends State<EditLoungeDialog> {
       return;
     }
 
-    if (_formKey.currentState!.validate()) {
+    if (_formKey.currentState?.validate() == true) {
       setState(() => _isLocalUploading = true);
 
       try {
         String imageUrl = widget.lounge.imageUrl;
-        if (_loungeImageBytes != null && _loungeImageName != null) {
+        final bytes = _loungeImageBytes;
+        final fileName = _loungeImageName;
+        if (bytes != null && fileName != null) {
           imageUrl = await sl<StorageService>().uploadLoungeImage(
-            _loungeImageBytes!,
-            _loungeImageName!,
+            bytes,
+            fileName,
             widget.lounge.id,
           );
         }
@@ -118,11 +121,11 @@ class _EditLoungeDialogState extends State<EditLoungeDialog> {
 
           if (mounted) Navigator.pop(context);
         }
-      } catch (e) {
+      } on Object {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text('${AppStrings.error}: $e'),
+              content: Text(AppStrings.actionFailed),
               backgroundColor: AppColorTokens.of(context).danger,
             ),
           );
@@ -207,12 +210,14 @@ class _EditLoungeDialogState extends State<EditLoungeDialog> {
                   SizedBox(height: 16.h),
                   AppTextField(
                     controller: _vodafoneCashController,
+                    validator: validateWalletNumber,
                     label: AppStrings.vodafoneCashNumberStr,
                     hintText: AppStrings.hintPhoneNumber,
                   ),
                   SizedBox(height: 16.h),
                   AppTextField(
                     controller: _instapayController,
+                    validator: validateInstaPayHandle,
                     label: AppStrings.instapayAccountStr,
                     hintText: AppStrings.hintInstapay,
                   ),
@@ -237,7 +242,9 @@ class _EditLoungeDialogState extends State<EditLoungeDialog> {
         children: [
           Icon(
             _isOpen ? Icons.check_circle_outline : Icons.pause_circle_outline,
-            color: _isOpen ? AppColorTokens.of(context).success : AppColorTokens.of(context).warning,
+            color: _isOpen
+                ? AppColorTokens.of(context).success
+                : AppColorTokens.of(context).warning,
           ),
           SizedBox(width: 12.w),
           Expanded(

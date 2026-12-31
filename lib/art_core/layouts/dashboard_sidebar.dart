@@ -13,6 +13,7 @@ import '../theme/app_color_tokens.dart';
 import '../theme/app_radius_tokens.dart';
 import '../theme/app_spacing_tokens.dart';
 import '../widgets/app_dialog.dart';
+import '../widgets/logo/impact_painter.dart';
 import '../widgets/logo/logo_widget.dart';
 import 'sidebar/sidebar_item.dart';
 import 'sidebar/sidebar_navigation_items.dart';
@@ -42,7 +43,21 @@ class DashboardSidebar extends StatelessWidget {
             return Container(
               width: sidebarWidth,
               decoration: BoxDecoration(
-                color: tokens.surface,
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  stops: const [0.0, 0.24, 1.0],
+                  colors: [
+                    Color.alphaBlend(
+                      tokens.accent.withValues(
+                        alpha: tokens.isDark ? 0.1 : 0.04,
+                      ),
+                      tokens.surface,
+                    ),
+                    tokens.surface,
+                    tokens.surface,
+                  ],
+                ),
                 border: BorderDirectional(
                   end: BorderSide(color: tokens.border),
                 ),
@@ -53,13 +68,26 @@ class DashboardSidebar extends StatelessWidget {
                   _buildLogo(context, user),
                   const SizedBox(height: AppSpacingTokens.s16),
                   Expanded(
-                    child: SingleChildScrollView(
-                      physics: const BouncingScrollPhysics(),
-                      padding: const EdgeInsets.only(bottom: 12),
-                      child: SidebarNavigationItems(
-                        isSuperAdmin: isSuperAdmin,
-                        user: user,
-                        activeRoute: activeRoute,
+                    child: ShaderMask(
+                      shaderCallback: (bounds) => const LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        stops: [0.0, 0.92, 1.0],
+                        colors: [
+                          Colors.white,
+                          Colors.white,
+                          Colors.transparent,
+                        ],
+                      ).createShader(bounds),
+                      blendMode: BlendMode.dstIn,
+                      child: SingleChildScrollView(
+                        physics: const BouncingScrollPhysics(),
+                        padding: const EdgeInsets.only(bottom: 24),
+                        child: SidebarNavigationItems(
+                          isSuperAdmin: isSuperAdmin,
+                          user: user,
+                          activeRoute: activeRoute,
+                        ),
                       ),
                     ),
                   ),
@@ -115,25 +143,7 @@ class DashboardSidebar extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Container(
-            width: 38,
-            height: 38,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(AppRadiusTokens.control),
-              color: colors.accentSoft,
-              border: Border.all(color: colors.accentBorder),
-            ),
-            child: Text(
-              'K',
-              textDirection: TextDirection.ltr,
-              style: TextStyle(
-                color: colors.accentInk,
-                fontSize: 18,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-          ),
+          const KazmoImpactBadge(size: 40),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -165,9 +175,8 @@ class DashboardSidebar extends StatelessWidget {
     UserEntity? user,
     AppColorTokens tokens,
   ) {
-    final name = (user?.name.trim().isNotEmpty ?? false)
-        ? user!.name.trim()
-        : AppStrings.roleStaff;
+    final rawName = user?.name.trim() ?? '';
+    final name = rawName.isNotEmpty ? rawName : AppStrings.roleStaff;
     final roleLabel = user != null ? userRoleLabel(user) : AppStrings.roleStaff;
     final initials = name
         .split(RegExp(r'\s+'))
@@ -236,12 +245,15 @@ class DashboardSidebar extends StatelessWidget {
             IconButton(
               tooltip: AppStrings.logout,
               onPressed: () => _showLogoutConfirmation(context),
+              style: IconButton.styleFrom(
+                hoverColor: tokens.dangerSoft,
+                minimumSize: const Size(44, 44),
+              ),
               icon: Icon(
                 Icons.logout_rounded,
                 size: 18,
                 color: tokens.inkSecondary,
               ),
-              constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
             ),
           ],
         ),

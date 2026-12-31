@@ -1,3 +1,4 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
@@ -91,7 +92,7 @@ class _ExtraDialogState extends State<ExtraDialog> {
   }
 
   Future<void> _submit() async {
-    if (_isUploading || !_formKey.currentState!.validate()) return;
+    if (_isUploading || _formKey.currentState?.validate() != true) return;
 
     setState(() {
       _isUploading = true;
@@ -99,19 +100,21 @@ class _ExtraDialogState extends State<ExtraDialog> {
 
     String? finalImageUrl = _currentImageUrl;
 
-    if (_imageBytes != null && _imageName != null) {
+    final bytes = _imageBytes;
+    final fileName = _imageName;
+    if (bytes != null && fileName != null) {
       try {
         final uploadedUrl = await sl<StorageService>().uploadExtraImage(
-          _imageBytes!,
-          _imageName!,
+          bytes,
+          fileName,
           widget.loungeId,
         );
         finalImageUrl = uploadedUrl;
-      } catch (e) {
+      } on Object {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(AppStrings.imageUploadError(e.toString())),
+              content: Text(AppStrings.actionFailed),
               backgroundColor: AppColorTokens.of(context).danger,
             ),
           );
@@ -148,11 +151,11 @@ class _ExtraDialogState extends State<ExtraDialog> {
     try {
       final saved = await widget.onSave?.call(extra) ?? false;
       if (mounted && saved) Navigator.pop(context);
-    } catch (error) {
+    } on Object {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('${AppStrings.error}: $error'),
+            content: Text(AppStrings.actionFailed),
             backgroundColor: AppColorTokens.of(context).danger,
           ),
         );
@@ -180,7 +183,7 @@ class _ExtraDialogState extends State<ExtraDialog> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
-              padding: EdgeInsets.fromLTRB(28.r, 24.r, 28.r, 16.r),
+              padding: EdgeInsetsDirectional.fromSTEB(28.r, 24.r, 28.r, 16.r),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -230,7 +233,7 @@ class _ExtraDialogState extends State<ExtraDialog> {
                             });
                           },
                         ),
-                        SizedBox(height: 16.h),
+                        SizedBox(height: AppSpacingTokens.s16.h),
                         AppTextField(
                           textLanguage: TextFieldLanguage.arabic,
                           label: AppStrings.nameAr,
@@ -238,7 +241,7 @@ class _ExtraDialogState extends State<ExtraDialog> {
                           controller: _nameArController,
                           validator: AppValidator.validateRequired,
                         ),
-                        SizedBox(height: 16.h),
+                        SizedBox(height: AppSpacingTokens.s16.h),
                         AppTextField(
                           textLanguage: TextFieldLanguage.english,
                           label: AppStrings.nameEn,
@@ -246,16 +249,21 @@ class _ExtraDialogState extends State<ExtraDialog> {
                           controller: _nameEnController,
                           validator: AppValidator.validateRequired,
                         ),
-                        SizedBox(height: 16.h),
+                        SizedBox(height: AppSpacingTokens.s16.h),
                         AppTextField(
                           label: AppStrings.priceEgp,
                           hintText: AppStrings.priceHint,
                           controller: _priceController,
                           keyboardType: TextInputType.number,
-                          validator: AppValidator.validateNumber,
+                          validator: (value) {
+                            final price = double.tryParse(value?.trim() ?? '');
+                            return price == null || !price.isFinite || price < 0
+                                ? AppStrings.invalidNumber
+                                : null;
+                          },
                           enabled: canEditPrice,
                         ),
-                        SizedBox(height: 16.h),
+                        SizedBox(height: AppSpacingTokens.s16.h),
                         CustomDropdown<String>(
                           label: AppStrings.category,
                           value: _selectedCategory,
@@ -286,16 +294,18 @@ class _ExtraDialogState extends State<ExtraDialog> {
                         ),
                         SizedBox(height: 20.h),
                         Divider(color: AppColorTokens.of(context).border),
-                        SizedBox(height: 12.h),
+                        SizedBox(height: AppSpacingTokens.s12.h),
                         SwitchListTile(
                           contentPadding: EdgeInsets.zero,
                           title: AppText.body(AppStrings.trackStock),
                           value: _trackStock,
-                          activeThumbColor: AppColorTokens.of(context).accentInk,
+                          activeThumbColor: AppColorTokens.of(
+                            context,
+                          ).accentInk,
                           onChanged: (val) => setState(() => _trackStock = val),
                         ),
                         if (_trackStock) ...[
-                          SizedBox(height: 12.h),
+                          SizedBox(height: AppSpacingTokens.s12.h),
                           Row(
                             children: [
                               Expanded(
@@ -303,16 +313,26 @@ class _ExtraDialogState extends State<ExtraDialog> {
                                   label: AppStrings.stockQuantity,
                                   controller: _stockQuantityController,
                                   keyboardType: TextInputType.number,
-                                  validator: AppValidator.validateNumber,
+                                  validator: (value) =>
+                                      (int.tryParse(value?.trim() ?? '') ??
+                                              -1) <
+                                          0
+                                      ? AppStrings.invalidStockQuantity
+                                      : null,
                                 ),
                               ),
-                              SizedBox(width: 16.w),
+                              SizedBox(width: AppSpacingTokens.s16.w),
                               Expanded(
                                 child: AppTextField(
                                   label: AppStrings.lowStockThreshold,
                                   controller: _minStockAlertController,
                                   keyboardType: TextInputType.number,
-                                  validator: AppValidator.validateNumber,
+                                  validator: (value) =>
+                                      (int.tryParse(value?.trim() ?? '') ??
+                                              -1) <
+                                          0
+                                      ? AppStrings.invalidStockQuantity
+                                      : null,
                                 ),
                               ),
                             ],
@@ -335,7 +355,7 @@ class _ExtraDialogState extends State<ExtraDialog> {
                     variant: AppButtonVariant.outlined,
                     onPressed: () => Navigator.pop(context),
                   ),
-                  SizedBox(width: 16.w),
+                  SizedBox(width: AppSpacingTokens.s16.w),
                   AppButton(
                     text: widget.extra == null
                         ? AppStrings.addItem

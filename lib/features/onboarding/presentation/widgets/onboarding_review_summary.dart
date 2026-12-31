@@ -209,7 +209,7 @@ class OnboardingReviewSummary extends StatelessWidget {
             ),
           ),
           child: Material(
-            color: Colors.transparent,
+            color: AppColorTokens.of(context).surface.withAlpha(0),
             child: CheckboxListTile(
               key: const ValueKey('onboarding-review-consent'),
               shape: RoundedRectangleBorder(

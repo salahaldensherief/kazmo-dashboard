@@ -68,17 +68,36 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
       isDark ? purple.withValues(alpha: 0.16) : const Color(0xFFF5F3FF);
   LinearGradient get primaryGradient => LinearGradient(
     colors: isDark
-        ? [accent, const Color(0xFF7C7FF5)]
-        : [accent, const Color(0xFF3730A3)],
-    begin: AlignmentDirectional.centerStart,
-    end: AlignmentDirectional.centerEnd,
+        ? [accent, const Color(0xFF818CF8)]
+        : [accent, const Color(0xFF4F46E5)],
+    begin: AlignmentDirectional.topStart,
+    end: AlignmentDirectional.bottomEnd,
   );
-  List<BoxShadow> get cardShadow => const <BoxShadow>[];
+  List<BoxShadow> get cardShadow => isDark
+      ? const <BoxShadow>[
+          BoxShadow(
+            color: Color(0x3D000000),
+            blurRadius: 20,
+            offset: Offset(0, 8),
+          ),
+        ]
+      : const <BoxShadow>[
+          BoxShadow(
+            color: Color(0x0D0F172A),
+            blurRadius: 16,
+            offset: Offset(0, 4),
+          ),
+          BoxShadow(
+            color: Color(0x080F172A),
+            blurRadius: 3,
+            offset: Offset(0, 1),
+          ),
+        ];
   bool get isDark => canvas.computeLuminance() < 0.2;
 
   /// Accessible indigo for small text/icons (tabs, links, soft buttons).
-  /// Dark mode uses `#7C7FF5` (~5.2:1 on `#121826`) while primary CTA keeps `#6265F1`.
-  Color get accentInk => isDark ? const Color(0xFF7C7FF5) : accent;
+  /// Dark mode uses `#818CF8` (~6.0:1 on `#101625`) while primary CTA keeps `#6366F1`.
+  Color get accentInk => isDark ? const Color(0xFF818CF8) : accent;
 
   static AppColorTokens of(BuildContext context) {
     final theme = Theme.of(context);
@@ -87,43 +106,43 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
   }
 
   static const AppColorTokens light = AppColorTokens(
-    canvas: Color(0xFFF8F9FB),
+    canvas: Color(0xFFF3F5FA),
     surface: Color(0xFFFFFFFF),
-    surfaceSubtle: Color(0xFFF1F3F6),
-    surfaceRaised: Color(0xFFFBFCFE),
-    border: Color(0xFFC0C9D6),
-    borderStrong: Color(0xFF868F9D),
-    borderControl: Color(0xFF868F9D),
-    ink: Color(0xFF111827),
-    ink2: Color(0xFF5B6472),
-    inkMuted: Color(0xFF9CA3AF),
+    surfaceSubtle: Color(0xFFF6F8FC),
+    surfaceRaised: Color(0xFFFFFFFF),
+    border: Color(0xFFDCE3EE),
+    borderStrong: Color(0xFF9AA5B8),
+    borderControl: Color(0xFF9AA5B8),
+    ink: Color(0xFF0F172A),
+    ink2: Color(0xFF475569),
+    inkMuted: Color(0xFF64748B),
     accent: Color(0xFF4338CA),
     accentPress: Color(0xFF3730A3),
-    accentSoft: Color(0xFFEEF0FF),
-    accentBorder: Color(0xFFC7CBF7),
+    accentSoft: Color(0xFFEEF2FF),
+    accentBorder: Color(0xFFC7D2FE),
     onAccent: Color(0xFFFFFFFF),
     success: Color(0xFF059669),
     successSoft: Color(0xFFECFDF5),
     warning: Color(0xFFD97706),
-    warningSoft: Color(0xFFFFF7ED),
+    warningSoft: Color(0xFFFFFBEB),
     danger: Color(0xFFDC2626),
     dangerSoft: Color(0xFFFEF2F2),
-    live: Color(0xFF111827),
-    scrim: Color(0x75111827),
+    live: Color(0xFF0F172A),
+    scrim: Color(0x750F172A),
     skeletonGradient: LinearGradient(
       begin: Alignment.centerLeft,
       end: Alignment.centerRight,
-      colors: [Color(0xFFF1F3F6), Color(0xFFE9ECF1), Color(0xFFF1F3F6)],
+      colors: [Color(0xFFF1F5F9), Color(0xFFE2E8F0), Color(0xFFF1F5F9)],
     ),
   );
 
-  static const darkCanvas = Color(0xFF0B0F17);
-  static const darkSurface = Color(0xFF121826);
-  static const darkSurfaceSubtle = Color(0xFF1A2233);
+  static const darkCanvas = Color(0xFF080B14);
+  static const darkSurface = Color(0xFF101625);
+  static const darkSurfaceSubtle = Color(0xFF161E31);
   static const darkInk = Color(0xFFF8FAFC);
   static const darkInk2 = Color(0xFF94A3B8);
   static const darkAccent = Color(0xFF6265F1);
-  static const darkAccentPress = Color(0xFF7C7FF5);
+  static const darkAccentPress = Color(0xFF818CF8);
   static const darkOnAccent = Color(0xFFFFFFFF);
   static const darkSuccess = Color(0xFF34D399);
   static const Color starRating = Color(0xFFFFB800);
@@ -136,17 +155,17 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
     canvas: darkCanvas,
     surface: darkSurface,
     surfaceSubtle: darkSurfaceSubtle,
-    surfaceRaised: Color(0xFF202A3D),
-    border: Color(0xFF273244),
-    borderStrong: Color(0xFF3A4A63),
-    borderControl: Color(0xFF626B7B),
+    surfaceRaised: Color(0xFF1E2842),
+    border: Color(0xFF222E47),
+    borderStrong: Color(0xFF334366),
+    borderControl: Color(0xFF475577),
     ink: darkInk,
     ink2: darkInk2,
-    inkMuted: Color(0xFF64748B),
+    inkMuted: Color(0xFF8D9BB1),
     accent: darkAccent,
     accentPress: darkAccentPress,
-    accentSoft: Color(0x296265F1),
-    accentBorder: Color(0x7A6265F1),
+    accentSoft: Color(0x266366F1),
+    accentBorder: Color(0x7A6366F1),
     onAccent: darkOnAccent,
     success: darkSuccess,
     successSoft: Color(0x1F34D399),
@@ -154,12 +173,12 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
     warningSoft: Color(0x1FFBBF24),
     danger: Color(0xFFF87171),
     dangerSoft: Color(0x1FF87171),
-    live: Color(0xFF080B12),
+    live: Color(0xFF060911),
     scrim: Color(0x9E000000),
     skeletonGradient: LinearGradient(
       begin: Alignment.centerLeft,
       end: Alignment.centerRight,
-      colors: [Color(0xFF1A2233), Color(0xFF223047), Color(0xFF1A2233)],
+      colors: [Color(0xFF161E31), Color(0xFF222E47), Color(0xFF161E31)],
     ),
   );
 

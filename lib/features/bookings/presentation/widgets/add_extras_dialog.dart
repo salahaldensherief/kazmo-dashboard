@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kazmo_dashboard/core/di/di.dart';
 import '../../../../core/utils/text_field_language.dart';
 import '../../../../art_core/app_strings.dart';
+import '../../../../art_core/di/provider_scope.dart';
 import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../../../../art_core/widgets/app_text.dart';
@@ -41,7 +42,7 @@ class AddExtrasDialog extends StatefulWidget {
     return showDialog(
       context: context,
       useRootNavigator: false,
-      builder: (diagContext) => MultiBlocProvider(
+      builder: (diagContext) => MultiBlocProviderScope(
         providers: [
           if (extrasCubit != null)
             BlocProvider.value(value: extrasCubit)
@@ -141,6 +142,10 @@ class _AddExtrasDialogState extends State<AddExtrasDialog> {
         ),
         padding: EdgeInsets.all(20.r),
         child: BlocBuilder<ExtrasCubit, ExtrasState>(
+          buildWhen: (prev, curr) =>
+              prev.status != curr.status ||
+              prev.extras != curr.extras ||
+              prev.errorMessage != curr.errorMessage,
           builder: (context, state) {
             if (state.status == ExtrasStatus.loading ||
                 state.status == ExtrasStatus.initial) {

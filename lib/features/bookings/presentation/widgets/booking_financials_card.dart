@@ -53,7 +53,7 @@ class _BookingFinancialsCardState extends State<BookingFinancialsCard> {
         if (rawItems is String && rawItems.trim().isNotEmpty) {
           try {
             rawItems = jsonDecode(rawItems);
-          } catch (_) {}
+          } on Object catch (_) {}
         }
         if (rawItems is List) {
           for (final item in rawItems) {
@@ -120,6 +120,10 @@ class _BookingFinancialsCardState extends State<BookingFinancialsCard> {
         : (due - previewDiscount).clamp(0.0, double.infinity);
 
     final colors = AppColorTokens.of(context);
+    final voucherCode = widget.booking.voucherCode;
+    final discountReason = widget.booking.discountReason;
+    final discountController = widget.discountController;
+    final reasonController = widget.reasonController;
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
@@ -185,9 +189,8 @@ class _BookingFinancialsCardState extends State<BookingFinancialsCard> {
                   SizedBox(height: 8.h),
                   _buildPriceRow(
                     colors,
-                    (widget.booking.voucherCode != null &&
-                            widget.booking.voucherCode!.isNotEmpty)
-                        ? '${AppStrings.voucherDiscount} (${widget.booking.voucherCode})'
+                    (voucherCode != null && voucherCode.isNotEmpty)
+                        ? '${AppStrings.voucherDiscount} ($voucherCode)'
                         : AppStrings.voucherDiscount,
                     '-${voucherDiscount.toStringAsFixed(2)} ${AppStrings.egp}',
                     color: colors.success,
@@ -197,9 +200,8 @@ class _BookingFinancialsCardState extends State<BookingFinancialsCard> {
                   SizedBox(height: 8.h),
                   _buildPriceRow(
                     colors,
-                    (widget.booking.discountReason != null &&
-                            widget.booking.discountReason!.isNotEmpty)
-                        ? '${AppStrings.discount} (${widget.booking.discountReason})'
+                    (discountReason != null && discountReason.isNotEmpty)
+                        ? '${AppStrings.discount} ($discountReason)'
                         : AppStrings.discount,
                     '-${manualDiscount.toStringAsFixed(2)} ${AppStrings.egp}',
                     color: colors.success,
@@ -250,11 +252,11 @@ class _BookingFinancialsCardState extends State<BookingFinancialsCard> {
 
           // Discount Input Section (if unpaid and controllers provided)
           if (canEditDiscount &&
-              widget.discountController != null &&
-              widget.reasonController != null)
+              discountController != null &&
+              reasonController != null)
             BookingFinancialsDiscountInput(
-              discountController: widget.discountController!,
-              reasonController: widget.reasonController!,
+              discountController: discountController,
+              reasonController: reasonController,
               isPercentage: widget.isPercentage,
               onTogglePercentage: widget.onTogglePercentage,
               onChanged: (val) {

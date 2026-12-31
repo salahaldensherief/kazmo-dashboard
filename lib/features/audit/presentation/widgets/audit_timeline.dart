@@ -7,6 +7,7 @@ import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../../../../art_core/widgets/app_section_header.dart';
 import '../../../../core/di/di.dart';
+import '../../../../core/utils/operational_branch.dart';
 import '../../../auth/presentation/login/login_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../domain/entities/audit_log_entity.dart';
@@ -18,12 +19,14 @@ class AuditTimeline extends StatefulWidget {
   final String entityType;
   final String entityId;
   final String? loungeId;
+  final bool showRestrictedNotice;
 
   const AuditTimeline({
     super.key,
     required this.entityType,
     required this.entityId,
     this.loungeId,
+    this.showRestrictedNotice = false,
   });
 
   @override
@@ -61,9 +64,11 @@ class _AuditTimelineState extends State<AuditTimeline> {
     });
 
     final effectiveLoungeId =
-        widget.loungeId ??
-        context.read<LoginCubit>().state.user?.loungeId ??
-        '';
+        (widget.loungeId != null && widget.loungeId!.trim().isNotEmpty)
+        ? widget.loungeId!.trim()
+        : (context.operationalLoungeId() ??
+              context.read<LoginCubit>().state.user?.loungeId ??
+              '');
 
     final usecase = sl<GetTimelineLogsUsecase>();
     final result = await usecase(
@@ -92,9 +97,44 @@ class _AuditTimelineState extends State<AuditTimeline> {
     return DateFormat('MM/dd HH:mm').format(dt.toLocal());
   }
 
+  bool get _isPermissionError {
+    final err = (_error ?? '').toLowerCase();
+    return err.contains('permission') ||
+        err.contains('forbidden') ||
+        err.contains('403') ||
+        err.contains('unauthorized');
+  }
+
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
+    if (!_isLoading && _isPermissionError) {
+      if (!widget.showRestrictedNotice) {
+        return const SizedBox.shrink();
+      }
+      final colors = AppColorTokens.of(context);
+      return Container(
+        width: double.infinity,
+        padding: EdgeInsets.all(20.r),
+        decoration: BoxDecoration(
+          color: colors.surfaceSubtle,
+          borderRadius: BorderRadius.circular(12.r),
+          border: Border.all(color: colors.border),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.lock_outline_rounded, color: colors.ink2, size: 32.r),
+            SizedBox(height: 10.h),
+            Text(
+              AppStrings.unauthorizedAccessMsg,
+              textAlign: TextAlign.center,
+              style: TextStyle(color: colors.ink2, fontSize: 13.sp),
+            ),
+          ],
+        ),
+      );
+    }
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'dart:math' as math;
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
 import '../../domain/entities/booking.dart';
 import 'room_session_timer.dart';
 import '../../../rooms/domain/entities/room_entity.dart';
@@ -46,6 +47,7 @@ class RoomEquipmentArtwork extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
     final vip = roomSpaceTypeKey(room.spaceType) == 'vip_room';
     return RepaintBoundary(
       child: ExcludeSemantics(
@@ -60,8 +62,8 @@ class RoomEquipmentArtwork extends StatelessWidget {
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
               colors: [
-                (vip ? const Color(0xff9d7bd2) : accent).withValues(alpha: .16),
-                const Color(0xff0c1424),
+                (vip ? tokens.purple : accent).withValues(alpha: .16),
+                tokens.live,
               ],
             ),
             border: Border.all(color: accent.withValues(alpha: .16)),
@@ -95,6 +97,7 @@ class RoomEquipmentHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
     final art = RoomEquipmentArtwork(room: room, accent: accent);
     final session = booking;
     if (session == null) return art;
@@ -129,9 +132,7 @@ class RoomEquipmentHero extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 4),
                 decoration: BoxDecoration(
-                  color: const Color(
-                    0xff0b1628,
-                  ).withValues(alpha: screen ? .7 : .94),
+                  color: tokens.live.withValues(alpha: screen ? .78 : .94),
                   borderRadius: BorderRadius.circular(6),
                 ),
                 alignment: Alignment.center,

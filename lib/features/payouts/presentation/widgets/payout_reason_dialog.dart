@@ -87,6 +87,9 @@ class _PayoutReasonDialogState extends State<PayoutReasonDialog> {
         ),
         AppButton(
           text: AppStrings.confirm,
+          variant: widget.rpcName == 'approve_payout'
+              ? AppButtonVariant.success
+              : AppButtonVariant.danger,
           isLoading: _isSubmitting,
           onPressed: _isSubmitting ? null : _submit,
         ),

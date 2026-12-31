@@ -49,6 +49,15 @@ class KazmoStationRow extends StatelessWidget {
     final tokens = AppColorTokens.of(context);
     final isArabic = Directionality.of(context) == TextDirection.rtl;
 
+    final stripeColor = switch (stateTone) {
+      KazmoTone.danger => tokens.danger,
+      KazmoTone.warning => tokens.warning,
+      KazmoTone.success => tokens.success,
+      KazmoTone.accent => tokens.accent,
+      KazmoTone.neutral => tokens.borderStrong,
+      KazmoTone.muted => tokens.border,
+    };
+
     return Container(
       padding: const EdgeInsetsDirectional.all(AppSpacingTokens.s12),
       decoration: BoxDecoration(
@@ -56,14 +65,30 @@ class KazmoStationRow extends StatelessWidget {
         borderRadius: AppRadiusTokens.controlBorderRadius,
         border: Border.all(color: tokens.border),
       ),
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final isCompact = constraints.maxWidth < 560;
-          if (isCompact) {
-            return _CompactRowContent(row: this, isArabic: isArabic);
-          }
-          return _WideRowContent(row: this, isArabic: isArabic);
-        },
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Container(
+            width: 3,
+            height: 36,
+            decoration: BoxDecoration(
+              color: stripeColor,
+              borderRadius: AppRadiusTokens.pillBorderRadius,
+            ),
+          ),
+          const SizedBox(width: AppSpacingTokens.s12),
+          Expanded(
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final isCompact = constraints.maxWidth < 540;
+                if (isCompact) {
+                  return _CompactRowContent(row: this, isArabic: isArabic);
+                }
+                return _WideRowContent(row: this, isArabic: isArabic);
+              },
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -195,7 +220,11 @@ class _CompactRowContent extends StatelessWidget {
         const SizedBox(height: AppSpacingTokens.s8),
         Row(
           children: [
-            KazmoMoneyText(amount: row.amount, currency: row.currency, size: 16),
+            KazmoMoneyText(
+              amount: row.amount,
+              currency: row.currency,
+              size: 16,
+            ),
             const Spacer(),
             AppButton(
               text: row.manageLabel,

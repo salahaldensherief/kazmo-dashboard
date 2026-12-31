@@ -46,6 +46,23 @@ class CanteenUpsellTab extends StatelessWidget {
           prev.conversions != curr.conversions ||
           prev.isSaving != curr.isSaving,
       builder: (context, state) {
+        if (state.status == CanteenStatus.failure) {
+          return Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(AppStrings.actionFailed),
+                AppButton(
+                  text: AppStrings.retry,
+                  onPressed: () => context.read<CanteenCubit>().loadAll(
+                    loungeId,
+                    forceRefresh: true,
+                  ),
+                ),
+              ],
+            ),
+          );
+        }
         if (state.status == CanteenStatus.loading &&
             state.upsellRules.isEmpty) {
           return Padding(
@@ -92,33 +109,21 @@ class CanteenUpsellTab extends StatelessWidget {
                     '$totalImpressions',
                     colors.inkSecondary,
                   ),
-                  Container(
-                    width: 1.w,
-                    height: 36.h,
-                    color: colors.border,
-                  ),
+                  Container(width: 1.w, height: 36.h, color: colors.border),
                   _buildSummaryItem(
                     colors,
                     AppStrings.conversionsCount,
                     '$totalConversions',
                     colors.success,
                   ),
-                  Container(
-                    width: 1.w,
-                    height: 36.h,
-                    color: colors.border,
-                  ),
+                  Container(width: 1.w, height: 36.h, color: colors.border),
                   _buildSummaryItem(
                     colors,
                     AppStrings.conversionRate,
                     '${avgRate.toStringAsFixed(1)}%',
                     colors.accent,
                   ),
-                  Container(
-                    width: 1.w,
-                    height: 36.h,
-                    color: colors.border,
-                  ),
+                  Container(width: 1.w, height: 36.h, color: colors.border),
                   _buildSummaryItem(
                     colors,
                     AppStrings.revenueGenerated,

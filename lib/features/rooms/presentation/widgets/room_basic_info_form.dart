@@ -1,3 +1,5 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/core/responsive/app_breakpoints.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kazmo_dashboard/art_core/app_strings.dart';
@@ -28,7 +30,7 @@ class RoomBasicInfoForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isCompact = MediaQuery.sizeOf(context).width < 600;
+    final isCompact = AppBreakpoints.isMobile(context);
 
     final nameArField = AppTextField(
       textLanguage: TextFieldLanguage.arabic,
@@ -92,15 +94,18 @@ class RoomBasicInfoForm extends StatelessWidget {
       return Column(
         children: [
           nameArField,
-          SizedBox(height: 16.h),
+          SizedBox(height: AppSpacingTokens.s16.h),
           nameEnField,
-          SizedBox(height: 16.h),
+          SizedBox(height: AppSpacingTokens.s16.h),
           descArField,
-          SizedBox(height: 16.h),
+          SizedBox(height: AppSpacingTokens.s16.h),
           descEnField,
-          SizedBox(height: 16.h),
+          SizedBox(height: AppSpacingTokens.s16.h),
           singleRateField,
-          if (supportsMultiRate) ...[SizedBox(height: 16.h), multiRateField],
+          if (supportsMultiRate) ...[
+            SizedBox(height: AppSpacingTokens.s16.h),
+            multiRateField,
+          ],
         ],
       );
     }
@@ -110,7 +115,7 @@ class RoomBasicInfoForm extends StatelessWidget {
         Row(
           children: [
             Expanded(child: nameArField),
-            SizedBox(width: 16.w),
+            SizedBox(width: AppSpacingTokens.s16.w),
             Expanded(child: nameEnField),
           ],
         ),
@@ -118,7 +123,7 @@ class RoomBasicInfoForm extends StatelessWidget {
         Row(
           children: [
             Expanded(child: descArField),
-            SizedBox(width: 16.w),
+            SizedBox(width: AppSpacingTokens.s16.w),
             Expanded(child: descEnField),
           ],
         ),
@@ -127,7 +132,7 @@ class RoomBasicInfoForm extends StatelessWidget {
           children: [
             Expanded(child: singleRateField),
             if (supportsMultiRate) ...[
-              SizedBox(width: 16.w),
+              SizedBox(width: AppSpacingTokens.s16.w),
               Expanded(child: multiRateField),
             ],
           ],

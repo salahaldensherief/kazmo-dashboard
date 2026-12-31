@@ -40,6 +40,7 @@ class BookingModel extends Booking {
     super.playMode,
     super.roomPrice,
     super.visitNumber,
+    super.cashWarning,
     super.paymentMethod,
     super.receiptUrl,
     super.expiresAt,
@@ -273,6 +274,7 @@ class BookingModel extends Booking {
               json['room_price'] ?? json['roomPrice'],
             )
           : null,
+      cashWarning: json['cash_warning'] == true,
       visitNumber: () {
         final raw =
             json['visit_number'] ??

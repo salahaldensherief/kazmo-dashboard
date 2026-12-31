@@ -121,56 +121,65 @@ class TournamentScheduleSection extends StatelessWidget {
           ),
         ),
         SizedBox(height: 12.h),
-        Wrap(
-          spacing: 16.w,
-          runSpacing: 16.h,
-          children: [
-            SizedBox(
-              width: 320.w,
-              child: _buildField(
-                context,
-                AppStrings.regOpensAt,
-                registrationOpensAt,
-                onRegistrationOpensChanged,
-              ),
-            ),
-            SizedBox(
-              width: 320.w,
-              child: _buildField(
-                context,
-                AppStrings.regClosesAt,
-                registrationClosesAt,
-                onRegistrationClosesChanged,
-              ),
-            ),
-            SizedBox(
-              width: 320.w,
-              child: _buildField(
-                context,
-                AppStrings.checkInOpensAt,
-                checkInOpensAt,
-                onCheckInOpensChanged,
-              ),
-            ),
-            SizedBox(
-              width: 320.w,
-              child: _buildField(
-                context,
-                AppStrings.startDate,
-                startDate,
-                onStartDateChanged,
-              ),
-            ),
-            SizedBox(
-              width: 320.w,
-              child: _buildField(
-                context,
-                AppStrings.endDate,
-                endDate,
-                onEndDateChanged,
-              ),
-            ),
-          ],
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final useTwoCols = constraints.maxWidth >= 460;
+            final spacing = 16.0;
+            final itemWidth = useTwoCols
+                ? (constraints.maxWidth - spacing) / 2
+                : constraints.maxWidth;
+            return Wrap(
+              spacing: spacing,
+              runSpacing: 14.h,
+              children: [
+                SizedBox(
+                  width: itemWidth,
+                  child: _buildField(
+                    context,
+                    AppStrings.regOpensAt,
+                    registrationOpensAt,
+                    onRegistrationOpensChanged,
+                  ),
+                ),
+                SizedBox(
+                  width: itemWidth,
+                  child: _buildField(
+                    context,
+                    AppStrings.regClosesAt,
+                    registrationClosesAt,
+                    onRegistrationClosesChanged,
+                  ),
+                ),
+                SizedBox(
+                  width: itemWidth,
+                  child: _buildField(
+                    context,
+                    AppStrings.checkInOpensAt,
+                    checkInOpensAt,
+                    onCheckInOpensChanged,
+                  ),
+                ),
+                SizedBox(
+                  width: itemWidth,
+                  child: _buildField(
+                    context,
+                    AppStrings.startDate,
+                    startDate,
+                    onStartDateChanged,
+                  ),
+                ),
+                SizedBox(
+                  width: itemWidth,
+                  child: _buildField(
+                    context,
+                    AppStrings.endDate,
+                    endDate,
+                    onEndDateChanged,
+                  ),
+                ),
+              ],
+            );
+          },
         ),
       ],
     );

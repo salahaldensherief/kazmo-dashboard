@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/di/provider_scope.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
 import 'package:kazmo_dashboard/art_core/widgets/app_dialog.dart';
@@ -32,7 +33,7 @@ class ExtendSessionDialog extends StatefulWidget {
     return showDialog(
       context: context,
       useRootNavigator: false,
-      builder: (dialogContext) => MultiBlocProvider(
+      builder: (dialogContext) => MultiBlocProviderScope(
         providers: [
           if (dashboardCubit != null) BlocProvider.value(value: dashboardCubit),
           if (bookingCubit != null) BlocProvider.value(value: bookingCubit),

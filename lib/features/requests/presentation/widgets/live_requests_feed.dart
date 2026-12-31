@@ -1,3 +1,5 @@
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
@@ -23,7 +25,7 @@ class LiveRequestsFeed extends StatelessWidget {
         final requests = state.filteredRequests;
         final unreadCount = state.unreadCount;
 
-        return ColoredBox(
+        return Material(
           color: AppColorTokens.of(context).surface,
           child: Padding(
             padding: const EdgeInsets.all(AppSpacingTokens.s12),
@@ -41,7 +43,27 @@ class LiveRequestsFeed extends StatelessWidget {
                 const SizedBox(height: AppSpacingTokens.s12),
 
                 Expanded(
-                  child: requests.isEmpty
+                  child:
+                      state.status == ClientRequestsStatus.failure &&
+                          requests.isEmpty
+                      ? Center(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(AppStrings.requestsLoadFailed),
+                              AppButton(
+                                text: AppStrings.retry,
+                                onPressed: context
+                                    .read<ClientRequestsCubit>()
+                                    .retryRequests,
+                              ),
+                            ],
+                          ),
+                        )
+                      : requests.isEmpty &&
+                            state.status == ClientRequestsStatus.loading
+                      ? const SizedBox.shrink()
+                      : requests.isEmpty
                       ? const Center(child: LiveRequestsEmptyState())
                       : SingleChildScrollView(
                           physics: const BouncingScrollPhysics(),

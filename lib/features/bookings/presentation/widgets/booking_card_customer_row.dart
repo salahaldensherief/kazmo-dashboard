@@ -1,3 +1,4 @@
+import 'cash_contact_actions.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -12,13 +13,18 @@ class BookingCardCustomerRow extends StatelessWidget {
 
   const BookingCardCustomerRow({super.key, required this.booking});
 
+  static final _wordPattern = RegExp(r'\S+');
+  static final _letterOrNumber = RegExp(r'[\p{L}\p{N}]', unicode: true);
+
   String _getInitials(String? name) {
     if (name == null || name.trim().isEmpty) return 'U';
-    final parts = name.trim().split(' ');
-    if (parts.length >= 2 && parts[1].isNotEmpty) {
-      return '${parts[0][0]}${parts[1][0]}'.toUpperCase();
-    }
-    return name[0].toUpperCase();
+    final initials = _wordPattern
+        .allMatches(name)
+        .map((match) => _letterOrNumber.stringMatch(match[0] ?? ''))
+        .whereType<String>()
+        .take(2)
+        .join();
+    return initials.isEmpty ? 'U' : initials.toUpperCase();
   }
 
   @override
@@ -33,8 +39,8 @@ class BookingCardCustomerRow extends StatelessWidget {
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
+              begin: AlignmentDirectional.topStart,
+              end: AlignmentDirectional.bottomEnd,
               colors: [
                 AppColorTokens.of(context).accentInk.withValues(alpha: 0.75),
                 AppColorTokens.of(context).accentInk.withValues(alpha: 0.75),
@@ -42,12 +48,15 @@ class BookingCardCustomerRow extends StatelessWidget {
             ),
           ),
           alignment: Alignment.center,
-          child: Text(
-            _getInitials(booking.userName),
-            style: TextStyle(
-              color: AppColorTokens.of(context).ink,
-              fontWeight: FontWeight.bold,
-              fontSize: 14.sp,
+          child: Directionality(
+            textDirection: TextDirection.ltr,
+            child: Text(
+              _getInitials(booking.userName),
+              style: TextStyle(
+                color: AppColorTokens.of(context).ink,
+                fontWeight: FontWeight.bold,
+                fontSize: 14.sp,
+              ),
             ),
           ),
         ),
@@ -77,6 +86,11 @@ class BookingCardCustomerRow extends StatelessWidget {
                 color: AppColorTokens.of(context).accentInk,
                 maxLines: 1,
               ),
+              if (booking.paymentMethod == 'cash')
+                CashContactActions(
+                  phone: booking.userPhone,
+                  warning: booking.cashWarning,
+                ),
             ],
           ),
         ),

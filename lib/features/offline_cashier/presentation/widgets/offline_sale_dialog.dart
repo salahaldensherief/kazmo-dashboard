@@ -1,3 +1,5 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
@@ -82,7 +84,7 @@ class _OfflineSaleDialogState extends State<OfflineSaleDialog> {
           onPressed: busy ? null : () => Navigator.of(context).pop(),
           variant: AppButtonVariant.outlined,
         ),
-        SizedBox(width: 12.w),
+        SizedBox(width: AppSpacingTokens.s12.w),
         AppButton(
           text: 'offline_workspace.save_local'.tr(),
           isLoading: busy,
@@ -93,20 +95,12 @@ class _OfflineSaleDialogState extends State<OfflineSaleDialog> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (widget.cash)
-            TextField(
+            AppTextField(
               controller: amount,
               keyboardType: const TextInputType.numberWithOptions(
                 decimal: true,
               ),
-              style: TextStyle(color: AppColorTokens.of(context).ink, fontSize: 14.sp),
-              decoration: InputDecoration(
-                labelText: 'offline_workspace.amount'.tr(),
-                filled: true,
-                fillColor: AppColorTokens.of(context).canvas,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8.r),
-                ),
-              ),
+              label: 'offline_workspace.amount'.tr(),
             )
           else ...[
             DropdownButtonFormField<String>(
@@ -139,7 +133,7 @@ class _OfflineSaleDialogState extends State<OfflineSaleDialog> {
                   .toList(),
               onChanged: busy ? null : (v) => setState(() => product = v),
             ),
-            SizedBox(height: 16.h),
+            SizedBox(height: AppSpacingTokens.s16.h),
             DropdownButtonFormField<int>(
               initialValue: quantity,
               isExpanded: true,
@@ -160,10 +154,13 @@ class _OfflineSaleDialogState extends State<OfflineSaleDialog> {
             ),
           ],
           if (error != null) ...[
-            SizedBox(height: 12.h),
+            SizedBox(height: AppSpacingTokens.s12.h),
             Text(
               error?.tr() ?? '',
-              style: TextStyle(color: AppColorTokens.of(context).danger, fontSize: 13.sp),
+              style: TextStyle(
+                color: AppColorTokens.of(context).danger,
+                fontSize: 13.sp,
+              ),
             ),
           ],
         ],

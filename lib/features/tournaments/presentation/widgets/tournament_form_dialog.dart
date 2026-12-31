@@ -211,11 +211,18 @@ class _TournamentFormDialogState extends State<TournamentFormDialog> {
   }
 
   void _openManagePrizes() {
+    final titleAr = _titleArController.text.trim();
+    final titleEn = _titleEnController.text.trim();
+    final fallbackTitle = titleEn.isNotEmpty
+        ? titleEn
+        : (titleAr.isNotEmpty
+              ? titleAr
+              : AppStrings.tournamentNewTitlePlaceholder);
     final currentEntity = TournamentEntity(
       id: widget.tournament?.id ?? const Uuid().v4(),
-      title: _titleArController.text.trim().isNotEmpty
-          ? _titleArController.text.trim()
-          : AppStrings.tournamentTitle,
+      title: fallbackTitle,
+      titleAr: titleAr.isNotEmpty ? titleAr : null,
+      titleEn: titleEn.isNotEmpty ? titleEn : null,
       treeSize: _treeSize,
       status: widget.tournament?.status ?? TournamentStatus.draft,
       entryFee: double.tryParse(_entryFeeController.text.trim()) ?? 0.0,
@@ -232,7 +239,25 @@ class _TournamentFormDialogState extends State<TournamentFormDialog> {
       context: context,
       builder: (ctx) => TournamentPrizesDialog(
         tournament: currentEntity,
-        onSave: (updated) => setState(() => _prizes = updated),
+        onSave: (updated) {
+          double cashTotal = 0.0;
+          for (final prize in updated) {
+            for (final reward in prize.rewards) {
+              if (reward.isCash && (reward.value ?? 0) > 0) {
+                cashTotal += reward.value!;
+              }
+            }
+          }
+          setState(() {
+            _prizes = updated;
+            if (cashTotal > 0) {
+              _prizePoolController.text =
+                  cashTotal == cashTotal.truncateToDouble()
+                  ? cashTotal.toInt().toString()
+                  : cashTotal.toStringAsFixed(0);
+            }
+          });
+        },
       ),
     );
   }

@@ -1,3 +1,4 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -40,11 +41,8 @@ class LoungeOpenTimePolicySection extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(
-                Icons.all_inclusive_rounded,
-                color: colors.accent,
-              ),
-              SizedBox(width: 8.w),
+              Icon(Icons.all_inclusive_rounded, color: colors.accent),
+              SizedBox(width: AppSpacingTokens.s8.w),
               Text(
                 AppStrings.openTimePolicySettingsTitle,
                 style: TextStyle(
@@ -55,14 +53,14 @@ class LoungeOpenTimePolicySection extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: 8.h),
+          SizedBox(height: AppSpacingTokens.s8.h),
           Text(
             AppStrings.openTimePolicySettingsDesc,
             style: TextStyle(color: colors.inkSecondary, fontSize: 12.sp),
           ),
-          SizedBox(height: 16.h),
+          SizedBox(height: AppSpacingTokens.s16.h),
           Material(
-            color: Colors.transparent,
+            color: AppColorTokens.of(context).surface.withAlpha(0),
             child: SwitchListTile(
               value: allowOpenTimeSessions,
               onChanged: canEdit ? onAllowOpenTimeChanged : null,
@@ -78,16 +76,13 @@ class LoungeOpenTimePolicySection extends StatelessWidget {
               ),
               subtitle: Text(
                 AppStrings.enableOpenTimeSessionsDesc,
-                style: TextStyle(
-                  color: colors.inkSecondary,
-                  fontSize: 11.5.sp,
-                ),
+                style: TextStyle(color: colors.inkSecondary, fontSize: 11.5.sp),
               ),
             ),
           ),
           if (allowOpenTimeSessions) ...[
             Divider(color: colors.border),
-            SizedBox(height: 12.h),
+            SizedBox(height: AppSpacingTokens.s12.h),
             Row(
               children: [
                 Expanded(
@@ -110,7 +105,7 @@ class LoungeOpenTimePolicySection extends StatelessWidget {
                     },
                   ),
                 ),
-                SizedBox(width: 16.w),
+                SizedBox(width: AppSpacingTokens.s16.w),
                 Expanded(
                   child: AppTextField(
                     controller: roundingController,

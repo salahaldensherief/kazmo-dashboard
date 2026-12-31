@@ -25,6 +25,7 @@ class ExtrasGrid extends StatelessWidget {
     final double childAspectRatio = isMobile ? 2.8 : (isTablet ? 1.1 : 0.85);
 
     return BlocBuilder<ExtrasCubit, ExtrasState>(
+      buildWhen: (a, b) => a != b,
       builder: (context, state) {
         if (state.status == ExtrasStatus.loading) {
           return GridShimmer(
@@ -35,7 +36,7 @@ class ExtrasGrid extends StatelessWidget {
         if (state.status == ExtrasStatus.failure) {
           return Center(
             child: AppText.body(
-              state.errorMessage ?? AppStrings.error,
+              AppStrings.actionFailed,
               color: AppColorTokens.of(context).danger,
             ),
           );

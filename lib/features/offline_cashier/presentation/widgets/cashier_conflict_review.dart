@@ -1,3 +1,5 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -70,7 +72,7 @@ class _CashierConflictReviewState extends State<CashierConflictReview> {
     builder: (context, state) => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SizedBox(height: 16),
+        const SizedBox(height: AppSpacingTokens.s16),
         Text(
           'offline_conflicts.title'.tr(),
           style: Theme.of(context).textTheme.titleLarge,
@@ -113,6 +115,7 @@ class _CashierConflictReviewState extends State<CashierConflictReview> {
                   else
                     AppButton(
                       text: 'offline_conflicts.approve'.tr(),
+                      variant: AppButtonVariant.success,
                       onPressed: state.busy
                           ? null
                           : () => _review(conflict.operationId),
@@ -144,9 +147,25 @@ class _ReasonDialogState extends State<_ReasonDialog> {
   }
 
   @override
-  Widget build(BuildContext context) => AlertDialog(
-    title: Text('offline_conflicts.approve'.tr()),
-    content: SizedBox(
+  Widget build(BuildContext context) => AppDialog(
+    title: 'offline_conflicts.approve'.tr(),
+    actions: [
+      AppButton(
+        text: 'offline_workspace.cancel'.tr(),
+        variant: AppButtonVariant.danger,
+        onPressed: () => Navigator.of(context).pop(),
+      ),
+      AppButton(
+        text: 'offline_conflicts.approve'.tr(),
+        variant: AppButtonVariant.success,
+        onPressed: () {
+          if (_formKey.currentState?.validate() == true) {
+            Navigator.of(context).pop(_reasonController.text.trim());
+          }
+        },
+      ),
+    ],
+    child: SizedBox(
       width: 440,
       child: Form(
         key: _formKey,
@@ -162,20 +181,5 @@ class _ReasonDialogState extends State<_ReasonDialog> {
         ),
       ),
     ),
-    actions: [
-      AppButton(
-        text: 'offline_workspace.cancel'.tr(),
-        variant: AppButtonVariant.text,
-        onPressed: () => Navigator.of(context).pop(),
-      ),
-      AppButton(
-        text: 'offline_conflicts.approve'.tr(),
-        onPressed: () {
-          if (_formKey.currentState?.validate() == true) {
-            Navigator.of(context).pop(_reasonController.text.trim());
-          }
-        },
-      ),
-    ],
   );
 }

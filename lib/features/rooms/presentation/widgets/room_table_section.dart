@@ -1,7 +1,7 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
 import 'package:kazmo_dashboard/art_core/app_strings.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:kazmo_dashboard/art_core/widgets/shimmer_loading.dart';
@@ -28,8 +28,13 @@ class _RoomTableSectionState extends State<RoomTableSection> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _buildFilterChips(),
-        SizedBox(height: 24.h),
+        const SizedBox(height: AppSpacingTokens.s24),
         BlocBuilder<RoomCubit, RoomState>(
+          buildWhen: (previous, current) =>
+              previous.status != current.status ||
+              previous.loungeId != current.loungeId ||
+              previous.rooms != current.rooms ||
+              previous.errorMessage != current.errorMessage,
           builder: (context, state) {
             if (state.status == RoomStatus.loading ||
                 (widget.loungeId != null &&
@@ -76,8 +81,8 @@ class _RoomTableSectionState extends State<RoomTableSection> {
     };
 
     return Wrap(
-      spacing: 12.w,
-      runSpacing: 8.h,
+      spacing: AppSpacingTokens.s12,
+      runSpacing: AppSpacingTokens.s8,
       children: filters.entries.map((entry) {
         final isSelected = _selectedFilter == entry.key;
         return ChoiceChip(

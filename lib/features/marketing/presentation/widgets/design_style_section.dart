@@ -50,7 +50,7 @@ class DesignStyleSection extends StatelessWidget {
               onTap: () => onTemplateSelected(index),
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 200),
-                margin: EdgeInsets.only(right: 14.w),
+                margin: EdgeInsetsDirectional.only(end: 14.w),
                 width: 44.r,
                 height: 44.r,
                 decoration: BoxDecoration(

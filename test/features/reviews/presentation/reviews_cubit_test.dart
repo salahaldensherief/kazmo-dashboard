@@ -59,6 +59,30 @@ void main() {
       cubit.close();
     });
 
+    test(
+      'switching branches clears old ratings before new data arrives',
+      () async {
+        repository.reviewsToEmit = [
+          LoungeReviewEntity(
+            id: 'r',
+            loungeId: 'a',
+            rating: 4,
+            comment: 'ok',
+            createdAt: DateTime(2026),
+          ),
+        ];
+        cubit.startWatchingReviews(loungeId: 'a');
+        await Future<void>.delayed(Duration.zero);
+        expect(cubit.state.averageRating, 4);
+        repository.reviewsToEmit = [];
+        cubit.startWatchingReviews(loungeId: 'b');
+        expect(cubit.state.reviews, isEmpty);
+        expect(cubit.state.averageRating, 0);
+        cubit.clearReviews();
+        await Future<void>.delayed(Duration.zero);
+        expect(cubit.state, const ReviewsState());
+      },
+    );
     test('Initial state should be ReviewsStatus.initial', () {
       expect(cubit.state.status, ReviewsStatus.initial);
       expect(cubit.state.reviews, isEmpty);

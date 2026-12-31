@@ -24,6 +24,7 @@ class CanteenCubit extends Cubit<CanteenState> {
   final GetLowStockAlertsUseCase getLowStockAlertsUseCase;
 
   String? _currentLoungeId;
+  int _generation = 0;
 
   CanteenCubit({
     required this.getCombosUseCase,
@@ -39,8 +40,15 @@ class CanteenCubit extends Cubit<CanteenState> {
   String? get currentLoungeId => _currentLoungeId;
 
   Future<void> loadAll(String loungeId, {bool forceRefresh = false}) async {
+    if (isClosed) return;
+    final generation = ++_generation;
+    final changed = _currentLoungeId != loungeId;
     _currentLoungeId = loungeId;
-    emit(state.copyWith(status: CanteenStatus.loading));
+    emit(
+      changed
+          ? const CanteenState(status: CanteenStatus.loading)
+          : state.copyWith(status: CanteenStatus.loading, isSaving: false),
+    );
 
     final combosRes = await getCombosUseCase(
       GetCombosParams(loungeId: loungeId, forceRefresh: forceRefresh),
@@ -51,8 +59,7 @@ class CanteenCubit extends Cubit<CanteenState> {
     final convRes = await getUpsellConversionsUseCase(loungeId);
     final alertsRes = await getLowStockAlertsUseCase(loungeId);
 
-    if (isClosed) return;
-
+    if (isClosed || generation != _generation) return;
     combosRes.fold(
       (failure) => emit(
         state.copyWith(
@@ -88,9 +95,11 @@ class CanteenCubit extends Cubit<CanteenState> {
   }
 
   Future<bool> saveCombo(CanteenComboEntity combo) async {
+    if (isClosed || state.isSaving) return false;
     emit(state.copyWith(isSaving: true));
+    final requestScope = _generation;
     final res = await saveComboUseCase(combo);
-    if (isClosed) return false;
+    if (isClosed || requestScope != _generation) return false;
 
     return res.fold(
       (failure) {
@@ -134,8 +143,9 @@ class CanteenCubit extends Cubit<CanteenState> {
   }
 
   Future<bool> deleteCombo(String id) async {
+    final requestScope = _generation;
     final res = await deleteComboUseCase(id);
-    if (isClosed) return false;
+    if (isClosed || requestScope != _generation) return false;
 
     return res.fold(
       (failure) {
@@ -151,9 +161,11 @@ class CanteenCubit extends Cubit<CanteenState> {
   }
 
   Future<bool> saveUpsellRule(UpsellRuleEntity rule) async {
+    if (isClosed || state.isSaving) return false;
     emit(state.copyWith(isSaving: true));
+    final requestScope = _generation;
     final res = await saveUpsellRuleUseCase(rule);
-    if (isClosed) return false;
+    if (isClosed || requestScope != _generation) return false;
 
     return res.fold(
       (failure) {
@@ -197,8 +209,9 @@ class CanteenCubit extends Cubit<CanteenState> {
   }
 
   Future<bool> deleteUpsellRule(String id) async {
+    final requestScope = _generation;
     final res = await deleteUpsellRuleUseCase(id);
-    if (isClosed) return false;
+    if (isClosed || requestScope != _generation) return false;
 
     return res.fold(
       (failure) {

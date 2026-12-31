@@ -34,6 +34,7 @@ class SidebarItem extends StatelessWidget {
         borderRadius: AppRadiusTokens.controlBorderRadius,
         child: InkWell(
           borderRadius: AppRadiusTokens.controlBorderRadius,
+          hoverColor: isActive ? tokens.accentSoft : tokens.surfaceSubtle,
           onTap: () {
             if (Scaffold.maybeOf(context)?.isDrawerOpen ?? false) {
               Navigator.of(context).pop();
@@ -54,6 +55,18 @@ class SidebarItem extends StatelessWidget {
             ),
             child: Row(
               children: [
+                AnimatedContainer(
+                  duration: const Duration(milliseconds: 160),
+                  width: 3,
+                  height: isActive ? 18 : 0,
+                  margin: const EdgeInsetsDirectional.only(
+                    end: AppSpacingTokens.s8,
+                  ),
+                  decoration: BoxDecoration(
+                    color: tokens.accent,
+                    borderRadius: AppRadiusTokens.pillBorderRadius,
+                  ),
+                ),
                 Icon(icon, color: foreground, size: 19),
                 const SizedBox(width: AppSpacingTokens.s12),
                 Expanded(
@@ -61,10 +74,15 @@ class SidebarItem extends StatelessWidget {
                     label,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTypographyTokens.label(
-                      color: isActive ? tokens.ink : tokens.ink2,
-                      isArabic: isArabic,
-                    ),
+                    style:
+                        AppTypographyTokens.label(
+                          color: isActive ? tokens.ink : tokens.ink2,
+                          isArabic: isArabic,
+                        ).copyWith(
+                          fontWeight: isActive
+                              ? FontWeight.w700
+                              : FontWeight.w500,
+                        ),
                   ),
                 ),
               ],

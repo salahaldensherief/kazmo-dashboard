@@ -96,6 +96,7 @@ class _CompletePayoutDialogState extends State<CompletePayoutDialog> {
         ),
         AppButton(
           text: AppStrings.completePayment,
+          variant: AppButtonVariant.success,
           isLoading: _isSubmitting,
           onPressed: _isSubmitting ? null : _submit,
         ),
@@ -146,7 +147,10 @@ class _CompletePayoutDialogState extends State<CompletePayoutDialog> {
             SizedBox(height: 12.h),
             Text(
               _errorMessage ?? '',
-              style: TextStyle(color: AppColorTokens.of(context).danger, fontSize: 13),
+              style: TextStyle(
+                color: AppColorTokens.of(context).danger,
+                fontSize: 13,
+              ),
             ),
           ],
         ],

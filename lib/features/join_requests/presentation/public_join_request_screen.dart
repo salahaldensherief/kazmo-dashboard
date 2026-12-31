@@ -153,7 +153,11 @@ class _PublicJoinRequestScreenState extends State<PublicJoinRequestScreen> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        LogoWidget(fontSize: 34, color: colors.ink),
+                        LogoWidget(
+                          fontSize: 34,
+                          color: colors.ink,
+                          showMark: true,
+                        ),
                         const SizedBox(height: AppSpacingTokens.s24),
                         BlocBuilder<JoinRequestCubit, JoinRequestState>(
                           buildWhen: (prev, curr) =>

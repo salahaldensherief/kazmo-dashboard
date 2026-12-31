@@ -37,7 +37,12 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
   void _triggerReviewsFetch() {
     final loungeId = context.read<LoginCubit>().state.user?.loungeId;
     if (loungeId != null && loungeId.trim().isNotEmpty) {
-      context.read<ReviewsCubit>().startWatchingReviews(loungeId: loungeId);
+      context.read<ReviewsCubit>().startWatchingReviews(
+        loungeId: loungeId,
+        forceRefresh: true,
+      );
+    } else {
+      context.read<ReviewsCubit>().clearReviews();
     }
   }
 
@@ -51,6 +56,8 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
         final loungeId = state.user?.loungeId;
         if (loungeId != null && loungeId.trim().isNotEmpty) {
           context.read<ReviewsCubit>().startWatchingReviews(loungeId: loungeId);
+        } else {
+          context.read<ReviewsCubit>().clearReviews();
         }
       },
       child: DashboardLayout(
@@ -75,7 +82,10 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
               buildWhen: (prev, curr) =>
                   prev.status != curr.status ||
                   prev.reviews != curr.reviews ||
-                  prev.page != curr.page,
+                  prev.page != curr.page ||
+                  prev.pageSize != curr.pageSize ||
+                  prev.totalCount != curr.totalCount ||
+                  prev.errorMessage != curr.errorMessage,
               builder: (context, state) {
                 if (state.status == ReviewsStatus.loading &&
                     state.reviews.isEmpty) {
@@ -84,7 +94,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
 
                 if (state.status == ReviewsStatus.failure &&
                     state.reviews.isEmpty) {
-                  return _buildErrorWidget(context, state.errorMessage);
+                  return _buildErrorWidget(context);
                 }
 
                 return Column(
@@ -113,18 +123,23 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
     List<LoungeReviewEntity> reviews,
   ) {
     if (Responsive.isDesktop(context)) {
-      return GridView.builder(
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
-          crossAxisSpacing: 16.r,
-          mainAxisSpacing: 16.r,
-          mainAxisExtent: 160.h,
-        ),
-        itemCount: reviews.length,
-        itemBuilder: (context, index) {
-          return ReviewCard(review: reviews[index]);
+      return LayoutBuilder(
+        builder: (context, constraints) {
+          final gap = 16.r;
+          final width = constraints.maxWidth < 640
+              ? constraints.maxWidth
+              : (constraints.maxWidth - gap) / 2;
+          return Wrap(
+            spacing: gap,
+            runSpacing: gap,
+            children: [
+              for (final review in reviews)
+                SizedBox(
+                  width: width,
+                  child: ReviewCard(review: review),
+                ),
+            ],
+          );
         },
       );
     }
@@ -150,7 +165,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
     );
   }
 
-  Widget _buildErrorWidget(BuildContext context, String? errorMessage) {
+  Widget _buildErrorWidget(BuildContext context) {
     final colors = AppColorTokens.of(context);
     return Container(
       padding: EdgeInsets.all(32.r),
@@ -166,14 +181,14 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
             Icon(Icons.error_outline, size: 40.r, color: colors.danger),
             SizedBox(height: 12.h),
             AppText.body(
-              errorMessage ?? AppStrings.actionFailed,
+              AppStrings.actionFailed,
               color: colors.danger,
               fontSize: 13.sp,
             ),
             SizedBox(height: 16.h),
             AppButton(
               onPressed: _triggerReviewsFetch,
-              text: 'retry'.tr(),
+              text: AppStrings.retry,
               width: 140.w,
             ),
           ],
@@ -195,11 +210,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
       ),
       child: Column(
         children: [
-          Icon(
-            Icons.rate_review_outlined,
-            size: 48.r,
-            color: colors.inkMuted,
-          ),
+          Icon(Icons.rate_review_outlined, size: 48.r, color: colors.inkMuted),
           SizedBox(height: 12.h),
           AppText.subHeading(
             AppStrings.noReviewsYet,

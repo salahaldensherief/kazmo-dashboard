@@ -41,7 +41,7 @@ class JoinRequestReviewDialogs {
             const SizedBox(width: AppSpacingTokens.s8),
             AppButton(
               text: 'join_request_confirm_approve'.tr(),
-              variant: AppButtonVariant.primary,
+              variant: AppButtonVariant.success,
               onPressed: () {
                 if (formKey.currentState?.validate() != true) return;
                 Navigator.of(dialogCtx).pop((

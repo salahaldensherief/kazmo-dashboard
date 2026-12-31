@@ -9,6 +9,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kazmo_dashboard/art_core/app_strings.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:kazmo_dashboard/art_core/widgets/app_text.dart';
 import 'package:kazmo_dashboard/core/utils/operational_branch.dart';
 import 'package:kazmo_dashboard/features/auth/presentation/login/login_cubit.dart';
@@ -59,7 +60,7 @@ class _AddBookingDialogState extends State<AddBookingDialog> {
   DateTime _selectedDate = DateTime.now();
   TimeOfDay _startTime = TimeOfDay.now();
   List<Map<String, dynamic>> _selectedExtras = [];
-  bool _startSessionImmediately = true;
+  late bool _startSessionImmediately;
   bool _isSubmitting = false;
   String _playMode = 'single';
   String? _submitError;
@@ -72,6 +73,7 @@ class _AddBookingDialogState extends State<AddBookingDialog> {
   void initState() {
     super.initState();
     _selectedRoom = widget.initialRoom;
+    _startSessionImmediately = widget.quickMode;
     _guard = BranchOperationGuard.capture(context, widget.loungeId);
     context.read<BookingCubit>().updateSelectedDuration(60);
   }
@@ -103,38 +105,26 @@ class _AddBookingDialogState extends State<AddBookingDialog> {
 
   Future<void> _submit() async {
     if (_isSubmitting) return;
-    if (!_canCreate || _selectedRoom?.loungeId != widget.loungeId) return;
-    if (!_formKey.currentState!.validate() || _selectedRoom == null) return;
+    final selectedRoom = _selectedRoom;
+    if (!_canCreate || selectedRoom == null || selectedRoom.loungeId != widget.loungeId) {
+      return;
+    }
+    if (!(_formKey.currentState?.validate() ?? false)) return;
     setState(() {
       _isSubmitting = true;
       _submitError = null;
     });
     try {
       if (_startSessionImmediately) {
-        final confirmed = await showDialog<bool>(
+        final confirmed = await AppDialog.confirm(
           context: context,
-          builder: (dialogContext) => AlertDialog(
-            scrollable: true,
-            title: Text('booking_cash_confirmation_title'.tr()),
-            content: Text(
-              (widget.quickMode
-                      ? 'booking_cash_confirmation_quick_description'
-                      : 'booking_cash_confirmation_description')
-                  .tr(),
-            ),
-            actions: [
-              AppButton(
-                text: AppStrings.cancel,
-                variant: AppButtonVariant.text,
-                onPressed: () => Navigator.pop(dialogContext, false),
-              ),
-              AppButton(
-                text: 'booking_cash_confirmation_action'.tr(),
-                variant: AppButtonVariant.primary,
-                onPressed: () => Navigator.pop(dialogContext, true),
-              ),
-            ],
-          ),
+          title: 'booking_cash_confirmation_title'.tr(),
+          message: (widget.quickMode
+                  ? 'booking_cash_confirmation_quick_description'
+                  : 'booking_cash_confirmation_description')
+              .tr(),
+          confirmText: 'booking_cash_confirmation_action'.tr(),
+          cancelText: AppStrings.cancel,
         );
         if (!mounted || confirmed != true) return;
       }
@@ -158,7 +148,6 @@ class _AddBookingDialogState extends State<AddBookingDialog> {
           "${endTime.hour.toString().padLeft(2, '0')}:${endTime.minute.toString().padLeft(2, '0')}:00";
 
       final bookingCubit = context.read<BookingCubit>();
-      final selectedRoom = _selectedRoom!;
 
       // 1. Local time overlap check
       final isOverlapping = bookingCubit.state.bookings.any((b) {
@@ -256,20 +245,21 @@ class _AddBookingDialogState extends State<AddBookingDialog> {
     context.watch<LoginCubit>();
     context.watch<PermissionsCubit>();
     final screenSize = MediaQuery.sizeOf(context);
-    final dialogWidth = math.min(560.0, screenSize.width - 32);
+    final dialogWidth = math.min(640.0, screenSize.width - 32);
 
     return Dialog(
       backgroundColor: AppColorTokens.of(context).canvas,
+      insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
       child: Container(
         width: dialogWidth,
-        constraints: BoxConstraints(maxHeight: screenSize.height * 0.88),
+        constraints: BoxConstraints(maxHeight: screenSize.height * 0.92),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
-              padding: EdgeInsets.fromLTRB(20.r, 20.r, 20.r, 16.r),
+              padding: EdgeInsetsDirectional.fromSTEB(20.r, 18.r, 20.r, 14.r),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -277,8 +267,8 @@ class _AddBookingDialogState extends State<AddBookingDialog> {
                     child: AppText.heading(
                       widget.quickMode
                           ? AppStrings.walkInBooking
-                          : AppStrings.detailedBooking,
-                      fontSize: 22.sp,
+                          : AppStrings.newBooking,
+                      fontSize: 20.sp,
                     ),
                   ),
                   ContextualKnowledgeButton(
@@ -302,13 +292,13 @@ class _AddBookingDialogState extends State<AddBookingDialog> {
             Divider(height: 1, color: AppColorTokens.of(context).border),
             if (!_canCreate || _submitError != null)
               Padding(
-                padding: EdgeInsets.fromLTRB(20.r, 12.r, 20.r, 0),
+                padding: EdgeInsetsDirectional.fromSTEB(20.r, 12.r, 20.r, 0),
                 child: Semantics(
                   liveRegion: true,
                   child: AppText(
                     !_canCreate
                         ? AppStrings.bookingCreateAccessRequired
-                        : _submitError!,
+                        : (_submitError ?? AppStrings.error),
                     color: AppColorTokens.of(context).danger,
                   ),
                 ),

@@ -5,11 +5,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/di/provider_scope.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
 import 'package:kazmo_dashboard/art_core/widgets/app_cached_image.dart';
 import 'package:kazmo_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:kazmo_dashboard/art_core/widgets/app_text.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text_field.dart';
 import 'package:kazmo_dashboard/art_core/widgets/custom_dropdown.dart';
 import 'package:kazmo_dashboard/core/utils/app_logger.dart';
 import 'package:kazmo_dashboard/features/auth/presentation/login/login_cubit.dart';
@@ -26,7 +28,7 @@ class ManualPaymentVerificationDialog extends StatefulWidget {
     return showDialog<void>(
       context: context,
       useRootNavigator: false,
-      builder: (_) => MultiBlocProvider(
+      builder: (_) => MultiBlocProviderScope(
         providers: [
           BlocProvider.value(value: bookings),
           BlocProvider.value(value: login),
@@ -535,7 +537,7 @@ class _ManualPaymentVerificationDialogState
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
-              padding: EdgeInsets.fromLTRB(24.r, 20.r, 24.r, 16.r),
+              padding: EdgeInsetsDirectional.fromSTEB(24.r, 20.r, 24.r, 16.r),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -654,7 +656,7 @@ class _ManualPaymentVerificationDialogState
                           : _requiresDeposit
                           ? 'verify_deposit_received'.tr()
                           : 'approve_manual_booking'.tr(),
-                      variant: AppButtonVariant.primary,
+                      variant: AppButtonVariant.success,
                       isLoading: _isSubmitting,
                       onPressed:
                           _isSubmitting ||
@@ -697,7 +699,9 @@ class _ManualPaymentVerificationDialogState
     String formattedDate,
     String formattedTime,
   ) {
-    return Column(
+        final effectiveDeposit = _effectiveDepositAmount;
+        final contractError = _contractError;
+        return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _buildSectionHeader('customer_info'.tr(), Icons.person_outline),
@@ -724,7 +728,7 @@ class _ManualPaymentVerificationDialogState
           ),
         _buildMetaTile(
           AppStrings.amountToCollect,
-          '${(_requiresDeposit && _effectiveDepositAmount != null ? _effectiveDepositAmount! : _amountToCollect).toStringAsFixed(2)} ${AppStrings.egp}',
+          '${(_requiresDeposit && effectiveDeposit != null ? effectiveDeposit : _amountToCollect).toStringAsFixed(2)} ${AppStrings.egp}',
         ),
         SizedBox(height: 16.h),
         _buildSectionHeader(
@@ -746,28 +750,26 @@ class _ManualPaymentVerificationDialogState
           ),
         _buildMetaTile('transaction_ref'.tr(), b.id, copyable: true),
         if (_isLoadingContract)
-          LinearProgressIndicator()
-        else if (_contractError != null)
+          const LinearProgressIndicator()
+        else if (contractError != null)
           AppText.body(
-            _contractError!,
+            contractError,
             color: AppColorTokens.of(context).danger,
           )
         else if (_canSettleFinal) ...[
           Text('final_transfer_no_deposit_notice'.tr()),
           SizedBox(height: 12.h),
-          TextField(
+          AppTextField(
             controller: _evidenceReference,
             maxLength: 500,
-            decoration: InputDecoration(
-              labelText: 'bank_transfer_reference'.tr(),
-            ),
+            label: 'bank_transfer_reference'.tr(),
           ),
           _buildMetaTile('deposit_funds_holder'.tr(), 'funds_at_lounge'.tr()),
         ] else if (_requiresDeposit) ...[
           SizedBox(height: 12.h),
           _buildMetaTile(
             'required_deposit'.tr(),
-            '${(_effectiveDepositAmount ?? 0).toStringAsFixed(2)} ${AppStrings.egp}',
+            '${(effectiveDeposit ?? 0).toStringAsFixed(2)} ${AppStrings.egp}',
           ),
           AppText.body(
             _depositPaid
@@ -777,12 +779,10 @@ class _ManualPaymentVerificationDialogState
           ),
           if (!_depositPaid) ...[
             SizedBox(height: 12.h),
-            TextField(
+            AppTextField(
               controller: _evidenceReference,
               maxLength: 500,
-              decoration: InputDecoration(
-                labelText: 'bank_transfer_reference'.tr(),
-              ),
+              label: 'bank_transfer_reference'.tr(),
             ),
             _buildMetaTile('deposit_funds_holder'.tr(), 'funds_at_lounge'.tr()),
           ],
@@ -807,6 +807,7 @@ class _ManualPaymentVerificationDialogState
 
   Widget _buildReceiptPreview() {
     final colors = AppColorTokens.of(context);
+    final signedReceiptUrl = _signedReceiptUrl;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -824,12 +825,12 @@ class _ManualPaymentVerificationDialogState
             borderRadius: BorderRadius.circular(12.r),
             child: _isLoadingReceipt
                 ? Center(child: CircularProgressIndicator(color: colors.accent))
-                : (_signedReceiptUrl != null && _signedReceiptUrl!.isNotEmpty
+                : (signedReceiptUrl != null && signedReceiptUrl.isNotEmpty
                       ? InteractiveViewer(
                           minScale: 0.8,
                           maxScale: 4.0,
                           child: AppCachedImage(
-                            imageUrl: _signedReceiptUrl!,
+                            imageUrl: signedReceiptUrl,
                             fit: BoxFit.contain,
                           ),
                         )

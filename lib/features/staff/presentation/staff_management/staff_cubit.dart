@@ -30,8 +30,19 @@ class StaffCubit extends Cubit<StaffState> {
        _deleteStaffUseCase = deleteStaffUseCase,
        super(StaffState.init());
 
+  String? _loungeId;
+  int _scope = 0;
+  int _request = 0;
+
   Future<void> fetchStaff(String loungeId) async {
+    if (isClosed) return;
     final cleanLoungeId = loungeId.trim();
+    final request = ++_request;
+    if (cleanLoungeId != _loungeId) {
+      _scope++;
+      _loungeId = cleanLoungeId;
+      emit(StaffState.init());
+    }
     if (cleanLoungeId.isEmpty) {
       AppLogger.debug(
         'StaffCubit: fetchStaff skipped because loungeId is empty',
@@ -43,9 +54,10 @@ class StaffCubit extends Cubit<StaffState> {
       'StaffCubit: fetchStaff started for loungeId: $cleanLoungeId',
     );
     emit(state.copyWith(status: StaffStatus.loading));
+    final scope = _scope;
     final result = await _getLoungeStaffUseCase(cleanLoungeId);
 
-    if (isClosed) return;
+    if (isClosed || scope != _scope || request != _request) return;
 
     result.fold(
       (failure) {
@@ -82,11 +94,11 @@ class StaffCubit extends Cubit<StaffState> {
       return;
     }
 
-    AppLogger.debug('StaffCubit: addStaffMember started for ${params.email}');
     emit(state.copyWith(status: StaffStatus.loading));
+    final scope = _scope;
     final result = await _addStaffMemberUseCase(params);
 
-    if (isClosed) return;
+    if (isClosed || scope != _scope) return;
 
     result.fold(
       (failure) {
@@ -132,11 +144,12 @@ class StaffCubit extends Cubit<StaffState> {
     }
 
     emit(state.copyWith(status: StaffStatus.loading));
+    final scope = _scope;
     final result = await _updateStaffMemberUseCase(
       UpdateStaffParams(staffId: staffId, data: data),
     );
 
-    if (isClosed) return;
+    if (isClosed || scope != _scope) return;
 
     result.fold(
       (failure) {
@@ -185,10 +198,11 @@ class StaffCubit extends Cubit<StaffState> {
     }).toList();
     emit(state.copyWith(staffList: updatedList));
 
+    final scope = _scope;
     final result = await _updateStaffStatusUseCase(
       UpdateStaffStatusParams(staffId: staffId, isActive: !currentStatus),
     );
-    if (isClosed) return;
+    if (isClosed || scope != _scope) return;
 
     result.fold((failure) {
       AppLogger.warning(
@@ -226,8 +240,9 @@ class StaffCubit extends Cubit<StaffState> {
         .toList();
     emit(state.copyWith(staffList: updatedList));
 
+    final scope = _scope;
     final result = await _deleteStaffUseCase(staffId);
-    if (isClosed) return;
+    if (isClosed || scope != _scope) return;
 
     result.fold((failure) {
       AppLogger.warning('StaffCubit: deleteStaff failed: ${failure.message}');

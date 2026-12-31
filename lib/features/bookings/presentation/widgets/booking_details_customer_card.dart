@@ -1,3 +1,4 @@
+import 'cash_contact_actions.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'dart:async';
 import 'package:flutter/material.dart';
@@ -6,6 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kazmo_dashboard/art_core/app_strings.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:kazmo_dashboard/core/di/di.dart';
 import 'package:kazmo_dashboard/features/auth/presentation/login/login_cubit.dart';
 import 'package:kazmo_dashboard/features/bookings/domain/entities/booking.dart';
@@ -41,8 +43,9 @@ class _BookingDetailsCustomerCardState
 
   @override
   void dispose() {
-    if (_realtimeChannel != null) {
-      Supabase.instance.client.removeChannel(_realtimeChannel!);
+    final channel = _realtimeChannel;
+    if (channel != null) {
+      Supabase.instance.client.removeChannel(channel);
     }
     super.dispose();
   }
@@ -73,7 +76,7 @@ class _BookingDetailsCustomerCardState
           }
         },
       );
-    } catch (_) {
+    } on Object catch (_) {
       if (mounted) setState(() => _isLoadingSummary = false);
     }
   }
@@ -83,8 +86,9 @@ class _BookingDetailsCustomerCardState
     try {
       final channelName =
           'public:bookings_cancellation_${widget.booking.loungeId}_${widget.booking.userId}';
-      _realtimeChannel = Supabase.instance.client.channel(channelName);
-      _realtimeChannel!
+      final channel = Supabase.instance.client.channel(channelName);
+      _realtimeChannel = channel;
+      channel
           .onPostgresChanges(
             event: PostgresChangeEvent.all,
             schema: 'public',
@@ -103,29 +107,17 @@ class _BookingDetailsCustomerCardState
             },
           )
           .subscribe();
-    } catch (_) {}
+    } on Object catch (_) {}
   }
 
   void _showWarningIssueDialog(BuildContext context) {
     final colors = AppColorTokens.of(context);
     showDialog(
       context: context,
-      builder: (diagContext) => AlertDialog(
-        backgroundColor: colors.surface,
-        title: Row(
-          children: [
-            Icon(Icons.warning_amber_rounded, color: colors.warning),
-            SizedBox(width: 8.w),
-            Text(
-              AppStrings.issueWarningBtn,
-              style: TextStyle(color: colors.ink),
-            ),
-          ],
-        ),
-        content: Text(
-          'customer_warning_not_connected'.tr(),
-          style: TextStyle(color: colors.inkSecondary),
-        ),
+      builder: (diagContext) => AppDialog(
+        title: AppStrings.issueWarningBtn,
+        icon: Icons.warning_amber_rounded,
+        width: 420,
         actions: [
           AppButton(
             text: AppStrings.cancel,
@@ -133,6 +125,10 @@ class _BookingDetailsCustomerCardState
             onPressed: () => Navigator.pop(diagContext),
           ),
         ],
+        child: Text(
+          'customer_warning_not_connected'.tr(),
+          style: TextStyle(color: colors.inkSecondary),
+        ),
       ),
     );
   }
@@ -153,12 +149,13 @@ class _BookingDetailsCustomerCardState
   }
 
   void _openHistoryDialog(BuildContext context) {
-    if (_summary == null) return;
+    final summary = _summary;
+    if (summary == null) return;
     showDialog(
       context: context,
       builder: (_) => CustomerCancellationHistoryDialog(
         userName: widget.booking.userName ?? AppStrings.anonymous,
-        history: _summary!.history,
+        history: summary.history,
       ),
     );
   }
@@ -170,8 +167,9 @@ class _BookingDetailsCustomerCardState
     final currentUser = context.watch<LoginCubit>().state.user;
     final isLoungeAdmin = currentUser?.isLoungeAdmin == true;
 
-    final afterApprovalCount = _summary?.afterApprovalCount ?? 0;
-    final last90DaysCount = _summary?.last90DaysCount ?? 0;
+    final summary = _summary;
+    final afterApprovalCount = summary?.afterApprovalCount ?? 0;
+    final last90DaysCount = summary?.last90DaysCount ?? 0;
     final bool hasCancellationAlert = afterApprovalCount >= 1;
 
     final colors = AppColorTokens.of(context);
@@ -220,6 +218,11 @@ class _BookingDetailsCustomerCardState
                         fontSize: 12.sp,
                       ),
                     ),
+                    if (booking.paymentMethod == 'cash')
+                      CashContactActions(
+                        phone: booking.userPhone,
+                        warning: booking.cashWarning,
+                      ),
                   ],
                 ),
               ),
@@ -316,7 +319,7 @@ class _BookingDetailsCustomerCardState
                         ),
                       ],
                     ),
-                    if (_summary != null && _summary!.history.isNotEmpty)
+                    if (summary != null && summary.history.isNotEmpty)
                       InkWell(
                         onTap: () => _openHistoryDialog(context),
                         child: Text(

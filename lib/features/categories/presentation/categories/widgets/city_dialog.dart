@@ -1,3 +1,4 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -42,7 +43,7 @@ class _CityDialogState extends State<CityDialog> {
   }
 
   void _submit() {
-    if (_formKey.currentState!.validate()) {
+    if (_formKey.currentState?.validate() == true) {
       widget.onSave(
         CityEntity(
           id: widget.city?.id ?? const Uuid().v4(),
@@ -67,7 +68,7 @@ class _CityDialogState extends State<CityDialog> {
           variant: AppButtonVariant.outlined,
           onPressed: () => Navigator.pop(context),
         ),
-        SizedBox(width: 16.w),
+        SizedBox(width: AppSpacingTokens.s16.w),
         AppButton(text: AppStrings.saveChanges, onPressed: _submit),
       ],
       child: Form(
@@ -83,7 +84,7 @@ class _CityDialogState extends State<CityDialog> {
               controller: _nameArController,
               validator: AppValidator.validateRequired,
             ),
-            SizedBox(height: 16.h),
+            SizedBox(height: AppSpacingTokens.s16.h),
             AppTextField(
               textLanguage: TextFieldLanguage.english,
               label: AppStrings.nameEn,
@@ -91,7 +92,7 @@ class _CityDialogState extends State<CityDialog> {
               controller: _nameEnController,
               validator: AppValidator.validateRequired,
             ),
-            SizedBox(height: 16.h),
+            SizedBox(height: AppSpacingTokens.s16.h),
             Row(
               children: [
                 Checkbox(

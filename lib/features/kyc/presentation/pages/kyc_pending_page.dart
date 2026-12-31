@@ -2,7 +2,6 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kazmo_dashboard/art_core/app_strings.dart';
-import 'package:kazmo_dashboard/art_core/assets_manager.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
@@ -71,21 +70,6 @@ class KycPendingPage extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        ClipRRect(
-          borderRadius: AppRadiusTokens.controlBorderRadius,
-          child: Image.asset(
-            AssetsManager.logo,
-            width: 52,
-            height: 52,
-            fit: BoxFit.contain,
-            errorBuilder: (_, _, _) => Icon(
-              Icons.sports_esports_rounded,
-              size: 40,
-              color: tokens.accentInk,
-            ),
-          ),
-        ),
-        const SizedBox(height: AppSpacingTokens.s24),
         Container(
           width: 64,
           height: 64,

@@ -93,7 +93,9 @@ class _EditLevelDialogState extends State<EditLevelDialog> {
                 if (val == null || val.trim().isEmpty) {
                   return AppStrings.fieldRequired;
                 }
-                if (int.tryParse(val) == null) return AppStrings.invalidNumber;
+                if ((int.tryParse(val.trim()) ?? -1) < 0) {
+                  return AppStrings.invalidNumber;
+                }
                 return null;
               },
             ),
@@ -110,7 +112,10 @@ class _EditLevelDialogState extends State<EditLevelDialog> {
                 if (val == null || val.trim().isEmpty) {
                   return AppStrings.fieldRequired;
                 }
-                if (double.tryParse(val) == null) {
+                final multiplier = double.tryParse(val.trim());
+                if (multiplier == null ||
+                    !multiplier.isFinite ||
+                    multiplier <= 0) {
                   return AppStrings.invalidNumber;
                 }
                 return null;

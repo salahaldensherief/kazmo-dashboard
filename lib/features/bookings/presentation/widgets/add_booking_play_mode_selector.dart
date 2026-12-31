@@ -21,10 +21,11 @@ class AddBookingPlayModeSelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
-    if (room == null) return const SizedBox.shrink();
-    final singleRate = room?.hourlyRateSingle ?? room?.pricePerHour ?? 0;
-    final multiRate = (room?.hourlyRateMulti ?? 0) > 0
-        ? room!.hourlyRateMulti
+    final currentRoom = room;
+    if (currentRoom == null) return const SizedBox.shrink();
+    final singleRate = currentRoom.hourlyRateSingle;
+    final multiRate = currentRoom.hourlyRateMulti > 0
+        ? currentRoom.hourlyRateMulti
         : singleRate;
 
     return Column(

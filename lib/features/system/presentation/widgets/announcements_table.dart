@@ -1,3 +1,4 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -24,7 +25,8 @@ class AnnouncementsTable extends StatelessWidget {
     if (a.targetAudience == 'all') return AppStrings.audienceAll;
     if (a.targetAudience == 'lounge_owners') return AppStrings.audienceOwners;
     if (a.targetAudience == 'specific_lounge') {
-      return a.targetLoungeName != null && a.targetLoungeName!.isNotEmpty
+      return a.targetLoungeName != null &&
+              (a.targetLoungeName?.isNotEmpty ?? false)
           ? '${AppStrings.audienceSpecificLounge}: ${a.targetLoungeName}'
           : AppStrings.audienceSpecificLounge;
     }
@@ -60,7 +62,7 @@ class AnnouncementsTable extends StatelessWidget {
                   color: AppColorTokens.of(context).inkMuted,
                   size: 48.r,
                 ),
-                SizedBox(height: 12.h),
+                SizedBox(height: AppSpacingTokens.s12.h),
                 Text(
                   AppStrings.noAnnouncementsFound,
                   style: TextStyle(

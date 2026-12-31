@@ -10,6 +10,7 @@ import 'package:kazmo_dashboard/features/bookings/presentation/cubit/booking_sta
 import 'package:kazmo_dashboard/features/rooms/presentation/cubit/room_cubit.dart';
 import 'package:kazmo_dashboard/features/rooms/presentation/cubit/room_state.dart';
 import 'package:kazmo_dashboard/features/bookings/presentation/widgets/bookings_collapsible_occupancy.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
 import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
 import 'package:kazmo_dashboard/features/bookings/presentation/widgets/room_occupancy_grid.dart';
 import 'package:kazmo_dashboard/features/bookings/presentation/widgets/room_session_timer.dart';
@@ -292,14 +293,14 @@ void main() {
       await tester.pump();
       expect(find.text('43:00'), findsOneWidget);
       expect(find.text('17:00'), findsOneWidget);
-      expect(find.text('01:00'), findsOneWidget);
-      expect(find.text('cashier.overtime'.tr()), findsOneWidget);
+      expect(find.text('00:00'), findsOneWidget);
+      expect(find.text(AppStrings.timeUp), findsOneWidget);
       expect(find.text('-01:00'), findsNothing);
       now = now.add(const Duration(minutes: 1));
       await tester.pump(const Duration(seconds: 1));
       expect(find.text('44:00'), findsOneWidget);
       expect(find.text('16:00'), findsOneWidget);
-      expect(find.text('02:00'), findsOneWidget);
+      expect(find.text('00:00'), findsOneWidget);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
     },

@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:kazmo_dashboard/art_core/app_strings.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
 import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
-import 'package:kazmo_dashboard/art_core/widgets/app_text.dart';
 import 'package:kazmo_dashboard/core/router/router_keys.dart';
 import 'package:kazmo_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
 import 'package:kazmo_dashboard/features/bookings/presentation/cubit/booking_state.dart';
@@ -28,6 +29,7 @@ class RecentActivityCard extends StatelessWidget {
           buildWhen: (prev, curr) => prev.bookings != curr.bookings,
           builder: (context, bookingState) {
             final colors = AppColorTokens.of(context);
+            final isArabic = Directionality.of(context) == TextDirection.rtl;
             final requests = isSuperAdmin
                 ? requestsState.requests.take(0)
                 : requestsState.requests;
@@ -35,23 +37,28 @@ class RecentActivityCard extends StatelessWidget {
 
             final activityWidgets = <Widget>[];
 
-            // 1. Add recent client requests
             for (final req in requests.take(3)) {
+              final reqUserName = req.userName;
+              final reqRoomName = req.roomName;
+              final actionTitle =
+                  context.locale.languageCode == 'ar' && req.titleAr.isNotEmpty
+                  ? req.titleAr
+                  : req.titleEn.isNotEmpty
+                  ? req.titleEn
+                  : AppStrings.userLabel;
+              final resolvedTarget =
+                  (reqRoomName != null &&
+                      reqRoomName.isNotEmpty &&
+                      !actionTitle.contains(reqRoomName))
+                  ? reqRoomName
+                  : '';
               activityWidgets.add(
                 ActivityItem(
-                  user: (req.userName != null && req.userName!.isNotEmpty)
-                      ? req.userName!
+                  user: (reqUserName != null && reqUserName.isNotEmpty)
+                      ? reqUserName
                       : AppStrings.userLabel,
-                  action:
-                      context.locale.languageCode == 'ar' &&
-                          req.titleAr.isNotEmpty
-                      ? req.titleAr
-                      : req.titleEn.isNotEmpty
-                      ? req.titleEn
-                      : AppStrings.userLabel,
-                  target: (req.roomName != null && req.roomName!.isNotEmpty)
-                      ? req.roomName!
-                      : AppStrings.rooms,
+                  action: actionTitle,
+                  target: resolvedTarget,
                   time: AppStrings.active,
                   icon: req.isCanteenOrder
                       ? Icons.fastfood_outlined
@@ -61,81 +68,110 @@ class RecentActivityCard extends StatelessWidget {
               );
             }
 
-            // 2. Add recent bookings
             for (final b in bookings.take(3)) {
+              final bUserName = b.userName;
               activityWidgets.add(
                 ActivityItem(
-                  user: (b.userName != null && b.userName!.isNotEmpty)
-                      ? b.userName!
+                  user: (bUserName != null && bUserName.isNotEmpty)
+                      ? bUserName
                       : AppStrings.userLabel,
-                  action: AppStrings.bookingDetails,
+                  action: AppStrings.bookingActivityAction,
                   target: b.roomName.isNotEmpty ? b.roomName : AppStrings.rooms,
                   time: b.status == BookingStatus.rejected
                       ? AppStrings.requestRejected
                       : b.status.toDbString().tr(),
                   icon: Icons.event_available_outlined,
-                  iconColor: colors.accent,
+                  iconColor: colors.accentInk,
                 ),
               );
             }
 
             return Container(
-              padding: EdgeInsets.all(20.r),
+              padding: const EdgeInsets.all(AppSpacingTokens.s16),
               decoration: BoxDecoration(
                 color: colors.surface,
-                borderRadius: BorderRadius.circular(16.r),
+                borderRadius: AppRadiusTokens.cardBorderRadius,
                 border: Border.all(color: colors.border),
+                boxShadow: colors.cardShadow,
               ),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
+                      Container(
+                        width: 32,
+                        height: 32,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: colors.accentSoft,
+                          borderRadius: BorderRadius.circular(9),
+                          border: Border.all(color: colors.accentBorder),
+                        ),
+                        child: Icon(
+                          Icons.history_rounded,
+                          color: colors.accentInk,
+                          size: 17,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
                       Expanded(
-                        child: AppText.heading(
+                        child: Text(
                           AppStrings.recentActivity,
-                          fontSize: 18.sp,
                           maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTypographyTokens.title(
+                            color: colors.ink,
+                            isArabic: isArabic,
+                          ).copyWith(fontSize: 16),
                         ),
                       ),
                       if (!isSuperAdmin)
                         AppButton(
                           text: AppStrings.viewAll,
                           variant: AppButtonVariant.text,
+                          height: 40,
+                          fontSize: 13,
                           onPressed: () =>
                               context.push(RouterKeys.loungeAdminLiveOps),
                         ),
                     ],
                   ),
-                  SizedBox(height: 16.h),
+                  const SizedBox(height: AppSpacingTokens.s12),
                   if (activityWidgets.isNotEmpty)
                     ...activityWidgets
-                  else ...[
-                    SizedBox(height: 24.h),
-                    Center(
-                      child: Column(
+                  else
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 20,
+                      ),
+                      decoration: BoxDecoration(
+                        color: colors.surfaceSubtle,
+                        borderRadius: AppRadiusTokens.controlBorderRadius,
+                        border: Border.all(color: colors.border),
+                      ),
+                      child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Icon(
                             Icons.history_toggle_off_outlined,
-                            size: 40.r,
+                            size: 20,
                             color: colors.inkMuted,
                           ),
-                          SizedBox(height: 12.h),
-                          AppText.body(
-                            AppStrings.noResultsMatching.replaceFirst(
-                              "\"{}\"",
-                              "",
+                          const SizedBox(width: 8),
+                          Flexible(
+                            child: Text(
+                              AppStrings.noRecentActivity,
+                              style: AppTypographyTokens.body(
+                                color: colors.inkSecondary,
+                                isArabic: isArabic,
+                              ).copyWith(fontSize: 13),
                             ),
-                            color: colors.inkSecondary,
-                            fontSize: 13.sp,
                           ),
-                          SizedBox(height: 12.h),
                         ],
                       ),
                     ),
-                  ],
                 ],
               ),
             );

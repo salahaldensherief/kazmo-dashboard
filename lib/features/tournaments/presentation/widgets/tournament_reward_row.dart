@@ -24,16 +24,43 @@ class TournamentRewardRow extends StatelessWidget {
     required this.onDelete,
   });
 
+  DropdownMenuItem<TournamentPrizeType> _buildTypeItem(
+    BuildContext context, {
+    required TournamentPrizeType value,
+    required IconData icon,
+    required String label,
+  }) {
+    final tokens = AppColorTokens.of(context);
+    return DropdownMenuItem<TournamentPrizeType>(
+      value: value,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 16, color: tokens.accentInk),
+          SizedBox(width: 6.w),
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
+    final tokens = AppColorTokens.of(context);
     return Container(
       margin: EdgeInsets.only(bottom: 12.h),
       padding: EdgeInsets.all(12.r),
       decoration: BoxDecoration(
-        color: AppColorTokens.of(context).surfaceSubtle,
+        color: tokens.surfaceSubtle,
         borderRadius: BorderRadius.circular(8.r),
-        border: Border.all(color: AppColorTokens.of(context).border.withAlpha(50)),
+        border: Border.all(color: tokens.border.withAlpha(50)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -41,59 +68,68 @@ class TournamentRewardRow extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                flex: 2,
+                flex: 3,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       AppStrings.prizeType,
                       style: TextStyle(
-                        color: AppColorTokens.of(context).ink2,
+                        color: tokens.ink2,
                         fontSize: 11.sp,
                       ),
                     ),
                     SizedBox(height: 4.h),
                     DropdownButtonFormField<TournamentPrizeType>(
                       initialValue: reward.type,
-                      dropdownColor: AppColorTokens.of(context).surface,
+                      isExpanded: true,
+                      dropdownColor: tokens.surface,
                       style: TextStyle(
-                        color: AppColorTokens.of(context).ink,
+                        color: tokens.ink,
                         fontSize: 13.sp,
                       ),
                       decoration: InputDecoration(
                         filled: true,
-                        fillColor: AppColorTokens.of(context).surface,
+                        fillColor: tokens.surface,
                         contentPadding: EdgeInsets.symmetric(
                           horizontal: 10.w,
                           vertical: 8.h,
                         ),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8.r),
-                          borderSide: BorderSide(
-                            color: AppColorTokens.of(context).border,
-                          ),
+                          borderSide: BorderSide(color: tokens.border),
                         ),
                       ),
                       items: [
-                        DropdownMenuItem(
+                        _buildTypeItem(
+                          context,
                           value: TournamentPrizeType.trophy,
-                          child: Text('🏆 ${AppStrings.prizeTrophy}'),
+                          icon: Icons.emoji_events_outlined,
+                          label: AppStrings.prizeTrophy,
                         ),
-                        DropdownMenuItem(
+                        _buildTypeItem(
+                          context,
                           value: TournamentPrizeType.cash,
-                          child: Text('💵 ${AppStrings.prizeCash}'),
+                          icon: Icons.payments_outlined,
+                          label: AppStrings.prizeCash,
                         ),
-                        DropdownMenuItem(
+                        _buildTypeItem(
+                          context,
                           value: TournamentPrizeType.points,
-                          child: Text('⭐ ${AppStrings.prizePoints}'),
+                          icon: Icons.stars_rounded,
+                          label: AppStrings.prizePoints,
                         ),
-                        DropdownMenuItem(
+                        _buildTypeItem(
+                          context,
                           value: TournamentPrizeType.voucher,
-                          child: Text('🎟️ ${AppStrings.prizeVoucher}'),
+                          icon: Icons.confirmation_number_outlined,
+                          label: AppStrings.prizeVoucher,
                         ),
-                        DropdownMenuItem(
+                        _buildTypeItem(
+                          context,
                           value: TournamentPrizeType.custom,
-                          child: Text('🎁 ${AppStrings.prizeCustom}'),
+                          icon: Icons.card_giftcard_outlined,
+                          label: AppStrings.prizeCustom,
                         ),
                       ],
                       onChanged: (newType) {
@@ -134,7 +170,7 @@ class TournamentRewardRow extends StatelessWidget {
                 IconButton(
                   icon: Icon(
                     Icons.close,
-                    color: AppColorTokens.of(context).danger,
+                    color: tokens.danger,
                     size: 20,
                   ),
                   tooltip: AppStrings.cancel,
@@ -169,7 +205,7 @@ class TournamentRewardRow extends StatelessWidget {
               ],
               if (reward.isCash) ...[
                 Expanded(
-                  flex: 1,
+                  flex: 2,
                   child: AppTextField(
                     initialValue: reward.currency ?? 'EGP',
                     label: AppStrings.currency,

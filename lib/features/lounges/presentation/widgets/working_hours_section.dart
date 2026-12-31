@@ -1,3 +1,5 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/core/responsive/app_breakpoints.dart';
 import 'package:flutter/material.dart';
 import 'package:kazmo_dashboard/art_core/app_strings.dart';
 import 'package:kazmo_dashboard/art_core/widgets/app_text_field.dart';
@@ -19,7 +21,7 @@ class WorkingHoursSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isCompact = MediaQuery.sizeOf(context).width < 600;
+    final isCompact = AppBreakpoints.isMobile(context);
 
     final opensAtField = AppTextField(
       label: AppStrings.opensAt,
@@ -44,13 +46,13 @@ class WorkingHoursSection extends StatelessWidget {
       children: [
         if (isCompact) ...[
           opensAtField,
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacingTokens.s16),
           closesAtField,
         ] else ...[
           Row(
             children: [
               Expanded(child: opensAtField),
-              const SizedBox(width: 16),
+              const SizedBox(width: AppSpacingTokens.s16),
               Expanded(child: closesAtField),
             ],
           ),

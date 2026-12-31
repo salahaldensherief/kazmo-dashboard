@@ -1,8 +1,11 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text_field.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
 import '../../domain/entities/room_activity_pricing.dart';
@@ -42,10 +45,9 @@ class _RoomActivityPricingDialogState extends State<RoomActivityPricingDialog> {
     enabled.clear();
     mode = p.mode;
     for (final a in p.activities) {
+      final override = a.overrideMinor;
       controllers[a.id] = TextEditingController(
-        text: a.overrideMinor == null
-            ? ''
-            : (a.overrideMinor! / 100).toStringAsFixed(2),
+        text: override == null ? '' : (override / 100).toStringAsFixed(2),
       );
       enabled[a.id] = a.enabled;
     }
@@ -70,22 +72,102 @@ class _RoomActivityPricingDialogState extends State<RoomActivityPricingDialog> {
   }
 
   @override
-  Widget build(
-    BuildContext context,
-  ) => BlocConsumer<RoomActivityPricingCubit, RoomActivityPricingState>(
+  Widget build(BuildContext context) {
+    final media = MediaQuery.of(context);
+    final dialog = _editor();
+    if (!media.size.isEmpty) return dialog;
+    // Embedded hosts can override text scaling without supplying a viewport.
+    return LayoutBuilder(
+      builder: (context, bounds) {
+        final size = bounds.biggest.isFinite
+            ? bounds.biggest
+            : MediaQueryData.fromView(View.of(context)).size;
+        if (size.isEmpty) return const SizedBox.shrink();
+        return MediaQuery(
+          data: media.copyWith(size: size),
+          child: dialog,
+        );
+      },
+    );
+  }
+
+  Widget
+  _editor() => BlocConsumer<RoomActivityPricingCubit, RoomActivityPricingState>(
+    listenWhen: (previous, current) =>
+        previous.saved != current.saved ||
+        previous.pricing != current.pricing ||
+        previous.busy != current.busy,
+    buildWhen: (previous, current) =>
+        previous.busy != current.busy ||
+        previous.pricing != current.pricing ||
+        previous.error != current.error,
     listener: (context, state) {
       if (state.saved) {
         Navigator.of(context).pop(true);
         return;
       }
-      if (state.pricing != null && !state.busy) {
-        setState(() => initialize(state.pricing!));
+      final pricing = state.pricing;
+      if (pricing != null && !state.busy) {
+        setState(() => initialize(pricing));
       }
     },
-    builder: (context, state) => AlertDialog(
-      backgroundColor: AppColorTokens.of(context).surface,
-      title: Text(AppStrings.activityPricing),
-      content: SizedBox(
+    builder: (context, state) => AppDialog(
+      title: AppStrings.activityPricing,
+      maxWidth: 560,
+      actions: [
+        AppButton(
+          text: AppStrings.cancel,
+          variant: AppButtonVariant.text,
+          onPressed: state.busy ? null : () => Navigator.pop(context),
+        ),
+        AppButton(
+          key: const ValueKey('activity-save'),
+          text: AppStrings.saveChanges,
+          variant: AppButtonVariant.primary,
+          onPressed: state.busy || state.pricing?.canConfigure != true
+              ? null
+              : () async {
+                  final pricing = state.pricing;
+                  if (pricing == null ||
+                      form.currentState?.validate() != true) {
+                    return;
+                  }
+                  final entries = <RoomActivityRate>[];
+                  final disabled = <String>[];
+                  for (final a in pricing.activities) {
+                    final text = controllers[a.id]?.text.trim();
+                    if (text == null) return;
+                    final active = enabled[a.id] ?? a.enabled;
+                    if (a.enabled && !active) disabled.add(a.label);
+                    entries.add(
+                      a.copyWith(
+                        enabled: active,
+                        inherit: mode != 'unified' && text.isEmpty,
+                        overrideMinor: mode == 'unified'
+                            ? a.overrideMinor
+                            : text.isEmpty
+                            ? null
+                            : (double.parse(text) * 100).round(),
+                      ),
+                    );
+                  }
+                  if (disabled.isNotEmpty) {
+                    final confirmed = await AppDialog.confirm(
+                      context: context,
+                      title: AppStrings.activityPricing,
+                      message:
+                          '${disabled.join(', ')} → ${AppStrings.inactive}',
+                      confirmText: AppStrings.saveChanges,
+                      confirmColor: AppColorTokens.of(context).danger,
+                    );
+                    if (!context.mounted || confirmed != true) return;
+                  }
+                  final cubit = context.read<RoomActivityPricingCubit>();
+                  if (cubit.state == state) await cubit.save(mode, entries);
+                },
+        ),
+      ],
+      child: SizedBox(
         width: 560,
         child: SingleChildScrollView(
           child: Form(
@@ -95,9 +177,9 @@ class _RoomActivityPricingDialogState extends State<RoomActivityPricingDialog> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 if (state.busy) LinearProgressIndicator(),
-                if (state.error != null) ...[
+                if (state.error case final error?) ...[
                   Text(
-                    state.error!.tr(),
+                    error.tr(),
                     style: TextStyle(color: AppColorTokens.of(context).danger),
                   ),
                   AppButton(
@@ -130,7 +212,7 @@ class _RoomActivityPricingDialogState extends State<RoomActivityPricingDialog> {
                         ? null
                         : (v) => setState(() => mode = v ?? mode),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: AppSpacingTokens.s12),
                   Text(AppStrings.activityPricingExplanation),
                   for (final a in pricing.activities)
                     Padding(
@@ -146,15 +228,15 @@ class _RoomActivityPricingDialogState extends State<RoomActivityPricingDialog> {
                                 ? null
                                 : (v) => setState(() => enabled[a.id] = v),
                           ),
-                          if (a.singleRate != null)
+                          if (a.singleRate case final singleRate?)
                             Text(
-                              '${AppStrings.activitySavedHourlyRate}: ${a.singleRate!.toStringAsFixed(2)} ${AppStrings.egp}',
+                              '${AppStrings.activitySavedHourlyRate}: ${singleRate.toStringAsFixed(2)} ${AppStrings.egp}',
                               style: TextStyle(
                                 color: AppColorTokens.of(context).ink2,
                               ),
                             ),
                           if (mode != 'unified')
-                            TextFormField(
+                            AppTextField(
                               key: ValueKey('activity-rate-${a.id}'),
                               controller: controllers[a.id],
                               onChanged: (_) => setState(() {}),
@@ -168,12 +250,9 @@ class _RoomActivityPricingDialogState extends State<RoomActivityPricingDialog> {
                                   RegExp(r'[0-9.]'),
                                 ),
                               ],
-                              decoration: InputDecoration(
-                                labelText: AppStrings.activityOverrideRate,
-                                errorMaxLines: 3,
-                                hintText: AppStrings.activityRateInherited,
-                                suffixText: AppStrings.egp,
-                              ),
+                              label: AppStrings.activityOverrideRate,
+                              hintText: AppStrings.activityRateInherited,
+                              suffix: Text(AppStrings.egp),
                               validator: (s) =>
                                   validate(s, enabled[a.id] ?? a.enabled),
                             ),
@@ -194,39 +273,6 @@ class _RoomActivityPricingDialogState extends State<RoomActivityPricingDialog> {
           ),
         ),
       ),
-      actions: [
-        AppButton(
-          text: AppStrings.cancel,
-          variant: AppButtonVariant.text,
-          onPressed: state.busy ? null : () => Navigator.pop(context),
-        ),
-        AppButton(
-          key: const ValueKey('activity-save'),
-          text: AppStrings.saveChanges,
-          variant: AppButtonVariant.primary,
-          onPressed: state.busy || state.pricing?.canConfigure != true
-              ? null
-              : () {
-                  if (form.currentState?.validate() != true) return;
-                  final entries = [
-                    for (final a in state.pricing!.activities)
-                      a.copyWith(
-                        enabled: enabled[a.id],
-                        inherit:
-                            mode != 'unified' &&
-                            controllers[a.id]!.text.trim().isEmpty,
-                        overrideMinor: mode == 'unified'
-                            ? a.overrideMinor
-                            : controllers[a.id]!.text.trim().isEmpty
-                            ? null
-                            : (double.parse(controllers[a.id]!.text) * 100)
-                                  .round(),
-                      ),
-                  ];
-                  context.read<RoomActivityPricingCubit>().save(mode, entries);
-                },
-        ),
-      ],
     ),
   );
 }

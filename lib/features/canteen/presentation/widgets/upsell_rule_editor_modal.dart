@@ -105,9 +105,7 @@ class _UpsellRuleEditorModalState extends State<UpsellRuleEditorModal> {
       text: params['end_time']?.toString() ?? '23:00',
     );
     _discountController = TextEditingController(
-      text: r?.discountPercent != null
-          ? r!.discountPercent!.toStringAsFixed(0)
-          : '',
+      text: r?.discountPercent?.toStringAsFixed(0) ?? '',
     );
     _maxImpressionsController = TextEditingController(
       text: r != null ? r.maxImpressionsPerBooking.toString() : '2',
@@ -164,8 +162,7 @@ class _UpsellRuleEditorModalState extends State<UpsellRuleEditorModal> {
   Future<void> _submit() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
-    if (!_isSuggestingCombo &&
-        (_selectedExtraId == null || _selectedExtraId!.isEmpty)) {
+    if (!_isSuggestingCombo && (_selectedExtraId?.isEmpty ?? true)) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(AppStrings.selectExtra),
@@ -175,8 +172,7 @@ class _UpsellRuleEditorModalState extends State<UpsellRuleEditorModal> {
       return;
     }
 
-    if (_isSuggestingCombo &&
-        (_selectedComboId == null || _selectedComboId!.isEmpty)) {
+    if (_isSuggestingCombo && (_selectedComboId?.isEmpty ?? true)) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(AppStrings.noCombosFound),
@@ -186,13 +182,25 @@ class _UpsellRuleEditorModalState extends State<UpsellRuleEditorModal> {
       return;
     }
 
-    setState(() => _isSaving = true);
-
     final ruleId = widget.initialRule?.id ?? '';
     final discount = double.tryParse(_discountController.text.trim());
     final maxImp = int.tryParse(_maxImpressionsController.text.trim()) ?? 2;
     final priority = int.tryParse(_priorityController.text.trim()) ?? 100;
 
+    if ((_discountController.text.trim().isNotEmpty &&
+            (discount == null ||
+                !discount.isFinite ||
+                discount < 0 ||
+                discount > 100)) ||
+        (int.tryParse(_maxImpressionsController.text.trim()) ?? 0) <= 0 ||
+        (_selectedTrigger == 'session_minutes_elapsed' &&
+            (int.tryParse(_minutesController.text.trim()) ?? 0) <= 0)) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(AppStrings.invalidNumber)));
+      return;
+    }
+    setState(() => _isSaving = true);
     final newRule = UpsellRuleEntity(
       id: ruleId,
       loungeId: widget.loungeId,
@@ -253,7 +261,10 @@ class _UpsellRuleEditorModalState extends State<UpsellRuleEditorModal> {
             DropdownButtonFormField<String>(
               initialValue: _selectedTrigger,
               dropdownColor: AppColorTokens.of(context).surface,
-              style: TextStyle(color: AppColorTokens.of(context).ink, fontSize: 14.sp),
+              style: TextStyle(
+                color: AppColorTokens.of(context).ink,
+                fontSize: 14.sp,
+              ),
               decoration: InputDecoration(
                 contentPadding: EdgeInsets.symmetric(
                   horizontal: 14.w,
@@ -261,7 +272,9 @@ class _UpsellRuleEditorModalState extends State<UpsellRuleEditorModal> {
                 ),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(10.r),
-                  borderSide: BorderSide(color: AppColorTokens.of(context).border),
+                  borderSide: BorderSide(
+                    color: AppColorTokens.of(context).border,
+                  ),
                 ),
               ),
               items: _templates.map((tpl) {
@@ -332,7 +345,9 @@ class _UpsellRuleEditorModalState extends State<UpsellRuleEditorModal> {
                 ChoiceChip(
                   label: Text(AppStrings.singleItemsTab),
                   selected: !_isSuggestingCombo,
-                  selectedColor: AppColorTokens.of(context).accent.withValues(alpha: 0.25),
+                  selectedColor: AppColorTokens.of(
+                    context,
+                  ).accent.withValues(alpha: 0.25),
                   onSelected: (val) {
                     if (val) setState(() => _isSuggestingCombo = false);
                   },
@@ -341,7 +356,9 @@ class _UpsellRuleEditorModalState extends State<UpsellRuleEditorModal> {
                 ChoiceChip(
                   label: Text(AppStrings.combosTab),
                   selected: _isSuggestingCombo,
-                  selectedColor: AppColorTokens.of(context).accent.withValues(alpha: 0.25),
+                  selectedColor: AppColorTokens.of(
+                    context,
+                  ).accent.withValues(alpha: 0.25),
                   onSelected: (val) {
                     if (val) setState(() => _isSuggestingCombo = true);
                   },
@@ -361,7 +378,10 @@ class _UpsellRuleEditorModalState extends State<UpsellRuleEditorModal> {
                     ? _selectedExtraId
                     : null,
                 dropdownColor: AppColorTokens.of(context).surface,
-                style: TextStyle(color: AppColorTokens.of(context).ink, fontSize: 13.sp),
+                style: TextStyle(
+                  color: AppColorTokens.of(context).ink,
+                  fontSize: 13.sp,
+                ),
                 decoration: InputDecoration(
                   contentPadding: EdgeInsets.symmetric(
                     horizontal: 14.w,
@@ -369,7 +389,9 @@ class _UpsellRuleEditorModalState extends State<UpsellRuleEditorModal> {
                   ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10.r),
-                    borderSide: BorderSide(color: AppColorTokens.of(context).border),
+                    borderSide: BorderSide(
+                      color: AppColorTokens.of(context).border,
+                    ),
                   ),
                 ),
                 items: widget.availableExtras.map((e) {
@@ -392,7 +414,10 @@ class _UpsellRuleEditorModalState extends State<UpsellRuleEditorModal> {
                     ? _selectedComboId
                     : null,
                 dropdownColor: AppColorTokens.of(context).surface,
-                style: TextStyle(color: AppColorTokens.of(context).ink, fontSize: 13.sp),
+                style: TextStyle(
+                  color: AppColorTokens.of(context).ink,
+                  fontSize: 13.sp,
+                ),
                 decoration: InputDecoration(
                   contentPadding: EdgeInsets.symmetric(
                     horizontal: 14.w,
@@ -400,7 +425,9 @@ class _UpsellRuleEditorModalState extends State<UpsellRuleEditorModal> {
                   ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10.r),
-                    borderSide: BorderSide(color: AppColorTokens.of(context).border),
+                    borderSide: BorderSide(
+                      color: AppColorTokens.of(context).border,
+                    ),
                   ),
                 ),
                 items: widget.availableCombos.map((c) {
@@ -458,8 +485,21 @@ class _UpsellRuleEditorModalState extends State<UpsellRuleEditorModal> {
                 fontWeight: FontWeight.w600,
               ),
               value: _isActive,
-              activeThumbColor: AppColorTokens.of(context).accent,
-              onChanged: (val) => setState(() => _isActive = val),
+              activeThumbColor: AppColorTokens.of(context).success,
+              inactiveThumbColor: AppColorTokens.of(context).danger,
+              onChanged: (val) async {
+                if (!val) {
+                  final ok = await AppDialog.confirm(
+                    context: context,
+                    title: AppStrings.inactive,
+                    message: '${AppStrings.inactive}?',
+                    confirmText: AppStrings.inactive,
+                    confirmColor: AppColorTokens.of(context).danger,
+                  );
+                  if (!mounted || ok != true) return;
+                }
+                setState(() => _isActive = val);
+              },
             ),
           ],
         ),

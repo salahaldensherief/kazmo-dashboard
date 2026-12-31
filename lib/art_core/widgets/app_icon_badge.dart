@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
 
-/// Reusable icon badge widget with tinted background and matching subtle border.
+/// Reusable luminous icon badge widget with subtle gradient tint and matching border.
 class AppIconBadge extends StatelessWidget {
   final IconData icon;
   final Color? color;
@@ -25,21 +24,31 @@ class AppIconBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = this.color ?? AppColorTokens.of(context).accentInk;
-    final double boxSize = size ?? 36.r;
+    final tokens = AppColorTokens.of(context);
+    final effectiveColor = color ?? tokens.accentInk;
+    final double boxSize = size ?? 34;
     final double glyphSize = iconSize ?? (boxSize * 0.52);
-    final double radius = borderRadius ?? 8.r;
+    final double radius = borderRadius ?? 9;
 
     Widget badge = Container(
       width: boxSize,
       height: boxSize,
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12),
+        gradient: LinearGradient(
+          begin: AlignmentDirectional.topStart,
+          end: AlignmentDirectional.bottomEnd,
+          colors: [
+            effectiveColor.withValues(alpha: tokens.isDark ? 0.22 : 0.16),
+            effectiveColor.withValues(alpha: tokens.isDark ? 0.08 : 0.05),
+          ],
+        ),
         borderRadius: BorderRadius.circular(radius),
-        border: Border.all(color: color.withValues(alpha: 0.28)),
+        border: Border.all(
+          color: effectiveColor.withValues(alpha: tokens.isDark ? 0.34 : 0.28),
+        ),
       ),
       child: Center(
-        child: Icon(icon, size: glyphSize, color: color),
+        child: Icon(icon, size: glyphSize, color: effectiveColor),
       ),
     );
 
@@ -54,8 +63,9 @@ class AppIconBadge extends StatelessWidget {
       );
     }
 
-    if (tooltip != null && tooltip!.trim().isNotEmpty) {
-      badge = Tooltip(message: tooltip!, child: badge);
+    final tip = tooltip?.trim();
+    if (tip != null && tip.isNotEmpty) {
+      badge = Tooltip(message: tip, child: badge);
     }
 
     return badge;

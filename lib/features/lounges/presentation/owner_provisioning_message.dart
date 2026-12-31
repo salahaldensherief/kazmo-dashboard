@@ -5,6 +5,7 @@ String ownerProvisioningMessage(String? code) => switch (code) {
   'owner_permission_denied' ||
   'owner_invalid_details' ||
   'owner_email_exists' ||
-  'owner_provisioning_unconfirmed' => code!.tr(),
+  'owner_provisioning_unconfirmed' =>
+    (code ?? 'owner_account_create_failed').tr(),
   _ => 'owner_account_create_failed'.tr(),
 };

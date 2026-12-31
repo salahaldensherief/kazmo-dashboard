@@ -1,6 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 
 class AppStrings {
+  static String get cashCall => 'cashCall'.tr();
+  static String get cashWhatsapp => 'cashWhatsapp'.tr();
+  static String get cashWarning => 'cashWarning'.tr();
+  static String get cashContactError => 'cashContactError'.tr();
   static String get startupConfigErrorTitle =>
       'startup_config_error_title'.tr();
   static String get startupConfigMissingSupabase =>
@@ -198,6 +202,7 @@ class AppStrings {
   static String get capacityTracking => 'capacity_tracking'.tr();
   static String get quickActions => 'quick_actions'.tr();
   static String get recentActivity => 'recent_activity'.tr();
+  static String get noRecentActivity => 'no_recent_activity'.tr();
   static String get viewAll => 'view_all'.tr();
   static String get liveBookingsFeed => 'live_bookings_feed'.tr();
 
@@ -1920,4 +1925,128 @@ class AppStrings {
       'pending_refund_method_cash'.tr();
   static String pendingRefundsTitleCount(int count) =>
       'pending_refunds_title_count'.tr(namedArgs: {'count': '$count'});
+  static String get openMenu => 'open_menu'.tr();
+  static String get cashModeTrustTitle => 'cash_mode_trust_title'.tr();
+  static String get cashModeTrustDesc => 'cash_mode_trust_desc'.tr();
+  static String get cashModeStrictTitle => 'cash_mode_strict_title'.tr();
+  static String get cashModeStrictDesc => 'cash_mode_strict_desc'.tr();
+  static String get cashModePrepaidTitle => 'cash_mode_prepaid_title'.tr();
+  static String get cashModePrepaidDesc => 'cash_mode_prepaid_desc'.tr();
+  static String get sessionTimeUpBannerTitle =>
+      'session_time_up_banner_title'.tr();
+  static String sessionTimeUpBannerBody(String room, String customer) =>
+      'session_time_up_banner_body'.tr(
+        namedArgs: {'room': room, 'customer': customer},
+      );
+  static String get sessionTimeUpOpenBooking =>
+      'session_time_up_open_booking'.tr();
+  static String get sessionTimeUpDismiss => 'session_time_up_dismiss'.tr();
+  static String get extensionConflictChecking =>
+      'extension_conflict_checking'.tr();
+  static String extensionConflictBlocked(String time) =>
+      'extension_conflict_blocked'.tr(namedArgs: {'time': time});
+  static String extensionConflictBlockedHold(String time) =>
+      'extension_conflict_blocked_hold'.tr(namedArgs: {'time': time});
+  static String extensionConflictMaxMinutes(int minutes) =>
+      'extension_conflict_max_minutes'.tr(namedArgs: {'minutes': '$minutes'});
+  static String get extensionConflictNoMinutes =>
+      'extension_conflict_no_minutes'.tr();
+  static String get extensionConflictGenericError =>
+      'extension_conflict_generic_error'.tr();
+  static String get notCheckedIn => 'not_checked_in'.tr();
+  static String get noPendingDisputes => 'no_pending_disputes'.tr();
+  static String get tbdSlot => 'tbd_slot'.tr();
+  static String get manageTournament => 'manage_tournament'.tr();
+  static String get matchStatusLive => 'match_status_live'.tr();
+  static String get matchStatusPendingConfirmation =>
+      'match_status_pending_confirmation'.tr();
+  static String get matchStatusCompleted => 'match_status_completed'.tr();
+  static String get matchStatusScheduled => 'match_status_scheduled'.tr();
+  static String get disputeWinnerScoreMismatch =>
+      'dispute_winner_score_mismatch'.tr();
+  static String get confirmAwardPrizesTitle =>
+      'confirm_award_prizes_title'.tr();
+  static String confirmAwardPrizesBody(String title) =>
+      'confirm_award_prizes_body'.tr(namedArgs: {'title': title});
+  static String get tournamentCreatedSuccess =>
+      'tournament_created_success'.tr();
+  static String get tournamentUpdatedSuccess =>
+      'tournament_updated_success'.tr();
+  static String get tournamentPrizesSavedSuccess =>
+      'tournament_prizes_saved_success'.tr();
+  static String get tournamentPublishedSuccess =>
+      'tournament_published_success'.tr();
+  static String get tournamentCancelledSuccess =>
+      'tournament_cancelled_success'.tr();
+  static String get tournamentCompletedSuccess =>
+      'tournament_completed_success'.tr();
+  static String get tournamentDraftDeletedSuccess =>
+      'tournament_draft_deleted_success'.tr();
+  static String get tournamentDeletedSuccess =>
+      'tournament_deleted_success'.tr();
+  static String get tournamentPrizesAwardedSuccess =>
+      'tournament_prizes_awarded_success'.tr();
+  static String get tournamentBannerRetryError =>
+      'tournament_banner_retry_error'.tr();
+  static String get tournamentNoAuditLogs => 'tournament_no_audit_logs'.tr();
+  static String get tournamentNewTitlePlaceholder =>
+      'tournament_new_title_placeholder'.tr();
+  static String get liveOpsEmptyUpcoming => 'live_ops_empty_upcoming'.tr();
+  static String get liveOpsEmptyAttention => 'live_ops_empty_attention'.tr();
+  static String get liveOpsEmptyAvailable => 'live_ops_empty_available'.tr();
+  static String get confirmFinishSessionTitle =>
+      'confirm_finish_session_title'.tr();
+  static String confirmFinishSessionBody({
+    required String customer,
+    required String room,
+    required String total,
+    required String payment,
+  }) => 'confirm_finish_session_body'.tr(
+    namedArgs: {
+      'customer': customer,
+      'room': room,
+      'total': total,
+      'payment': payment,
+    },
+  );
+  static String get confirmFinishUnpaidWarning =>
+      'confirm_finish_unpaid_warning'.tr();
+  static String get bookingStartTime => 'booking_start_time'.tr();
+  static String get pendingReviewLabel => 'pending_review_label'.tr();
+  static String get allClearLabel => 'all_clear_label'.tr();
+  static String get bookingActivityAction => 'booking_activity_action'.tr();
+  static String get openTimeSessionRunning => 'open_time_session_running'.tr();
+  static String get playModeSingle => 'play_mode_single'.tr();
+  static String get playModeMulti => 'play_mode_multi'.tr();
+  static String sessionTimeUpCompactSummary(int count) =>
+      'session_time_up_compact_summary'.tr(namedArgs: {'count': '$count'});
+  static String get viewLiveOpsAction => 'view_live_ops_action'.tr();
+  static String get payoutReversed => 'payout_reversed'.tr();
+  static String get confirmFreezeStaff => 'confirm_freeze_staff'.tr();
+  static String get shiftReconciliationMasked =>
+      'shift_reconciliation_masked'.tr();
+  static String get paymentCategoryGamingTime =>
+      'payment_category_gaming_time'.tr();
+  static String get paymentCategoryExtras => 'payment_category_extras'.tr();
+  static String get paymentCategoryDeposit => 'payment_category_deposit'.tr();
+  static String get submitTicket => 'submit_ticket'.tr();
+  static String get ticketMessageLabel => 'ticket_message_label'.tr();
+  static String get ticketMessageHint => 'ticket_message_hint'.tr();
+  static String get ticketIssueTechnical => 'ticket_issue_technical'.tr();
+  static String get ticketIssueBilling => 'ticket_issue_billing'.tr();
+  static String get ticketIssueAccount => 'ticket_issue_account'.tr();
+  static String get ticketIssueOther => 'ticket_issue_other'.tr();
+  static String get noSupportChannelsConfigured =>
+      'no_support_channels_configured'.tr();
+  static String get ticketStatusUpdatedSuccess =>
+      'ticket_status_updated_success'.tr();
+  static String get confirmDeactivateItem => 'confirm_deactivate_item'.tr();
+  static String get confirmDeactivateReward => 'confirm_deactivate_reward'.tr();
+  static String get duplicateComboItem => 'duplicate_combo_item'.tr();
+  static String get invalidStockQuantity => 'invalid_stock_quantity'.tr();
+  static String get invalidWalletNumber => 'invalid_wallet_number'.tr();
+  static String get invalidInstapayHandle => 'invalid_instapay_handle'.tr();
+  static String get locationDetectedSuccess => 'location_detected_success'.tr();
+  static String get positivePointsRequired => 'positive_points_required'.tr();
+  static String get requestsLoadFailed => 'requests_load_failed'.tr();
 }

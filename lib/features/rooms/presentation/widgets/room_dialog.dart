@@ -1,8 +1,12 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/core/responsive/app_breakpoints.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:flutter/material.dart';
 import '../../../audit/presentation/widgets/audit_timeline.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'room_status_confirmation.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
 import 'package:kazmo_dashboard/art_core/widgets/app_multi_image_picker.dart';
@@ -154,8 +158,15 @@ class _RoomDialogState extends State<RoomDialog> {
     _selectedStatus = r?.status ?? RoomStatusEnum.available;
     if (r != null) {
       _selectedActivityIds.addAll(r.activityIds);
-      _featuresAr.addAll(r.featuresAr);
-      _featuresEn.addAll(r.featuresEn);
+      // Legacy rows can have a translation on only one side.
+      for (var i = 0; i < r.featuresAr.length || i < r.featuresEn.length; i++) {
+        _featuresAr.add(
+          i < r.featuresAr.length ? r.featuresAr[i] : r.featuresEn[i],
+        );
+        _featuresEn.add(
+          i < r.featuresEn.length ? r.featuresEn[i] : r.featuresAr[i],
+        );
+      }
     }
   }
 
@@ -200,6 +211,15 @@ class _RoomDialogState extends State<RoomDialog> {
         return;
       }
 
+      if (widget.room?.status == RoomStatusEnum.available &&
+          _selectedStatus == RoomStatusEnum.maintenance) {
+        final confirmed = await confirmRoomStatus(
+          context,
+          _nameEnController.text,
+          _nameArController.text,
+        );
+        if (!mounted || !confirmed || widget.canSubmit?.call() == false) return;
+      }
       setState(() => _isUploading = true);
 
       try {
@@ -308,10 +328,11 @@ class _RoomDialogState extends State<RoomDialog> {
                 _openTimePricingMode == 'hourly_plus_percentage'
                 ? 1.0 +
                       ((double.tryParse(
-                                _openTimeSurchargePercentController.text.trim(),
-                              ) ??
-                              0.0)
-                          .clamp(0.0, 500.0) /
+                                    _openTimeSurchargePercentController.text
+                                        .trim(),
+                                  ) ??
+                                  0.0)
+                              .clamp(0.0, 500.0) /
                           100.0)
                 : 1.0,
             openTimeMinimumMinutes:
@@ -326,11 +347,11 @@ class _RoomDialogState extends State<RoomDialog> {
           final saved = await widget.onSave?.call(room) ?? false;
           if (mounted && saved) Navigator.pop(context);
         }
-      } catch (e) {
+      } on Object {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text('${AppStrings.error}: $e'),
+              content: Text(AppStrings.error),
               backgroundColor: AppColorTokens.of(context).danger,
             ),
           );
@@ -345,9 +366,12 @@ class _RoomDialogState extends State<RoomDialog> {
   Widget build(BuildContext context) {
     context.watch<PermissionsCubit?>();
     if (widget.canSubmit?.call() == false) {
-      return AlertDialog(content: Text(AppStrings.unauthorizedAccessMsg));
+      return AppDialog(
+        title: AppStrings.error,
+        child: Text(AppStrings.unauthorizedAccessMsg),
+      );
     }
-    final isMobile = MediaQuery.sizeOf(context).width < 600;
+    final isMobile = AppBreakpoints.isMobile(context);
     final roomState = context.watch<RoomCubit>().state;
     final spaceTypes = roomState.spaceTypes;
     final effectiveSpaceType = _spaceTypeFor(spaceTypes);
@@ -426,7 +450,7 @@ class _RoomDialogState extends State<RoomDialog> {
                     icon: Icons.refresh,
                     onPressed: context.read<RoomCubit>().loadSpaceTypes,
                   ),
-                SizedBox(height: 24.h),
+                SizedBox(height: AppSpacingTokens.s24.h),
                 Text(
                   AppStrings.roomActivities,
                   style: TextStyle(
@@ -467,7 +491,7 @@ class _RoomDialogState extends State<RoomDialog> {
                       });
                     },
                   ),
-                if (widget.room != null) ...[
+                if (widget.room case final room?) ...[
                   AppButton(
                     text: AppStrings.activityPricing,
                     variant: AppButtonVariant.text,
@@ -475,7 +499,7 @@ class _RoomDialogState extends State<RoomDialog> {
                     onPressed:
                         _isUploading ||
                             !setEquals(
-                              widget.room!.activityIds.toSet(),
+                              room.activityIds.toSet(),
                               _selectedActivityIds.toSet(),
                             )
                         ? null
@@ -484,7 +508,7 @@ class _RoomDialogState extends State<RoomDialog> {
                             builder: (_) => BlocProvider(
                               create: (_) => RoomActivityPricingCubit(
                                 sl<RoomRepository>(),
-                                widget.room!.id,
+                                room.id,
                                 canAccess: widget.canSubmit,
                               ),
                               child: const RoomActivityPricingDialog(),
@@ -496,7 +520,7 @@ class _RoomDialogState extends State<RoomDialog> {
                     style: TextStyle(color: AppColorTokens.of(context).ink2),
                   ),
                 ],
-                SizedBox(height: 24.h),
+                SizedBox(height: AppSpacingTokens.s24.h),
                 AppMultiImagePicker(
                   label: AppStrings.roomStationImage,
                   initialUrls: widget.room?.images,
@@ -504,7 +528,7 @@ class _RoomDialogState extends State<RoomDialog> {
                     _roomImages = images;
                   },
                 ),
-                SizedBox(height: 24.h),
+                SizedBox(height: AppSpacingTokens.s24.h),
                 RoomBasicInfoForm(
                   nameArController: _nameArController,
                   nameEnController: _nameEnController,
@@ -566,7 +590,7 @@ class _RoomDialogState extends State<RoomDialog> {
                     });
                   },
                 ),
-                SizedBox(height: 24.h),
+                SizedBox(height: AppSpacingTokens.s24.h),
                 RoomFeaturesSection(
                   featuresAr: _featuresAr,
                   featuresEn: _featuresEn,
@@ -591,11 +615,11 @@ class _RoomDialogState extends State<RoomDialog> {
                     }
                   }),
                 ),
-                if (widget.room != null) ...[
-                  SizedBox(height: 24.h),
+                if (widget.room case final room?) ...[
+                  SizedBox(height: AppSpacingTokens.s24.h),
                   AuditTimeline(
                     entityType: 'room',
-                    entityId: widget.room!.id,
+                    entityId: room.id,
                     loungeId: widget.loungeId,
                   ),
                 ],

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'dart:math' as math;
 
-
 class AppText extends StatelessWidget {
+  final TextStyle? style;
   final String text;
   final double? fontSize;
   final FontWeight? fontWeight;
@@ -14,6 +14,7 @@ class AppText extends StatelessWidget {
 
   const AppText(
     this.text, {
+    this.style,
     super.key,
     this.fontSize,
     this.fontWeight,
@@ -33,7 +34,8 @@ class AppText extends StatelessWidget {
     this.textAlign,
     this.overflow,
     this.maxLines,
-  }) : fontFamily = null;
+  }) : style = null,
+       fontFamily = null;
 
   const AppText.subHeading(
     this.text, {
@@ -44,7 +46,8 @@ class AppText extends StatelessWidget {
     this.textAlign,
     this.overflow,
     this.maxLines,
-  }) : fontFamily = null;
+  }) : style = null,
+       fontFamily = null;
 
   const AppText.body(
     this.text, {
@@ -55,7 +58,8 @@ class AppText extends StatelessWidget {
     this.textAlign,
     this.overflow,
     this.maxLines,
-  }) : fontFamily = null;
+  }) : style = null,
+       fontFamily = null;
 
   @override
   Widget build(BuildContext context) {
@@ -64,17 +68,19 @@ class AppText extends StatelessWidget {
       textAlign: textAlign,
       overflow: overflow,
       maxLines: maxLines,
-      style: TextStyle(
-        fontSize: math.max(fontSize ?? 15, 14),
-        height: 1.4,
-        fontWeight: fontWeight,
-        color: color ??
-            (fontWeight == FontWeight.bold
-                ? Theme.of(context).colorScheme.onSurface
-                : Theme.of(context).colorScheme.onSurfaceVariant),
-        fontFamily: fontFamily,
-      ),
+      style:
+          style ??
+          TextStyle(
+            fontSize: math.max(fontSize ?? 15, 14),
+            height: 1.4,
+            fontWeight: fontWeight,
+            color:
+                color ??
+                (fontWeight == FontWeight.bold
+                    ? Theme.of(context).colorScheme.onSurface
+                    : Theme.of(context).colorScheme.onSurfaceVariant),
+            fontFamily: fontFamily,
+          ),
     );
   }
 }
-

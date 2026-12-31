@@ -100,7 +100,10 @@ class _ShiftDetailsModalState extends State<ShiftDetailsModal>
                   const ShiftExpensesTab(),
                   const ShiftPaymentsTab(),
                   const ShiftBookingsTab(),
-                  ShiftAuditLogsTab(shiftId: widget.shift.id),
+                  ShiftAuditLogsTab(
+                    shiftId: widget.shift.id,
+                    loungeId: widget.shift.loungeId,
+                  ),
                 ],
               ),
             ),

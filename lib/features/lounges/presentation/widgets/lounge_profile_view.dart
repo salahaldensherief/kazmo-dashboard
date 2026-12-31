@@ -130,17 +130,19 @@ class _LoungeProfileViewState extends State<LoungeProfileView> {
       return;
     }
 
-    if (_formKey.currentState!.validate()) {
+    if (_formKey.currentState?.validate() == true) {
       setState(() => _isSaving = true);
       try {
         final lounge = context.read<LoginCubit>().state.userLounge;
         if (lounge == null) throw StateError('Lounge profile is not loaded');
 
         String mainImageUrl = lounge.imageUrl;
-        if (_mainImageBytes != null) {
+        final bytes = _mainImageBytes;
+        final fileName = _mainImageName;
+        if (bytes != null && fileName != null) {
           mainImageUrl = await sl<StorageService>().uploadLoungeImage(
-            _mainImageBytes!,
-            _mainImageName!,
+            bytes,
+            fileName,
             lounge.id,
           );
         }
@@ -190,11 +192,11 @@ class _LoungeProfileViewState extends State<LoungeProfileView> {
             );
           }
         }
-      } catch (e) {
+      } on Object {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(AppStrings.operationError(e.toString())),
+              content: Text(AppStrings.actionFailed),
               backgroundColor: AppColorTokens.of(context).danger,
             ),
           );

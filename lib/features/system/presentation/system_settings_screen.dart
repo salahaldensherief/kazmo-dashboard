@@ -1,3 +1,4 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -37,19 +38,20 @@ class _SystemSettingsScreenState extends State<SystemSettingsScreen> {
           curr.errorMessage != null ||
           curr.successMessage != null,
       listener: (context, state) {
-        if (state.errorMessage != null && state.errorMessage!.isNotEmpty) {
+        if (state.errorMessage != null &&
+            (state.errorMessage?.isNotEmpty ?? false)) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(state.errorMessage!),
+              content: Text((state.errorMessage ?? '')),
               backgroundColor: AppColorTokens.of(context).danger,
             ),
           );
           context.read<SystemSettingsCubit>().clearMessages();
         } else if (state.successMessage != null &&
-            state.successMessage!.isNotEmpty) {
+            (state.successMessage?.isNotEmpty ?? false)) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(state.successMessage!),
+              content: Text((state.successMessage ?? '')),
               backgroundColor: AppColorTokens.of(context).success,
             ),
           );
@@ -69,7 +71,7 @@ class _SystemSettingsScreenState extends State<SystemSettingsScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 _buildHeader(context),
-                SizedBox(height: 24.h),
+                SizedBox(height: AppSpacingTokens.s24.h),
                 Expanded(
                   child: isLoading && state.appStatus.id == null
                       ? _buildShimmerLoading()
@@ -145,7 +147,7 @@ class _SystemSettingsScreenState extends State<SystemSettingsScreen> {
                                       .createAnnouncement(announcement);
                                 },
                               ),
-                              SizedBox(height: 24.h),
+                              SizedBox(height: AppSpacingTokens.s24.h),
                               AnnouncementsTable(
                                 announcements: state.announcements,
                                 onDeactivate: (id) {
@@ -185,7 +187,7 @@ class _SystemSettingsScreenState extends State<SystemSettingsScreen> {
   Widget _buildShimmerLoading() {
     return ListView.separated(
       itemCount: 4,
-      separatorBuilder: (_, index) => SizedBox(height: 24.h),
+      separatorBuilder: (_, index) => SizedBox(height: AppSpacingTokens.s24.h),
       itemBuilder: (_, index) => ShimmerLoading.rounded(
         width: double.infinity,
         height: 180.h,
@@ -199,13 +201,20 @@ class _SystemSettingsScreenState extends State<SystemSettingsScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.error_outline, color: AppColorTokens.of(context).danger, size: 48.r),
-          SizedBox(height: 16.h),
+          Icon(
+            Icons.error_outline,
+            color: AppColorTokens.of(context).danger,
+            size: 48.r,
+          ),
+          SizedBox(height: AppSpacingTokens.s16.h),
           Text(
             message ?? AppStrings.error,
-            style: TextStyle(color: AppColorTokens.of(context).ink, fontSize: 16.sp),
+            style: TextStyle(
+              color: AppColorTokens.of(context).ink,
+              fontSize: 16.sp,
+            ),
           ),
-          SizedBox(height: 16.h),
+          SizedBox(height: AppSpacingTokens.s16.h),
           AppButton(
             text: AppStrings.retry,
             icon: Icons.refresh,

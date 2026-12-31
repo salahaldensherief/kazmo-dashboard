@@ -8,10 +8,13 @@ import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
 import 'package:kazmo_dashboard/features/bookings/domain/entities/booking.dart';
 import 'package:kazmo_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
+import 'package:kazmo_dashboard/features/rooms/presentation/cubit/room_cubit.dart';
 import 'swap_room_dialog.dart';
 import '../../../analytics/presentation/dashboard_cubit.dart';
 import '../../../auth/presentation/login/login_cubit.dart';
 import '../../../permissions/presentation/cubit/permissions_cubit.dart';
+import '../../../../art_core/di/provider_scope.dart';
+import '../../../../core/di/di.dart';
 import '../../../../core/utils/permission_extension.dart';
 import '../../../../art_core/widgets/app_dialog.dart';
 import '../../domain/services/booking_schedule.dart';
@@ -73,18 +76,131 @@ class _BookingDetailsActionPanelState extends State<BookingDetailsActionPanel> {
     }
   }
 
-  Future<void> _finish() => _run(() async {
-    if (!context.hasPermission('sessions_control')) return false;
-    if (!booking.isOpenTime) {
-      return context.read<DashboardCubit>().endSession(booking.id);
+  Future<void> _finish() async {
+    if (isLoading || _confirming || !context.hasPermission('sessions_control')) {
+      return;
     }
-    final result = await context.read<BookingCubit>().completeOpenTimeSession(
-      booking.id,
+    _confirming = true;
+    final tokens = AppColorTokens.of(context);
+    final isUnpaid = booking.paymentStatus != PaymentStatus.paid;
+    final paymentText = switch (booking.paymentStatus) {
+      PaymentStatus.paid => AppStrings.paid,
+      PaymentStatus.partial => AppStrings.partial,
+      PaymentStatus.refunded => AppStrings.refunded,
+      _ => AppStrings.unpaid,
+    };
+    final confirmed = await showDialog<bool>(
+      context: context,
+      useRootNavigator: false,
+      builder: (ctx) => AppDialog(
+        title: AppStrings.confirmFinishSessionTitle,
+        width: 440,
+        actions: [
+          AppButton(
+            text: AppStrings.cancel,
+            variant: AppButtonVariant.outlined,
+            onPressed: () => Navigator.pop(ctx, false),
+          ),
+          const SizedBox(width: 12),
+          AppButton(
+            text: 'finish_and_bill_session'.tr(),
+            variant: AppButtonVariant.success,
+            icon: Icons.check_circle_outline_rounded,
+            onPressed: () => Navigator.pop(ctx, true),
+          ),
+        ],
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              AppStrings.confirmFinishSessionBody(
+                customer: booking.userName ?? AppStrings.anonymous,
+                room: booking.roomName.isNotEmpty
+                    ? booking.roomName
+                    : AppStrings.roomLabel,
+                total: booking.totalPrice.toStringAsFixed(2),
+                payment: paymentText,
+              ),
+              style: TextStyle(color: tokens.ink, fontSize: 14, height: 1.5),
+            ),
+            if (isUnpaid) ...[
+              const SizedBox(height: 12),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: tokens.warning.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(
+                    color: tokens.warning.withValues(alpha: 0.5),
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.warning_amber_rounded,
+                      color: tokens.warning,
+                      size: 20,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        AppStrings.confirmFinishUnpaidWarning,
+                        style: TextStyle(
+                          color: tokens.warning,
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
     );
-    return result?['success'] == true &&
-        result?['booking_id'] == booking.id &&
-        result?['status'] == 'completed';
-  });
+    _confirming = false;
+    if (!mounted || confirmed != true) return;
+
+    await _run(() async {
+      if (!context.hasPermission('sessions_control')) return false;
+      if (!booking.isOpenTime) {
+        return context.read<DashboardCubit>().endSession(booking.id);
+      }
+      final result = await context.read<BookingCubit>().completeOpenTimeSession(
+        booking.id,
+      );
+      return result?['success'] == true &&
+          result?['booking_id'] == booking.id &&
+          result?['status'] == 'completed';
+    });
+  }
+
+  void _openSwapRoomDialog(BuildContext context) {
+    final bookings = context.read<BookingCubit>();
+    final login = context.read<LoginCubit>();
+    final existingRooms = context.read<RoomCubit?>();
+    final rooms = existingRooms ?? (sl.isRegistered<RoomCubit>() ? sl<RoomCubit>() : null);
+    if (rooms == null) return;
+    showDialog<void>(
+      context: context,
+      useRootNavigator: false,
+      builder: (_) => MultiBlocProviderScope(
+        providers: [
+          BlocProvider.value(value: bookings),
+          BlocProvider.value(value: login),
+          BlocProvider.value(value: rooms),
+        ],
+        child: SwapRoomDialog(
+          bookingId: booking.id,
+          currentRoomId: booking.roomId,
+        ),
+      ),
+    );
+  }
 
   Future<void> _cancel() async {
     if (isLoading || _confirming || !context.hasPermission('bookings.manage')) {
@@ -130,9 +246,9 @@ class _BookingDetailsActionPanelState extends State<BookingDetailsActionPanel> {
       children: [
         if (isPending)
           AppButton(
+            width: double.infinity,
             text: 'accept_booking_now'.tr(),
-            variant: AppButtonVariant.primary,
-            backgroundColor: AppColorTokens.of(context).success,
+            variant: AppButtonVariant.success,
             icon: Icons.check_circle_outline_rounded,
             height: 40.h,
             onPressed: context.hasPermission('bookings.manage')
@@ -145,20 +261,24 @@ class _BookingDetailsActionPanelState extends State<BookingDetailsActionPanel> {
               if (!BookingSchedule.canStart(booking.startDateTime, now)) {
                 return const SizedBox.shrink();
               }
-              return AppButton(
-                text: 'start_session_now'.tr(),
-                variant: AppButtonVariant.primary,
-                backgroundColor: AppColorTokens.of(context).success,
-                icon: Icons.play_arrow_rounded,
-                height: 40.h,
-                onPressed: context.hasPermission('sessions_control')
-                    ? () => _run(() => cubit.startBookingSession(booking.id))
-                    : null,
+              return Padding(
+                padding: EdgeInsets.only(top: isPending ? 8.h : 0),
+                child: AppButton(
+                  width: double.infinity,
+                  text: 'start_session_now'.tr(),
+                  variant: AppButtonVariant.success,
+                  icon: Icons.play_arrow_rounded,
+                  height: 40.h,
+                  onPressed: context.hasPermission('sessions_control')
+                      ? () => _run(() => cubit.startBookingSession(booking.id))
+                      : null,
+                ),
               );
             },
           ),
         if (isInProgress)
           AppButton(
+            width: double.infinity,
             text: 'finish_and_bill_session'.tr(),
             variant: AppButtonVariant.primary,
             backgroundColor: AppColorTokens.of(context).warning,
@@ -172,6 +292,7 @@ class _BookingDetailsActionPanelState extends State<BookingDetailsActionPanel> {
         if (booking.canVerifyNoDepositTransfer) ...[
           SizedBox(height: 8.h),
           AppButton(
+            width: double.infinity,
             text: 'verify_final_transfer'.tr(),
             icon: Icons.verified_outlined,
             onPressed: context.hasPermission('billing_checkout')
@@ -182,10 +303,9 @@ class _BookingDetailsActionPanelState extends State<BookingDetailsActionPanel> {
         if (isUnpaid && !isPending) ...[
           SizedBox(height: 8.h),
           AppButton(
+            width: double.infinity,
             text: AppStrings.confirmCash,
-            variant: AppButtonVariant.primary,
-            backgroundColor: AppColorTokens.of(context).accent,
-            foregroundColor: AppColorTokens.of(context).onAccent,
+            variant: AppButtonVariant.success,
             icon: Icons.payments_rounded,
             height: 40.h,
             onPressed: context.hasPermission('billing_checkout')
@@ -203,15 +323,7 @@ class _BookingDetailsActionPanelState extends State<BookingDetailsActionPanel> {
                   variant: AppButtonVariant.outlined,
                   icon: Icons.swap_horiz_rounded,
                   height: 36.h,
-                  onPressed: () {
-                    showDialog(
-                      context: context,
-                      builder: (_) => SwapRoomDialog(
-                        bookingId: booking.id,
-                        currentRoomId: booking.roomId,
-                      ),
-                    );
-                  },
+                  onPressed: () => _openSwapRoomDialog(context),
                 ),
               ),
             if (isInProgress || isUpcoming) SizedBox(width: 8.w),

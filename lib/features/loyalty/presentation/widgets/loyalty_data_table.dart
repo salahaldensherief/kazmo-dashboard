@@ -1,3 +1,4 @@
+import 'package:kazmo_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -80,25 +81,33 @@ class LoyaltyDataTable extends StatelessWidget {
                         ),
                         onPressed: () => onEdit(opt),
                       ),
-                      IconButton(
-                        icon: Icon(
-                          opt.isActive
-                              ? Icons.visibility_off_outlined
-                              : Icons.visibility_outlined,
-                          color: opt.isActive
-                              ? AppColorTokens.of(context).warning
-                              : AppColorTokens.of(context).success,
-                          size: 20,
-                        ),
-                        onPressed: () =>
-                            cubit.toggleOptionStatus(opt.id, !opt.isActive),
+                      AppButton(
+                        text: opt.isActive
+                            ? AppStrings.inactive
+                            : AppStrings.active,
+                        variant: opt.isActive
+                            ? AppButtonVariant.danger
+                            : AppButtonVariant.success,
+                        onPressed: () async {
+                          final val = !opt.isActive;
+                          if (!val) {
+                            final ok = await AppDialog.confirm(
+                              context: context,
+                              title: AppStrings.inactive,
+                              message: AppStrings.confirmDeactivateReward,
+                              confirmText: AppStrings.inactive,
+                              confirmColor: AppColorTokens.of(context).danger,
+                            );
+                            if (!context.mounted || ok != true) return;
+                          }
+                          if (!cubit.isClosed) {
+                            await cubit.toggleOptionStatus(opt.id, val);
+                          }
+                        },
                       ),
-                      IconButton(
-                        icon: Icon(
-                          Icons.delete_outline,
-                          color: AppColorTokens.of(context).danger,
-                          size: 20,
-                        ),
+                      AppButton(
+                        text: AppStrings.delete,
+                        variant: AppButtonVariant.danger,
                         onPressed: () => _confirmDelete(context, opt),
                       ),
                     ],
@@ -114,13 +123,8 @@ class LoyaltyDataTable extends StatelessWidget {
   void _confirmDelete(BuildContext context, RedemptionOptionEntity option) {
     showDialog(
       context: context,
-      builder: (diagContext) => AlertDialog(
-        backgroundColor: AppColorTokens.of(context).surface,
-        title: Text(
-          AppStrings.deleteConfirmation,
-          style: TextStyle(color: AppColorTokens.of(context).ink),
-        ),
-        content: Text('${AppStrings.deleteWarning} "${option.titleEn}"?'),
+      builder: (diagContext) => AppDialog(
+        title: AppStrings.deleteConfirmation,
         actions: [
           AppButton(
             text: AppStrings.cancel,
@@ -136,6 +140,7 @@ class LoyaltyDataTable extends StatelessWidget {
             },
           ),
         ],
+        child: Text('${AppStrings.deleteWarning} "${option.titleEn}"?'),
       ),
     );
   }

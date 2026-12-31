@@ -6,6 +6,7 @@ import 'package:kazmo_dashboard/art_core/app_strings.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
 import 'package:kazmo_dashboard/art_core/widgets/app_dialog.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text_field.dart';
 import 'package:kazmo_dashboard/core/utils/operational_branch.dart';
 import 'package:kazmo_dashboard/features/permissions/presentation/cubit/permissions_cubit.dart';
 import 'package:kazmo_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
@@ -130,13 +131,24 @@ class _OpenTimeSessionDialogState extends State<OpenTimeSessionDialog> {
     EasyLocalization.of(context);
     context.watch<PermissionsCubit>();
     if (!_guard.allows('sessions_control')) {
-      return AlertDialog(content: Text(AppStrings.unauthorizedAccessMsg));
+      return AppDialog(
+        title: AppStrings.startOpenTime,
+        width: 420,
+        child: Text(AppStrings.unauthorizedAccessMsg),
+      );
     }
     final room = widget.room;
 
     return BlocBuilder<RoomActivityPricingCubit, RoomActivityPricingState>(
       bloc: _pricing,
-      builder: (context, pricingState) => AppDialog(
+      buildWhen: (prev, curr) =>
+          prev.busy != curr.busy ||
+          prev.error != curr.error ||
+          prev.pricing != curr.pricing,
+      builder: (context, pricingState) {
+        final pricingError = pricingState.error;
+        final activities = pricingState.pricing?.activities ?? const [];
+        return AppDialog(
         title:
             '${AppStrings.startOpenTime} - ${room.nameAr.isNotEmpty ? room.nameAr : room.nameEn}',
         icon: Icons.timer_outlined,
@@ -153,7 +165,7 @@ class _OpenTimeSessionDialogState extends State<OpenTimeSessionDialog> {
             icon: Icons.play_arrow_rounded,
             isLoading: _isSubmitting,
             onPressed:
-                _isSubmitting || pricingState.busy || pricingState.error != null
+                _isSubmitting || pricingState.busy || pricingError != null
                 ? null
                 : _start,
           ),
@@ -161,37 +173,27 @@ class _OpenTimeSessionDialogState extends State<OpenTimeSessionDialog> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            TextField(
+            AppTextField(
               controller: _nameController,
-              style: TextStyle(color: AppColorTokens.of(context).ink),
-              decoration: InputDecoration(
-                labelText: AppStrings.customerNameOptional,
-                filled: true,
-                fillColor: AppColorTokens.of(context).surfaceSunken,
-              ),
+              label: AppStrings.customerNameOptional,
             ),
             SizedBox(height: 12.h),
-            TextField(
+            AppTextField(
               controller: _phoneController,
               keyboardType: TextInputType.phone,
-              style: TextStyle(color: AppColorTokens.of(context).ink),
-              decoration: InputDecoration(
-                labelText: AppStrings.customerPhoneOptional,
-                filled: true,
-                fillColor: AppColorTokens.of(context).surfaceSunken,
-              ),
+              label: AppStrings.customerPhoneOptional,
             ),
             SizedBox(height: 14.h),
             if (pricingState.busy)
               const LinearProgressIndicator()
-            else if (pricingState.error != null)
+            else if (pricingError != null)
               AppButton(
-                text: pricingState.error!.tr(),
+                text: pricingError.tr(),
                 variant: AppButtonVariant.text,
                 icon: Icons.refresh,
                 onPressed: _pricing.load,
               )
-            else if (pricingState.pricing?.activities.isNotEmpty == true) ...[
+            else if (activities.isNotEmpty) ...[
               DropdownButtonFormField<String>(
                 initialValue: _activityId ?? '',
                 isExpanded: true,
@@ -201,9 +203,7 @@ class _OpenTimeSessionDialogState extends State<OpenTimeSessionDialog> {
                     value: '',
                     child: Text('normal_room_booking'.tr()),
                   ),
-                  for (final a in pricingState.pricing!.activities.where(
-                    (a) => a.enabled,
-                  ))
+                  for (final a in activities.where((a) => a.enabled))
                     DropdownMenuItem(
                       value: a.id,
                       child: Text(
@@ -256,7 +256,8 @@ class _OpenTimeSessionDialogState extends State<OpenTimeSessionDialog> {
             ),
           ],
         ),
-      ),
+      );
+      },
     );
   }
 }

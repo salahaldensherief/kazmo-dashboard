@@ -74,7 +74,7 @@ class _PaymentReceiptDialogState extends State<PaymentReceiptDialog> {
           SizedBox(width: 12.w),
           AppButton(
             text: AppStrings.approvePayment,
-            backgroundColor: AppColorTokens.of(context).success,
+            variant: AppButtonVariant.success,
             onPressed: () {
               widget.onApprove();
               Navigator.pop(context);

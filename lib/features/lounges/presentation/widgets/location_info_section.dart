@@ -32,40 +32,44 @@ class LocationInfoSection extends StatefulWidget {
 class _LocationInfoSectionState extends State<LocationInfoSection> {
   bool _isLoading = false;
   String? _statusMessage;
+  bool _located = false;
 
   Future<void> _autoDetectLocation() async {
     setState(() {
       _isLoading = true;
       _statusMessage = null;
+      _located = false;
     });
 
     try {
       final locationService = sl<LocationService>();
       final pos = await locationService.getCurrentPosition();
 
-      if (pos != null && mounted) {
+      if (!mounted) return;
+      if (pos != null) {
         final city = await locationService.getCityFromPosition(pos, context);
+        if (!mounted) return;
         if (city != null && city.trim().isNotEmpty) {
           widget.cityController.text = city.trim();
         }
 
         if (widget.onLocationChanged != null) {
-          widget.onLocationChanged!(pos.latitude, pos.longitude);
+          widget.onLocationChanged?.call(pos.latitude, pos.longitude);
         }
 
         setState(() {
-          _statusMessage = 'تم الكشف عن الموقع والمدينة تلقائياً بنجاح';
+          _located = true;
+          _statusMessage = AppStrings.locationDetectedSuccess;
         });
       } else {
         setState(() {
-          _statusMessage =
-              'تعذر تحديد الموقع تلقائياً من المتصفح. يمكنك إدخال البيانات يدوياً.';
+          _statusMessage = AppStrings.actionFailed;
         });
       }
-    } catch (e) {
+    } on Object {
+      if (!mounted) return;
       setState(() {
-        _statusMessage =
-            'تعذر تحديد الموقع تلقائياً من المتصفح. يمكنك إدخال البيانات يدوياً.';
+        _statusMessage = AppStrings.actionFailed;
       });
     } finally {
       if (mounted) {
@@ -108,11 +112,7 @@ class _LocationInfoSectionState extends State<LocationInfoSection> {
       ),
       child: Row(
         children: [
-          Icon(
-            Icons.location_on_outlined,
-            color: colors.accent,
-            size: 18,
-          ),
+          Icon(Icons.location_on_outlined, color: colors.accent, size: 18),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
@@ -171,9 +171,7 @@ class _LocationInfoSectionState extends State<LocationInfoSection> {
           Text(
             _statusMessage ?? '',
             style: TextStyle(
-              color: (_statusMessage?.contains('بنجاح') ?? false)
-                  ? colors.success
-                  : colors.warning,
+              color: _located ? colors.success : colors.warning,
               fontSize: 12,
             ),
           ),

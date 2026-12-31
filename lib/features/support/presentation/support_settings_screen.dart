@@ -67,28 +67,35 @@ class _SupportSettingsScreenState extends State<SupportSettingsScreen> {
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
     return BlocConsumer<SupportCubit, SupportState>(
+      buildWhen: (prev, curr) =>
+          prev.status != curr.status ||
+          prev.settings != curr.settings ||
+          prev.actionStatus != curr.actionStatus,
       listenWhen: (prev, curr) =>
           prev.settings != curr.settings ||
           prev.actionStatus != curr.actionStatus ||
           prev.successMessage != curr.successMessage ||
           prev.errorMessage != curr.errorMessage,
       listener: (context, state) {
-        if (state.settings != null) {
-          _populateFields(state.settings!);
+        final settings = state.settings;
+        if (settings != null) {
+          _populateFields(settings);
         }
+        final successMessage = state.successMessage;
+        final errorMessage = state.errorMessage;
         if (state.actionStatus == SupportStatus.success &&
-            state.successMessage != null) {
+            successMessage != null) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(state.successMessage!),
+              content: Text(successMessage),
               backgroundColor: AppColorTokens.of(context).success,
             ),
           );
         } else if (state.actionStatus == SupportStatus.failure &&
-            state.errorMessage != null) {
+            errorMessage != null) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(state.errorMessage!),
+              content: Text(errorMessage),
               backgroundColor: AppColorTokens.of(context).danger,
             ),
           );
@@ -174,7 +181,8 @@ class _SupportSettingsScreenState extends State<SupportSettingsScreen> {
                                 isLoading:
                                     state.actionStatus == SupportStatus.loading,
                                 onPressed: () {
-                                  if (_formKey.currentState!.validate()) {
+                                  if (_formKey.currentState?.validate() ??
+                                      false) {
                                     final updatedSettings = AppSettingsEntity(
                                       id: _existingId,
                                       whatsappPhone: _whatsappController.text

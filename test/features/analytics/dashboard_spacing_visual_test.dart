@@ -67,9 +67,17 @@ void main() {
               )
               as Map<String, dynamic>;
     }
-    final fonts = FontLoader('Tajawal')
-      ..addFont(rootBundle.load('assets/fonts/Tajawal/Tajawal-Regular.ttf'))
-      ..addFont(rootBundle.load('assets/fonts/Tajawal/Tajawal-Bold.ttf'));
+    final fonts = FontLoader('IBMPlexSansArabic')
+      ..addFont(
+        rootBundle.load(
+          'assets/fonts/IBMPlexSansArabic/IBMPlexSansArabic-Regular.ttf',
+        ),
+      )
+      ..addFont(
+        rootBundle.load(
+          'assets/fonts/IBMPlexSansArabic/IBMPlexSansArabic-Bold.ttf',
+        ),
+      );
     await fonts.load();
     await (FontLoader(
       'MaterialIcons',
@@ -195,7 +203,7 @@ void main() {
                   localizationsDelegates: context.localizationDelegates,
                   theme: ThemeData(
                     brightness: Brightness.dark,
-                    fontFamily: 'Tajawal',
+                    fontFamily: 'IBMPlexSansArabic',
                     scaffoldBackgroundColor: AppColorTokens.darkCanvas,
                   ),
                   home: MediaQuery(

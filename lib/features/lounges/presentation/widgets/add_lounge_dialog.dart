@@ -58,12 +58,13 @@ class _AddLoungeDialogState extends State<AddLoungeDialog> {
 
   Future<void> _submit() async {
     if (_isLocalUploading || widget.isLoading || widget.onSave == null) return;
-    if (_formKey.currentState!.validate()) {
+    if (_formKey.currentState?.validate() == true) {
       setState(() => _isLocalUploading = true);
 
       try {
-        if (widget.onSave != null) {
-          final saved = await widget.onSave!(
+        final onSave = widget.onSave;
+        if (onSave != null) {
+          final saved = await onSave(
             loungeName: _nameController.text.trim(),
             address: _addressController.text.trim().isEmpty
                 ? null
@@ -82,11 +83,11 @@ class _AddLoungeDialogState extends State<AddLoungeDialog> {
         }
 
         if (mounted) Navigator.pop(context);
-      } catch (e) {
+      } on Object {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(AppStrings.operationError(e.toString())),
+              content: Text(AppStrings.actionFailed),
               backgroundColor: AppColorTokens.of(context).danger,
             ),
           );

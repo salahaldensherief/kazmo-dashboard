@@ -1,3 +1,5 @@
+import 'package:kazmo_dashboard/art_core/widgets/app_adaptive_page_header.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_empty_state_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -8,7 +10,7 @@ import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
 import 'package:kazmo_dashboard/art_core/widgets/data_table_widget.dart';
 import 'package:kazmo_dashboard/art_core/widgets/shimmer_loading.dart';
-import 'package:kazmo_dashboard/art_core/widgets/status_badge.dart';
+import '../widgets/payout_status_badge.dart';
 import 'package:kazmo_dashboard/features/auth/presentation/login/login_cubit.dart';
 import '../../domain/entities/payout_entity.dart';
 import '../cubit/payout_cubit.dart';
@@ -35,32 +37,6 @@ class _LoungeAdminPayoutsPageState extends State<LoungeAdminPayoutsPage> {
     }
   }
 
-  Widget _buildStatusBadge(String status) {
-    switch (status) {
-      case 'pending':
-        return StatusBadge.warning('PENDING');
-      case 'approved':
-        return StatusBadge.info('APPROVED');
-      case 'processing':
-        return StatusBadge(text: 'PROCESSING', color: Colors.purpleAccent);
-      case 'paid':
-        return StatusBadge.success('PAID');
-      case 'failed':
-        return StatusBadge.danger('FAILED');
-      case 'cancelled':
-        return StatusBadge(text: 'CANCELLED', color: Colors.grey);
-      case 'reversed':
-        return StatusBadge(text: 'REVERSED', color: Colors.deepOrange);
-      case 'needs_review':
-        return StatusBadge(text: 'NEEDS REVIEW', color: Colors.redAccent);
-      default:
-        return StatusBadge(
-          text: status.toUpperCase(),
-          color: AppColorTokens.of(context).ink,
-        );
-    }
-  }
-
   Widget _buildMobilePayoutCard(PayoutEntity p) {
     return Container(
       padding: EdgeInsets.all(16.r),
@@ -83,7 +59,7 @@ class _LoungeAdminPayoutsPageState extends State<LoungeAdminPayoutsPage> {
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              _buildStatusBadge(p.status),
+              PayoutStatusBadge(status: p.status),
             ],
           ),
           SizedBox(height: 8.h),
@@ -99,7 +75,10 @@ class _LoungeAdminPayoutsPageState extends State<LoungeAdminPayoutsPage> {
               ),
               Text(
                 DateFormat('yyyy-MM-dd').format(p.createdAt),
-                style: TextStyle(color: AppColorTokens.of(context).inkMuted, fontSize: 11.sp),
+                style: TextStyle(
+                  color: AppColorTokens.of(context).inkMuted,
+                  fontSize: 11.sp,
+                ),
               ),
             ],
           ),
@@ -108,14 +87,20 @@ class _LoungeAdminPayoutsPageState extends State<LoungeAdminPayoutsPage> {
             Text(
               '${p.transferMethod ?? ''} ${p.transferReference != null ? '(#${p.transferReference})' : ''}'
                   .trim(),
-              style: TextStyle(color: AppColorTokens.of(context).ink2, fontSize: 11.sp),
+              style: TextStyle(
+                color: AppColorTokens.of(context).ink2,
+                fontSize: 11.sp,
+              ),
             ),
           ],
           if (p.notes != null && (p.notes?.isNotEmpty ?? false)) ...[
             SizedBox(height: 6.h),
             Text(
               p.notes ?? '',
-              style: TextStyle(color: AppColorTokens.of(context).inkMuted, fontSize: 11.sp),
+              style: TextStyle(
+                color: AppColorTokens.of(context).inkMuted,
+                fontSize: 11.sp,
+              ),
             ),
           ],
         ],
@@ -126,6 +111,14 @@ class _LoungeAdminPayoutsPageState extends State<LoungeAdminPayoutsPage> {
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<PayoutCubit, PayoutState>(
+      listenWhen: (a, b) =>
+          a.status != b.status || a.errorMessage != b.errorMessage,
+      buildWhen: (a, b) =>
+          a.status != b.status ||
+          a.errorMessage != b.errorMessage ||
+          a.loungePayouts != b.loungePayouts ||
+          a.loungePayoutsHasMore != b.loungePayoutsHasMore ||
+          a.loungePayoutsLoadingMore != b.loungePayoutsLoadingMore,
       listener: (context, state) {
         if (state.status == PayoutCubitStatus.failure &&
             state.errorMessage != null) {
@@ -150,32 +143,32 @@ class _LoungeAdminPayoutsPageState extends State<LoungeAdminPayoutsPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                AppStrings.myPayoutsHistory,
-                style: TextStyle(
-                  color: AppColorTokens.of(context).ink,
-                  fontSize: 28.sp,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
+              AppAdaptivePageHeader(title: AppStrings.myPayoutsHistory),
               if (hasNeedsReview) ...[
                 SizedBox(height: 16.h),
                 Container(
                   padding: EdgeInsets.all(12.r),
                   decoration: BoxDecoration(
-                    color: Colors.orange.withValues(alpha: 0.1),
-                    border: Border.all(color: Colors.orange),
+                    color: AppColorTokens.of(
+                      context,
+                    ).warning.withValues(alpha: 0.1),
+                    border: Border.all(
+                      color: AppColorTokens.of(context).warning,
+                    ),
                     borderRadius: BorderRadius.circular(8.r),
                   ),
                   child: Row(
                     children: [
-                      Icon(Icons.warning, color: Colors.orange),
+                      Icon(
+                        Icons.warning,
+                        color: AppColorTokens.of(context).warning,
+                      ),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(
                           AppStrings.payoutReconciliationWarning,
                           style: TextStyle(
-                            color: Colors.orangeAccent,
+                            color: AppColorTokens.of(context).warning,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -201,7 +194,9 @@ class _LoungeAdminPayoutsPageState extends State<LoungeAdminPayoutsPage> {
                       SizedBox(height: 12.h),
                       Text(
                         state.errorMessage ?? AppStrings.actionFailed,
-                        style: TextStyle(color: AppColorTokens.of(context).ink2),
+                        style: TextStyle(
+                          color: AppColorTokens.of(context).ink2,
+                        ),
                         textAlign: TextAlign.center,
                       ),
                       SizedBox(height: 16.h),
@@ -214,11 +209,9 @@ class _LoungeAdminPayoutsPageState extends State<LoungeAdminPayoutsPage> {
                   ),
                 )
               else if (payouts.isEmpty)
-                Center(
-                  child: Text(
-                    AppStrings.noPayoutHistoryFound,
-                    style: TextStyle(color: AppColorTokens.of(context).ink2),
-                  ),
+                AppEmptyStateWidget(
+                  title: AppStrings.noPayoutHistoryFound,
+                  icon: Icons.account_balance_wallet_outlined,
                 )
               else
                 Column(
@@ -267,7 +260,7 @@ class _LoungeAdminPayoutsPageState extends State<LoungeAdminPayoutsPage> {
                                     ),
                                   ),
                                 ),
-                                DataCell(_buildStatusBadge(p.status)),
+                                DataCell(PayoutStatusBadge(status: p.status)),
                                 DataCell(
                                   Text(
                                     p.transferMethod ?? '-',
@@ -296,11 +289,12 @@ class _LoungeAdminPayoutsPageState extends State<LoungeAdminPayoutsPage> {
                                 ),
                                 DataCell(
                                   Text(
-                                    p.paidAt != null
-                                        ? DateFormat(
-                                            'yyyy-MM-dd hh:mm a',
-                                          ).format(p.paidAt!)
-                                        : '-',
+                                    switch (p.paidAt) {
+                                      final paidAt? => DateFormat(
+                                        'yyyy-MM-dd hh:mm a',
+                                      ).format(paidAt),
+                                      null => '-',
+                                    },
                                     style: TextStyle(
                                       color: AppColorTokens.of(context).ink2,
                                     ),
@@ -310,7 +304,9 @@ class _LoungeAdminPayoutsPageState extends State<LoungeAdminPayoutsPage> {
                                   Text(
                                     p.notes ?? '-',
                                     style: TextStyle(
-                                      color: AppColorTokens.of(context).inkMuted,
+                                      color: AppColorTokens.of(
+                                        context,
+                                      ).inkMuted,
                                     ),
                                   ),
                                 ),

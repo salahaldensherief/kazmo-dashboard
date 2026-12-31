@@ -8,8 +8,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/di/provider_scope.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:kazmo_dashboard/art_core/widgets/kazmo/kazmo_page_header.dart';
 import 'package:kazmo_dashboard/features/auth/presentation/login/login_cubit.dart';
 import 'package:kazmo_dashboard/features/rooms/presentation/cubit/room_cubit.dart';
@@ -157,9 +159,7 @@ class _MarketingViewState extends State<MarketingView> {
       builder: (context, state) {
         final colors = AppColorTokens.of(context);
         if (state.status == MarketingStatus.loading) {
-          return Center(
-            child: CircularProgressIndicator(color: colors.accent),
-          );
+          return Center(child: CircularProgressIndicator(color: colors.accent));
         }
         if (state.status == MarketingStatus.failure &&
             state.promotions.isEmpty) {
@@ -188,20 +188,11 @@ class _MarketingViewState extends State<MarketingView> {
         // Filter by Status (Active / Expired)
         if (_selectedFilterStatus == 'Active') {
           promos = promos
-              .where(
-                (p) =>
-                    p.isActive &&
-                    (p.expiresAt == null || p.expiresAt!.isAfter(now)),
-              )
+              .where((p) => p.isActive && (p.expiresAt?.isAfter(now) ?? true))
               .toList();
         } else if (_selectedFilterStatus == 'Expired') {
           promos = promos
-              .where(
-                (p) =>
-                    p.isActive &&
-                    p.expiresAt != null &&
-                    p.expiresAt!.isBefore(now),
-              )
+              .where((p) => p.isActive && !(p.expiresAt?.isAfter(now) ?? true))
               .toList();
         } else if (_selectedFilterStatus == 'Archived') {
           promos = promos.where((p) => !p.isActive).toList();
@@ -415,7 +406,7 @@ class _MarketingViewState extends State<MarketingView> {
     final roomCubit = context.read<RoomCubit>();
     showDialog(
       context: context,
-      builder: (diagContext) => MultiBlocProvider(
+      builder: (diagContext) => MultiBlocProviderScope(
         providers: [
           BlocProvider.value(value: roomCubit),
           BlocProvider.value(value: cubit),
@@ -433,48 +424,33 @@ class _MarketingViewState extends State<MarketingView> {
     );
   }
 
-  void _confirmDelete(
+  Future<void> _confirmDelete(
     BuildContext context,
     MarketingCubit cubit,
     PromoEntity promo, {
     String? loungeId,
-  }) {
-    final title = promo.titleAr.isNotEmpty ? promo.titleAr : promo.titleEn;
+  }) async {
+    final arabic = context.locale.languageCode == 'ar';
+    final title = arabic && promo.titleAr.isNotEmpty || promo.titleEn.isEmpty
+        ? promo.titleAr
+        : promo.titleEn;
     final colors = AppColorTokens.of(context);
-    showDialog(
+    final confirmed = await AppDialog.confirm(
       context: context,
-      builder: (diagContext) => AlertDialog(
-        backgroundColor: colors.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16.r),
-        ),
-        title: Text(
-          AppStrings.archivePromotion,
-          style: TextStyle(
-            color: colors.ink,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        content: Text(
-          '${AppStrings.archivePromotion}: "$title"؟',
-          style: TextStyle(color: colors.inkSecondary),
-        ),
-        actions: [
-          AppButton(
-            text: AppStrings.cancel,
-            variant: AppButtonVariant.outlined,
-            onPressed: () => Navigator.pop(diagContext),
-          ),
-          AppButton(
-            text: AppStrings.archivePromotion,
-            variant: AppButtonVariant.danger,
-            onPressed: () {
-              cubit.deletePromotion(promo.id, loungeId: loungeId);
-              Navigator.pop(diagContext);
-            },
-          ),
-        ],
-      ),
+      title: AppStrings.archivePromotion,
+      message: '${AppStrings.archivePromotion}: "$title"${arabic ? '؟' : '?'}',
+      confirmText: AppStrings.archivePromotion,
+      cancelText: AppStrings.cancel,
+      confirmColor: colors.danger,
     );
+    if (confirmed != true || !context.mounted || cubit.isClosed) return;
+    if (!canManagePromotion(
+      user: context.read<LoginCubit>().state.user,
+      promotionLoungeId: promo.loungeId,
+      hasMarketingPermission: context.hasPermission('marketing_manage'),
+    )) {
+      return;
+    }
+    cubit.deletePromotion(promo.id, loungeId: loungeId);
   }
 }

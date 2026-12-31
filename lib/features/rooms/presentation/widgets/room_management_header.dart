@@ -1,3 +1,4 @@
+import 'package:kazmo_dashboard/art_core/di/provider_scope.dart';
 import 'package:kazmo_dashboard/core/utils/operational_branch.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -54,7 +55,7 @@ class RoomManagementHeader extends StatelessWidget {
 
     showDialog(
       context: context,
-      builder: (diagContext) => MultiBlocProvider(
+      builder: (diagContext) => MultiBlocProviderScope(
         providers: [
           BlocProvider.value(value: roomCubit),
           BlocProvider.value(value: categoryCubit),

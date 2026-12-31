@@ -1,3 +1,5 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_component_tokens.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -121,10 +123,19 @@ class _ShiftHistoryScreenState extends State<ShiftHistoryScreen> {
     if (_requestedScope != (scope ?? 'global')) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _refreshHistory());
     }
-    final isCompact = MediaQuery.sizeOf(context).width < 700;
+    final isCompact =
+        MediaQuery.sizeOf(context).width <
+        AppComponentTokens.inlineHeaderWidth *
+            (MediaQuery.textScalerOf(context).scale(16) / 16);
     return Padding(
-      padding: EdgeInsets.all(isCompact ? 12.r : 24.r),
+      padding: EdgeInsets.all(
+        isCompact ? AppSpacingTokens.s12 : AppSpacingTokens.s24,
+      ),
       child: BlocBuilder<ShiftCubit, ShiftState>(
+        buildWhen: (previous, current) =>
+            previous.status != current.status ||
+            previous.shifts != current.shifts ||
+            previous.activeShift != current.activeShift,
         builder: (context, state) {
           if (state.status.isLoading ||
               _requestedScope != (scope ?? 'global')) {
@@ -140,57 +151,74 @@ class _ShiftHistoryScreenState extends State<ShiftHistoryScreen> {
                 .toList(),
           );
 
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              AppAdaptivePageHeader(
-                title: AppStrings.shifts,
-                subtitle: AppStrings.shiftsHistorySubtitle,
-                primaryAction: AppButton(
-                  text: AppStrings.refresh,
-                  icon: Icons.refresh,
-                  variant: AppButtonVariant.outlined,
-                  onPressed: _refreshHistory,
+          return CustomScrollView(
+            slivers: [
+              SliverToBoxAdapter(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    AppAdaptivePageHeader(
+                      title: AppStrings.shifts,
+                      subtitle: AppStrings.shiftsHistorySubtitle,
+                      primaryAction: AppButton(
+                        text: AppStrings.refresh,
+                        icon: Icons.refresh,
+                        variant: AppButtonVariant.outlined,
+                        onPressed: _refreshHistory,
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacingTokens.s16),
+
+                    ShiftKpiCards(
+                      shifts: filteredShifts,
+                      activeShift:
+                          scope != null && state.activeShift?.loungeId != scope
+                          ? null
+                          : state.activeShift,
+                    ),
+
+                    ShiftFiltersBar(
+                      onFilterChanged: (period, status, search) {
+                        setState(() {
+                          _filterPeriod = period;
+                          _filterStatus = status;
+                          _searchQuery = search;
+                        });
+                      },
+                    ),
+                  ],
                 ),
               ),
-              SizedBox(height: 16.h),
-
-              ShiftKpiCards(
-                shifts: filteredShifts,
-                activeShift:
-                    scope != null && state.activeShift?.loungeId != scope
-                    ? null
-                    : state.activeShift,
-              ),
-
-              ShiftFiltersBar(
-                onFilterChanged: (period, status, search) {
-                  setState(() {
-                    _filterPeriod = period;
-                    _filterStatus = status;
-                    _searchQuery = search;
-                  });
-                },
-              ),
-
-              Expanded(
-                child: filteredShifts.isEmpty
-                    ? AppEmptyStateWidget(
-                        icon: Icons.history_toggle_off_rounded,
-                        title: AppStrings.noShiftHistoryFound,
-                        actionText: AppStrings.refresh,
-                        onActionTextPressed: _refreshHistory,
-                      )
-                    : isCompact
-                    ? ListView.separated(
-                        itemCount: filteredShifts.length,
-                        separatorBuilder: (context, index) =>
-                            SizedBox(height: 10.h),
-                        itemBuilder: (context, index) =>
-                            _buildShiftCard(context, filteredShifts[index]),
-                      )
-                    : _buildShiftTable(context, filteredShifts),
-              ),
+              if (state.status.isError && filteredShifts.isEmpty)
+                SliverToBoxAdapter(
+                  child: AppEmptyStateWidget(
+                    icon: Icons.error_outline,
+                    title: AppStrings.error,
+                    actionText: AppStrings.retry,
+                    onActionTextPressed: _refreshHistory,
+                  ),
+                )
+              else if (filteredShifts.isEmpty)
+                SliverToBoxAdapter(
+                  child: AppEmptyStateWidget(
+                    icon: Icons.history_toggle_off_rounded,
+                    title: AppStrings.noShiftHistoryFound,
+                    actionText: AppStrings.refresh,
+                    onActionTextPressed: _refreshHistory,
+                  ),
+                )
+              else if (isCompact)
+                SliverList.separated(
+                  itemCount: filteredShifts.length,
+                  separatorBuilder: (context, index) =>
+                      const SizedBox(height: AppSpacingTokens.s12),
+                  itemBuilder: (context, index) =>
+                      _buildShiftCard(context, filteredShifts[index]),
+                )
+              else
+                SliverToBoxAdapter(
+                  child: _buildShiftTable(context, filteredShifts),
+                ),
             ],
           );
         },
@@ -201,116 +229,108 @@ class _ShiftHistoryScreenState extends State<ShiftHistoryScreen> {
   Widget _buildShiftTable(BuildContext context, List<ShiftEntity> shifts) {
     final canApprove = context.hasPermission('shifts_approve');
     final colors = AppColorTokens.of(context);
-    return SingleChildScrollView(
-      child: DataTableWidget(
-        columns: [
-          AppStrings.date,
-          AppStrings.closeTime,
-          AppStrings.cashier,
-          AppStrings.startingCash,
-          AppStrings.cashRevenueTitle,
-          AppStrings.digitalRevenueTitle,
-          AppStrings.expensesAndDrops,
-          AppStrings.expectedCash,
-          AppStrings.actualCash,
-          AppStrings.discrepancy,
-          AppStrings.status,
-          AppStrings.actions,
-        ],
-        rows: shifts.map((shift) {
-          final discrepancy = shift.calculatedDiscrepancy;
-          final isHealthy = discrepancy >= 0;
-          final startStr = DateFormat(
-            'MMM dd, hh:mm a',
-          ).format(shift.startTime);
-          final endStr = shift.endTime != null
-              ? DateFormat('hh:mm a').format(shift.endTime!)
-              : AppStrings.currentShiftOngoing;
+    return DataTableWidget(
+      columns: [
+        AppStrings.date,
+        AppStrings.closeTime,
+        AppStrings.cashier,
+        AppStrings.startingCash,
+        AppStrings.cashRevenueTitle,
+        AppStrings.digitalRevenueTitle,
+        AppStrings.expensesAndDrops,
+        AppStrings.expectedCash,
+        AppStrings.actualCash,
+        AppStrings.discrepancy,
+        AppStrings.status,
+        AppStrings.actions,
+      ],
+      rows: shifts.map((shift) {
+        final discrepancy = shift.calculatedDiscrepancy;
+        final isHealthy = discrepancy >= 0;
+        final locale = context.locale.languageCode;
+        final startStr = DateFormat('MMM dd, hh:mm a', locale).format(shift.startTime);
+        final actualCash = shift.actualCash;
+        final endTime = shift.endTime;
+        final endStr = endTime != null
+            ? DateFormat('hh:mm a', locale).format(endTime)
+            : AppStrings.currentShiftOngoing;
 
-          return DataRow(
-            cells: [
-              DataCell(
-                Text(
-                  startStr,
-                  style: TextStyle(color: colors.ink),
+        return DataRow(
+          cells: [
+            DataCell(Text(startStr, style: TextStyle(color: colors.ink))),
+            DataCell(
+              Text(endStr, style: TextStyle(color: colors.inkSecondary)),
+            ),
+            DataCell(
+              Text(
+                shift.cashierName ?? AppStrings.system,
+                style: TextStyle(
+                  color: colors.ink,
+                  fontWeight: FontWeight.bold,
                 ),
               ),
-              DataCell(
-                Text(
-                  endStr,
-                  style: TextStyle(color: colors.inkSecondary),
-                ),
+            ),
+            _moneyCell(
+              shift.financialsVisible ? shift.startingCash : null,
+              colors.ink,
+            ),
+            _moneyCell(shift.cashRevenue, colors.success),
+            _moneyCell(shift.digitalRevenue, colors.warning),
+            _moneyCell(shift.expensesTotal, colors.danger),
+            _moneyCell(
+              shift.financialsVisible ? shift.calculatedExpectedCash : null,
+              colors.accent,
+            ),
+            DataCell(
+              Text(
+                actualCash != null
+                    ? '${actualCash.toStringAsFixed(0)} ${AppStrings.egp}'
+                    : AppStrings.notAvailable,
+                style: TextStyle(color: colors.ink),
               ),
-              DataCell(
-                Text(
-                  shift.cashierName ?? AppStrings.system,
-                  style: TextStyle(
-                    color: colors.ink,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-              _moneyCell(
-                shift.financialsVisible ? shift.startingCash : null,
-                colors.ink,
-              ),
-              _moneyCell(shift.cashRevenue, colors.success),
-              _moneyCell(shift.digitalRevenue, colors.warning),
-              _moneyCell(shift.expensesTotal, colors.danger),
-              _moneyCell(
-                shift.financialsVisible ? shift.calculatedExpectedCash : null,
-                colors.accent,
-              ),
-              DataCell(
-                Text(
-                  shift.actualCash != null
-                      ? '${shift.actualCash!.toStringAsFixed(0)} ${AppStrings.egp}'
-                      : AppStrings.notAvailable,
-                  style: TextStyle(color: colors.ink),
-                ),
-              ),
-              DataCell(
-                shift.status == 'closed' && shift.financialsVisible
-                    ? Text(
-                        '${discrepancy.toStringAsFixed(0)} ${AppStrings.egp}',
-                        style: TextStyle(
-                          color: isHealthy ? colors.success : colors.danger,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      )
-                    : Text(
-                        AppStrings.notAvailable,
-                        style: TextStyle(color: colors.inkSecondary),
+            ),
+            DataCell(
+              shift.status == 'closed' && shift.financialsVisible
+                  ? Text(
+                      '${discrepancy.toStringAsFixed(0)} ${AppStrings.egp}',
+                      style: TextStyle(
+                        color: isHealthy ? colors.success : colors.danger,
+                        fontWeight: FontWeight.bold,
                       ),
-              ),
-              DataCell(_buildStatusBadge(shift)),
-              DataCell(
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    AppButton(
-                      text: AppStrings.details,
-                      variant: AppButtonVariant.outlined,
-                      height: 30.h,
-                      onPressed: () => _showDetailsModal(context, shift),
+                    )
+                  : Text(
+                      AppStrings.notAvailable,
+                      style: TextStyle(color: colors.inkSecondary),
                     ),
-                    if (shift.status == 'closed' &&
-                        !shift.isApproved &&
-                        canApprove) ...[
-                      SizedBox(width: 8.w),
-                      AppButton(
-                        text: AppStrings.approve,
-                        height: 30.h,
-                        onPressed: () => _showApproveDialog(context, shift),
-                      ),
-                    ],
+            ),
+            DataCell(_buildStatusBadge(shift)),
+            DataCell(
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  AppButton(
+                    text: AppStrings.details,
+                    variant: AppButtonVariant.outlined,
+                    height: 30.h,
+                    onPressed: () => _showDetailsModal(context, shift),
+                  ),
+                  if (shift.status == 'closed' &&
+                      !shift.isApproved &&
+                      canApprove) ...[
+                    SizedBox(width: 8.w),
+                    AppButton(
+                      text: AppStrings.approve,
+                      variant: AppButtonVariant.success,
+                      height: 30.h,
+                      onPressed: () => _showApproveDialog(context, shift),
+                    ),
                   ],
-                ),
+                ],
               ),
-            ],
-          );
-        }).toList(),
-      ),
+            ),
+          ],
+        );
+      }).toList(),
     );
   }
 
@@ -318,7 +338,7 @@ class _ShiftHistoryScreenState extends State<ShiftHistoryScreen> {
     return DataCell(
       Text(
         amount == null
-            ? AppStrings.shiftFinancialsWithheld
+            ? AppStrings.shiftReconciliationMasked
             : '${amount.toStringAsFixed(0)} ${AppStrings.egp}',
         style: TextStyle(color: color),
       ),
@@ -344,7 +364,10 @@ class _ShiftHistoryScreenState extends State<ShiftHistoryScreen> {
             children: [
               Expanded(
                 child: Text(
-                  DateFormat('MMM dd, hh:mm a').format(shift.startTime),
+                  DateFormat(
+                    'MMM dd, hh:mm a',
+                    context.locale.languageCode,
+                  ).format(shift.startTime),
                   style: TextStyle(
                     color: colors.ink,
                     fontWeight: FontWeight.bold,
@@ -397,6 +420,7 @@ class _ShiftHistoryScreenState extends State<ShiftHistoryScreen> {
                 Expanded(
                   child: AppButton(
                     text: AppStrings.approve,
+                    variant: AppButtonVariant.success,
                     onPressed: () => _showApproveDialog(context, shift),
                   ),
                 ),
@@ -419,14 +443,11 @@ class _ShiftHistoryScreenState extends State<ShiftHistoryScreen> {
       child: Row(
         children: [
           Expanded(
-            child: Text(
-              label,
-              style: TextStyle(color: colors.inkSecondary),
-            ),
+            child: Text(label, style: TextStyle(color: colors.inkSecondary)),
           ),
           Text(
             amount == null
-                ? AppStrings.notAvailable
+                ? AppStrings.shiftReconciliationMasked
                 : '${amount.toStringAsFixed(0)} ${AppStrings.egp}',
             style: TextStyle(
               color: color ?? colors.ink,
@@ -492,61 +513,65 @@ class _ShiftHistoryScreenState extends State<ShiftHistoryScreen> {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16.r),
         ),
-        child: Container(
-          width: 420.w,
-          padding: EdgeInsets.all(24.r),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              AppText.heading(AppStrings.approveShift, fontSize: 18.sp),
-              SizedBox(height: 16.h),
-              AppText.body(AppStrings.shiftNumber(shift.id)),
-              AppText.body(
-                AppStrings.cashierLabelText(
-                  shift.cashierName ?? AppStrings.system,
-                ),
-              ),
-              AppText.body(
-                AppStrings.cashDiscrepancyLabel(
-                  shift.financialsVisible
-                      ? '${shift.calculatedDiscrepancy.toStringAsFixed(2)} ${AppStrings.egp}'
-                      : AppStrings.shiftFinancialsWithheld,
-                ),
-              ),
-              SizedBox(height: 16.h),
-              AppTextField(
-                label: AppStrings.managerNotes,
-                hintText: AppStrings.managerNotesPrompt,
-                onChanged: (value) => notes = value,
-                maxLines: 3,
-              ),
-              SizedBox(height: 24.h),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  AppButton(
-                    text: AppStrings.cancel,
-                    variant: AppButtonVariant.outlined,
-                    onPressed: () => Navigator.pop(dialogContext),
+        child: SingleChildScrollView(
+          child: Container(
+            width: 420.w,
+            padding: EdgeInsets.all(24.r),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AppText.heading(AppStrings.approveShift, fontSize: 18.sp),
+                SizedBox(height: 16.h),
+                AppText.body(AppStrings.shiftNumber(shift.id)),
+                AppText.body(
+                  AppStrings.cashierLabelText(
+                    shift.cashierName ?? AppStrings.system,
                   ),
-                  SizedBox(width: 12.w),
-                  AppButton(
-                    text: AppStrings.approve,
-                    onPressed: () {
-                      if (!canApprove()) return;
-                      cubit.approveShift(
-                        shift.id,
-                        user?.id ?? '',
-                        notes.trim().isEmpty ? null : notes.trim(),
-                        loungeId: scope,
-                      );
-                      Navigator.pop(dialogContext);
-                    },
+                ),
+                AppText.body(
+                  AppStrings.cashDiscrepancyLabel(
+                    shift.financialsVisible
+                        ? '${shift.calculatedDiscrepancy.toStringAsFixed(2)} ${AppStrings.egp}'
+                        : AppStrings.shiftFinancialsWithheld,
                   ),
-                ],
-              ),
-            ],
+                ),
+                SizedBox(height: 16.h),
+                AppTextField(
+                  label: AppStrings.managerNotes,
+                  hintText: AppStrings.managerNotesPrompt,
+                  onChanged: (value) => notes = value,
+                  maxLines: 3,
+                ),
+                SizedBox(height: 24.h),
+                Wrap(
+                  alignment: WrapAlignment.end,
+                  runSpacing: 8,
+                  children: [
+                    AppButton(
+                      text: AppStrings.cancel,
+                      variant: AppButtonVariant.outlined,
+                      onPressed: () => Navigator.pop(dialogContext),
+                    ),
+                    SizedBox(width: 12.w),
+                    AppButton(
+                      text: AppStrings.approve,
+                      variant: AppButtonVariant.success,
+                      onPressed: () {
+                        if (!canApprove()) return;
+                        cubit.approveShift(
+                          shift.id,
+                          user?.id ?? '',
+                          notes.trim().isEmpty ? null : notes.trim(),
+                          loungeId: scope,
+                        );
+                        Navigator.pop(dialogContext);
+                      },
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),

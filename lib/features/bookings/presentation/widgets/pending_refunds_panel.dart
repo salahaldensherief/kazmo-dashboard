@@ -10,6 +10,8 @@ import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
 import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_dialog.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text_field.dart';
 
 /// Single constant for the cashier refund re-prompt interval (30 minutes).
 /// Matches server-side `public.refund_reprompt_interval_minutes()`.
@@ -170,20 +172,9 @@ class _PendingRefundsPanelState extends State<PendingRefundsPanel> {
     final controller = TextEditingController();
     final reason = await showDialog<String>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(
-          AppStrings.pendingRefundRejectTitle,
-          style: AppTypographyTokens.title(
-            color: AppColorTokens.of(dialogContext).ink,
-          ),
-        ),
-        content: TextField(
-          controller: controller,
-          maxLines: 3,
-          decoration: InputDecoration(
-            hintText: AppStrings.pendingRefundReasonHint,
-          ),
-        ),
+      builder: (dialogContext) => AppDialog(
+        title: AppStrings.pendingRefundRejectTitle,
+        width: 440,
         actions: [
           AppButton(
             text: 'cancel'.tr(),
@@ -200,6 +191,11 @@ class _PendingRefundsPanelState extends State<PendingRefundsPanel> {
             },
           ),
         ],
+        child: AppTextField(
+          controller: controller,
+          maxLines: 3,
+          hintText: AppStrings.pendingRefundReasonHint,
+        ),
       ),
     );
     controller.dispose();
@@ -270,7 +266,8 @@ class _RefundRequestRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
-    final customerName = request['customer_name']?.toString() ?? 'عميل';
+    final customerName =
+        request['customer_name']?.toString() ?? AppStrings.anonymous;
     final amount = (request['amount'] as num?)?.toDouble() ?? 0;
     final method = request['refund_method']?.toString() == 'lounge_credit'
         ? AppStrings.pendingRefundMethodCredit
@@ -295,7 +292,7 @@ class _RefundRequestRow extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                '$customerName — ${amount.toStringAsFixed(2)} ج.م ($method)',
+                '$customerName — ${amount.toStringAsFixed(2)} ${AppStrings.egp} ($method)',
                 style: AppTypographyTokens.bodyStrong(color: tokens.ink),
               ),
               const SizedBox(height: AppSpacingTokens.s4),
@@ -310,7 +307,7 @@ class _RefundRequestRow extends StatelessWidget {
             children: [
               AppButton(
                 text: AppStrings.pendingRefundYesReturned,
-                variant: AppButtonVariant.primary,
+                variant: AppButtonVariant.success,
                 isLoading: busy,
                 onPressed: busy ? null : onYes,
               ),

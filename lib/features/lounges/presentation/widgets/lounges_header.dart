@@ -32,11 +32,14 @@ class LoungesHeader extends StatelessWidget {
       context: context,
       builder: (diagContext) => BlocConsumer<LoungeCubit, LoungeState>(
         bloc: cubit,
+        buildWhen: (a, b) => a.status != b.status,
+        listenWhen: (a, b) =>
+            a.status != b.status || a.errorMessage != b.errorMessage,
         listener: (context, state) {
           if (state.status == LoungeStatus.failure) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text(state.errorMessage ?? AppStrings.error),
+                content: Text(AppStrings.actionFailed),
                 backgroundColor: AppColorTokens.of(context).danger,
               ),
             );

@@ -1,3 +1,4 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -43,7 +44,7 @@ class _EditAdminDialogState extends State<EditAdminDialog> {
   }
 
   void _submit() {
-    if (_formKey.currentState!.validate()) {
+    if (_formKey.currentState?.validate() == true) {
       widget.onSave?.call(_nameController.text, _emailController.text);
     }
   }
@@ -60,7 +61,7 @@ class _EditAdminDialogState extends State<EditAdminDialog> {
           variant: AppButtonVariant.outlined,
           onPressed: () => Navigator.pop(context),
         ),
-        SizedBox(width: 16.w),
+        SizedBox(width: AppSpacingTokens.s16.w),
         AppButton(
           text: AppStrings.saveChanges,
           isLoading: widget.isLoading,
@@ -78,7 +79,7 @@ class _EditAdminDialogState extends State<EditAdminDialog> {
               validator: (val) =>
                   val == null || val.isEmpty ? AppStrings.fieldRequired : null,
             ),
-            SizedBox(height: 16.h),
+            SizedBox(height: AppSpacingTokens.s16.h),
             AppTextField(
               label: AppStrings.email,
               controller: _emailController,

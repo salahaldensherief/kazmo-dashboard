@@ -1,6 +1,9 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_component_tokens.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
 import 'package:kazmo_dashboard/art_core/app_strings.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:kazmo_dashboard/art_core/widgets/app_text.dart';
@@ -14,11 +17,45 @@ class ShiftKpiCards extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
     if (shifts.any((s) => !s.financialsVisible) ||
         activeShift?.financialsVisible == false) {
-      return Text(AppStrings.shiftFinancialsWithheld);
+      final colors = AppColorTokens.of(context);
+      return Padding(
+        padding: const EdgeInsetsDirectional.only(bottom: AppSpacingTokens.s16),
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacingTokens.s16,
+            vertical: AppSpacingTokens.s12,
+          ),
+          decoration: BoxDecoration(
+            color: colors.surfaceSubtle,
+            borderRadius: AppRadiusTokens.controlBorderRadius,
+            border: Border.all(color: colors.border),
+          ),
+          child: Row(
+            children: [
+              Icon(
+                Icons.visibility_off_outlined,
+                color: colors.inkSecondary,
+                size: AppComponentTokens.buttonIconSize,
+              ),
+              const SizedBox(width: AppSpacingTokens.s12),
+              Expanded(
+                child: AppText(
+                  AppStrings.shiftFinancialsWithheld,
+                  style: AppTypographyTokens.body(
+                    color: colors.inkSecondary,
+                    isArabic: Directionality.of(context) == TextDirection.rtl,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
     }
-    EasyLocalization.of(context);
     double totalRev = 0.0;
     double totalCash = 0.0;
     double totalDigital = 0.0;
@@ -38,7 +75,7 @@ class ShiftKpiCards extends StatelessWidget {
     }
 
     final bool isHealthy = totalDiscrepancy >= 0;
-    final width = MediaQuery.sizeOf(context).width;
+
     final cards = _buildCardsList(
       context,
       totalRev,
@@ -50,55 +87,32 @@ class ShiftKpiCards extends StatelessWidget {
       isHealthy,
     );
 
-    if (width < 600) {
-      return Container(
-        margin: EdgeInsets.only(bottom: 20.h),
-        child: GridView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            crossAxisSpacing: 10.w,
-            mainAxisSpacing: 10.h,
-            mainAxisExtent: 148.h,
-          ),
-          itemCount: cards.length,
-          itemBuilder: (context, index) => cards[index],
-        ),
-      );
-    } else if (width < 1200) {
-      return Container(
-        margin: EdgeInsets.only(bottom: 20.h),
-        child: GridView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 3,
-            crossAxisSpacing: 12.w,
-            mainAxisSpacing: 12.h,
-            mainAxisExtent: 148.h,
-          ),
-          itemCount: cards.length,
-          itemBuilder: (context, index) => cards[index],
-        ),
-      );
-    } else {
-      return Container(
-        margin: EdgeInsets.only(bottom: 20.h),
-        child: Row(
-          children: cards
-              .map(
-                (card) => Expanded(
-                  child: Container(
-                    margin: EdgeInsets.symmetric(horizontal: 5.w),
-                    child: card,
-                  ),
-                ),
-              )
-              .toList(),
-        ),
-      );
-    }
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(bottom: AppSpacingTokens.s16),
+      child: LayoutBuilder(
+        builder: (context, box) {
+          const gap = AppSpacingTokens.s12;
+          final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
+          final available = (box.maxWidth + gap) / scale;
+          final columns =
+              available >= 6 * (AppComponentTokens.metricMinWidth + gap)
+              ? 6
+              : available >= 3 * (AppComponentTokens.metricMinWidth + gap)
+              ? 3
+              : available >= AppComponentTokens.tableCardWidth
+              ? 2
+              : 1;
+          final width = (box.maxWidth - gap * (columns - 1)) / columns;
+          return Wrap(
+            spacing: gap,
+            runSpacing: gap,
+            children: [
+              for (final card in cards) SizedBox(width: width, child: card),
+            ],
+          );
+        },
+      ),
+    );
   }
 
   List<Widget> _buildCardsList(
@@ -112,21 +126,22 @@ class ShiftKpiCards extends StatelessWidget {
     bool isHealthy,
   ) {
     final colors = AppColorTokens.of(context);
+    final current = activeShift;
     return [
       // 1. Current Active Shift Card
       _buildCard(
         context: context,
         title: AppStrings.currentShift,
-        value: activeShift != null
-            ? (activeShift!.cashierName ?? AppStrings.active)
+        value: current != null
+            ? (current.cashierName ?? AppStrings.active)
             : AppStrings.noActiveShiftTitle,
-        subtitle: activeShift != null
+        subtitle: current != null
             ? AppStrings.startingCashLabel(
-                '${activeShift!.startingCash.toStringAsFixed(0)} ${AppStrings.egp}',
+                '${current.startingCash.toStringAsFixed(0)} ${AppStrings.egp}',
               )
-            : AppStrings.clickToOpen,
+            : AppStrings.inactive,
         icon: Icons.account_circle_outlined,
-        color: activeShift != null ? colors.success : colors.inkSecondary,
+        color: current != null ? colors.success : colors.inkSecondary,
       ),
 
       // 2. Total Revenue Card
@@ -195,7 +210,7 @@ class ShiftKpiCards extends StatelessWidget {
   }) {
     final colors = AppColorTokens.of(context);
     return Container(
-      padding: EdgeInsets.all(16.r),
+      padding: const EdgeInsets.all(AppSpacingTokens.s12),
       decoration: BoxDecoration(
         color: colors.surface,
         gradient: colors.isDark
@@ -203,16 +218,16 @@ class ShiftKpiCards extends StatelessWidget {
             : LinearGradient(
                 colors: [
                   colors.surface,
-                  Color.lerp(colors.surface, color, 0.045)!,
+                  Color.lerp(colors.surface, color, 0.045) ?? colors.surface,
                 ],
                 begin: AlignmentDirectional.topStart,
                 end: AlignmentDirectional.bottomEnd,
               ),
-        borderRadius: BorderRadius.circular(14.r),
+        borderRadius: AppRadiusTokens.cardBorderRadius,
         border: Border.all(
           color: colors.isDark
               ? colors.border
-              : Color.lerp(colors.border, color, 0.22)!,
+              : Color.lerp(colors.border, color, 0.22) ?? colors.border,
         ),
         boxShadow: colors.cardShadow,
       ),
@@ -223,41 +238,40 @@ class ShiftKpiCards extends StatelessWidget {
           Row(
             children: [
               Container(
-                padding: EdgeInsets.all(8.r),
+                padding: const EdgeInsets.all(AppSpacingTokens.s8),
                 decoration: BoxDecoration(
                   color: color.withValues(alpha: 0.14),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(icon, color: color, size: 20.r),
+                child: Icon(icon, color: color, size: AppSpacingTokens.s16),
               ),
-              SizedBox(width: 10.w),
+              const SizedBox(width: AppSpacingTokens.s8),
               Expanded(
-                child: AppText.body(
+                child: AppText(
                   title,
-                  color: colors.inkSecondary,
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.bold,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
+                  style: AppTypographyTokens.label(
+                    color: colors.ink2,
+                    isArabic: Directionality.of(context) == TextDirection.rtl,
+                  ),
                 ),
               ),
             ],
           ),
-          SizedBox(height: 10.h),
-          AppText.heading(
+          const SizedBox(height: AppSpacingTokens.s8),
+          AppText(
             value,
-            fontSize: 18.sp,
-            color: colors.ink,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+            style: AppTypographyTokens.price(
+              color: colors.ink,
+              isArabic: Directionality.of(context) == TextDirection.rtl,
+            ),
           ),
-          SizedBox(height: 4.h),
-          AppText.body(
+          const SizedBox(height: AppSpacingTokens.s4),
+          AppText(
             subtitle,
-            color: colors.inkSecondary,
-            fontSize: 11.sp,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+            style: AppTypographyTokens.caption(
+              color: colors.ink2,
+              isArabic: Directionality.of(context) == TextDirection.rtl,
+            ),
           ),
         ],
       ),

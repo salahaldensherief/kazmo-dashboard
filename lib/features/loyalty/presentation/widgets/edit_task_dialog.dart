@@ -142,7 +142,9 @@ class _EditTaskDialogState extends State<EditTaskDialog> {
                 if (val == null || val.trim().isEmpty) {
                   return AppStrings.fieldRequired;
                 }
-                if (int.tryParse(val) == null) return AppStrings.invalidNumber;
+                if ((int.tryParse(val.trim()) ?? 0) <= 0) {
+                  return AppStrings.invalidNumber;
+                }
                 return null;
               },
             ),
@@ -151,14 +153,27 @@ class _EditTaskDialogState extends State<EditTaskDialog> {
             // Active status toggle
             SwitchListTile(
               value: _isActive,
-              activeThumbColor: AppColorTokens.of(context).accentInk,
+              activeThumbColor: AppColorTokens.of(context).success,
+              inactiveThumbColor: AppColorTokens.of(context).danger,
               title: AppText.body(AppStrings.taskStatus),
               subtitle: AppText.body(
                 _isActive ? AppStrings.active : AppStrings.inactive,
                 fontSize: 12.sp,
                 color: AppColorTokens.of(context).ink2,
               ),
-              onChanged: (val) => setState(() => _isActive = val),
+              onChanged: (val) async {
+                if (!val) {
+                  final ok = await AppDialog.confirm(
+                    context: context,
+                    title: AppStrings.inactive,
+                    message: '${AppStrings.inactive}?',
+                    confirmText: AppStrings.inactive,
+                    confirmColor: AppColorTokens.of(context).danger,
+                  );
+                  if (!mounted || ok != true) return;
+                }
+                setState(() => _isActive = val);
+              },
             ),
           ],
         ),

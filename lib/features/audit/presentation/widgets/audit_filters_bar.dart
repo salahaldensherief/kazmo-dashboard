@@ -1,6 +1,8 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../../../art_core/theme/app_component_tokens.dart';
+import '../../../../art_core/theme/app_radius_tokens.dart';
+import '../../../../art_core/theme/app_spacing_tokens.dart';
 import '../../../../art_core/app_strings.dart';
 import '../../../../art_core/theme/app_typography_tokens.dart';
 import '../../../../art_core/theme/app_color_tokens.dart';
@@ -80,17 +82,19 @@ class _AuditFiltersBarState extends State<AuditFiltersBar> {
 
   Future<void> _pickDateRange(BuildContext context) async {
     final now = DateTime.now();
+    final start = widget.startDate;
+    final end = widget.endDate;
     final picked = await showDateRangePicker(
       context: context,
       firstDate: DateTime(2023),
       lastDate: now,
-      initialDateRange: widget.startDate != null && widget.endDate != null
-          ? DateTimeRange(start: widget.startDate!, end: widget.endDate!)
+      initialDateRange: start != null && end != null
+          ? DateTimeRange(start: start, end: end)
           : null,
       builder: (ctx, child) {
         return Theme(
           data: Theme.of(context),
-          child: child!,
+          child: child ?? const SizedBox.shrink(),
         );
       },
     );
@@ -116,228 +120,255 @@ class _AuditFiltersBarState extends State<AuditFiltersBar> {
     EasyLocalization.of(context);
     final colors = AppColorTokens.of(context);
     return Container(
-      padding: EdgeInsets.all(16.r),
+      padding: const EdgeInsets.all(AppSpacingTokens.s16),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(12.r),
+        borderRadius: BorderRadius.circular(AppRadiusTokens.card),
         border: Border.all(color: colors.border),
         boxShadow: colors.cardShadow,
       ),
-      child: Wrap(
-        spacing: 12.w,
-        runSpacing: 12.h,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          // Search Booking ID
-          SizedBox(
-            width: 180.w,
-            child: AppTextField(
-              controller: _bookingIdController,
-              hintText: AppStrings.searchBookingId,
-              fontSize: 12.sp,
-              prefixIcon: Icons.search_rounded,
-              contentPadding: EdgeInsets.symmetric(
-                horizontal: 10.w,
-                vertical: 8.h,
-              ),
-              onFieldSubmitted: (val) {
-                widget.onFilterChanged(
-                  bookingId: val.trim().isEmpty ? null : val.trim(),
-                  entityType: widget.selectedEntityType,
-                  severity: widget.selectedSeverity,
-                  userId: widget.selectedUserId,
-                  startDate: widget.startDate,
-                  endDate: widget.endDate,
-                );
-              },
-            ),
-          ),
+      child: LayoutBuilder(
+        builder: (context, box) {
+          const gap = AppSpacingTokens.s12;
+          final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
+          final preferred = AppComponentTokens.filterFieldWidth * scale;
+          final fieldWidth = box.maxWidth < 2 * preferred + gap
+              ? box.maxWidth
+              : box.maxWidth < 4 * preferred + 3 * gap
+              ? (box.maxWidth - gap) / 2
+              : preferred;
+          return Wrap(
+            spacing: gap,
+            runSpacing: gap,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              // Search Booking ID
+              SizedBox(
+                width: fieldWidth,
+                child: AppTextField(
+                  controller: _bookingIdController,
+                  hintText: AppStrings.searchBookingId,
 
-          // Search User
-          SizedBox(
-            width: 160.w,
-            child: AppTextField(
-              controller: _userController,
-              hintText: AppStrings.searchUser,
-              fontSize: 12.sp,
-              prefixIcon: Icons.person_search_rounded,
-              contentPadding: EdgeInsets.symmetric(
-                horizontal: 10.w,
-                vertical: 8.h,
-              ),
-              onFieldSubmitted: (val) {
-                widget.onFilterChanged(
-                  userId: val.trim().isEmpty ? null : val.trim(),
-                  entityType: widget.selectedEntityType,
-                  severity: widget.selectedSeverity,
-                  bookingId: widget.searchBookingId,
-                  startDate: widget.startDate,
-                  endDate: widget.endDate,
-                );
-              },
-            ),
-          ),
-
-          // Entity Type Filter
-          DropdownButtonHideUnderline(
-            child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
-              decoration: BoxDecoration(
-                color: colors.surfaceSunken,
-                borderRadius: BorderRadius.circular(8.r),
-                border: Border.all(color: colors.border),
-              ),
-              child: DropdownButton<String>(
-                value: widget.selectedEntityType ?? 'all',
-                dropdownColor: colors.surface,
-                iconEnabledColor: colors.inkSecondary,
-                style: TextStyle(
-                  color: colors.ink,
-                  fontSize: 12.sp,
-                  fontFamily: AppTypographyTokens.uiFontFamily,
+                  prefixIcon: Icons.search_rounded,
+                  contentPadding: const EdgeInsetsDirectional.symmetric(
+                    horizontal: AppSpacingTokens.s12,
+                    vertical: AppSpacingTokens.s8,
+                  ),
+                  onFieldSubmitted: (val) {
+                    widget.onFilterChanged(
+                      bookingId: val.trim().isEmpty ? null : val.trim(),
+                      entityType: widget.selectedEntityType,
+                      severity: widget.selectedSeverity,
+                      userId: widget.selectedUserId,
+                      startDate: widget.startDate,
+                      endDate: widget.endDate,
+                    );
+                  },
                 ),
-                items: [
-                  DropdownMenuItem(
-                    value: 'all',
-                    child: Text(AppStrings.allEntities),
+              ),
+
+              // Search User
+              SizedBox(
+                width: fieldWidth,
+                child: AppTextField(
+                  controller: _userController,
+                  hintText: AppStrings.searchUser,
+
+                  prefixIcon: Icons.person_search_rounded,
+                  contentPadding: const EdgeInsetsDirectional.symmetric(
+                    horizontal: AppSpacingTokens.s12,
+                    vertical: AppSpacingTokens.s8,
                   ),
-                  DropdownMenuItem(
-                    value: 'booking',
-                    child: Text(AppStrings.bookingEntity),
+                  onFieldSubmitted: (val) {
+                    widget.onFilterChanged(
+                      userId: val.trim().isEmpty ? null : val.trim(),
+                      entityType: widget.selectedEntityType,
+                      severity: widget.selectedSeverity,
+                      bookingId: widget.searchBookingId,
+                      startDate: widget.startDate,
+                      endDate: widget.endDate,
+                    );
+                  },
+                ),
+              ),
+
+              // Entity Type Filter
+              SizedBox(
+                width: fieldWidth,
+                child: DropdownButtonHideUnderline(
+                  child: Container(
+                    padding: const EdgeInsetsDirectional.symmetric(
+                      horizontal: AppSpacingTokens.s12,
+                      vertical: AppSpacingTokens.s4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: colors.surfaceSunken,
+                      borderRadius: BorderRadius.circular(
+                        AppRadiusTokens.control,
+                      ),
+                      border: Border.all(color: colors.border),
+                    ),
+                    child: DropdownButton<String>(
+                      isExpanded: true,
+                      value: widget.selectedEntityType ?? 'all',
+                      dropdownColor: colors.surface,
+                      iconEnabledColor: colors.inkSecondary,
+                      style: AppTypographyTokens.body(
+                        color: colors.ink,
+                        isArabic:
+                            Directionality.of(context) == TextDirection.rtl,
+                      ),
+                      items: [
+                        DropdownMenuItem(
+                          value: 'all',
+                          child: Text(AppStrings.allEntities),
+                        ),
+                        DropdownMenuItem(
+                          value: 'booking',
+                          child: Text(AppStrings.bookingEntity),
+                        ),
+                        DropdownMenuItem(
+                          value: 'shift',
+                          child: Text(AppStrings.shiftEntity),
+                        ),
+                        DropdownMenuItem(
+                          value: 'room',
+                          child: Text(AppStrings.roomEntity),
+                        ),
+                        DropdownMenuItem(
+                          value: 'payout',
+                          child: Text('payout_entity'.tr()),
+                        ),
+                        DropdownMenuItem(
+                          value: 'tournament',
+                          child: Text('tournament_entity'.tr()),
+                        ),
+                        DropdownMenuItem(
+                          value: 'system',
+                          child: Text(AppStrings.systemEntity),
+                        ),
+                        DropdownMenuItem(
+                          value: 'lounge',
+                          child: Text(AppStrings.loungeEntity),
+                        ),
+                        DropdownMenuItem(
+                          value: 'user',
+                          child: Text(AppStrings.userEntity),
+                        ),
+                      ],
+                      onChanged: (val) {
+                        widget.onFilterChanged(
+                          entityType: val == 'all' ? null : val,
+                          severity: widget.selectedSeverity,
+                          userId: widget.selectedUserId,
+                          bookingId: widget.searchBookingId,
+                          startDate: widget.startDate,
+                          endDate: widget.endDate,
+                        );
+                      },
+                    ),
                   ),
-                  DropdownMenuItem(
-                    value: 'shift',
-                    child: Text(AppStrings.shiftEntity),
+                ),
+              ),
+
+              // Severity Filter
+              SizedBox(
+                width: fieldWidth,
+                child: DropdownButtonHideUnderline(
+                  child: Container(
+                    padding: const EdgeInsetsDirectional.symmetric(
+                      horizontal: AppSpacingTokens.s12,
+                      vertical: AppSpacingTokens.s4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: colors.surfaceSunken,
+                      borderRadius: BorderRadius.circular(
+                        AppRadiusTokens.control,
+                      ),
+                      border: Border.all(color: colors.border),
+                    ),
+                    child: DropdownButton<String>(
+                      isExpanded: true,
+                      value: widget.selectedSeverity ?? 'all',
+                      dropdownColor: colors.surface,
+                      iconEnabledColor: colors.inkSecondary,
+                      style: AppTypographyTokens.body(
+                        color: colors.ink,
+                        isArabic:
+                            Directionality.of(context) == TextDirection.rtl,
+                      ),
+                      items: [
+                        DropdownMenuItem(
+                          value: 'all',
+                          child: Text(AppStrings.allSeverities),
+                        ),
+                        DropdownMenuItem(
+                          value: 'critical',
+                          child: Text(AppStrings.severityCritical),
+                        ),
+                        DropdownMenuItem(
+                          value: 'warning',
+                          child: Text(AppStrings.severityWarning),
+                        ),
+                        DropdownMenuItem(
+                          value: 'info',
+                          child: Text(AppStrings.severityInfo),
+                        ),
+                      ],
+                      onChanged: (val) {
+                        widget.onFilterChanged(
+                          severity: val == 'all' ? null : val,
+                          entityType: widget.selectedEntityType,
+                          userId: widget.selectedUserId,
+                          bookingId: widget.searchBookingId,
+                          startDate: widget.startDate,
+                          endDate: widget.endDate,
+                        );
+                      },
+                    ),
                   ),
-                  DropdownMenuItem(
-                    value: 'room',
-                    child: Text(AppStrings.roomEntity),
-                  ),
-                  DropdownMenuItem(
-                    value: 'payout',
-                    child: Text('payout_entity'.tr()),
-                  ),
-                  DropdownMenuItem(
-                    value: 'tournament',
-                    child: Text('tournament_entity'.tr()),
-                  ),
-                  DropdownMenuItem(
-                    value: 'system',
-                    child: Text(AppStrings.systemEntity),
-                  ),
-                  DropdownMenuItem(
-                    value: 'lounge',
-                    child: Text(AppStrings.loungeEntity),
-                  ),
-                  DropdownMenuItem(
-                    value: 'user',
-                    child: Text(AppStrings.userEntity),
-                  ),
-                ],
-                onChanged: (val) {
-                  widget.onFilterChanged(
-                    entityType: val == 'all' ? null : val,
-                    severity: widget.selectedSeverity,
-                    userId: widget.selectedUserId,
-                    bookingId: widget.searchBookingId,
-                    startDate: widget.startDate,
-                    endDate: widget.endDate,
-                  );
+                ),
+              ), // Period Date Range Picker
+              AppButton(
+                text: (widget.startDate != null && widget.endDate != null)
+                    ? '${widget.startDate?.day}/${widget.startDate?.month} - ${widget.endDate?.day}/${widget.endDate?.month}'
+                    : AppStrings.period,
+                icon: Icons.date_range_rounded,
+                variant: AppButtonVariant.outlined,
+                foregroundColor: colors.ink,
+                backgroundColor: colors.surfaceSunken,
+
+                onPressed: () => _pickDateRange(context),
+              ),
+
+              // Reset Filters Button
+              IconButton(
+                icon: Icon(
+                  Icons.restart_alt_rounded,
+                  color: colors.inkSecondary,
+                  size: AppComponentTokens.buttonIconSize,
+                ),
+                tooltip: AppStrings.resetFilters,
+                onPressed: () {
+                  _bookingIdController.clear();
+                  _userController.clear();
+                  widget.onReset();
                 },
               ),
-            ),
-          ),
 
-          // Severity Filter
-          DropdownButtonHideUnderline(
-            child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
-              decoration: BoxDecoration(
-                color: colors.surfaceSunken,
-                borderRadius: BorderRadius.circular(8.r),
-                border: Border.all(color: colors.border),
+              // Export CSV Button
+              AppButton(
+                text: widget.isExporting
+                    ? AppStrings.exportingCsv
+                    : AppStrings.exportCsv,
+                icon: Icons.file_download_outlined,
+                isLoading: widget.isExporting,
+                variant: AppButtonVariant.outlined,
+                onPressed: widget.isExporting ? null : widget.onExportCsv,
               ),
-              child: DropdownButton<String>(
-                value: widget.selectedSeverity ?? 'all',
-                dropdownColor: colors.surface,
-                iconEnabledColor: colors.inkSecondary,
-                style: TextStyle(
-                  color: colors.ink,
-                  fontSize: 12.sp,
-                  fontFamily: AppTypographyTokens.uiFontFamily,
-                ),
-                items: [
-                  DropdownMenuItem(
-                    value: 'all',
-                    child: Text(AppStrings.allSeverities),
-                  ),
-                  DropdownMenuItem(
-                    value: 'critical',
-                    child: Text(AppStrings.severityCritical),
-                  ),
-                  DropdownMenuItem(
-                    value: 'warning',
-                    child: Text(AppStrings.severityWarning),
-                  ),
-                  DropdownMenuItem(
-                    value: 'info',
-                    child: Text(AppStrings.severityInfo),
-                  ),
-                ],
-                onChanged: (val) {
-                  widget.onFilterChanged(
-                    severity: val == 'all' ? null : val,
-                    entityType: widget.selectedEntityType,
-                    userId: widget.selectedUserId,
-                    bookingId: widget.searchBookingId,
-                    startDate: widget.startDate,
-                    endDate: widget.endDate,
-                  );
-                },
-              ),
-            ),
-          ),
-
-          // Period Date Range Picker
-          AppButton(
-            text: (widget.startDate != null && widget.endDate != null)
-                ? '${widget.startDate?.day}/${widget.startDate?.month} - ${widget.endDate?.day}/${widget.endDate?.month}'
-                : AppStrings.period,
-            icon: Icons.date_range_rounded,
-            variant: AppButtonVariant.outlined,
-            foregroundColor: colors.ink,
-            backgroundColor: colors.surfaceSunken,
-            height: 38.h,
-            fontSize: 12.sp,
-            onPressed: () => _pickDateRange(context),
-          ),
-
-          // Reset Filters Button
-          IconButton(
-            icon: Icon(
-              Icons.restart_alt_rounded,
-              color: colors.inkSecondary,
-              size: 20.r,
-            ),
-            tooltip: AppStrings.resetFilters,
-            onPressed: () {
-              _bookingIdController.clear();
-              _userController.clear();
-              widget.onReset();
-            },
-          ),
-
-          // Export CSV Button
-          AppButton(
-            text: widget.isExporting
-                ? AppStrings.exportingCsv
-                : AppStrings.exportCsv,
-            icon: Icons.file_download_outlined,
-            isLoading: widget.isExporting,
-            variant: AppButtonVariant.outlined,
-            onPressed: widget.isExporting ? null : widget.onExportCsv,
-          ),
-        ],
+            ],
+          );
+        },
       ),
     );
   }

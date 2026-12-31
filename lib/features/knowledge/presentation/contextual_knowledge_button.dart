@@ -129,7 +129,7 @@ class ContextualKnowledgeButton extends StatelessWidget {
   String? _tryReadRouterPath(BuildContext context) {
     try {
       return GoRouterState.of(context).uri.path;
-    } catch (_) {
+    } on Object catch (_) {
       return null;
     }
   }
@@ -153,7 +153,8 @@ class ContextualKnowledgeButton extends StatelessWidget {
     final path = _tryReadRouterPath(context);
     if (path == null ||
         !path.startsWith('/lounge-admin/') ||
-        path == RouterKeys.loungeAdminKnowledge) {
+        path == RouterKeys.loungeAdminKnowledge ||
+        path == RouterKeys.loungeAdminSupport) {
       return const SizedBox.shrink();
     }
 

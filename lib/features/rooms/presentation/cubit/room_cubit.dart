@@ -272,7 +272,8 @@ class RoomCubit extends Cubit<RoomState> with RealtimeWatcherMixin<RoomState> {
   }
 
   Future<void> deleteRoom(String roomId) async {
-    if (!_containsCurrentRoom(roomId)) return;
+    final loungeId = watchedEntityId;
+    if (loungeId == null || !_containsCurrentRoom(roomId)) return;
     final generation = watchGeneration;
     emit(state.copyWith(status: RoomStatus.loading));
     final result = await _repository.deleteRoom(roomId);
@@ -289,7 +290,7 @@ class RoomCubit extends Cubit<RoomState> with RealtimeWatcherMixin<RoomState> {
       (_) => null,
     );
     if (result.isRight()) {
-      await _refreshAfterSave(watchedEntityId!, generation);
+      await _refreshAfterSave(loungeId, generation);
     }
   }
 }

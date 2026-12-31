@@ -151,12 +151,12 @@ class _KycInspectionDialogState extends State<KycInspectionDialog> {
             children: [
               AppButton(
                 text: AppStrings.reject,
-                variant: AppButtonVariant.outlined,
+                variant: AppButtonVariant.danger,
                 onPressed: busy ? null : () => _reject(context),
               ),
               AppButton(
                 text: AppStrings.approve,
-                variant: AppButtonVariant.primary,
+                variant: AppButtonVariant.success,
                 isLoading: busy,
                 onPressed: busy ? null : () => _decide(context, true),
               ),

@@ -4,6 +4,6 @@ String marketingMessage(String? code) => switch (code) {
   'promotion_not_found' ||
   'promotion_permission_denied' ||
   'promotion_session_expired' ||
-  'promotion_invalid_details' => code!.tr(),
+  'promotion_invalid_details' => (code ?? 'promotion_operation_failed').tr(),
   _ => 'promotion_operation_failed'.tr(),
 };

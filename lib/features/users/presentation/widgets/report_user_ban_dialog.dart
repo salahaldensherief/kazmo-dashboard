@@ -1,3 +1,4 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -85,7 +86,7 @@ class _ReportUserBanDialogState extends State<ReportUserBanDialog> {
               variant: AppButtonVariant.outlined,
               onPressed: () => Navigator.of(context).pop(),
             ),
-            SizedBox(width: 12.w),
+            SizedBox(width: AppSpacingTokens.s12.w),
             AppButton(
               text: state.isSubmitting
                   ? AppStrings.sending
@@ -113,7 +114,8 @@ class _ReportUserBanDialogState extends State<ReportUserBanDialog> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (widget.userName != null && widget.userName!.isNotEmpty) ...[
+                if (widget.userName != null &&
+                    (widget.userName?.isNotEmpty ?? false)) ...[
                   Text(
                     AppStrings.customerLabel(widget.userName ?? ''),
                     style: TextStyle(
@@ -121,7 +123,7 @@ class _ReportUserBanDialogState extends State<ReportUserBanDialog> {
                       fontSize: 13.sp,
                     ),
                   ),
-                  SizedBox(height: 16.h),
+                  SizedBox(height: AppSpacingTokens.s16.h),
                 ],
                 Text(
                   AppStrings.mainBanReason,
@@ -131,7 +133,7 @@ class _ReportUserBanDialogState extends State<ReportUserBanDialog> {
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                SizedBox(height: 8.h),
+                SizedBox(height: AppSpacingTokens.s8.h),
                 DropdownButtonFormField<String>(
                   initialValue: _selectedReason,
                   dropdownColor: AppColorTokens.of(context).surface,
@@ -167,7 +169,7 @@ class _ReportUserBanDialogState extends State<ReportUserBanDialog> {
                     if (val != null) setState(() => _selectedReason = val);
                   },
                 ),
-                SizedBox(height: 16.h),
+                SizedBox(height: AppSpacingTokens.s16.h),
                 AppTextField(
                   label: AppStrings.evidenceDetailsOptional,
                   controller: _evidenceController,

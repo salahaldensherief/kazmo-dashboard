@@ -103,20 +103,34 @@ class SessionOperationsRemoteHelper {
       throw const FormatException('Invalid booking UUID for extension review');
     }
 
-    final response = isApproved
-        ? await supabaseClient.rpc(
-            'approve_booking_extension',
-            params: {'p_booking_id': cleanBookingId, 'p_additional_cost': null},
-          )
-        : await supabaseClient.rpc(
-            'reject_booking_extension',
-            params: {
-              'p_booking_id': cleanBookingId,
-              'p_reason': reason ?? 'لا يوجد وقت متاح بعد الحجز الحالي',
-            },
-          );
-    if (response is! Map || response['success'] != true) {
-      throw const FormatException('Extension review acknowledgement missing');
+    try {
+      final response = isApproved
+          ? await supabaseClient.rpc(
+              'approve_booking_extension',
+              params: {
+                'p_booking_id': cleanBookingId,
+                'p_additional_cost': null,
+              },
+            )
+          : await supabaseClient.rpc(
+              'reject_booking_extension',
+              params: {
+                'p_booking_id': cleanBookingId,
+                'p_reason': reason ?? 'لا يوجد وقت متاح بعد الحجز الحالي',
+              },
+            );
+      if (response is! Map || response['success'] != true) {
+        throw const FormatException('Extension review acknowledgement missing');
+      }
+    } catch (e) {
+      final errorStr = e.toString();
+      if (errorStr.contains('BOOKING_EXTENSION_CONFLICT') ||
+          errorStr.contains('23P01')) {
+        throw Exception(
+          'لا يمكن تمديد الحجز لأن هناك حجزاً آخر يبدأ بعد وقت حجزك مباشرة.',
+        );
+      }
+      rethrow;
     }
   }
 

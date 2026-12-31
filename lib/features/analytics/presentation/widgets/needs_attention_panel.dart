@@ -1,11 +1,13 @@
 import 'package:kazmo_dashboard/core/utils/operational_branch.dart';
-import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:kazmo_dashboard/art_core/app_strings.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
 import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
 import 'package:kazmo_dashboard/art_core/widgets/app_section_header.dart';
 import 'package:kazmo_dashboard/core/router/router_keys.dart';
@@ -48,28 +50,30 @@ class NeedsAttentionPanel extends StatelessWidget {
                 return BlocBuilder<ShiftCubit, ShiftState>(
                   buildWhen: (prev, curr) => prev.status != curr.status,
                   builder: (context, shiftState) {
-                    final dataVerified =
-                        bookingState.status == BookingStatusState.success &&
-                        reqState.status == ClientRequestsStatus.success &&
-                        statsState.status == LoungeStatsStatus.success &&
-                        shiftState.status != ShiftStatus.error &&
-                        shiftState.status != ShiftStatus.loading;
+                    final hasLoadFailure =
+                        bookingState.status == BookingStatusState.failure ||
+                        reqState.status == ClientRequestsStatus.failure ||
+                        statsState.status == LoungeStatsStatus.failure ||
+                        shiftState.status == ShiftStatus.error;
+                    final isLoadingData =
+                        !hasLoadFailure &&
+                        (bookingState.status == BookingStatusState.initial ||
+                            bookingState.status == BookingStatusState.loading ||
+                            reqState.status == ClientRequestsStatus.initial ||
+                            reqState.status == ClientRequestsStatus.loading ||
+                            statsState.status == LoungeStatsStatus.initial ||
+                            statsState.status == LoungeStatsStatus.loading ||
+                            shiftState.status == ShiftStatus.loading);
+                    final dataVerified = !hasLoadFailure && !isLoadingData;
                     final bookings = bookingState.bookings;
 
-                    // 1. Pending payment proofs
                     final pendingProofs = bookings
                         .where((booking) => booking.needsPaymentProofReview)
                         .toList();
-
-                    // 2. Unattended client requests
                     final unattendedRequests = reqState.requests
                         .where((r) => !r.isAttended)
                         .toList();
-
-                    // 3. Low stock items
                     final lowStockCount = statsState.stats?.lowStockItems ?? 0;
-
-                    // 4. No active shift for cashier
                     final hasNoActiveShift =
                         isCashier && shiftState.status == ShiftStatus.initial;
 
@@ -80,13 +84,19 @@ class NeedsAttentionPanel extends StatelessWidget {
                         (hasNoActiveShift ? 1 : 0);
 
                     final colors = AppColorTokens.of(context);
+                    final isAllClear = totalAlerts == 0 && dataVerified;
+
+                    if (isAllClear) {
+                      return _AllClearBanner(colors: colors);
+                    }
+
                     return Container(
-                      padding: EdgeInsets.all(20.r),
+                      clipBehavior: Clip.antiAlias,
                       decoration: BoxDecoration(
                         color: colors.surface,
-                        borderRadius: BorderRadius.circular(16.r),
+                        borderRadius: AppRadiusTokens.cardBorderRadius,
                         border: Border.all(
-                          color: totalAlerts > 0
+                          color: totalAlerts > 0 || hasLoadFailure
                               ? colors.warning.withValues(alpha: 0.45)
                               : colors.border,
                         ),
@@ -94,80 +104,111 @@ class NeedsAttentionPanel extends StatelessWidget {
                           ...colors.cardShadow,
                           if (totalAlerts > 0)
                             BoxShadow(
-                              color: colors.warning.withValues(alpha: 0.08),
-                              blurRadius: 12,
+                              color: colors.warning.withValues(alpha: 0.1),
+                              blurRadius: 16,
                               offset: const Offset(0, 4),
                             ),
                         ],
                       ),
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          _buildHeader(colors, totalAlerts),
-                          SizedBox(height: 16.h),
-                          if (!dataVerified) ...[
-                            Text(
-                              'dashboard_data_unavailable'.tr(),
-                              style: TextStyle(color: colors.warning),
+                          if (totalAlerts > 0)
+                            Container(
+                              height: 2.5,
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  begin: AlignmentDirectional.centerStart,
+                                  end: AlignmentDirectional.centerEnd,
+                                  colors: [
+                                    colors.warning,
+                                    colors.warning.withValues(alpha: 0.1),
+                                  ],
+                                ),
+                              ),
                             ),
-                            const SizedBox(height: 12),
-                          ],
-                          if (totalAlerts == 0 && dataVerified)
-                            const _AllClearState()
-                          else ...[
-                            if (hasNoActiveShift)
-                              _AttentionTile(
-                                icon: Icons.access_time_filled_outlined,
-                                title: AppStrings.noActiveShiftAlert,
-                                color: colors.warning,
-                                actionText: AppStrings.openShiftNow,
-                                onAction: () => _handleOpenShift(
-                                  context,
-                                  context.operationalLoungeId() ?? '',
-                                ),
-                              ),
-                            if (pendingProofs.isNotEmpty) ...[
-                              if (hasNoActiveShift) SizedBox(height: 10.h),
-                              _AttentionTile(
-                                icon: Icons.receipt_long_outlined,
-                                title: AppStrings.paymentProofsAlert(
-                                  pendingProofs.length,
-                                ),
-                                color: colors.cyan,
-                                actionText: AppStrings.verifyNow,
-                                onAction: () =>
-                                    context.push(RouterKeys.loungeAdminLiveOps),
-                              ),
-                            ],
-                            if (unattendedRequests.isNotEmpty) ...[
-                              if (hasNoActiveShift || pendingProofs.isNotEmpty)
-                                SizedBox(height: 10.h),
-                              _AttentionTile(
-                                icon: Icons.notifications_active_outlined,
-                                title: AppStrings.unattendedRequestsAlert(
-                                  unattendedRequests.length,
-                                ),
-                                color: colors.warning,
-                                actionText: AppStrings.attendNow,
-                                onAction: () =>
-                                    context.push(RouterKeys.loungeAdminLiveOps),
-                              ),
-                            ],
-                            if (lowStockCount > 0) ...[
-                              if (hasNoActiveShift ||
-                                  pendingProofs.isNotEmpty ||
-                                  unattendedRequests.isNotEmpty)
-                                SizedBox(height: 10.h),
-                              _AttentionTile(
-                                icon: Icons.inventory_2_outlined,
-                                title: AppStrings.lowStockAlert(lowStockCount),
-                                color: colors.danger,
-                                actionText: AppStrings.manageStock,
-                                onAction: () =>
-                                    context.push(RouterKeys.loungeAdminExtras),
-                              ),
-                            ],
-                          ],
+                          Padding(
+                            padding: const EdgeInsets.all(AppSpacingTokens.s16),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                _buildHeader(colors, totalAlerts),
+                                const SizedBox(height: AppSpacingTokens.s12),
+                                if (hasLoadFailure) ...[
+                                  Text(
+                                    'dashboard_data_unavailable'.tr(),
+                                    style: TextStyle(color: colors.warning),
+                                  ),
+                                  const SizedBox(height: AppSpacingTokens.s12),
+                                ] else if (isLoadingData) ...[
+                                  const LinearProgressIndicator(),
+                                  if (totalAlerts > 0)
+                                    const SizedBox(
+                                      height: AppSpacingTokens.s12,
+                                    ),
+                                ],
+                                if (hasNoActiveShift)
+                                  _AttentionTile(
+                                    icon: Icons.access_time_filled_outlined,
+                                    title: AppStrings.noActiveShiftAlert,
+                                    color: colors.warning,
+                                    actionText: AppStrings.openShiftNow,
+                                    onAction: () => _handleOpenShift(
+                                      context,
+                                      context.operationalLoungeId() ?? '',
+                                    ),
+                                  ),
+                                if (pendingProofs.isNotEmpty) ...[
+                                  if (hasNoActiveShift)
+                                    const SizedBox(height: 10),
+                                  _AttentionTile(
+                                    icon: Icons.receipt_long_outlined,
+                                    title: AppStrings.paymentProofsAlert(
+                                      pendingProofs.length,
+                                    ),
+                                    color: colors.cyan,
+                                    actionText: AppStrings.verifyNow,
+                                    onAction: () => context.push(
+                                      RouterKeys.loungeAdminLiveOps,
+                                    ),
+                                  ),
+                                ],
+                                if (unattendedRequests.isNotEmpty) ...[
+                                  if (hasNoActiveShift ||
+                                      pendingProofs.isNotEmpty)
+                                    const SizedBox(height: 10),
+                                  _AttentionTile(
+                                    icon: Icons.notifications_active_outlined,
+                                    title: AppStrings.unattendedRequestsAlert(
+                                      unattendedRequests.length,
+                                    ),
+                                    color: colors.warning,
+                                    actionText: AppStrings.attendNow,
+                                    onAction: () => context.push(
+                                      RouterKeys.loungeAdminLiveOps,
+                                    ),
+                                  ),
+                                ],
+                                if (lowStockCount > 0) ...[
+                                  if (hasNoActiveShift ||
+                                      pendingProofs.isNotEmpty ||
+                                      unattendedRequests.isNotEmpty)
+                                    const SizedBox(height: 10),
+                                  _AttentionTile(
+                                    icon: Icons.inventory_2_outlined,
+                                    title: AppStrings.lowStockAlert(
+                                      lowStockCount,
+                                    ),
+                                    color: colors.danger,
+                                    actionText: AppStrings.manageStock,
+                                    onAction: () => context.push(
+                                      RouterKeys.loungeAdminExtras,
+                                    ),
+                                  ),
+                                ],
+                              ],
+                            ),
+                          ),
                         ],
                       ),
                     );
@@ -213,6 +254,122 @@ class NeedsAttentionPanel extends StatelessWidget {
   }
 }
 
+class _AllClearBanner extends StatelessWidget {
+  const _AllClearBanner({required this.colors});
+
+  final AppColorTokens colors;
+
+  @override
+  Widget build(BuildContext context) {
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
+    return Container(
+      padding: const EdgeInsetsDirectional.symmetric(
+        horizontal: AppSpacingTokens.s16,
+        vertical: 14,
+      ),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: AlignmentDirectional.centerStart,
+          end: AlignmentDirectional.centerEnd,
+          colors: [
+            Color.alphaBlend(
+              colors.success.withValues(alpha: colors.isDark ? 0.14 : 0.08),
+              colors.surface,
+            ),
+            colors.surface,
+          ],
+        ),
+        borderRadius: AppRadiusTokens.cardBorderRadius,
+        border: Border.all(
+          color: colors.success.withValues(alpha: colors.isDark ? 0.34 : 0.28),
+        ),
+        boxShadow: colors.cardShadow,
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 40,
+            height: 40,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: AlignmentDirectional.topStart,
+                end: AlignmentDirectional.bottomEnd,
+                colors: [
+                  colors.success.withValues(alpha: colors.isDark ? 0.24 : 0.18),
+                  colors.success.withValues(alpha: 0.08),
+                ],
+              ),
+              shape: BoxShape.circle,
+              border: Border.all(color: colors.success.withValues(alpha: 0.36)),
+            ),
+            child: Icon(
+              Icons.verified_rounded,
+              color: colors.success,
+              size: 20,
+            ),
+          ),
+          const SizedBox(width: AppSpacingTokens.s12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  AppStrings.noPendingActions,
+                  style: AppTypographyTokens.title(
+                    color: colors.ink,
+                    isArabic: isArabic,
+                  ).copyWith(fontSize: 15),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  AppStrings.noPendingActionsSubtitle,
+                  style: AppTypographyTokens.caption(
+                    color: colors.inkSecondary,
+                    isArabic: isArabic,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: AppSpacingTokens.s8),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+            decoration: BoxDecoration(
+              color: colors.successSoft,
+              borderRadius: AppRadiusTokens.pillBorderRadius,
+              border: Border.all(color: colors.success.withValues(alpha: 0.3)),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 7,
+                  height: 7,
+                  decoration: BoxDecoration(
+                    color: colors.success,
+                    shape: BoxShape.circle,
+                  ),
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  AppStrings.systemHealth,
+                  style: TextStyle(
+                    color: colors.success,
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _AttentionTile extends StatelessWidget {
   final IconData icon;
   final String title;
@@ -232,87 +389,47 @@ class _AttentionTile extends StatelessWidget {
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
     final colors = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
+      padding: const EdgeInsetsDirectional.symmetric(
+        horizontal: AppSpacingTokens.s12,
+        vertical: 10,
+      ),
       decoration: BoxDecoration(
-        color: colors.surfaceSunken,
-        borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: color.withValues(alpha: 0.3)),
+        color: colors.surfaceSubtle,
+        borderRadius: AppRadiusTokens.controlBorderRadius,
+        border: Border.all(color: color.withValues(alpha: 0.34)),
       ),
       child: Row(
         children: [
-          Icon(icon, color: color, size: 20.r),
-          SizedBox(width: 10.w),
+          Container(
+            width: 34,
+            height: 34,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: 0.14),
+              borderRadius: BorderRadius.circular(9),
+            ),
+            child: Icon(icon, color: color, size: 18),
+          ),
+          const SizedBox(width: 10),
           Expanded(
             child: Text(
               title,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(
+              style: AppTypographyTokens.label(
                 color: colors.ink,
-                fontSize: 13.sp,
-                fontWeight: FontWeight.w600,
-              ),
+                isArabic: isArabic,
+              ).copyWith(fontWeight: FontWeight.w600),
             ),
           ),
-          SizedBox(width: 10.w),
+          const SizedBox(width: 10),
           AppButton(
             text: actionText,
             variant: AppButtonVariant.outlined,
+            height: 40,
             onPressed: onAction,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _AllClearState extends StatelessWidget {
-  const _AllClearState();
-
-  @override
-  Widget build(BuildContext context) {
-    EasyLocalization.of(context);
-    final colors = AppColorTokens.of(context);
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 12.h),
-      child: Row(
-        children: [
-          Container(
-            padding: EdgeInsets.all(10.r),
-            decoration: BoxDecoration(
-              color: colors.successSoft,
-              shape: BoxShape.circle,
-            ),
-            child: Icon(
-              Icons.task_alt_rounded,
-              color: colors.success,
-              size: 26.r,
-            ),
-          ),
-          SizedBox(width: 14.w),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  AppStrings.noPendingActions,
-                  style: TextStyle(
-                    color: colors.ink,
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                SizedBox(height: 2.h),
-                Text(
-                  AppStrings.noPendingActionsSubtitle,
-                  style: TextStyle(
-                    color: colors.inkSecondary,
-                    fontSize: 12.sp,
-                  ),
-                ),
-              ],
-            ),
           ),
         ],
       ),

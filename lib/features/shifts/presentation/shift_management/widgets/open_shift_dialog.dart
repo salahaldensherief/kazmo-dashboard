@@ -36,7 +36,7 @@ class _OpenShiftDialogState extends State<OpenShiftDialog> {
   }
 
   Future<void> _submit() async {
-    if (_submitting || !_formKey.currentState!.validate()) return;
+    if (_submitting || _formKey.currentState?.validate() != true) return;
     setState(() => _submitting = true);
     try {
       final amount = double.tryParse(_controller.text.trim()) ?? 0.0;

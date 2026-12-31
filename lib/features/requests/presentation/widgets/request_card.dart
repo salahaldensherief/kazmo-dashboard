@@ -1,16 +1,12 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:kazmo_dashboard/art_core/app_strings.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
-import 'package:kazmo_dashboard/art_core/widgets/app_text.dart';
 import 'package:kazmo_dashboard/art_core/widgets/kazmo/kazmo.dart';
-import 'package:kazmo_dashboard/core/utils/app_logger.dart';
 import 'package:kazmo_dashboard/features/analytics/presentation/dashboard_cubit.dart';
 import 'package:kazmo_dashboard/features/requests/domain/entities/client_request_entity.dart';
 import 'package:kazmo_dashboard/features/requests/presentation/client_requests_cubit.dart';
@@ -39,28 +35,28 @@ class RequestCard extends StatelessWidget {
     final isArabic = Directionality.of(context) == TextDirection.rtl;
     final KazmoTone tagTone;
     final Color themeColor;
-    final String typeTagAr;
+    final String typeTag;
 
     if (isCallStaff) {
       tagTone = KazmoTone.warning;
       themeColor = tokens.warning;
-      typeTagAr = AppStrings.callStaff;
+      typeTag = AppStrings.callStaff;
     } else if (isExtension) {
       tagTone = KazmoTone.accent;
       themeColor = tokens.accentInk;
-      typeTagAr = AppStrings.clientRequestedExtension;
+      typeTag = AppStrings.clientRequestedExtension;
     } else if (isCanteen) {
       tagTone = KazmoTone.success;
       themeColor = tokens.success;
-      typeTagAr = AppStrings.canteenOrder;
+      typeTag = AppStrings.canteenOrder;
     } else {
       tagTone = KazmoTone.accent;
       themeColor = tokens.accentInk;
-      typeTagAr = AppStrings.serviceCall;
+      typeTag = AppStrings.serviceCall;
     }
 
-    String descriptionText = request.bodyAr;
-    if (descriptionText.isEmpty || descriptionText == 'طلب من العميل') {
+    String descriptionText = isArabic ? request.bodyAr : request.bodyEn;
+    if (descriptionText.trim().isEmpty || descriptionText == 'طلب من العميل') {
       if (isCallStaff) {
         descriptionText = AppStrings.callStaff;
       } else if (isCanteen) {
@@ -70,12 +66,14 @@ class RequestCard extends StatelessWidget {
       }
     }
 
-    final roomDisplayName = request.roomName ?? AppStrings.roomLabel;
-    final rawUserName = request.userName;
+    final rawRoomName = request.roomName?.trim();
+    final roomDisplayName = (rawRoomName != null && rawRoomName.isNotEmpty)
+        ? rawRoomName
+        : AppStrings.roomLabel;
+    final rawUserName = request.userName?.trim();
     final userDisplayName = (rawUserName != null && rawUserName.isNotEmpty)
         ? rawUserName
         : AppStrings.anonymous;
-    final bookingId = request.bookingId;
 
     return Container(
       decoration: BoxDecoration(
@@ -107,7 +105,7 @@ class RequestCard extends StatelessWidget {
                 children: [
                   Flexible(
                     child: KazmoTag(
-                      label: typeTagAr,
+                      label: typeTag,
                       tone: tagTone,
                       showDot: !request.isAttended,
                     ),
@@ -167,8 +165,6 @@ class RequestCard extends StatelessWidget {
                   note: request.metadata.notes,
                 ),
               ],
-              if (bookingId != null && bookingId.isNotEmpty)
-                _RequestReceiptPreview(bookingId: bookingId),
               SizedBox(height: AppSpacingTokens.s12),
               SizedBox(
                 width: double.infinity,
@@ -182,232 +178,6 @@ class RequestCard extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-class _RequestReceiptPreview extends StatefulWidget {
-  final String bookingId;
-
-  const _RequestReceiptPreview({required this.bookingId});
-
-  @override
-  State<_RequestReceiptPreview> createState() => _RequestReceiptPreviewState();
-}
-
-class _RequestReceiptPreviewState extends State<_RequestReceiptPreview> {
-  String? _receiptUrl;
-  bool _isLoading = true;
-
-  @override
-  void initState() {
-    super.initState();
-    _loadReceipt();
-  }
-
-  Future<void> _loadReceipt() async {
-    try {
-      final res = await Supabase.instance.client
-          .from('bookings')
-          .select('receipt_url')
-          .eq('id', widget.bookingId)
-          .maybeSingle();
-
-      if (res != null && res['receipt_url'] != null) {
-        final rawPath = res['receipt_url'].toString().trim();
-        if (rawPath.isNotEmpty && rawPath != 'null') {
-          if (rawPath.startsWith('http://') || rawPath.startsWith('https://')) {
-            if (mounted) {
-              setState(() {
-                _receiptUrl = rawPath;
-                _isLoading = false;
-              });
-            }
-            return;
-          }
-          final bucketsToTry = [
-            'payment-proofs',
-            'receipts',
-            'booking_receipts',
-            'payment_receipts',
-            'wallets',
-            'payouts',
-            'attachments',
-          ];
-          String cleanPath = rawPath.replaceAll(
-            RegExp(
-              r'^(payment-proofs|receipts|booking_receipts|payment_receipts|wallets)/',
-            ),
-            '',
-          );
-
-          for (final bucket in bucketsToTry) {
-            for (final p in [cleanPath, rawPath]) {
-              try {
-                final url = await Supabase.instance.client.storage
-                    .from(bucket)
-                    .createSignedUrl(p, 3600);
-                if (url.isNotEmpty && !url.contains('error')) {
-                  if (mounted) {
-                    setState(() {
-                      _receiptUrl = url;
-                      _isLoading = false;
-                    });
-                  }
-                  return;
-                }
-              } catch (e) {
-                AppLogger.warning(
-                  'Receipt signed URL generation failed for $bucket/$p: $e',
-                );
-              }
-            }
-          }
-        }
-      }
-    } catch (e) {
-      AppLogger.warning('Receipt image loading error: $e');
-    }
-    if (mounted) setState(() => _isLoading = false);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    EasyLocalization.of(context);
-    if (_isLoading) {
-      return Container(
-        height: 40.h,
-        alignment: Alignment.center,
-        child: SizedBox(
-          width: 16,
-          height: 16,
-          child: CircularProgressIndicator(
-            strokeWidth: 2,
-            color: AppColorTokens.of(context).accentInk,
-          ),
-        ),
-      );
-    }
-
-    if (_receiptUrl == null || _receiptUrl!.isEmpty) {
-      return const SizedBox.shrink();
-    }
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SizedBox(height: 10.h),
-        AppText.body(
-          AppStrings.attachedPaymentReceiptLabel,
-          fontSize: 11.sp,
-          color: AppColorTokens.of(context).accentInk,
-          fontWeight: FontWeight.bold,
-        ),
-        SizedBox(height: 6.h),
-        GestureDetector(
-          onTap: () {
-            showDialog(
-              context: context,
-              builder: (_) => Dialog(
-                backgroundColor: AppColorTokens.of(context).surface,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16.r),
-                ),
-                child: Padding(
-                  padding: EdgeInsets.all(16.r),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          AppText.heading(
-                            AppStrings.paymentTransferReceipt,
-                            fontSize: 16.sp,
-                            color: Colors.white,
-                          ),
-                          IconButton(
-                            icon: Icon(
-                              Icons.close,
-                              color: AppColorTokens.of(context).ink2,
-                            ),
-                            onPressed: () => Navigator.pop(context),
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 12.h),
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(12.r),
-                        child: Image.network(
-                          _receiptUrl!,
-                          fit: BoxFit.contain,
-                          errorBuilder: (_, _, _) =>
-                              Icon(Icons.broken_image, color: Colors.red),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            );
-          },
-          child: Container(
-            height: 90.h,
-            width: double.infinity,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10.r),
-              border: Border.all(
-                color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.4),
-              ),
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(10.r),
-              child: Stack(
-                children: [
-                  Positioned.fill(
-                    child: Image.network(
-                      _receiptUrl!,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, _, _) => Center(
-                        child: Icon(Icons.broken_image, color: Colors.red),
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    bottom: 6,
-                    left: 6,
-                    child: Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 8.w,
-                        vertical: 3.h,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Colors.black.withValues(alpha: 0.75),
-                        borderRadius: BorderRadius.circular(6.r),
-                      ),
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.zoom_in_rounded,
-                            color: AppColorTokens.of(context).accentInk,
-                            size: 14.sp,
-                          ),
-                          SizedBox(width: 4.w),
-                          AppText.body(
-                            AppStrings.zoomPaymentReceipt,
-                            fontSize: 10.sp,
-                            color: Colors.white,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ],
     );
   }
 }

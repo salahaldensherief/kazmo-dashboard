@@ -244,7 +244,9 @@ class _SuperAdminPayoutsPageState extends State<SuperAdminPayoutsPage>
       0,
       (sum, row) =>
           sum +
-          ((row['total_amount'] ?? row['amount'] ?? 0) as num).toDouble(),
+          ((row['pending_amount'] ?? row['total_amount'] ?? row['amount'] ?? 0)
+                  as num)
+              .toDouble(),
     );
     final paidTotal = _allPayouts
         .where((p) => p['status'] == 'paid')

@@ -1,3 +1,5 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -69,7 +71,7 @@ class UpsellRuleCard extends StatelessWidget {
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.04),
+            color: AppColorTokens.of(context).scrim.withValues(alpha: 0.04),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -85,7 +87,9 @@ class UpsellRuleCard extends StatelessWidget {
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
                 decoration: BoxDecoration(
-                  color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.15),
+                  color: AppColorTokens.of(
+                    context,
+                  ).accentInk.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(6.r),
                 ),
                 child: Row(
@@ -96,7 +100,7 @@ class UpsellRuleCard extends StatelessWidget {
                       size: 14.r,
                       color: AppColorTokens.of(context).accentInk,
                     ),
-                    SizedBox(width: 4.w),
+                    SizedBox(width: AppSpacingTokens.s4.w),
                     AppText.body(
                       _formatTriggerDescription(),
                       fontSize: 12.sp,
@@ -109,12 +113,27 @@ class UpsellRuleCard extends StatelessWidget {
               const Spacer(),
               Switch(
                 value: rule.isActive,
-                activeThumbColor: AppColorTokens.of(context).accent,
-                onChanged: canManage ? onToggleActive : null,
+                activeThumbColor: AppColorTokens.of(context).success,
+                inactiveThumbColor: AppColorTokens.of(context).danger,
+                onChanged: canManage
+                    ? (val) async {
+                        if (!val) {
+                          final ok = await AppDialog.confirm(
+                            context: context,
+                            title: AppStrings.inactive,
+                            message: '${AppStrings.inactive}?',
+                            confirmText: AppStrings.inactive,
+                            confirmColor: AppColorTokens.of(context).danger,
+                          );
+                          if (!context.mounted || ok != true) return;
+                        }
+                        onToggleActive(val);
+                      }
+                    : null,
               ),
             ],
           ),
-          SizedBox(height: 12.h),
+          SizedBox(height: AppSpacingTokens.s12.h),
 
           // Suggested Target (Extra or Combo)
           Row(
@@ -123,8 +142,12 @@ class UpsellRuleCard extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.h),
                 decoration: BoxDecoration(
                   color: rule.isCombo
-                      ? AppColorTokens.of(context).accent.withValues(alpha: 0.15)
-                      : AppColorTokens.of(context).accentInk.withValues(alpha: 0.15),
+                      ? AppColorTokens.of(
+                          context,
+                        ).accent.withValues(alpha: 0.15)
+                      : AppColorTokens.of(
+                          context,
+                        ).accentInk.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(4.r),
                 ),
                 child: AppText.body(
@@ -132,11 +155,13 @@ class UpsellRuleCard extends StatelessWidget {
                       ? AppStrings.combosTab
                       : AppStrings.singleItemsTab,
                   fontSize: 11.sp,
-                  color: rule.isCombo ? AppColorTokens.of(context).accent : AppColorTokens.of(context).accentInk,
+                  color: rule.isCombo
+                      ? AppColorTokens.of(context).accent
+                      : AppColorTokens.of(context).accentInk,
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              SizedBox(width: 8.w),
+              SizedBox(width: AppSpacingTokens.s8.w),
               Expanded(
                 child: AppText.subHeading(
                   'upsell_suggests_label'.tr(args: [(targetName).toString()]),
@@ -150,7 +175,9 @@ class UpsellRuleCard extends StatelessWidget {
                 Container(
                   padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
                   decoration: BoxDecoration(
-                    color: AppColorTokens.of(context).success.withValues(alpha: 0.15),
+                    color: AppColorTokens.of(
+                      context,
+                    ).success.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(4.r),
                   ),
                   child: AppText.body(
@@ -182,7 +209,8 @@ class UpsellRuleCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 Expanded(
-                  child: _buildMetricColumn(context, 
+                  child: _buildMetricColumn(
+                    context,
                     AppStrings.impressionsCount,
                     '$impressions',
                     AppColorTokens.of(context).ink2,
@@ -194,7 +222,8 @@ class UpsellRuleCard extends StatelessWidget {
                   color: AppColorTokens.of(context).border,
                 ),
                 Expanded(
-                  child: _buildMetricColumn(context, 
+                  child: _buildMetricColumn(
+                    context,
                     AppStrings.conversionsCount,
                     '$conversionsCount',
                     AppColorTokens.of(context).success,
@@ -206,7 +235,8 @@ class UpsellRuleCard extends StatelessWidget {
                   color: AppColorTokens.of(context).border,
                 ),
                 Expanded(
-                  child: _buildMetricColumn(context, 
+                  child: _buildMetricColumn(
+                    context,
                     AppStrings.conversionRate,
                     '${conversionRate.toStringAsFixed(1)}%',
                     AppColorTokens.of(context).accent,
@@ -218,7 +248,8 @@ class UpsellRuleCard extends StatelessWidget {
                   color: AppColorTokens.of(context).border,
                 ),
                 Expanded(
-                  child: _buildMetricColumn(context, 
+                  child: _buildMetricColumn(
+                    context,
                     AppStrings.revenueGenerated,
                     '${revenue.toStringAsFixed(0)} ${AppStrings.egp}',
                     AppColorTokens.of(context).warning,
@@ -262,12 +293,10 @@ class UpsellRuleCard extends StatelessWidget {
                       tooltip: AppStrings.edit,
                       onPressed: onEdit,
                     ),
-                    IconButton(
-                      icon: Icon(
-                        Icons.delete_outline,
-                        color: AppColorTokens.of(context).danger,
-                      ),
-                      tooltip: AppStrings.delete,
+                    AppButton(
+                      icon: Icons.delete_outline,
+                      text: AppStrings.delete,
+                      variant: AppButtonVariant.danger,
                       onPressed: () async {
                         final confirmed = await AppDialog.confirm(
                           context: context,
@@ -275,7 +304,7 @@ class UpsellRuleCard extends StatelessWidget {
                           message: 'delete_upsell_rule_confirmation'.tr(),
                           confirmColor: AppColorTokens.of(context).danger,
                         );
-                        if (confirmed == true) {
+                        if (context.mounted && confirmed == true) {
                           onDelete();
                         }
                       },
@@ -289,7 +318,12 @@ class UpsellRuleCard extends StatelessWidget {
     );
   }
 
-  Widget _buildMetricColumn(BuildContext context, String label, String value, Color valueColor) {
+  Widget _buildMetricColumn(
+    BuildContext context,
+    String label,
+    String value,
+    Color valueColor,
+  ) {
     return Column(
       children: [
         AppText.body(

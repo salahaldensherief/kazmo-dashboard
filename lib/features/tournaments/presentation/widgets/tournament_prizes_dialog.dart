@@ -51,14 +51,14 @@ class _TournamentPrizesDialogState extends State<TournamentPrizesDialog> {
             id: 'temp_reward_1_1',
             prizeId: 'temp_1',
             type: TournamentPrizeType.trophy,
-            titleAr: AppStrings.championshipTrophy,
+            titleAr: 'كأس البطولة',
             titleEn: 'Championship Trophy',
           ),
           TournamentPrizeRewardEntity(
             id: 'temp_reward_1_2',
             prizeId: 'temp_1',
             type: TournamentPrizeType.cash,
-            titleAr: AppStrings.cashPrize,
+            titleAr: 'جائزة نقدية',
             titleEn: 'Cash Prize',
             value: pool > 0 ? pool * 0.6 : 500,
             currency: 'EGP',
@@ -74,7 +74,7 @@ class _TournamentPrizesDialogState extends State<TournamentPrizesDialog> {
             id: 'temp_reward_2_1',
             prizeId: 'temp_2',
             type: TournamentPrizeType.cash,
-            titleAr: AppStrings.secondPlacePrize,
+            titleAr: 'جائزة المركز الثاني',
             titleEn: '2nd Place Prize',
             value: pool > 0 ? pool * 0.3 : 300,
             currency: 'EGP',
@@ -90,7 +90,7 @@ class _TournamentPrizesDialogState extends State<TournamentPrizesDialog> {
             id: 'temp_reward_3_1',
             prizeId: 'temp_3',
             type: TournamentPrizeType.points,
-            titleAr: AppStrings.bonusPoints,
+            titleAr: 'نقاط إضافية',
             titleEn: 'Bonus Points',
             value: 500,
           ),
@@ -113,7 +113,7 @@ class _TournamentPrizesDialogState extends State<TournamentPrizesDialog> {
               id: 'temp_reward_${const Uuid().v4()}',
               prizeId: tempId,
               type: TournamentPrizeType.points,
-              titleAr: AppStrings.bonusPoints,
+              titleAr: 'نقاط إضافية',
               titleEn: 'Bonus Points',
               value: 100,
             ),
@@ -140,7 +140,7 @@ class _TournamentPrizesDialogState extends State<TournamentPrizesDialog> {
         id: 'temp_reward_${const Uuid().v4()}',
         prizeId: prize.id,
         type: TournamentPrizeType.cash,
-        titleAr: AppStrings.newReward,
+        titleAr: 'جائزة جديدة',
         titleEn: 'New Reward',
         currency: 'EGP',
       );
@@ -180,9 +180,14 @@ class _TournamentPrizesDialogState extends State<TournamentPrizesDialog> {
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
+    final displayTitle = widget.tournament.localizedTitle(isArabic);
+    final dialogTitle = displayTitle.isNotEmpty
+        ? '${AppStrings.managePrizes} - $displayTitle'
+        : AppStrings.managePrizes;
     return AppDialog(
-      title: '${AppStrings.managePrizes} - ${widget.tournament.title}',
-      width: 800.w,
+      title: dialogTitle,
+      width: 820.w,
       actions: [
         AppButton(
           text: AppStrings.cancel,

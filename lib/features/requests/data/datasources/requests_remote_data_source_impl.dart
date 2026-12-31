@@ -50,6 +50,7 @@ class RequestsRemoteDataSourceImpl implements RequestsRemoteDataSource {
 
     try {
       List<ClientRequestModel> requestsList = [];
+      bool rpcSucceeded = false;
       try {
         final response = await client.rpc(
           'get_active_lounge_requests_page',
@@ -67,6 +68,7 @@ class RequestsRemoteDataSourceImpl implements RequestsRemoteDataSource {
           requestedPageSize: pageSize,
         );
         requestsList.addAll(paginated.items);
+        rpcSucceeded = true;
       } catch (e) {
         if (isBackendAccessDenied(e)) rethrow;
         debugPrint(
@@ -76,9 +78,9 @@ class RequestsRemoteDataSourceImpl implements RequestsRemoteDataSource {
 
       final extensionRequests = await _fallbackFetcher
           .fetchPendingExtensionRequests(cleanLoungeId);
-      final fallbackRequests = await _fallbackFetcher.fetchFallbackRequests(
-        cleanLoungeId,
-      );
+      final fallbackRequests = rpcSucceeded
+          ? const <ClientRequestModel>[]
+          : await _fallbackFetcher.fetchFallbackRequests(cleanLoungeId);
 
       final Map<String, ClientRequestModel> uniqueMap = {};
       for (var req in requestsList) {
@@ -88,7 +90,7 @@ class RequestsRemoteDataSourceImpl implements RequestsRemoteDataSource {
         uniqueMap[req.id] = req;
       }
       for (var req in fallbackRequests) {
-        uniqueMap[req.id] = req;
+        uniqueMap.putIfAbsent(req.id, () => req);
       }
 
       final filteredItems = uniqueMap.values
@@ -127,6 +129,7 @@ class RequestsRemoteDataSourceImpl implements RequestsRemoteDataSource {
 
     try {
       List<ClientRequestModel> requestsList = [];
+      bool rpcSucceeded = false;
       try {
         final response = await client.rpc(
           'get_active_lounge_requests_page',
@@ -144,6 +147,7 @@ class RequestsRemoteDataSourceImpl implements RequestsRemoteDataSource {
           requestedPageSize: 50,
         );
         requestsList.addAll(paginated.items);
+        rpcSucceeded = true;
       } catch (e) {
         if (isBackendAccessDenied(e)) rethrow;
         debugPrint(
@@ -153,9 +157,9 @@ class RequestsRemoteDataSourceImpl implements RequestsRemoteDataSource {
 
       final extensionRequests = await _fallbackFetcher
           .fetchPendingExtensionRequests(cleanLoungeId);
-      final fallbackRequests = await _fallbackFetcher.fetchFallbackRequests(
-        cleanLoungeId,
-      );
+      final fallbackRequests = rpcSucceeded
+          ? const <ClientRequestModel>[]
+          : await _fallbackFetcher.fetchFallbackRequests(cleanLoungeId);
 
       final Map<String, ClientRequestModel> uniqueMap = {};
       for (var req in requestsList) {
@@ -165,7 +169,7 @@ class RequestsRemoteDataSourceImpl implements RequestsRemoteDataSource {
         uniqueMap[req.id] = req;
       }
       for (var req in fallbackRequests) {
-        uniqueMap[req.id] = req;
+        uniqueMap.putIfAbsent(req.id, () => req);
       }
 
       final list = uniqueMap.values

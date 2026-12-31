@@ -156,7 +156,7 @@ class _RedemptionOptionDialogState extends State<RedemptionOptionDialog> {
                       }
                       final val = int.tryParse(v.trim());
                       if (val == null || val <= 0) {
-                        return AppStrings.invalidNumber;
+                        return AppStrings.positivePointsRequired;
                       }
                       return null;
                     },
@@ -227,7 +227,9 @@ class _RedemptionOptionDialogState extends State<RedemptionOptionDialog> {
                     return AppStrings.fieldRequired;
                   }
                   final val = double.tryParse(v.trim());
-                  if (val == null || val < 0) return AppStrings.invalidNumber;
+                  if (val == null || !val.isFinite || val <= 0) {
+                    return AppStrings.invalidNumber;
+                  }
                   return null;
                 },
               ),

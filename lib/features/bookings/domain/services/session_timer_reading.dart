@@ -1,6 +1,6 @@
 import '../entities/booking.dart';
 
-enum SessionTimerKind { remaining, overtime, elapsed, unavailable }
+enum SessionTimerKind { remaining, timeUp, elapsed, unavailable }
 
 /// Read-only presentation of the canonical schedule. Never transitions a booking.
 class SessionTimerReading {
@@ -44,12 +44,13 @@ class SessionTimerReading {
       );
     }
     final remaining = end.difference(now);
-    return SessionTimerReading(
-      remaining.isNegative
-          ? SessionTimerKind.overtime
-          : SessionTimerKind.remaining,
-      remaining.isNegative ? -remaining : remaining,
-    );
+    if (remaining <= Duration.zero) {
+      return const SessionTimerReading(
+        SessionTimerKind.timeUp,
+        Duration.zero,
+      );
+    }
+    return SessionTimerReading(SessionTimerKind.remaining, remaining);
   }
 
   String get text {

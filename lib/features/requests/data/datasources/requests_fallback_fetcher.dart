@@ -22,10 +22,10 @@ class RequestsFallbackFetcher {
             .where((req) => req.loungeId.isEmpty || req.loungeId == loungeId)
             .toList();
       }
-    } catch (e) {
+    } on Object catch (e) {
       if (isBackendAccessDenied(e)) rethrow;
       debugPrint(
-        '⚠️ [RequestsFallbackFetcher] get_pending_extension_requests RPC error ($e), fallback to bookings',
+        '⚠️ [RequestsFallbackFetcher] get_pending_extension_requests RPC error (${e.runtimeType}), fallback to bookings',
       );
       try {
         final response = await client
@@ -47,6 +47,40 @@ class RequestsFallbackFetcher {
     return [];
   }
 
+  static const _terminalStatuses = {
+    'completed',
+    'cancelled',
+    'rejected',
+    'expired',
+    'no_show',
+  };
+
+  String? _resolveRoomName(
+    Map<String, dynamic>? booking, [
+    Map<String, dynamic>? map,
+  ]) {
+    final room = (map?['rooms'] ?? booking?['rooms']) as Map<String, dynamic>?;
+    final candidates = [
+      room?['name_ar'],
+      room?['name_en'],
+      room?['name'],
+      booking?['room_name'],
+    ];
+    for (final c in candidates) {
+      final text = c?.toString().trim();
+      if (text != null && text.isNotEmpty && text != 'null') return text;
+    }
+    return null;
+  }
+
+  String? _resolveNonEmpty(List<dynamic> candidates) {
+    for (final c in candidates) {
+      final text = c?.toString().trim();
+      if (text != null && text.isNotEmpty && text != 'null') return text;
+    }
+    return null;
+  }
+
   Future<List<ClientRequestModel>> fetchFallbackRequests(
     String loungeId,
   ) async {
@@ -56,21 +90,35 @@ class RequestsFallbackFetcher {
     try {
       final res = await client
           .from('service_calls')
-          .select('*, bookings(lounge_id, room_id, rooms(name, name_en))')
+          .select(
+            '*, bookings(lounge_id, room_id, status, user_name, user_phone, room_name, rooms(name, name_ar, name_en))',
+          )
           .eq('lounge_id', loungeId)
           .neq('status', 'resolved')
-          .neq('status', 'completed');
+          .neq('status', 'completed')
+          .neq('status', 'cancelled');
 
       for (var json in (res as List)) {
         final map = Map<String, dynamic>.from(json);
         final booking = map['bookings'] as Map<String, dynamic>?;
+        final bookingStatus = booking?['status']?.toString().toLowerCase();
+        if (bookingStatus != null &&
+            _terminalStatuses.contains(bookingStatus)) {
+          continue;
+        }
         final isAttended = map['is_attended'] == true || map['is_read'] == true;
         if (!isAttended) {
-          final String? rName = booking?['rooms']?['name'];
-          final String? uName =
-              map['user_name'] ?? booking?['profiles']?['full_name'];
-          final String? uPhone =
-              map['user_phone'] ?? booking?['profiles']?['phone'];
+          final rName = _resolveRoomName(booking, map);
+          final uName = _resolveNonEmpty([
+            map['user_name'],
+            booking?['user_name'],
+            booking?['profiles']?['full_name'],
+          ]);
+          final uPhone = _resolveNonEmpty([
+            map['user_phone'],
+            booking?['user_phone'],
+            booking?['profiles']?['phone'],
+          ]);
           final String rawId = map['id']?.toString() ?? '';
           map['id'] = rawId.startsWith('sc_') ? rawId : 'sc_$rawId';
           map['lounge_id'] = loungeId;
@@ -88,22 +136,37 @@ class RequestsFallbackFetcher {
       );
     }
 
-    // 2. Fetch canteen_orders
+    // 2. Fetch canteen_orders (only direct counter sales or in_progress bookings)
     try {
       final res = await client
           .from('canteen_orders')
-          .select('*, bookings(lounge_id, room_id, rooms(name, name_en))')
+          .select(
+            '*, bookings(lounge_id, room_id, status, user_name, user_phone, room_name, rooms(name, name_ar, name_en))',
+          )
           .eq('lounge_id', loungeId)
           .or('status.eq.pending,status.eq.new,status.eq.in_progress');
 
       for (var json in (res as List)) {
         final map = Map<String, dynamic>.from(json);
         final booking = map['bookings'] as Map<String, dynamic>?;
+        final bookingId = map['booking_id']?.toString();
+        final bookingStatus = booking?['status']?.toString().toLowerCase();
+        if (bookingId != null &&
+            bookingId.isNotEmpty &&
+            bookingStatus != 'in_progress') {
+          continue;
+        }
         final isAttended = map['is_attended'] == true || map['is_read'] == true;
         if (!isAttended) {
-          final String? rName = booking?['rooms']?['name'];
-          final String? uName = map['user_name'];
-          final String? uPhone = map['user_phone'];
+          final rName = _resolveRoomName(booking, map);
+          final uName = _resolveNonEmpty([
+            map['user_name'],
+            booking?['user_name'],
+          ]);
+          final uPhone = _resolveNonEmpty([
+            map['user_phone'],
+            booking?['user_phone'],
+          ]);
           final String rawId = map['id']?.toString() ?? '';
           map['id'] = rawId.startsWith('canteen_') ? rawId : 'canteen_$rawId';
           map['lounge_id'] = loungeId;
@@ -125,20 +188,35 @@ class RequestsFallbackFetcher {
     try {
       final res = await client
           .from('client_requests')
-          .select('*, bookings(lounge_id, room_id, rooms(name, name_en))')
+          .select(
+            '*, bookings(lounge_id, room_id, status, user_name, user_phone, room_name, rooms(name, name_ar, name_en))',
+          )
           .eq('lounge_id', loungeId)
           .neq('status', 'resolved')
-          .neq('status', 'completed');
+          .neq('status', 'completed')
+          .neq('status', 'cancelled');
 
       for (var json in (res as List)) {
         final map = Map<String, dynamic>.from(json);
         final booking = map['bookings'] as Map<String, dynamic>?;
+        final bookingStatus = booking?['status']?.toString().toLowerCase();
+        if (bookingStatus != null &&
+            _terminalStatuses.contains(bookingStatus)) {
+          continue;
+        }
         final isAttended = map['is_attended'] == true || map['is_read'] == true;
         if (!isAttended) {
-          final String? rName =
-              map['rooms']?['name'] ?? booking?['rooms']?['name'];
-          final String? uName = map['profiles']?['full_name'];
-          final String? uPhone = map['profiles']?['phone'];
+          final rName = _resolveRoomName(booking, map);
+          final uName = _resolveNonEmpty([
+            map['user_name'],
+            booking?['user_name'],
+            map['profiles']?['full_name'],
+          ]);
+          final uPhone = _resolveNonEmpty([
+            map['user_phone'],
+            booking?['user_phone'],
+            map['profiles']?['phone'],
+          ]);
           final String rawId = map['id']?.toString() ?? '';
           map['id'] = rawId.startsWith('req_') ? rawId : 'req_$rawId';
           map['lounge_id'] = loungeId;

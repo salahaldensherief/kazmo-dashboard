@@ -1,3 +1,5 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -46,15 +48,15 @@ class ExtraCardDesktop extends StatelessWidget {
             child: Container(
               width: double.infinity,
               decoration: BoxDecoration(
-                color: AppColorTokens.of(context).surfaceSubtle.withValues(alpha: 0.5),
+                color: AppColorTokens.of(
+                  context,
+                ).surfaceSubtle.withValues(alpha: 0.5),
                 borderRadius: BorderRadius.vertical(top: Radius.circular(16.r)),
               ),
               child: Stack(
                 children: [
                   Positioned.fill(
-                    child:
-                        extra.imageUrl != null &&
-                            extra.imageUrl!.trim().isNotEmpty
+                    child: (extra.imageUrl?.trim().isNotEmpty ?? false)
                         ? AppCachedImage(
                             imageUrl: extra.imageUrl,
                             borderRadius: 16.r,
@@ -68,9 +70,9 @@ class ExtraCardDesktop extends StatelessWidget {
                             ),
                           ),
                   ),
-                  Positioned(
+                  PositionedDirectional(
                     top: 12.r,
-                    right: 12.r,
+                    end: 12.r,
                     child: ExtraStockBadge(extra: extra),
                   ),
                 ],
@@ -93,7 +95,7 @@ class ExtraCardDesktop extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
-                SizedBox(height: 8.h),
+                SizedBox(height: AppSpacingTokens.s8.h),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -113,8 +115,20 @@ class ExtraCardDesktop extends StatelessWidget {
                         scale: 0.85,
                         child: Switch(
                           value: !extra.isOutOfStock,
-                          activeThumbColor: AppColorTokens.of(context).accentInk,
-                          onChanged: (val) {
+                          activeThumbColor: AppColorTokens.of(context).success,
+                          inactiveThumbColor: AppColorTokens.of(context).danger,
+                          onChanged: (val) async {
+                            if (!val) {
+                              final ok = await AppDialog.confirm(
+                                context: context,
+                                title: AppStrings.inactive,
+                                message:
+                                    '${AppStrings.confirmDeactivateItem} (${extra.name})',
+                                confirmText: AppStrings.inactive,
+                                confirmColor: AppColorTokens.of(context).danger,
+                              );
+                              if (!context.mounted || ok != true) return;
+                            }
                             context.read<ExtrasCubit>().toggleStock(
                               extra.id,
                               !val,
@@ -126,7 +140,7 @@ class ExtraCardDesktop extends StatelessWidget {
                   ],
                 ),
                 if (canEdit) ...[
-                  SizedBox(height: 8.h),
+                  SizedBox(height: AppSpacingTokens.s8.h),
                   Row(
                     children: [
                       IconButton(
@@ -151,7 +165,7 @@ class ExtraCardDesktop extends StatelessWidget {
                           );
                         },
                       ),
-                      SizedBox(width: 12.w),
+                      SizedBox(width: AppSpacingTokens.s12.w),
                       IconButton(
                         padding: EdgeInsets.zero,
                         constraints: const BoxConstraints(),
@@ -177,13 +191,8 @@ class ExtraCardDesktop extends StatelessWidget {
     showDialog(
       context: context,
       useRootNavigator: false,
-      builder: (dialogCtx) => AlertDialog(
-        backgroundColor: AppColorTokens.of(context).surface,
-        title: Text(
-          AppStrings.deleteConfirmation,
-          style: TextStyle(color: AppColorTokens.of(context).ink),
-        ),
-        content: Text('${AppStrings.deleteWarning} "${extra.name}"?'),
+      builder: (dialogCtx) => AppDialog(
+        title: AppStrings.deleteConfirmation,
         actions: [
           AppButton(
             text: AppStrings.cancel,
@@ -199,6 +208,7 @@ class ExtraCardDesktop extends StatelessWidget {
             },
           ),
         ],
+        child: Text('${AppStrings.deleteWarning} "${extra.name}"?'),
       ),
     );
   }

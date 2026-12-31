@@ -1,3 +1,4 @@
+import 'package:kazmo_dashboard/features/support/presentation/lounge_owner_support_screen.dart';
 import 'dart:io';
 import 'dart:ui' as ui;
 import 'package:easy_localization/easy_localization.dart';
@@ -24,9 +25,17 @@ void main() {
   setUpAll(() async {
     SharedPreferences.setMockInitialValues({});
     await EasyLocalization.ensureInitialized();
-    await (FontLoader('Tajawal')
-          ..addFont(rootBundle.load('assets/fonts/Tajawal/Tajawal-Regular.ttf'))
-          ..addFont(rootBundle.load('assets/fonts/Tajawal/Tajawal-Bold.ttf')))
+    await (FontLoader('IBMPlexSansArabic')
+          ..addFont(
+            rootBundle.load(
+              'assets/fonts/IBMPlexSansArabic/IBMPlexSansArabic-Regular.ttf',
+            ),
+          )
+          ..addFont(
+            rootBundle.load(
+              'assets/fonts/IBMPlexSansArabic/IBMPlexSansArabic-Bold.ttf',
+            ),
+          ))
         .load();
     await (FontLoader(
       'MaterialIcons',
@@ -39,11 +48,13 @@ void main() {
     required SupportState state,
     required _SupportCubit cubit,
     GlobalKey? capture,
+    Widget screen = const SupportTicketsScreen(),
   }) async {
     tester.view.physicalSize = Size(width, 900);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
+    when(() => cubit.loadAppSettings()).thenAnswer((_) async {});
     when(() => cubit.state).thenReturn(state);
     when(() => cubit.stream).thenAnswer((_) => const Stream.empty());
     when(() => cubit.loadTickets()).thenAnswer((_) async {});
@@ -66,13 +77,13 @@ void main() {
             localizationsDelegates: context.localizationDelegates,
             theme: ThemeData(
               brightness: Brightness.dark,
-              fontFamily: 'Tajawal',
+              fontFamily: 'IBMPlexSansArabic',
             ),
             home: BlocProvider<SupportCubit>.value(
               value: cubit,
               child: RepaintBoundary(
                 key: capture,
-                child: const SupportTicketsScreen(),
+                child: Scaffold(body: screen),
               ),
             ),
           ),
@@ -107,6 +118,30 @@ void main() {
     image.dispose();
   }
 
+  for (final width in [320.0, 900.0]) {
+    testWidgets('Owner support handles missing contacts at $width', (
+      tester,
+    ) async {
+      final capture = GlobalKey();
+      await mount(
+        tester,
+        width: width,
+        cubit: _SupportCubit(),
+        state: SupportState(status: SupportStatus.success, tickets: [ticket]),
+        capture: capture,
+        screen: const LoungeOwnerSupportScreen(),
+      );
+      expect(
+        find.text(AppStrings.noSupportChannelsConfigured),
+        findsOneWidget,
+      );
+      expect(find.byType(SelectableText), findsNothing);
+      expect(tester.takeException(), isNull);
+      await tester.runAsync(
+        () => saveScreenshot(capture, 'owner-support-$width'),
+      );
+    });
+  }
   testWidgets('tickets use readable cards on narrow screens', (tester) async {
     final cubit = _SupportCubit();
     final capture = GlobalKey();

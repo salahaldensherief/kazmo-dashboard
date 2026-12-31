@@ -1,3 +1,4 @@
+import 'payment_destination_validation.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -52,12 +53,14 @@ class LoungePaymentMethodsSection extends StatelessWidget {
           SizedBox(height: 16.h),
           AppTextField(
             controller: vodafoneCashController,
+            validator: validateWalletNumber,
             label: AppStrings.vodafoneCashNumberStr,
             hintText: AppStrings.hintPhoneNumber,
           ),
           SizedBox(height: 16.h),
           AppTextField(
             controller: instapayController,
+            validator: validateInstaPayHandle,
             label: AppStrings.instapayAccountStr,
             hintText: AppStrings.hintInstapay,
           ),

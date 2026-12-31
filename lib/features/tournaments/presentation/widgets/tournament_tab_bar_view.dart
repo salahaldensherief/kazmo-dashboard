@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../domain/entities/tournament_entity.dart';
+import '../../domain/entities/tournament_match_entity.dart';
 import '../tournament_cubit.dart';
 import '../tournament_matches_cubit.dart';
 import '../tournament_matches_state.dart';
@@ -18,19 +19,46 @@ class TournamentTabBarView extends StatelessWidget {
   final TabController tabController;
   final TournamentState state;
   final TournamentEntity? selected;
-  final ValueChanged<TournamentEntity> onManagePrizes;
   final ValueChanged<TournamentEntity> onEdit;
-  final ValueChanged<TournamentEntity> onDelete;
 
   const TournamentTabBarView({
     super.key,
     required this.tabController,
     required this.state,
     required this.selected,
-    required this.onManagePrizes,
     required this.onEdit,
-    required this.onDelete,
   });
+
+  void _openDisputeDialog(
+    BuildContext context,
+    TournamentMatchEntity match,
+  ) {
+    final currentSelected = selected;
+    showDialog(
+      context: context,
+      builder: (ctx) => DisputeResolutionDialog(
+        match: match,
+        onResolve:
+            ({
+              required winnerId,
+              required p1Score,
+              required p2Score,
+              required resolutionNotes,
+            }) {
+              if (currentSelected != null) {
+                context.read<TournamentMatchesCubit>().resolveDispute(
+                  match.id,
+                  currentSelected.id,
+                  winnerId: winnerId,
+                  p1Score: p1Score,
+                  p2Score: p2Score,
+                  resolutionNotes: resolutionNotes,
+                );
+              }
+            },
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -41,11 +69,13 @@ class TournamentTabBarView extends StatelessWidget {
           tournaments: state.tournaments,
           selectedTournament: selected,
           onSelect: (t) => context.read<TournamentCubit>().selectTournament(t),
-          onManagePrizes: onManagePrizes,
           onEdit: onEdit,
-          onDelete: onDelete,
         ),
         BlocBuilder<TournamentParticipantsCubit, TournamentParticipantsState>(
+          buildWhen: (prev, curr) =>
+              prev.status != curr.status ||
+              prev.participants != curr.participants ||
+              prev.errorMessage != curr.errorMessage,
           builder: (context, partState) {
             if (partState.status == TournamentParticipantsStatus.loading &&
                 partState.participants.isEmpty) {
@@ -81,69 +111,39 @@ class TournamentTabBarView extends StatelessWidget {
           },
         ),
         BlocBuilder<TournamentMatchesCubit, TournamentMatchesState>(
+          buildWhen: (prev, curr) =>
+              prev.matches != curr.matches || prev.status != curr.status,
           builder: (context, matchState) {
-            return tabController.index == 2
-                ? TournamentBracketView(
-                    tournament: selected,
-                    matches: matchState.matches,
-                    onRefresh: () {
-                      if (selected != null) {
-                        context.read<TournamentMatchesCubit>().loadMatches(
-                          selected!.id,
-                        );
-                      }
-                    },
-                    onDrawBracket: () {
-                      if (selected != null) {
-                        context.read<TournamentMatchesCubit>().drawBracket(
-                          selected!.id,
-                        );
-                      }
-                    },
-                    onStartMatch: (m) {
-                      if (selected != null) {
-                        context.read<TournamentMatchesCubit>().startMatch(
-                          m.id,
-                          selected!.id,
-                        );
-                      }
-                    },
-                  )
-                : const SizedBox.shrink();
+            final currentSelected = selected;
+            return TournamentBracketView(
+              tournament: currentSelected,
+              matches: matchState.matches,
+              onDrawBracket: () {
+                if (currentSelected != null) {
+                  context.read<TournamentMatchesCubit>().drawBracket(
+                    currentSelected.id,
+                  );
+                }
+              },
+              onStartMatch: (m) {
+                if (currentSelected != null) {
+                  context.read<TournamentMatchesCubit>().startMatch(
+                    m.id,
+                    currentSelected.id,
+                  );
+                }
+              },
+              onResolveDispute: (m) => _openDisputeDialog(context, m),
+            );
           },
         ),
         BlocBuilder<TournamentMatchesCubit, TournamentMatchesState>(
+          buildWhen: (prev, curr) =>
+              prev.disputedMatches != curr.disputedMatches,
           builder: (context, matchState) {
             return TournamentDisputesTab(
               disputedMatches: matchState.disputedMatches,
-              onResolveDispute: (m) {
-                showDialog(
-                  context: context,
-                  builder: (ctx) => DisputeResolutionDialog(
-                    match: m,
-                    onResolve:
-                        ({
-                          required winnerId,
-                          required p1Score,
-                          required p2Score,
-                          required resolutionNotes,
-                        }) {
-                          if (selected != null) {
-                            context
-                                .read<TournamentMatchesCubit>()
-                                .resolveDispute(
-                                  m.id,
-                                  selected!.id,
-                                  winnerId: winnerId,
-                                  p1Score: p1Score,
-                                  p2Score: p2Score,
-                                  resolutionNotes: resolutionNotes,
-                                );
-                          }
-                        },
-                  ),
-                );
-              },
+              onResolveDispute: (m) => _openDisputeDialog(context, m),
             );
           },
         ),

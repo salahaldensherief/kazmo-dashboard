@@ -9,6 +9,7 @@ import '../../../art_core/theme/app_color_tokens.dart';
 import '../../../art_core/widgets/app_button.dart';
 import '../../../art_core/widgets/app_dialog.dart';
 import '../../../art_core/widgets/app_text_field.dart';
+import '../../../core/router/router_keys.dart';
 import '../../auth/presentation/login/login_cubit.dart';
 import '../domain/entities/tournament_entity.dart';
 import 'tournament_cubit.dart';
@@ -17,7 +18,6 @@ import 'tournament_matches_state.dart';
 import 'tournament_participants_cubit.dart';
 import 'tournament_participants_state.dart';
 import 'tournament_state.dart';
-import 'widgets/tournament_disputes_alert_banner.dart';
 import 'widgets/tournament_form_dialog.dart';
 import 'widgets/tournament_header_bar.dart';
 import 'widgets/tournament_prizes_dialog.dart';
@@ -159,39 +159,14 @@ class _TournamentsScreenState extends State<TournamentsScreen>
     }
   }
 
-  void _confirmDeleteDraft(TournamentEntity tournament) async {
-    final confirmed = await showDialog<bool>(
+  Future<void> _confirmDeleteDraft(TournamentEntity tournament) async {
+    final confirmed = await AppDialog.confirm(
       context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: AppColorTokens.of(context).surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12.r),
-        ),
-        title: Text(
-          AppStrings.deleteDraft,
-          style: TextStyle(
-            color: AppColorTokens.of(context).ink,
-            fontSize: 18.sp,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        content: Text(
-          '${AppStrings.deleteWarning} "${tournament.title}"؟',
-          style: TextStyle(color: AppColorTokens.of(context).ink2, fontSize: 14.sp),
-        ),
-        actions: [
-          AppButton(
-            text: AppStrings.cancel,
-            variant: AppButtonVariant.outlined,
-            onPressed: () => Navigator.pop(ctx, false),
-          ),
-          AppButton(
-            text: AppStrings.deleteDraft,
-            variant: AppButtonVariant.danger,
-            onPressed: () => Navigator.pop(ctx, true),
-          ),
-        ],
-      ),
+      title: AppStrings.deleteDraft,
+      message: '${AppStrings.deleteWarning} "${tournament.title}"؟',
+      confirmText: AppStrings.deleteDraft,
+      cancelText: AppStrings.cancel,
+      confirmColor: AppColorTokens.of(context).danger,
     );
 
     if (confirmed == true && mounted) {
@@ -199,23 +174,41 @@ class _TournamentsScreenState extends State<TournamentsScreen>
     }
   }
 
-  void _confirmDelete(TournamentEntity tournament) async {
-    if (tournament.isCancelled) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(AppStrings.tournamentCancelledInfo),
-          backgroundColor: AppColorTokens.of(context).accentInk,
+  Future<void> _confirmAwardPrizes(TournamentEntity tournament) async {
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AppDialog(
+        title: AppStrings.confirmAwardPrizesTitle,
+        width: 440.w,
+        actions: [
+          AppButton(
+            text: AppStrings.cancel,
+            variant: AppButtonVariant.outlined,
+            onPressed: () => Navigator.pop(ctx, false),
+          ),
+          SizedBox(width: 12.w),
+          AppButton(
+            text: AppStrings.awardTournamentPrizes,
+            variant: AppButtonVariant.success,
+            onPressed: () => Navigator.pop(ctx, true),
+          ),
+        ],
+        child: Text(
+          AppStrings.confirmAwardPrizesBody(
+            tournament.localizedTitle(isArabic),
+          ),
+          style: TextStyle(
+            color: AppColorTokens.of(context).ink2,
+            fontSize: 14.sp,
+          ),
         ),
-      );
-      return;
-    }
+      ),
+    );
 
-    if (tournament.isDraft && tournament.registeredCount == 0) {
-      _confirmDeleteDraft(tournament);
-      return;
+    if (confirmed == true && mounted) {
+      context.read<TournamentCubit>().awardPrizes(tournament.id);
     }
-
-    _confirmCancel(tournament);
   }
 
   void _onSelectTournament(TournamentEntity found) {
@@ -235,7 +228,9 @@ class _TournamentsScreenState extends State<TournamentsScreen>
                   (previous.status == TournamentCubitStatus.loading &&
                       current.status == TournamentCubitStatus.success)),
           listener: (context, state) {
-            final id = state.selectedTournament!.id;
+            final selected = state.selectedTournament;
+            if (selected == null) return;
+            final id = selected.id;
             context.read<TournamentParticipantsCubit>().loadParticipants(id);
             context.read<TournamentMatchesCubit>().loadMatches(id);
             context.read<TournamentMatchesCubit>().startWatchingDisputes(id);
@@ -253,10 +248,11 @@ class _TournamentsScreenState extends State<TournamentsScreen>
               _refreshTournaments(requestLocation: false);
               return;
             }
-            if (state.errorMessage != null) {
+            final errorMessage = state.errorMessage;
+            if (errorMessage != null) {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
-                  content: Text(state.errorMessage!),
+                  content: Text(errorMessage),
                   backgroundColor: AppColorTokens.of(context).danger,
                 ),
               );
@@ -267,19 +263,21 @@ class _TournamentsScreenState extends State<TournamentsScreen>
       child: BlocConsumer<TournamentCubit, TournamentState>(
         listenWhen: (prev, curr) => prev.status != curr.status,
         listener: (context, state) {
+          final successMessage = state.successMessage;
+          final errorMessage = state.errorMessage;
           if (state.status == TournamentCubitStatus.actionSuccess &&
-              state.successMessage != null) {
+              successMessage != null) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text(state.successMessage!),
+                content: Text(successMessage),
                 backgroundColor: AppColorTokens.of(context).success,
               ),
             );
           } else if (state.status == TournamentCubitStatus.failure &&
-              state.errorMessage != null) {
+              errorMessage != null) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text(state.errorMessage!),
+                content: Text(errorMessage),
                 backgroundColor: AppColorTokens.of(context).danger,
               ),
             );
@@ -296,136 +294,133 @@ class _TournamentsScreenState extends State<TournamentsScreen>
         builder: (context, state) {
           final selected = state.selectedTournament;
           final disputedCount = state.disputedMatches.length;
+          final isSuperAdmin =
+              context.read<LoginCubit>().state.user?.isSuperAdmin ?? false;
+          final tokens = AppColorTokens.of(context);
 
           return DashboardLayout(
             title: AppStrings.tournaments,
-            activeRoute: '/super-admin/tournaments',
+            activeRoute: isSuperAdmin
+                ? RouterKeys.superAdminTournaments
+                : RouterKeys.loungeAdminTournaments,
             isScrollable: false,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                TournamentHeaderBar(
-                  onRefresh: _refreshTournaments,
-                  onCreate: _openCreateDialog,
-                ),
-                SizedBox(height: 12.h),
-                if (state.status == TournamentCubitStatus.loading) ...[
-                  LinearProgressIndicator(
-                    color: AppColorTokens.of(context).accentInk,
-                    backgroundColor: AppColorTokens.of(context).surfaceSubtle,
-                  ),
-                  SizedBox(height: 12.h),
-                ],
-                TournamentDisputesAlertBanner(
-                  disputedCount: disputedCount,
-                  player1Name:
-                      state.disputedMatches.firstOrNull?.player1Name ?? 'P1',
-                  player2Name:
-                      state.disputedMatches.firstOrNull?.player2Name ?? 'P2',
-                  onResolve: () => _tabController.animateTo(3),
-                ),
-                if (disputedCount > 0) SizedBox(height: 12.h),
-                TournamentSelectorBar(
-                  tournaments: state.tournaments,
-                  selected: selected,
-                  onSelect: _onSelectTournament,
-                  onManagePrizes: () {
-                    if (selected != null) _openPrizesDialog(selected);
-                  },
-                  onPublish: () {
-                    if (selected != null) {
-                      context.read<TournamentCubit>().publishTournament(
-                        selected.id,
-                      );
-                    }
-                  },
-                  onDeleteDraft: () {
-                    if (selected != null) _confirmDeleteDraft(selected);
-                  },
-                  onCancel: () {
-                    if (selected != null) _confirmCancel(selected);
-                  },
-                  onAwardPrizes: () {
-                    if (selected != null) {
-                      context.read<TournamentCubit>().awardPrizes(selected.id);
-                    }
-                  },
-                  onComplete: () {
-                    if (selected != null) {
-                      context.read<TournamentCubit>().completeTournament(
-                        selected.id,
-                      );
-                    }
-                  },
-                ),
-                if (state.tournaments.isNotEmpty) SizedBox(height: 14.h),
-                TabBar(
-                  controller: _tabController,
-                  isScrollable: true,
-                  indicatorColor: AppColorTokens.of(context).accentInk,
-                  labelColor: AppColorTokens.of(context).accentInk,
-                  unselectedLabelColor: AppColorTokens.of(context).ink2,
-                  tabs: [
-                    Tab(text: AppStrings.tournaments),
-                    Tab(
-                      child:
-                          BlocSelector<
-                            TournamentParticipantsCubit,
-                            TournamentParticipantsState,
-                            int
-                          >(
-                            selector: (state) => state.participants.length,
-                            builder: (context, count) =>
-                                Text('${AppStrings.users} ($count)'),
-                          ),
-                    ),
-                    Tab(text: AppStrings.drawBracket),
-                    Tab(
-                      child: Row(
-                        children: [
-                          Text(AppStrings.disputesRoom),
-                          if (disputedCount > 0) ...[
-                            SizedBox(width: 6.w),
-                            Container(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: 6.w,
-                                vertical: 2.h,
-                              ),
-                              decoration: BoxDecoration(
-                                color: AppColorTokens.of(context).danger,
-                                borderRadius: BorderRadius.circular(10.r),
-                              ),
-                              child: Text(
-                                '$disputedCount',
-                                style: TextStyle(
-                                  color: AppColorTokens.of(context).ink,
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.bold,
+            child: NestedScrollView(
+              headerSliverBuilder: (context, innerBoxIsScrolled) => [
+                SliverToBoxAdapter(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      TournamentHeaderBar(
+                        onRefresh: _refreshTournaments,
+                        onCreate: _openCreateDialog,
+                      ),
+                      SizedBox(height: 12.h),
+                      if (state.status == TournamentCubitStatus.loading) ...[
+                        LinearProgressIndicator(
+                          color: tokens.accentInk,
+                          backgroundColor: tokens.surfaceSubtle,
+                        ),
+                        SizedBox(height: 12.h),
+                      ],
+                      TournamentSelectorBar(
+                        tournaments: state.tournaments,
+                        selected: selected,
+                        onSelect: _onSelectTournament,
+                        onManagePrizes: () {
+                          if (selected != null) _openPrizesDialog(selected);
+                        },
+                        onPublish: () {
+                          if (selected != null) {
+                            context.read<TournamentCubit>().publishTournament(
+                              selected.id,
+                            );
+                          }
+                        },
+                        onDeleteDraft: () {
+                          if (selected != null) _confirmDeleteDraft(selected);
+                        },
+                        onCancel: () {
+                          if (selected != null) _confirmCancel(selected);
+                        },
+                        onAwardPrizes: () {
+                          if (selected != null) _confirmAwardPrizes(selected);
+                        },
+                        onComplete: () {
+                          if (selected != null) {
+                            context.read<TournamentCubit>().completeTournament(
+                              selected.id,
+                            );
+                          }
+                        },
+                      ),
+                      if (state.tournaments.isNotEmpty) SizedBox(height: 12.h),
+                      TabBar(
+                        controller: _tabController,
+                        isScrollable: true,
+                        indicatorColor: tokens.accentInk,
+                        labelColor: tokens.accentInk,
+                        unselectedLabelColor: tokens.ink2,
+                        tabs: [
+                          Tab(text: AppStrings.tournaments),
+                          Tab(
+                            child:
+                                BlocSelector<
+                                  TournamentParticipantsCubit,
+                                  TournamentParticipantsState,
+                                  int
+                                >(
+                                  selector: (state) =>
+                                      state.participants.length,
+                                  builder: (context, count) =>
+                                      Text('${AppStrings.users} ($count)'),
                                 ),
-                              ),
+                          ),
+                          Tab(text: AppStrings.drawBracket),
+                          Tab(
+                            child: Row(
+                              children: [
+                                Text(AppStrings.disputesRoom),
+                                if (disputedCount > 0) ...[
+                                  SizedBox(width: 6.w),
+                                  Container(
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 6.w,
+                                      vertical: 2.h,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: tokens.danger,
+                                      borderRadius: BorderRadius.circular(10.r),
+                                    ),
+                                    child: Text(
+                                      '$disputedCount',
+                                      style: TextStyle(
+                                        color: tokens.onAccent,
+                                        fontSize: 10,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ],
                             ),
-                          ],
+                          ),
+                          Tab(
+                            text:
+                                '${AppStrings.auditTrail} (${state.auditLogs.length})',
+                          ),
                         ],
                       ),
-                    ),
-                    Tab(
-                      text:
-                          '${AppStrings.auditTrail} (${state.auditLogs.length})',
-                    ),
-                  ],
-                ),
-                SizedBox(height: 14.h),
-                Expanded(
-                  child: TournamentTabBarView(
-                    tabController: _tabController,
-                    state: state,
-                    selected: selected,
-                    onManagePrizes: _openPrizesDialog,
-                    onEdit: _openEditDialog,
-                    onDelete: _confirmDelete,
+                      SizedBox(height: 12.h),
+                    ],
                   ),
                 ),
               ],
+              body: TournamentTabBarView(
+                tabController: _tabController,
+                state: state,
+                selected: selected,
+                onEdit: _openEditDialog,
+              ),
             ),
           );
         },

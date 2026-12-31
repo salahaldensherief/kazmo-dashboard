@@ -35,28 +35,56 @@ class TournamentPlacementCard extends StatelessWidget {
   String _getPlacementLabel(int placement) {
     switch (placement) {
       case 1:
-        return '🥇 ${AppStrings.firstPlace}';
+        return AppStrings.firstPlace;
       case 2:
-        return '🥈 ${AppStrings.secondPlace}';
+        return AppStrings.secondPlace;
       case 3:
-        return '🥉 ${AppStrings.thirdPlace}';
+        return AppStrings.thirdPlace;
       case 4:
-        return '🎖️ ${AppStrings.fourthPlace}';
+        return AppStrings.fourthPlace;
       default:
-        return '🏆 ${AppStrings.placement} $placement';
+        return '${AppStrings.placement} $placement';
+    }
+  }
+
+  IconData _getPlacementIcon(int placement) {
+    switch (placement) {
+      case 1:
+        return Icons.emoji_events_rounded;
+      case 2:
+      case 3:
+        return Icons.military_tech_rounded;
+      default:
+        return Icons.workspace_premium_rounded;
+    }
+  }
+
+  Color _getPlacementColor(BuildContext context, int placement) {
+    final tokens = AppColorTokens.of(context);
+    switch (placement) {
+      case 1:
+        return tokens.warning;
+      case 2:
+        return tokens.ink2;
+      case 3:
+        return tokens.accentInk;
+      default:
+        return tokens.accentInk;
     }
   }
 
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
+    final tokens = AppColorTokens.of(context);
+    final rankColor = _getPlacementColor(context, prize.placement);
     return Container(
       margin: EdgeInsets.only(bottom: 16.h),
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: AppColorTokens.of(context).surface,
+        color: tokens.surface,
         borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: AppColorTokens.of(context).border),
+        border: Border.all(color: tokens.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -64,13 +92,24 @@ class TournamentPlacementCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                _getPlacementLabel(prize.placement),
-                style: TextStyle(
-                  color: AppColorTokens.of(context).accentInk,
-                  fontSize: 16.sp,
-                  fontWeight: FontWeight.bold,
-                ),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    _getPlacementIcon(prize.placement),
+                    color: rankColor,
+                    size: 20,
+                  ),
+                  SizedBox(width: 8.w),
+                  Text(
+                    _getPlacementLabel(prize.placement),
+                    style: TextStyle(
+                      color: tokens.accentInk,
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
               ),
               Row(
                 children: [

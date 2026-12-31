@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../art_core/app_strings.dart';
 import '../../../art_core/theme/app_spacing_tokens.dart';
 import '../../../art_core/widgets/app_button.dart';
+import '../../../art_core/widgets/app_text_field.dart';
 import '../../../core/router/router_keys.dart';
 import '../../auth/domain/entities/user_entity.dart';
 import '../../permissions/presentation/cubit/permissions_cubit.dart';
@@ -100,7 +101,7 @@ class _KnowledgeCatalogPageState extends State<KnowledgeCatalogPage> {
         userRole: cubit.state.userRole,
         userId: cubit.state.userId,
       );
-    } catch (_) {
+    } on Object catch (_) {
       return null;
     }
   }
@@ -194,27 +195,22 @@ class _KnowledgeCatalogPageState extends State<KnowledgeCatalogPage> {
                 anchorId: 'tour_anchor_knowledge_search',
                 activeAnchorId:
                     _effectiveTourController.value.currentStep?.anchorId,
-                child: TextField(
+                child: AppTextField(
                   controller: _search,
                   onChanged: (_) => setState(() {}),
                   textInputAction: TextInputAction.search,
-                  decoration: InputDecoration(
-                    labelText: AppStrings.knowledgeText('knowledge_search'),
-                    prefixIcon: const Icon(Icons.search),
-                    suffixIcon: _search.text.isEmpty
-                        ? null
-                        : IconButton(
-                            tooltip: AppStrings.knowledgeText(
-                              'knowledge_clear',
-                            ),
-                            icon: const Icon(Icons.clear),
-                            onPressed: () {
-                              _search.clear();
-                              setState(() {});
-                            },
-                          ),
-                    border: const OutlineInputBorder(),
-                  ),
+                  label: AppStrings.knowledgeText('knowledge_search'),
+                  prefixIcon: Icons.search,
+                  suffix: _search.text.isEmpty
+                      ? null
+                      : IconButton(
+                          tooltip: AppStrings.knowledgeText('knowledge_clear'),
+                          icon: const Icon(Icons.clear),
+                          onPressed: () {
+                            _search.clear();
+                            setState(() {});
+                          },
+                        ),
                 ),
               ),
               const SizedBox(height: 12),

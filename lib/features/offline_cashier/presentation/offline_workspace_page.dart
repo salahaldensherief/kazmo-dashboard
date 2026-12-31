@@ -1,3 +1,7 @@
+import 'package:kazmo_dashboard/art_core/widgets/app_dialog.dart';
+import '../../../art_core/widgets/app_adaptive_page_header.dart';
+import '../../../art_core/theme/app_spacing_tokens.dart';
+import '../../../art_core/theme/app_component_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -37,11 +41,13 @@ class _OfflineWorkspacePageState extends State<OfflineWorkspacePage> {
   }
 
   Future<void> _confirm(String key, Future<void> Function() action) async {
+    final actor = context.read<LoginCubit>().state.user;
+    final destructive =
+        key == 'offline_workspace.release' || key == 'offline_workspace.close';
     final yes = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: Text(key.tr()),
-        content: Text('${key}_help'.tr()),
+      builder: (context) => AppDialog(
+        title: key.tr(),
         actions: [
           AppButton(
             text: 'offline_workspace.cancel'.tr(),
@@ -50,12 +56,28 @@ class _OfflineWorkspacePageState extends State<OfflineWorkspacePage> {
           ),
           AppButton(
             text: 'offline_workspace.confirm'.tr(),
+            variant: destructive
+                ? AppButtonVariant.danger
+                : AppButtonVariant.success,
             onPressed: () => Navigator.of(context).pop(true),
           ),
         ],
+        child: Text('${key}_help'.tr()),
       ),
     );
-    if (yes == true && mounted) await action();
+    if (yes != true ||
+        !mounted ||
+        context.read<OfflineWorkspaceCubit>().state.busy) {
+      return;
+    }
+    final current = context.read<LoginCubit>().state.user;
+    if (actor == null ||
+        current == null ||
+        actor.id != current.id ||
+        actor.loungeId != current.loungeId) {
+      return;
+    }
+    await action();
   }
 
   @override
@@ -75,12 +97,10 @@ class _OfflineWorkspacePageState extends State<OfflineWorkspacePage> {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
-                  'offline_workspace.title'.tr(),
-                  style: Theme.of(context).textTheme.headlineSmall,
+                AppAdaptivePageHeader(
+                  title: 'offline_workspace.title'.tr(),
+                  subtitle: 'offline_workspace.explanation'.tr(),
                 ),
-                const SizedBox(height: 12),
-                Text('offline_workspace.explanation'.tr()),
                 if (state.prepared)
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 8),
@@ -91,7 +111,7 @@ class _OfflineWorkspacePageState extends State<OfflineWorkspacePage> {
                           .tr(),
                     ),
                   ),
-                const SizedBox(height: 12),
+                const SizedBox(height: AppSpacingTokens.s12),
                 if (state.status == OfflineWorkspaceStatus.loading)
                   const LinearProgressIndicator(),
                 if (state.error != null)
@@ -99,9 +119,9 @@ class _OfflineWorkspacePageState extends State<OfflineWorkspacePage> {
                     padding: const EdgeInsets.symmetric(vertical: 12),
                     child: Text(
                       state.error?.tr() ?? '',
-                      style: Theme.of(
-                        context,
-                      ).textTheme.bodyMedium?.copyWith(color: AppColorTokens.of(context).danger),
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: AppColorTokens.of(context).danger,
+                      ),
                     ),
                   ),
                 Text(
@@ -117,10 +137,8 @@ class _OfflineWorkspacePageState extends State<OfflineWorkspacePage> {
                   ),
                 if (state.snapshot['writer_release'] != null)
                   Text('offline_cashier.release_pending'.tr()),
-                const SizedBox(height: 12),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
+                const SizedBox(height: AppSpacingTokens.s12),
+                _WorkspaceActions(
                   children: [
                     AppButton(
                       text: 'offline_workspace.prepare'.tr(),
@@ -158,7 +176,7 @@ class _OfflineWorkspacePageState extends State<OfflineWorkspacePage> {
                               'offline_workspace.release',
                               cubit.release,
                             ),
-                      variant: AppButtonVariant.outlined,
+                      variant: AppButtonVariant.danger,
                     ),
                     AppButton(
                       text: 'offline_workspace.new_booking'.tr(),
@@ -177,13 +195,16 @@ class _OfflineWorkspacePageState extends State<OfflineWorkspacePage> {
                     padding: EdgeInsets.symmetric(vertical: 12),
                     child: LinearProgressIndicator(),
                   ),
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSpacingTokens.s16),
                 if (bookings.isEmpty) Text('offline_workspace.empty'.tr()),
                 LayoutBuilder(
                   builder: (context, constraints) {
-                    final columns = constraints.maxWidth >= 1100
+                    final effectiveWidth =
+                        constraints.maxWidth /
+                        (MediaQuery.textScalerOf(context).scale(16) / 16);
+                    final columns = effectiveWidth >= 1100
                         ? 3
-                        : constraints.maxWidth >= 650
+                        : effectiveWidth >= 650
                         ? 2
                         : 1;
                     final width =
@@ -283,10 +304,8 @@ class _OfflineWorkspacePageState extends State<OfflineWorkspacePage> {
                       : 'offline_workspace.synced')
                   .tr(),
             ),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
+            const SizedBox(height: AppSpacingTokens.s8),
+            _WorkspaceActions(
               children: [
                 if (booking['status'] == 'upcoming')
                   AppButton(
@@ -326,7 +345,7 @@ class _OfflineWorkspacePageState extends State<OfflineWorkspacePage> {
                             ),
                           )
                         : null,
-                    variant: AppButtonVariant.outlined,
+                    variant: AppButtonVariant.danger,
                   ),
                 ],
                 if (total > paid &&
@@ -351,4 +370,25 @@ class _OfflineWorkspacePageState extends State<OfflineWorkspacePage> {
       ),
     );
   }
+}
+
+class _WorkspaceActions extends StatelessWidget {
+  const _WorkspaceActions({required this.children});
+  final List<Widget> children;
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      const gap = AppSpacingTokens.s8;
+      final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
+      if (box.maxWidth < AppComponentTokens.drawerWidth * scale) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          spacing: gap,
+          children: children,
+        );
+      }
+      return Wrap(spacing: gap, runSpacing: gap, children: children);
+    },
+  );
 }

@@ -1,3 +1,4 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -63,6 +64,7 @@ class _PricingScreenContentState extends State<_PricingScreenContent> {
   }
 
   void _closeDrawer() {
+    context.read<PricingCubit>().clearConflictingRules();
     setState(() {
       _isDrawerOpen = false;
       _selectedRuleForEdit = null;
@@ -103,7 +105,7 @@ class _PricingScreenContentState extends State<_PricingScreenContent> {
                   size: 56.r,
                   color: AppColorTokens.of(context).ink2,
                 ),
-                SizedBox(height: 16.h),
+                SizedBox(height: AppSpacingTokens.s16.h),
                 Text(
                   AppStrings.accessDeniedAudit,
                   style: TextStyle(
@@ -141,7 +143,7 @@ class _PricingScreenContentState extends State<_PricingScreenContent> {
                     onPressed: () => _openDrawer(),
                   ),
                 ),
-                SizedBox(height: 16.h),
+                SizedBox(height: AppSpacingTokens.s16.h),
 
                 // Grouping Selector
                 BlocBuilder<PricingCubit, PricingState>(
@@ -173,16 +175,46 @@ class _PricingScreenContentState extends State<_PricingScreenContent> {
                     );
                   },
                 ),
-                SizedBox(height: 16.h),
+                SizedBox(height: AppSpacingTokens.s16.h),
 
                 // Rules List
                 Expanded(
-                  child: BlocBuilder<PricingCubit, PricingState>(
+                  child: BlocConsumer<PricingCubit, PricingState>(
+                    listenWhen: (a, b) =>
+                        b.errorMessage != null &&
+                        a.errorMessage != b.errorMessage &&
+                        (b.status != PricingStatus.failure ||
+                            b.rules.isNotEmpty),
+                    listener: (context, state) =>
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text(AppStrings.actionFailed)),
+                        ),
+                    buildWhen: (a, b) =>
+                        a.status != b.status ||
+                        a.rules != b.rules ||
+                        a.groupBy != b.groupBy,
                     builder: (context, state) {
                       if (state.status == PricingStatus.loading) {
                         return const Center(child: CircularProgressIndicator());
                       }
 
+                      if (state.status == PricingStatus.failure &&
+                          state.rules.isEmpty) {
+                        return Center(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(AppStrings.actionFailed),
+                              AppButton(
+                                text: AppStrings.retry,
+                                onPressed: () => context
+                                    .read<PricingCubit>()
+                                    .loadPricingRules(loungeId: loungeId),
+                              ),
+                            ],
+                          ),
+                        );
+                      }
                       return PricingGroupedRulesList(
                         rules: state.rules,
                         groupBy: state.groupBy,
@@ -193,10 +225,12 @@ class _PricingScreenContentState extends State<_PricingScreenContent> {
                             title: AppStrings.delete,
                             message: AppStrings.deleteConfirmation,
                             confirmText: AppStrings.delete,
+                            confirmColor: AppColorTokens.of(context).danger,
                           );
                           if (!context.mounted ||
                               !mounted ||
                               confirmed != true ||
+                              context.operationalLoungeId() != loungeId ||
                               rule.loungeId != loungeId) {
                             return;
                           }
@@ -217,7 +251,9 @@ class _PricingScreenContentState extends State<_PricingScreenContent> {
           if (_isDrawerOpen) ...[
             GestureDetector(
               onTap: _closeDrawer,
-              child: Container(color: Colors.black.withAlpha(120)),
+              child: Container(
+                color: AppColorTokens.of(context).scrim.withAlpha(120),
+              ),
             ),
             Align(
               alignment: AlignmentDirectional.centerEnd,

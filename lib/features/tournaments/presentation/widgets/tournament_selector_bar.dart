@@ -35,13 +35,16 @@ class TournamentSelectorBar extends StatelessWidget {
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
     if (tournaments.isEmpty) return const SizedBox.shrink();
+    final tokens = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
+    final current = selected;
 
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
       decoration: BoxDecoration(
-        color: AppColorTokens.of(context).surface,
+        color: tokens.surface,
         borderRadius: BorderRadius.circular(10.r),
-        border: Border.all(color: AppColorTokens.of(context).border),
+        border: Border.all(color: tokens.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -51,20 +54,21 @@ class TournamentSelectorBar extends StatelessWidget {
               Text(
                 '${AppStrings.tournaments}: ',
                 style: TextStyle(
-                  color: AppColorTokens.of(context).ink2,
-                  fontSize: 14.sp,
+                  color: tokens.ink2,
+                  fontSize: 13.sp,
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              SizedBox(width: 12.w),
+              SizedBox(width: 10.w),
               Expanded(
                 child: DropdownButtonHideUnderline(
                   child: DropdownButton<String>(
                     isExpanded: true,
-                    value: selected?.id,
-                    dropdownColor: AppColorTokens.of(context).surface,
+                    isDense: true,
+                    value: current?.id,
+                    dropdownColor: tokens.surface,
                     style: TextStyle(
-                      color: AppColorTokens.of(context).ink,
+                      color: tokens.ink,
                       fontFamilyFallback: const ['Tajawal'],
                       fontSize: 14.sp,
                       fontWeight: FontWeight.bold,
@@ -73,7 +77,7 @@ class TournamentSelectorBar extends StatelessWidget {
                       return DropdownMenuItem(
                         value: t.id,
                         child: Text(
-                          '${t.title} (${t.gameTitle ?? "eSports"}) - ${t.registeredCount}/${t.maxPlayers}',
+                          '${t.localizedTitle(isArabic)} (${t.gameTitle ?? "eSports"}) - ${t.registeredCount}/${t.maxPlayers}',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -92,20 +96,20 @@ class TournamentSelectorBar extends StatelessWidget {
               ),
             ],
           ),
-          if (selected != null) ...[
+          if (current != null) ...[
             SizedBox(height: 8.h),
             Wrap(
               spacing: 8.w,
               runSpacing: 8.h,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                TournamentStatusBadge(status: selected!.status),
-                SizedBox(width: 8.w),
-                if (selected!.canManagePrizes)
+                TournamentStatusBadge(status: current.status),
+                if (current.canManagePrizes)
                   AppButton(
                     text: AppStrings.managePrizes,
                     icon: Icons.emoji_events_outlined,
                     variant: AppButtonVariant.outlined,
+                    height: 36,
                     fontSize: 12.sp,
                     padding: EdgeInsets.symmetric(
                       horizontal: 10.w,
@@ -113,11 +117,11 @@ class TournamentSelectorBar extends StatelessWidget {
                     ),
                     onPressed: onManagePrizes,
                   ),
-                SizedBox(width: 8.w),
-                if (selected!.isDraft) ...[
+                if (current.isDraft) ...[
                   AppButton(
                     text: AppStrings.publishTournament,
-                    backgroundColor: AppColorTokens.of(context).success,
+                    variant: AppButtonVariant.success,
+                    height: 36,
                     fontSize: 12.sp,
                     padding: EdgeInsets.symmetric(
                       horizontal: 10.w,
@@ -125,11 +129,11 @@ class TournamentSelectorBar extends StatelessWidget {
                     ),
                     onPressed: onPublish,
                   ),
-                  SizedBox(width: 8.w),
-                  if (selected!.registeredCount == 0)
+                  if (current.registeredCount == 0)
                     AppButton(
                       text: AppStrings.deleteDraft,
                       variant: AppButtonVariant.danger,
+                      height: 36,
                       fontSize: 12.sp,
                       padding: EdgeInsets.symmetric(
                         horizontal: 10.w,
@@ -141,6 +145,7 @@ class TournamentSelectorBar extends StatelessWidget {
                     AppButton(
                       text: AppStrings.cancelTournament,
                       variant: AppButtonVariant.danger,
+                      height: 36,
                       fontSize: 12.sp,
                       padding: EdgeInsets.symmetric(
                         horizontal: 10.w,
@@ -148,11 +153,11 @@ class TournamentSelectorBar extends StatelessWidget {
                       ),
                       onPressed: onCancel,
                     ),
-                ] else if (!selected!.isCancelled &&
-                    !selected!.isCompleted) ...[
+                ] else if (!current.isCancelled && !current.isCompleted) ...[
                   AppButton(
                     text: AppStrings.cancelTournament,
                     variant: AppButtonVariant.danger,
+                    height: 36,
                     fontSize: 12.sp,
                     padding: EdgeInsets.symmetric(
                       horizontal: 10.w,
@@ -161,20 +166,23 @@ class TournamentSelectorBar extends StatelessWidget {
                     onPressed: onCancel,
                   ),
                 ],
-                if (selected!.isInProgress ||
-                    selected!.status == TournamentStatus.drawCompleted) ...[
-                  SizedBox(width: 8.w),
+                if (current.isInProgress ||
+                    current.status == TournamentStatus.drawCompleted) ...[
                   AppButton(
                     text: AppStrings.completeTournament,
                     variant: AppButtonVariant.outlined,
+                    height: 36,
+                    fontSize: 12.sp,
                     onPressed: onComplete,
                   ),
                 ],
-                if (selected!.isCompleted) ...[
-                  SizedBox(width: 8.w),
+                if (current.isCompleted) ...[
                   AppButton(
                     text: AppStrings.awardTournamentPrizes,
-                    variant: AppButtonVariant.outlined,
+                    variant: AppButtonVariant.success,
+                    icon: Icons.emoji_events_outlined,
+                    height: 36,
+                    fontSize: 12.sp,
                     onPressed: onAwardPrizes,
                   ),
                 ],

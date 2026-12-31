@@ -50,14 +50,14 @@ class OnboardingCubit extends Cubit<OnboardingState> {
     _draftKey = key;
     _draftLoungeId = loungeId;
     try {
-      final json = localCacheService.getJson(_draftKey!);
+      final json = localCacheService.getJson(key);
       if (json is Map) {
         final draftParams = LoungeDraftParams.fromJson(
           Map<String, dynamic>.from(json),
         );
         emit(state.copyWith(draft: draftParams));
       }
-    } catch (_) {}
+    } on Object catch (_) {}
   }
 
   Future<void> restoreSavedDraft(String loungeId) async {
@@ -101,7 +101,7 @@ class OnboardingCubit extends Cubit<OnboardingState> {
       );
       final key = _draftKey;
       if (key != null) localCacheService.setJson(key, draft.toJson());
-    } catch (_) {}
+    } on Object catch (_) {}
   }
 
   void setStep(int step) {
@@ -127,7 +127,7 @@ class OnboardingCubit extends Cubit<OnboardingState> {
       emit(state.copyWith(draft: const LoungeDraftParams()));
       final key = _draftKey;
       if (key != null) localCacheService.remove(key);
-    } catch (_) {}
+    } on Object catch (_) {}
   }
 
   void markReviewSubmitted() {
@@ -258,7 +258,7 @@ class OnboardingCubit extends Cubit<OnboardingState> {
           );
         },
       );
-    } catch (e) {
+    } on Object catch (e) {
       if (isClosed) return;
       emit(
         state.copyWith(

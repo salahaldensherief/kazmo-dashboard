@@ -37,7 +37,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
   }
 
   void _submit() {
-    if (_formKey.currentState!.validate()) {
+    if (_formKey.currentState?.validate() == true) {
       widget.onSend(
         NotificationEntity(
           id: const Uuid().v4(),

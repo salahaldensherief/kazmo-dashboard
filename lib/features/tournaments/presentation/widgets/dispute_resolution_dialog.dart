@@ -46,7 +46,13 @@ class _DisputeResolutionDialogState extends State<DisputeResolutionDialog> {
       text: widget.match.player2Score.toString(),
     );
     _notesController = TextEditingController();
-    _selectedWinnerId = widget.match.player1Id;
+    if (widget.match.player1Score > widget.match.player2Score) {
+      _selectedWinnerId = widget.match.player1Id;
+    } else if (widget.match.player2Score > widget.match.player1Score) {
+      _selectedWinnerId = widget.match.player2Id;
+    } else {
+      _selectedWinnerId = null;
+    }
   }
 
   @override
@@ -67,6 +73,19 @@ class _DisputeResolutionDialogState extends State<DisputeResolutionDialog> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(AppStrings.selectWinnerError),
+          backgroundColor: AppColorTokens.of(context).danger,
+        ),
+      );
+      return;
+    }
+
+    final isP1Winner = winnerId == widget.match.player1Id;
+    final isP2Winner = winnerId == widget.match.player2Id;
+    if ((isP1Winner && p1Score <= p2Score) ||
+        (isP2Winner && p2Score <= p1Score)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppStrings.disputeWinnerScoreMismatch),
           backgroundColor: AppColorTokens.of(context).danger,
         ),
       );
@@ -96,9 +115,12 @@ class _DisputeResolutionDialogState extends State<DisputeResolutionDialog> {
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
     final m = widget.match;
+    final matchLabel = 'tournament_match_number'.tr(
+      args: ['${m.matchNumber}'],
+    );
 
     return AppDialog(
-      title: '${AppStrings.disputesRoom} #${m.matchNumber}',
+      title: '${AppStrings.roundLabel} ${m.round} — $matchLabel',
       width: 600.w,
       actions: [
         AppButton(
@@ -109,7 +131,7 @@ class _DisputeResolutionDialogState extends State<DisputeResolutionDialog> {
         SizedBox(width: 12.w),
         AppButton(
           text: AppStrings.resolveDispute,
-          backgroundColor: AppColorTokens.of(context).success,
+          variant: AppButtonVariant.success,
           onPressed: _handleSubmit,
         ),
       ],

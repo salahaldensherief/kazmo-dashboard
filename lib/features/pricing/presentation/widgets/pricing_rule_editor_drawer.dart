@@ -1,3 +1,4 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -51,12 +52,8 @@ class _PricingRuleEditorDrawerState extends State<PricingRuleEditorDrawer> {
   void initState() {
     super.initState();
     final r = widget.existingRule;
-    _nameArController = TextEditingController(
-      text: r?.nameAr ?? 'ساعات الذروة',
-    );
-    _nameEnController = TextEditingController(
-      text: r?.nameEn ?? 'Peak Hours Pricing',
-    );
+    _nameArController = TextEditingController(text: r?.nameAr ?? '');
+    _nameEnController = TextEditingController(text: r?.nameEn ?? '');
     _valueController = TextEditingController(
       text: r != null ? r.adjustmentValue.toString() : '1.2',
     );
@@ -103,7 +100,7 @@ class _PricingRuleEditorDrawerState extends State<PricingRuleEditorDrawer> {
 
   void _onSaveAttempt() {
     if (widget.canSubmit?.call() == false) return;
-    if (!_formKey.currentState!.validate()) return;
+    if (_formKey.currentState?.validate() != true) return;
 
     showDialog(
       context: context,
@@ -112,10 +109,10 @@ class _PricingRuleEditorDrawerState extends State<PricingRuleEditorDrawer> {
   }
 
   void _executeSave() {
+    final existingRule = widget.existingRule;
     if (!mounted ||
         widget.canSubmit?.call() == false ||
-        (widget.existingRule != null &&
-            widget.existingRule!.loungeId != widget.loungeId)) {
+        (existingRule != null && existingRule.loungeId != widget.loungeId)) {
       return;
     }
     final rule = PricingRuleEntity(
@@ -149,6 +146,8 @@ class _PricingRuleEditorDrawerState extends State<PricingRuleEditorDrawer> {
 
   @override
   Widget build(BuildContext context) {
+    final startDate = _startDate;
+    final endDate = _endDate;
     EasyLocalization.of(context);
     return Container(
       width: 480.w,
@@ -175,7 +174,10 @@ class _PricingRuleEditorDrawerState extends State<PricingRuleEditorDrawer> {
                   ),
                 ),
                 IconButton(
-                  icon: Icon(Icons.close, color: AppColorTokens.of(context).ink2),
+                  icon: Icon(
+                    Icons.close,
+                    color: AppColorTokens.of(context).ink2,
+                  ),
                   onPressed: widget.onClose,
                 ),
               ],
@@ -196,7 +198,7 @@ class _PricingRuleEditorDrawerState extends State<PricingRuleEditorDrawer> {
                           ? AppStrings.fieldRequired
                           : null,
                     ),
-                    SizedBox(height: 12.h),
+                    SizedBox(height: AppSpacingTokens.s12.h),
                     AppTextField(
                       textLanguage: TextFieldLanguage.english,
                       controller: _nameEnController,
@@ -205,7 +207,7 @@ class _PricingRuleEditorDrawerState extends State<PricingRuleEditorDrawer> {
                           ? AppStrings.fieldRequired
                           : null,
                     ),
-                    SizedBox(height: 16.h),
+                    SizedBox(height: AppSpacingTokens.s16.h),
 
                     // Rule Type
                     CustomDropdown<String>(
@@ -229,7 +231,7 @@ class _PricingRuleEditorDrawerState extends State<PricingRuleEditorDrawer> {
                         if (v != null) setState(() => _ruleType = v);
                       },
                     ),
-                    SizedBox(height: 16.h),
+                    SizedBox(height: AppSpacingTokens.s16.h),
 
                     // Days Chips
                     Text(
@@ -240,7 +242,7 @@ class _PricingRuleEditorDrawerState extends State<PricingRuleEditorDrawer> {
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    SizedBox(height: 8.h),
+                    SizedBox(height: AppSpacingTokens.s8.h),
                     Wrap(
                       spacing: 6.w,
                       runSpacing: 6.h,
@@ -260,10 +262,12 @@ class _PricingRuleEditorDrawerState extends State<PricingRuleEditorDrawer> {
                           label: Text(labels[idx]),
                           selected: isSelected,
                           selectedColor: AppColorTokens.of(context).accentInk,
-                          backgroundColor: AppColorTokens.of(context).surfaceSubtle,
+                          backgroundColor: AppColorTokens.of(
+                            context,
+                          ).surfaceSubtle,
                           labelStyle: TextStyle(
                             color: isSelected
-                                ? Colors.black
+                                ? AppColorTokens.light.ink
                                 : AppColorTokens.of(context).ink,
                             fontWeight: FontWeight.bold,
                             fontSize: 11.sp,
@@ -282,7 +286,7 @@ class _PricingRuleEditorDrawerState extends State<PricingRuleEditorDrawer> {
                         );
                       }),
                     ),
-                    SizedBox(height: 16.h),
+                    SizedBox(height: AppSpacingTokens.s16.h),
 
                     // Time From / To Pickers
                     Row(
@@ -312,7 +316,7 @@ class _PricingRuleEditorDrawerState extends State<PricingRuleEditorDrawer> {
                             ),
                           ),
                         ),
-                        SizedBox(width: 12.w),
+                        SizedBox(width: AppSpacingTokens.s12.w),
                         Expanded(
                           child: InkWell(
                             onTap: () async {
@@ -347,9 +351,13 @@ class _PricingRuleEditorDrawerState extends State<PricingRuleEditorDrawer> {
                       Container(
                         padding: EdgeInsets.all(10.r),
                         decoration: BoxDecoration(
-                          color: AppColorTokens.of(context).warning.withAlpha(25),
+                          color: AppColorTokens.of(
+                            context,
+                          ).warning.withAlpha(25),
                           borderRadius: BorderRadius.circular(6.r),
-                          border: Border.all(color: AppColorTokens.of(context).warning),
+                          border: Border.all(
+                            color: AppColorTokens.of(context).warning,
+                          ),
                         ),
                         child: Row(
                           children: [
@@ -358,7 +366,7 @@ class _PricingRuleEditorDrawerState extends State<PricingRuleEditorDrawer> {
                               color: AppColorTokens.of(context).warning,
                               size: 18.r,
                             ),
-                            SizedBox(width: 8.w),
+                            SizedBox(width: AppSpacingTokens.s8.w),
                             Expanded(
                               child: Text(
                                 AppStrings.overnightWarning,
@@ -373,7 +381,7 @@ class _PricingRuleEditorDrawerState extends State<PricingRuleEditorDrawer> {
                         ),
                       ),
                     ],
-                    SizedBox(height: 16.h),
+                    SizedBox(height: AppSpacingTokens.s16.h),
 
                     // Date Validity Range
                     Row(
@@ -397,10 +405,8 @@ class _PricingRuleEditorDrawerState extends State<PricingRuleEditorDrawer> {
                                 border: const OutlineInputBorder(),
                               ),
                               child: Text(
-                                _startDate != null
-                                    ? DateFormat(
-                                        'yyyy-MM-dd',
-                                      ).format(_startDate!)
+                                startDate != null
+                                    ? DateFormat('yyyy-MM-dd').format(startDate)
                                     : 'pricing_always'.tr(),
                                 style: TextStyle(
                                   color: AppColorTokens.of(context).ink,
@@ -409,7 +415,7 @@ class _PricingRuleEditorDrawerState extends State<PricingRuleEditorDrawer> {
                             ),
                           ),
                         ),
-                        SizedBox(width: 12.w),
+                        SizedBox(width: AppSpacingTokens.s12.w),
                         Expanded(
                           child: InkWell(
                             onTap: () async {
@@ -433,8 +439,8 @@ class _PricingRuleEditorDrawerState extends State<PricingRuleEditorDrawer> {
                                 border: const OutlineInputBorder(),
                               ),
                               child: Text(
-                                _endDate != null
-                                    ? DateFormat('yyyy-MM-dd').format(_endDate!)
+                                endDate != null
+                                    ? DateFormat('yyyy-MM-dd').format(endDate)
                                     : 'pricing_no_end'.tr(),
                                 style: TextStyle(
                                   color: AppColorTokens.of(context).ink,
@@ -445,7 +451,7 @@ class _PricingRuleEditorDrawerState extends State<PricingRuleEditorDrawer> {
                         ),
                       ],
                     ),
-                    SizedBox(height: 16.h),
+                    SizedBox(height: AppSpacingTokens.s16.h),
 
                     // Adjustment Type & Value
                     CustomDropdown<String>(
@@ -467,7 +473,7 @@ class _PricingRuleEditorDrawerState extends State<PricingRuleEditorDrawer> {
                         if (v != null) setState(() => _adjustmentType = v);
                       },
                     ),
-                    SizedBox(height: 12.h),
+                    SizedBox(height: AppSpacingTokens.s12.h),
                     AppTextField(
                       controller: _valueController,
                       label: _adjustmentType == 'multiplier'
@@ -502,6 +508,8 @@ class _PricingRuleEditorDrawerState extends State<PricingRuleEditorDrawer> {
 
                     // Conflicting Rules Section
                     BlocBuilder<PricingCubit, PricingState>(
+                      buildWhen: (a, b) =>
+                          a.conflictingRules != b.conflictingRules,
                       builder: (context, state) {
                         if (state.conflictingRules.isEmpty) {
                           return const SizedBox.shrink();
@@ -510,9 +518,13 @@ class _PricingRuleEditorDrawerState extends State<PricingRuleEditorDrawer> {
                         return Container(
                           padding: EdgeInsets.all(12.r),
                           decoration: BoxDecoration(
-                            color: AppColorTokens.of(context).danger.withAlpha(25),
+                            color: AppColorTokens.of(
+                              context,
+                            ).danger.withAlpha(25),
                             borderRadius: BorderRadius.circular(8.r),
-                            border: Border.all(color: AppColorTokens.of(context).danger),
+                            border: Border.all(
+                              color: AppColorTokens.of(context).danger,
+                            ),
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -524,7 +536,7 @@ class _PricingRuleEditorDrawerState extends State<PricingRuleEditorDrawer> {
                                     color: AppColorTokens.of(context).danger,
                                     size: 20.r,
                                   ),
-                                  SizedBox(width: 8.w),
+                                  SizedBox(width: AppSpacingTokens.s8.w),
                                   Text(
                                     AppStrings.conflictingRules,
                                     style: TextStyle(
@@ -539,7 +551,10 @@ class _PricingRuleEditorDrawerState extends State<PricingRuleEditorDrawer> {
                               Text(
                                 'pricing_conflict_label'.tr(
                                   args: [
-                                    (conflict.nameAr).toString(),
+                                    context.locale.languageCode == 'en' &&
+                                            conflict.nameEn.isNotEmpty
+                                        ? conflict.nameEn
+                                        : conflict.nameAr,
                                     (conflict.startTime).toString(),
                                     (conflict.endTime).toString(),
                                   ],
@@ -548,15 +563,6 @@ class _PricingRuleEditorDrawerState extends State<PricingRuleEditorDrawer> {
                                   color: AppColorTokens.of(context).ink,
                                   fontSize: 11.sp,
                                 ),
-                              ),
-                              SizedBox(height: 8.h),
-                              AppButton(
-                                text: AppStrings.openConflictingRule,
-                                icon: Icons.open_in_new_rounded,
-                                variant: AppButtonVariant.outlined,
-                                onPressed: () {
-                                  // Open conflicting rule into editor
-                                },
                               ),
                             ],
                           ),
@@ -568,7 +574,7 @@ class _PricingRuleEditorDrawerState extends State<PricingRuleEditorDrawer> {
               ),
             ),
 
-            SizedBox(height: 16.h),
+            SizedBox(height: AppSpacingTokens.s16.h),
             Row(
               children: [
                 Expanded(
@@ -578,12 +584,16 @@ class _PricingRuleEditorDrawerState extends State<PricingRuleEditorDrawer> {
                     onPressed: widget.onClose,
                   ),
                 ),
-                SizedBox(width: 12.w),
+                SizedBox(width: AppSpacingTokens.s12.w),
                 Expanded(
-                  child: AppButton(
-                    text: AppStrings.save,
-                    backgroundColor: AppColorTokens.of(context).accentInk,
-                    onPressed: _onSaveAttempt,
+                  child: BlocSelector<PricingCubit, PricingState, bool>(
+                    selector: (state) => state.isSaving,
+                    builder: (context, saving) => AppButton(
+                      isLoading: saving,
+                      text: AppStrings.save,
+                      backgroundColor: AppColorTokens.of(context).accentInk,
+                      onPressed: saving ? null : _onSaveAttempt,
+                    ),
                   ),
                 ),
               ],

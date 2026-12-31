@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../domain/entities/lounge_review_entity.dart';
 import '../domain/usecases/watch_lounge_reviews_usecase.dart';
@@ -9,6 +8,16 @@ class ReviewsCubit extends Cubit<ReviewsState> {
   final WatchLoungeReviewsUseCase watchLoungeReviewsUseCase;
   StreamSubscription<List<LoungeReviewEntity>>? _subscription;
   String? _watchedLoungeId;
+  int _generation = 0;
+
+  void clearReviews() {
+    if (isClosed) return;
+    _generation++;
+    _watchedLoungeId = null;
+    _subscription?.cancel();
+    _subscription = null;
+    emit(const ReviewsState());
+  }
 
   ReviewsCubit({required this.watchLoungeReviewsUseCase})
     : super(const ReviewsState());
@@ -18,7 +27,11 @@ class ReviewsCubit extends Cubit<ReviewsState> {
     bool forceRefresh = false,
   }) {
     final cleanLoungeId = loungeId.trim();
-    if (cleanLoungeId.isEmpty) return;
+    if (isClosed) return;
+    if (cleanLoungeId.isEmpty) {
+      clearReviews();
+      return;
+    }
 
     if (!forceRefresh &&
         _subscription != null &&
@@ -26,14 +39,19 @@ class ReviewsCubit extends Cubit<ReviewsState> {
       return;
     }
 
+    final generation = ++_generation;
+    final changed = _watchedLoungeId != cleanLoungeId;
     _watchedLoungeId = cleanLoungeId;
     _subscription?.cancel();
-
-    emit(state.copyWith(status: ReviewsStatus.loading));
+    emit(
+      changed
+          ? const ReviewsState(status: ReviewsStatus.loading)
+          : state.copyWith(status: ReviewsStatus.loading),
+    );
 
     _subscription = watchLoungeReviewsUseCase(loungeId: cleanLoungeId).listen(
       (reviews) {
-        if (isClosed) return;
+        if (isClosed || generation != _generation) return;
 
         double totalRating = 0.0;
         for (final r in reviews) {
@@ -45,22 +63,21 @@ class ReviewsCubit extends Cubit<ReviewsState> {
             : 0.0;
 
         emit(
-          state.copyWith(
+          ReviewsState(
             status: ReviewsStatus.success,
             reviews: reviews,
             averageRating: double.parse(avgRating.toStringAsFixed(1)),
           ),
         );
       },
-      onError: (error) {
-        if (isClosed) return;
-        debugPrint('🔴 [REVIEWS_CUBIT] Stream Error: $error');
-        emit(
-          state.copyWith(
-            status: ReviewsStatus.failure,
-            errorMessage: error.toString(),
-          ),
-        );
+      cancelOnError: true,
+      onDone: () {
+        if (generation == _generation) _subscription = null;
+      },
+      onError: (Object _) {
+        if (isClosed || generation != _generation) return;
+        _subscription = null;
+        emit(state.copyWith(status: ReviewsStatus.failure));
       },
     );
   }
@@ -71,9 +88,22 @@ class ReviewsCubit extends Cubit<ReviewsState> {
     int pageSize = 20,
   }) async {
     final cleanLoungeId = loungeId.trim();
-    if (cleanLoungeId.isEmpty) return;
+    if (isClosed) return;
+    if (cleanLoungeId.isEmpty) {
+      clearReviews();
+      return;
+    }
 
-    emit(state.copyWith(status: ReviewsStatus.loading));
+    final generation = ++_generation;
+    _subscription?.cancel();
+    _subscription = null;
+    final changed = _watchedLoungeId != cleanLoungeId;
+    _watchedLoungeId = cleanLoungeId;
+    emit(
+      changed
+          ? const ReviewsState(status: ReviewsStatus.loading)
+          : state.copyWith(status: ReviewsStatus.loading),
+    );
 
     final result = await watchLoungeReviewsUseCase.repository
         .getLoungeReviewsPage(
@@ -82,7 +112,7 @@ class ReviewsCubit extends Cubit<ReviewsState> {
           pageSize: pageSize,
         );
 
-    if (isClosed) return;
+    if (isClosed || generation != _generation) return;
 
     result.fold(
       (failure) {

@@ -152,7 +152,12 @@ class SidebarNavigationItems extends StatelessWidget {
     final canViewExtras = context.hasPermission('menu_view');
     final canViewReviews = context.hasPermission('reviews_view');
     final canManageMarketing = context.hasPermission('marketing_manage');
-    final canViewTournaments = context.hasPermission('tournaments_view');
+    final canViewTournaments =
+        user.isSuperAdmin ||
+        user.isOwner ||
+        user.isLoungeAdmin ||
+        user.isManager ||
+        context.hasPermission('tournaments_view');
     final canManageStaff = context.hasPermission('staff_management');
     final canViewShiftHistory = context.hasPermission('shifts_view');
     final canManagePricing =

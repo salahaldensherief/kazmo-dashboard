@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
+import 'app_text.dart';
+import '../theme/app_component_tokens.dart';
 import '../theme/app_color_tokens.dart';
 import '../theme/app_spacing_tokens.dart';
 import '../theme/app_typography_tokens.dart';
 
 class AppAdaptivePageHeader extends StatelessWidget {
+  final List<Widget> additionalActions;
+  final Color? accentColor;
   final String title;
   final String? subtitle;
   final Widget? primaryAction;
@@ -13,6 +17,8 @@ class AppAdaptivePageHeader extends StatelessWidget {
     super.key,
     required this.title,
     this.subtitle,
+    this.accentColor,
+    this.additionalActions = const [],
     this.primaryAction,
     this.secondaryAction,
   });
@@ -25,7 +31,10 @@ class AppAdaptivePageHeader extends StatelessWidget {
     final heading = DecoratedBox(
       decoration: BoxDecoration(
         border: BorderDirectional(
-          start: BorderSide(color: colors.accent, width: AppSpacingTokens.s4),
+          start: BorderSide(
+            color: accentColor ?? colors.accent,
+            width: AppSpacingTokens.s4,
+          ),
         ),
       ),
       child: Padding(
@@ -36,7 +45,7 @@ class AppAdaptivePageHeader extends StatelessWidget {
           children: [
             Semantics(
               header: true,
-              child: Text(
+              child: AppText(
                 title,
                 style: AppTypographyTokens.heading(
                   color: colors.ink,
@@ -49,7 +58,7 @@ class AppAdaptivePageHeader extends StatelessWidget {
                 padding: const EdgeInsetsDirectional.only(
                   top: AppSpacingTokens.s4,
                 ),
-                child: Text(
+                child: AppText(
                   detail,
                   style: AppTypographyTokens.body(
                     color: colors.ink2,
@@ -61,17 +70,21 @@ class AppAdaptivePageHeader extends StatelessWidget {
         ),
       ),
     );
-    if (primaryAction == null && secondaryAction == null) return heading;
+    if (primaryAction == null &&
+        secondaryAction == null &&
+        additionalActions.isEmpty) {
+      return heading;
+    }
     final actions = Wrap(
       spacing: AppSpacingTokens.s8,
       runSpacing: AppSpacingTokens.s8,
       crossAxisAlignment: WrapCrossAlignment.center,
-      children: [?secondaryAction, ?primaryAction],
+      children: [...additionalActions, ?secondaryAction, ?primaryAction],
     );
     return LayoutBuilder(
       builder: (context, box) {
         if (!box.hasBoundedWidth ||
-            box.maxWidth < 760 ||
+            box.maxWidth < AppComponentTokens.inlineHeaderWidth ||
             MediaQuery.textScalerOf(context).scale(16) > 20) {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,

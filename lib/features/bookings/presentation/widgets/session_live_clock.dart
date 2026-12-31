@@ -1,6 +1,7 @@
 import '../../domain/services/session_timer_reading.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
 import '../../domain/entities/booking.dart';
 import 'session_fact.dart';
 import 'session_ticker.dart';
@@ -41,7 +42,7 @@ class SessionLiveClock extends StatelessWidget {
     return SessionFact(
       label: switch (reading.kind) {
         SessionTimerKind.elapsed => 'cashier.elapsed'.tr(),
-        SessionTimerKind.overtime => 'cashier.overtime'.tr(),
+        SessionTimerKind.timeUp => AppStrings.timeUp,
         SessionTimerKind.remaining => 'cashier.remaining'.tr(),
         SessionTimerKind.unavailable => 'cashier.unavailable'.tr(),
       },

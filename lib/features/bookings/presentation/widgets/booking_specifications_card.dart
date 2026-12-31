@@ -12,18 +12,39 @@ class BookingSpecificationsCard extends StatelessWidget {
 
   const BookingSpecificationsCard({super.key, required this.booking});
 
+  String _formatClockHm(String raw) {
+    final trimmed = raw.trim();
+    if (trimmed.isEmpty) return '—';
+    final parts = trimmed.split(':');
+    if (parts.length >= 2) {
+      final hh = parts[0].padLeft(2, '0');
+      final mm = parts[1].replaceAll(RegExp(r'[^0-9]'), '').padLeft(2, '0');
+      if (hh.length == 2 && mm.length >= 2) {
+        return '$hh:${mm.substring(0, 2)}';
+      }
+    }
+    return trimmed;
+  }
+
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
-    final loungeName = booking.loungeName.isNotEmpty
-        ? booking.loungeName
-        : AppStrings.lounges;
+    final localeCode = context.locale.languageCode;
+    final loungeName = booking.loungeName.trim();
     final roomName = booking.roomName.isNotEmpty
         ? booking.roomName
         : AppStrings.roomLabel;
-    final formattedDate = DateFormat('EEE, MMM dd, yyyy').format(booking.date);
-    final scheduleText = '${booking.startTime} - ${booking.endTime}';
-    final durationText = '${booking.durationMinutes} ${AppStrings.minutesUnit}';
+    final formattedDate = DateFormat(
+      'EEE, MMM dd, yyyy',
+      localeCode,
+    ).format(booking.date);
+    final isOpenTime = booking.isOpenTime || booking.isOpenEnded;
+    final scheduleText = isOpenTime
+        ? AppStrings.openTimeSessionRunning
+        : '${_formatClockHm(booking.startTime)} - ${_formatClockHm(booking.endTime)}';
+    final durationText = isOpenTime
+        ? '${AppStrings.bookingStartTime}: ${_formatClockHm(booking.startTime)}'
+        : '${booking.durationMinutes} ${AppStrings.minutesUnit}';
     final guestsText = booking.controllersCount > 0
         ? '${booking.controllersCount} ${AppStrings.controllers}'
         : '1-4 ${AppStrings.persons}';
@@ -64,18 +85,19 @@ class BookingSpecificationsCard extends StatelessWidget {
                 spacing: 16.w,
                 runSpacing: 16.h,
                 children: [
-                  _buildSpecTile(
-                    colors: colors,
-                    width: isWide
-                        ? (constraints.maxWidth - 16.w) / 2
-                        : constraints.maxWidth,
-                    icon: Icons.storefront_outlined,
-                    label: AppStrings.lounges,
-                    value: loungeName,
-                    subtitle: booking.loungeLocation.isNotEmpty
-                        ? booking.loungeLocation
-                        : null,
-                  ),
+                  if (loungeName.isNotEmpty)
+                    _buildSpecTile(
+                      colors: colors,
+                      width: isWide
+                          ? (constraints.maxWidth - 16.w) / 2
+                          : constraints.maxWidth,
+                      icon: Icons.storefront_outlined,
+                      label: AppStrings.lounges,
+                      value: loungeName,
+                      subtitle: booking.loungeLocation.isNotEmpty
+                          ? booking.loungeLocation
+                          : null,
+                    ),
                   _buildSpecTile(
                     colors: colors,
                     width: isWide
@@ -181,7 +203,7 @@ class BookingSpecificationsCard extends StatelessWidget {
                     ],
                   ),
                   SizedBox(height: 8.h),
-                  if (booking.cancelledAt != null) ...[
+                  if (booking.cancelledAt case final cancelledAt?) ...[
                     Row(
                       children: [
                         Text(
@@ -193,9 +215,7 @@ class BookingSpecificationsCard extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          DateFormat(
-                            'yyyy/MM/dd hh:mm a',
-                          ).format(booking.cancelledAt!),
+                          DateFormat('yyyy/MM/dd hh:mm a').format(cancelledAt),
                           style: TextStyle(color: colors.ink, fontSize: 12.sp),
                         ),
                       ],
@@ -215,9 +235,9 @@ class BookingSpecificationsCard extends StatelessWidget {
                       ),
                       Expanded(
                         child: Text(
-                          (booking.cancellationReason != null &&
-                                  booking.cancellationReason!.trim().isNotEmpty)
-                              ? booking.cancellationReason!
+                          (booking.cancellationReason?.trim().isNotEmpty ??
+                                  false)
+                              ? (booking.cancellationReason ?? '')
                               : 'reason_not_recorded'.tr(),
                           style: TextStyle(
                             color: booking.isCancelledByClient

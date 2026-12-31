@@ -245,10 +245,12 @@ class LoginCubit extends Cubit<LoginState> {
       }
 
       // Check if user location hasn't changed significantly (less than 500 meters)
-      if (_lastUpdatedLat != null && _lastUpdatedLng != null) {
+      final lastLat = _lastUpdatedLat;
+      final lastLng = _lastUpdatedLng;
+      if (lastLat != null && lastLng != null) {
         final distanceInMeters = Geolocator.distanceBetween(
-          _lastUpdatedLat!,
-          _lastUpdatedLng!,
+          lastLat,
+          lastLng,
           position.latitude,
           position.longitude,
         );
@@ -303,7 +305,7 @@ class LoginCubit extends Cubit<LoginState> {
           );
         },
       );
-    } catch (e) {
+    } on Object catch (e) {
       if (!isCurrent()) return;
       String errorMessage = 'حدث خطأ مؤقت، يرجى المحاولة مرة أخرى';
       final errStr = e.toString();

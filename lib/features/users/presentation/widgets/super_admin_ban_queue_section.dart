@@ -1,3 +1,4 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -45,7 +46,7 @@ class _SuperAdminBanQueueSectionState extends State<SuperAdminBanQueueSection> {
             variant: AppButtonVariant.outlined,
             onPressed: () => Navigator.pop(context),
           ),
-          SizedBox(width: 12.w),
+          SizedBox(width: AppSpacingTokens.s12.w),
           AppButton(
             text: AppStrings.confirmDecision,
             variant: AppButtonVariant.danger,
@@ -82,7 +83,10 @@ class _SuperAdminBanQueueSectionState extends State<SuperAdminBanQueueSection> {
             children: [
               Row(
                 children: [
-                  Icon(Icons.security_rounded, color: AppColorTokens.of(context).danger),
+                  Icon(
+                    Icons.security_rounded,
+                    color: AppColorTokens.of(context).danger,
+                  ),
                   SizedBox(width: 10.w),
                   AppText.subHeading(
                     AppStrings.pendingBanQueueTitle,
@@ -91,13 +95,16 @@ class _SuperAdminBanQueueSectionState extends State<SuperAdminBanQueueSection> {
                 ],
               ),
               IconButton(
-                icon: Icon(Icons.refresh, color: AppColorTokens.of(context).accentInk),
+                icon: Icon(
+                  Icons.refresh,
+                  color: AppColorTokens.of(context).accentInk,
+                ),
                 onPressed: () =>
                     context.read<ModerationCubit>().loadPendingBanRequests(),
               ),
             ],
           ),
-          SizedBox(height: 16.h),
+          SizedBox(height: AppSpacingTokens.s16.h),
           BlocConsumer<ModerationCubit, ModerationState>(
             listenWhen: (previous, current) =>
                 previous.successMessage != current.successMessage ||
@@ -110,14 +117,14 @@ class _SuperAdminBanQueueSectionState extends State<SuperAdminBanQueueSection> {
               if (state.successMessage != null) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text(state.successMessage!.tr()),
+                    content: Text((state.successMessage ?? '').tr()),
                     backgroundColor: AppColorTokens.of(context).success,
                   ),
                 );
               } else if (state.errorMessage != null) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text(state.errorMessage!.tr()),
+                    content: Text((state.errorMessage ?? '').tr()),
                     backgroundColor: AppColorTokens.of(context).danger,
                   ),
                 );
@@ -142,7 +149,7 @@ class _SuperAdminBanQueueSectionState extends State<SuperAdminBanQueueSection> {
                         (state.errorMessage ?? 'moderation_request_failed')
                             .tr(),
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: AppSpacingTokens.s12),
                       AppButton(
                         text: 'retry'.tr(),
                         variant: AppButtonVariant.text,
@@ -175,7 +182,8 @@ class _SuperAdminBanQueueSectionState extends State<SuperAdminBanQueueSection> {
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 itemCount: requests.length,
-                separatorBuilder: (_, _) => SizedBox(height: 12.h),
+                separatorBuilder: (_, _) =>
+                    SizedBox(height: AppSpacingTokens.s12.h),
                 itemBuilder: (context, index) {
                   final req = requests[index];
                   return Container(
@@ -183,7 +191,9 @@ class _SuperAdminBanQueueSectionState extends State<SuperAdminBanQueueSection> {
                     decoration: BoxDecoration(
                       color: AppColorTokens.of(context).surfaceSubtle,
                       borderRadius: BorderRadius.circular(12.r),
-                      border: Border.all(color: AppColorTokens.of(context).border),
+                      border: Border.all(
+                        color: AppColorTokens.of(context).border,
+                      ),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -207,9 +217,9 @@ class _SuperAdminBanQueueSectionState extends State<SuperAdminBanQueueSection> {
                                 vertical: 3.h,
                               ),
                               decoration: BoxDecoration(
-                                color: AppColorTokens.of(context).warning.withValues(
-                                  alpha: 0.15,
-                                ),
+                                color: AppColorTokens.of(
+                                  context,
+                                ).warning.withValues(alpha: 0.15),
                                 borderRadius: BorderRadius.circular(6.r),
                               ),
                               child: Text(
@@ -236,8 +246,8 @@ class _SuperAdminBanQueueSectionState extends State<SuperAdminBanQueueSection> {
                           ),
                         ),
                         if (req.evidenceNotes != null &&
-                            req.evidenceNotes!.isNotEmpty) ...[
-                          SizedBox(height: 4.h),
+                            (req.evidenceNotes?.isNotEmpty ?? false)) ...[
+                          SizedBox(height: AppSpacingTokens.s4.h),
                           Text(
                             '${AppStrings.reportEvidence}: ${req.evidenceNotes}',
                             style: TextStyle(
@@ -246,16 +256,16 @@ class _SuperAdminBanQueueSectionState extends State<SuperAdminBanQueueSection> {
                             ),
                           ),
                         ],
-                        SizedBox(height: 12.h),
+                        SizedBox(height: AppSpacingTokens.s12.h),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.end,
                           children: [
                             AppButton(
                               text: AppStrings.banFromThisLoungeOnly,
                               variant: AppButtonVariant.outlined,
-                              backgroundColor: AppColorTokens.of(context).warning.withValues(
-                                alpha: 0.1,
-                              ),
+                              backgroundColor: AppColorTokens.of(
+                                context,
+                              ).warning.withValues(alpha: 0.1),
                               onPressed: () {
                                 _showNotesDialog(
                                   context,
@@ -271,10 +281,12 @@ class _SuperAdminBanQueueSectionState extends State<SuperAdminBanQueueSection> {
                                 );
                               },
                             ),
-                            SizedBox(width: 8.w),
+                            SizedBox(width: AppSpacingTokens.s8.w),
                             AppButton(
                               text: AppStrings.globalBanApp,
-                              backgroundColor: AppColorTokens.of(context).danger,
+                              backgroundColor: AppColorTokens.of(
+                                context,
+                              ).danger,
                               onPressed: () {
                                 _showNotesDialog(
                                   context,
@@ -290,10 +302,10 @@ class _SuperAdminBanQueueSectionState extends State<SuperAdminBanQueueSection> {
                                 );
                               },
                             ),
-                            SizedBox(width: 8.w),
+                            SizedBox(width: AppSpacingTokens.s8.w),
                             AppButton(
                               text: AppStrings.rejectRequest,
-                              variant: AppButtonVariant.outlined,
+                              variant: AppButtonVariant.danger,
                               onPressed: () {
                                 _showNotesDialog(
                                   context,

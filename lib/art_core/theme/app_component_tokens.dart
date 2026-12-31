@@ -15,6 +15,16 @@ abstract final class AppComponentTokens {
   static const double statusChipHeight = 28.0;
   static const double statusChipDot = 6.0;
 
+  static const double metricMinWidth = 250;
+  static const double metricCompactHeight = 100;
+  static const double metricHeight = 128;
+  static const double metricIconBox = 40;
+  static const double filterFieldWidth = 232;
+  static const double inlineHeaderWidth = 760;
+  static const double desktopTableWidth = 1000;
+  static const double tableCardWidth = 334;
+  static const double inlineCellWidth = 280;
+  static const double tableRowMaxHeight = 80;
   static const double tableToolbarHeight = 64.0;
   static const double tableBulkBarHeight = 48.0;
   static const double tableHeaderHeight = 44.0;

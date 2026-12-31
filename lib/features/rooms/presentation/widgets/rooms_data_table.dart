@@ -1,10 +1,15 @@
+import 'package:kazmo_dashboard/art_core/di/provider_scope.dart';
 import 'package:kazmo_dashboard/core/utils/operational_branch.dart';
 import 'package:flutter/material.dart';
-import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import '../../../permissions/presentation/cubit/permissions_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_component_tokens.dart';
 import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'room_status_confirmation.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:kazmo_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:kazmo_dashboard/art_core/widgets/data_table_widget.dart';
@@ -24,6 +29,7 @@ class RoomsDataTable extends StatelessWidget {
   Widget build(BuildContext context) {
     context.locale;
     final colors = AppColorTokens.of(context);
+    final ar = Directionality.of(context) == TextDirection.rtl;
     final user = context.watch<LoginCubit>().state.user;
     final permissions = context.watch<PermissionsCubit>();
     final loungeId = context.operationalLoungeId(watch: true) ?? '';
@@ -75,24 +81,30 @@ class RoomsDataTable extends StatelessWidget {
                             : (room.nameEn.isNotEmpty
                                   ? room.nameEn
                                   : room.nameAr),
-                        style: TextStyle(
+                        style: AppTypographyTokens.bodyStrong(
                           color: colors.ink,
-                          fontWeight: FontWeight.bold,
+                          isArabic: ar,
                         ),
                       ),
-                      if (room.nameEn.isNotEmpty && room.nameEn != room.nameAr)
+                      if (room.nameEn.isNotEmpty &&
+                          room.nameAr.isNotEmpty &&
+                          room.nameEn != room.nameAr)
                         Text(
-                          room.nameEn,
-                          style: TextStyle(
-                            color: colors.inkSecondary,
-                            fontSize: 11.sp,
+                          ar ? room.nameEn : room.nameAr,
+                          style: AppTypographyTokens.body(
+                            color: colors.ink2,
+                            isArabic: ar,
                           ),
                         ),
                     ],
                   ),
                 ),
                 DataCell(
-                  _getSpaceTypeBadge(room.spaceType ?? room.spaceTypeId),
+                  _getSpaceTypeBadge(
+                    (room.spaceType?.trim().isNotEmpty ?? false)
+                        ? room.spaceType
+                        : room.spaceTypeId,
+                  ),
                 ),
                 DataCell(
                   Column(
@@ -101,16 +113,16 @@ class RoomsDataTable extends StatelessWidget {
                     children: [
                       Text(
                         '${AppStrings.singlePrice}: ${room.hourlyRateSingle.toStringAsFixed(0)} ${AppStrings.egpPerHour}',
-                        style: TextStyle(
+                        style: AppTypographyTokens.bodyStrong(
                           color: colors.ink,
-                          fontWeight: FontWeight.bold,
+                          isArabic: ar,
                         ),
                       ),
                       Text(
                         '${AppStrings.multiPrice}: ${room.hourlyRateMulti.toStringAsFixed(0)} ${AppStrings.egpPerHour}',
-                        style: TextStyle(
-                          color: colors.inkSecondary,
-                          fontSize: 11.sp,
+                        style: AppTypographyTokens.body(
+                          color: colors.ink2,
+                          isArabic: ar,
                         ),
                       ),
                     ],
@@ -119,9 +131,9 @@ class RoomsDataTable extends StatelessWidget {
                 DataCell(
                   Text(
                     '+${room.extraControllerPrice.toStringAsFixed(0)} ${AppStrings.egpPerHour}',
-                    style: TextStyle(
-                      color: colors.inkSecondary,
-                      fontSize: 12.sp,
+                    style: AppTypographyTokens.body(
+                      color: colors.ink2,
+                      isArabic: ar,
                     ),
                   ),
                 ),
@@ -133,10 +145,7 @@ class RoomsDataTable extends StatelessWidget {
                       activeThumbColor: colors.accent,
                       onChanged: room.status == RoomStatusEnum.occupied
                           ? null
-                          : (_) => roomCubit.toggleRoomStatus(
-                              room.id,
-                              room.status,
-                            ),
+                          : (_) => _toggleStatus(context, roomCubit, room),
                     ),
                   ),
                 if (canEdit)
@@ -144,10 +153,11 @@ class RoomsDataTable extends StatelessWidget {
                     Row(
                       children: [
                         IconButton(
+                          tooltip: AppStrings.editRoom,
                           icon: Icon(
                             Icons.edit_outlined,
                             color: colors.inkSecondary,
-                            size: 20.r,
+                            size: AppComponentTokens.buttonIconSize,
                           ),
                           constraints: const BoxConstraints(
                             minWidth: 48,
@@ -162,10 +172,11 @@ class RoomsDataTable extends StatelessWidget {
                           ),
                         ),
                         IconButton(
+                          tooltip: AppStrings.delete,
                           icon: Icon(
                             Icons.delete_outline,
                             color: colors.danger,
-                            size: 20.r,
+                            size: AppComponentTokens.buttonIconSize,
                           ),
                           constraints: const BoxConstraints(
                             minWidth: 48,
@@ -193,14 +204,15 @@ class RoomsDataTable extends StatelessWidget {
     String loungeId,
   ) {
     final colors = AppColorTokens.of(context);
+    final ar = Directionality.of(context) == TextDirection.rtl;
     final isOccupied = room.status == RoomStatusEnum.occupied;
     final isAvailable = room.status == RoomStatusEnum.available;
 
     return Container(
-      padding: EdgeInsets.all(16.r),
+      padding: const EdgeInsets.all(AppSpacingTokens.s16),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(14.r),
+        borderRadius: AppRadiusTokens.cardBorderRadius,
         border: Border.all(
           color: isOccupied
               ? colors.danger.withValues(alpha: 0.45)
@@ -212,50 +224,53 @@ class RoomsDataTable extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            spacing: AppSpacingTokens.s8,
             children: [
               Expanded(
                 child: Text(
                   context.locale.languageCode == 'ar'
                       ? (room.nameAr.isNotEmpty ? room.nameAr : room.nameEn)
                       : (room.nameEn.isNotEmpty ? room.nameEn : room.nameAr),
-                  style: TextStyle(
+                  style: AppTypographyTokens.bodyStrong(
                     color: colors.ink,
-                    fontSize: 15.sp,
-                    fontWeight: FontWeight.bold,
+                    isArabic: ar,
                   ),
                 ),
               ),
-              _getSpaceTypeBadge(room.spaceType ?? room.spaceTypeId),
+              _getSpaceTypeBadge(
+                (room.spaceType?.trim().isNotEmpty ?? false)
+                    ? room.spaceType
+                    : room.spaceTypeId,
+              ),
             ],
           ),
-          SizedBox(height: 8.h),
+          const SizedBox(height: AppSpacingTokens.s8),
 
           Wrap(
-            spacing: 12,
-            runSpacing: 8,
+            spacing: AppSpacingTokens.s12,
+            runSpacing: AppSpacingTokens.s8,
             children: [
               Text(
                 '${AppStrings.singlePrice}: ${room.hourlyRateSingle.toStringAsFixed(0)} ${AppStrings.egpPerHour}',
-                style: TextStyle(
-                  color: colors.inkSecondary,
-                  fontSize: 12.sp,
+                style: AppTypographyTokens.body(
+                  color: colors.ink2,
+                  isArabic: ar,
                 ),
               ),
               Text(
                 '${AppStrings.multiPrice}: ${room.hourlyRateMulti.toStringAsFixed(0)} ${AppStrings.egpPerHour}',
-                style: TextStyle(
-                  color: colors.inkSecondary,
-                  fontSize: 12.sp,
+                style: AppTypographyTokens.body(
+                  color: colors.ink2,
+                  isArabic: ar,
                 ),
               ),
             ],
           ),
-          SizedBox(height: 12.h),
+          const SizedBox(height: AppSpacingTokens.s12),
 
           Wrap(
-            spacing: 12,
-            runSpacing: 8,
+            spacing: AppSpacingTokens.s12,
+            runSpacing: AppSpacingTokens.s8,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               _getStatusBadge(room.status),
@@ -263,36 +278,39 @@ class RoomsDataTable extends StatelessWidget {
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
-                      AppStrings.onlineAvailable,
-                      style: TextStyle(
-                        color: colors.inkMuted,
-                        fontSize: 11.sp,
+                    Flexible(
+                      child: Text(
+                        AppStrings.onlineAvailable,
+                        style: AppTypographyTokens.label(
+                          color: colors.ink2,
+                          isArabic: ar,
+                        ),
                       ),
                     ),
-                    SizedBox(width: 4.w),
+                    const SizedBox(width: AppSpacingTokens.s4),
                     Switch(
                       value: isAvailable,
                       activeThumbColor: colors.accent,
                       onChanged: isOccupied
                           ? null
-                          : (_) => cubit.toggleRoomStatus(room.id, room.status),
+                          : (_) => _toggleStatus(context, cubit, room),
                     ),
                   ],
                 ),
             ],
           ),
           if (canEdit) ...[
-            SizedBox(height: 12.h),
+            const SizedBox(height: AppSpacingTokens.s12),
             Divider(color: colors.border),
-            SizedBox(height: 8.h),
+            const SizedBox(height: AppSpacingTokens.s8),
             Row(
               children: [
                 IconButton(
+                  tooltip: AppStrings.editRoom,
                   icon: Icon(
                     Icons.edit_outlined,
                     color: colors.inkSecondary,
-                    size: 22.r,
+                    size: AppComponentTokens.buttonIconSize,
                   ),
                   constraints: const BoxConstraints(
                     minWidth: 48,
@@ -307,10 +325,11 @@ class RoomsDataTable extends StatelessWidget {
                   ),
                 ),
                 IconButton(
+                  tooltip: AppStrings.delete,
                   icon: Icon(
                     Icons.delete_outline,
                     color: colors.danger,
-                    size: 22.r,
+                    size: AppComponentTokens.buttonIconSize,
                   ),
                   constraints: const BoxConstraints(
                     minWidth: 48,
@@ -339,7 +358,7 @@ class RoomsDataTable extends StatelessWidget {
     final permissionsCubit = context.read<PermissionsCubit>();
     showDialog(
       context: context,
-      builder: (_) => MultiBlocProvider(
+      builder: (_) => MultiBlocProviderScope(
         providers: [
           BlocProvider.value(value: cubit),
           BlocProvider.value(value: categoryCubit),
@@ -357,6 +376,26 @@ class RoomsDataTable extends StatelessWidget {
     );
   }
 
+  Future<void> _toggleStatus(
+    BuildContext context,
+    RoomCubit cubit,
+    RoomEntity room,
+  ) async {
+    final guard = BranchOperationGuard.capture(context, room.loungeId);
+    if (!guard.canManageRooms || room.status == RoomStatusEnum.occupied) return;
+    if (room.status == RoomStatusEnum.available &&
+        !await confirmRoomStatus(context, room.nameEn, room.nameAr)) {
+      return;
+    }
+    if (!context.mounted || cubit.isClosed || !guard.canManageRooms) return;
+    if (!cubit.state.rooms.any(
+      (current) => current.id == room.id && current.status == room.status,
+    )) {
+      return;
+    }
+    await cubit.toggleRoomStatus(room.id, room.status);
+  }
+
   void _confirmDelete(
     BuildContext context,
     RoomCubit cubit,
@@ -372,7 +411,10 @@ class RoomsDataTable extends StatelessWidget {
       confirmColor: AppColorTokens.of(context).danger,
     );
 
-    if (confirmed == true && guard.canManageRooms) {
+    if (confirmed == true &&
+        context.mounted &&
+        !cubit.isClosed &&
+        guard.canManageRooms) {
       cubit.deleteRoom(room.id);
     }
   }
@@ -389,7 +431,8 @@ class RoomsDataTable extends StatelessWidget {
   }
 
   Widget _getSpaceTypeBadge(String? type) {
-    final typeLower = type?.toLowerCase() ?? '';
+    final trimmed = type?.trim() ?? '';
+    final typeLower = trimmed.toLowerCase();
     if (typeLower.contains('open') ||
         typeLower.contains('صالة') ||
         typeLower == 'open_area') {
@@ -398,12 +441,17 @@ class RoomsDataTable extends StatelessWidget {
         typeLower.contains('فيب') ||
         typeLower == 'vip_room') {
       return StatusBadge.warning(AppStrings.vipRoom);
-    } else if (typeLower.contains('standard') ||
+    } else if (typeLower == 'vr' || typeLower.contains('vr')) {
+      return StatusBadge.info('VR');
+    } else if (typeLower.isEmpty ||
+        typeLower.contains('standard') ||
+        typeLower.contains('private') ||
+        typeLower.contains('console') ||
         typeLower.contains('عادية') ||
         typeLower == 'standard_room') {
       return StatusBadge.secondary(AppStrings.standardRoom);
     } else {
-      return StatusBadge.neutral(type ?? 'N/A');
+      return StatusBadge.neutral(trimmed);
     }
   }
 }

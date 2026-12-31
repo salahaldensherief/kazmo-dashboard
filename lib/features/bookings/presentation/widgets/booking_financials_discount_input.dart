@@ -55,7 +55,7 @@ class BookingFinancialsDiscountInput extends StatelessWidget {
                           style: TextStyle(
                             color: !isPercentage
                                 ? AppColorTokens.of(context).accentInk
-                                : Colors.white70,
+                                : AppColorTokens.of(context).inkMuted,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -73,7 +73,7 @@ class BookingFinancialsDiscountInput extends StatelessWidget {
                           style: TextStyle(
                             color: isPercentage
                                 ? AppColorTokens.of(context).accentInk
-                                : Colors.white70,
+                                : AppColorTokens.of(context).inkMuted,
                             fontWeight: FontWeight.bold,
                           ),
                         ),

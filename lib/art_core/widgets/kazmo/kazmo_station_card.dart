@@ -10,9 +10,8 @@ import 'package:kazmo_dashboard/art_core/widgets/kazmo/kazmo_money_text.dart';
 import 'package:kazmo_dashboard/art_core/widgets/kazmo/kazmo_reason_line.dart';
 import 'package:kazmo_dashboard/art_core/widgets/kazmo/kazmo_tag.dart';
 
-/// Counter v3 Live Ops station card matching `docs/design/kazmo/figma-spec/src/30-live-ops.js`:
-/// title + state tag -> platform + Open Area badge -> DeviceStage -> who/money -> actions.
-class KazmoStationCard extends StatelessWidget {
+/// Counter v3 Live Ops station card with semantic top accent bar and smooth hover border.
+class KazmoStationCard extends StatefulWidget {
   const KazmoStationCard({
     super.key,
     required this.title,
@@ -59,160 +58,195 @@ class KazmoStationCard extends StatelessWidget {
   final bool isPrimaryCollect;
 
   @override
+  State<KazmoStationCard> createState() => _KazmoStationCardState();
+}
+
+class _KazmoStationCardState extends State<KazmoStationCard> {
+  bool _hovered = false;
+
+  Color _toneStripeColor(AppColorTokens tokens) => switch (widget.stateTone) {
+    KazmoTone.danger => tokens.danger,
+    KazmoTone.warning => tokens.warning,
+    KazmoTone.success => tokens.success,
+    KazmoTone.accent => tokens.accent,
+    KazmoTone.neutral => tokens.borderStrong,
+    KazmoTone.muted => tokens.border,
+  };
+
+  @override
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
     final isArabic = Directionality.of(context) == TextDirection.rtl;
-    final isOvertime = stateTone == KazmoTone.danger;
-    final reason = collectDisabledReason;
-    final canCollect = onCollect != null && reason == null;
+    final isOvertime = widget.stateTone == KazmoTone.danger;
+    final reason = widget.collectDisabledReason;
+    final canCollect = widget.onCollect != null && reason == null;
+    final stripeColor = _toneStripeColor(tokens);
 
-    return Container(
-      padding: const EdgeInsetsDirectional.symmetric(
-        horizontal: AppSpacingTokens.s16,
-        vertical: AppSpacingTokens.s8,
-      ),
-      decoration: BoxDecoration(
-        color: tokens.surface,
-        borderRadius: AppRadiusTokens.cardBorderRadius,
-        border: Border.all(
-          color: isOvertime
-              ? tokens.danger.withValues(alpha: 0.45)
-              : tokens.border,
+    return MouseRegion(
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 140),
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(
+          color: tokens.surface,
+          borderRadius: AppRadiusTokens.cardBorderRadius,
+          border: Border.all(
+            color: isOvertime
+                ? tokens.danger.withValues(alpha: _hovered ? 0.72 : 0.48)
+                : _hovered
+                ? tokens.borderStrong
+                : tokens.border,
+          ),
         ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTypographyTokens.title(
-                    color: tokens.ink,
-                    isArabic: isArabic,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(height: 3, color: stripeColor),
+            Padding(
+              padding: const EdgeInsets.all(AppSpacingTokens.s16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          widget.title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTypographyTokens.title(
+                            color: tokens.ink,
+                            isArabic: isArabic,
+                          ).copyWith(fontWeight: FontWeight.w700),
+                        ),
+                      ),
+                      const SizedBox(width: AppSpacingTokens.s8),
+                      KazmoTag(
+                        label: widget.stateLabel,
+                        tone: widget.stateTone,
+                        showDot: isOvertime,
+                      ),
+                    ],
                   ),
-                ),
-              ),
-              const SizedBox(width: AppSpacingTokens.s8),
-              KazmoTag(label: stateLabel, tone: stateTone, showDot: isOvertime),
-            ],
-          ),
-          const SizedBox(height: AppSpacingTokens.s4),
-          KazmoDeviceChip(
-            kind: kind,
-            platformLabel: platformLabel,
-            openAreaLabel: openAreaLabel,
-          ),
-          const SizedBox(height: AppSpacingTokens.s8),
-          KazmoDeviceStage(
-            kind: kind,
-            tone: stateTone,
-            counterLabel: counterLabel,
-            counterValue: counterValue,
-            counterSub: counterSub,
-          ),
-          const SizedBox(height: AppSpacingTokens.s8),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              CircleAvatar(
-                radius: 16,
-                backgroundColor: tokens.surfaceSubtle,
-                child: Icon(
-                  Icons.person_outline_rounded,
-                  size: 18,
-                  color: tokens.ink2,
-                ),
-              ),
-              const SizedBox(width: AppSpacingTokens.s8),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      customerName,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTypographyTokens.bodyStrong(
-                        color: tokens.ink,
-                        isArabic: isArabic,
+                  const SizedBox(height: AppSpacingTokens.s4),
+                  KazmoDeviceChip(
+                    kind: widget.kind,
+                    platformLabel: widget.platformLabel,
+                    openAreaLabel: widget.openAreaLabel,
+                  ),
+                  const SizedBox(height: AppSpacingTokens.s12),
+                  KazmoDeviceStage(
+                    kind: widget.kind,
+                    tone: widget.stateTone,
+                    counterLabel: widget.counterLabel,
+                    counterValue: widget.counterValue,
+                    counterSub: widget.counterSub,
+                  ),
+                  const SizedBox(height: AppSpacingTokens.s12),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      CircleAvatar(
+                        radius: 16,
+                        backgroundColor: tokens.surfaceSubtle,
+                        child: Icon(
+                          Icons.person_outline_rounded,
+                          size: 18,
+                          color: tokens.ink2,
+                        ),
                       ),
-                    ),
-                    Text(
-                      customerMeta,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTypographyTokens.caption(
-                        color: tokens.ink2,
-                        isArabic: isArabic,
+                      const SizedBox(width: AppSpacingTokens.s8),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              widget.customerName,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTypographyTokens.bodyStrong(
+                                color: tokens.ink,
+                                isArabic: isArabic,
+                              ),
+                            ),
+                            Text(
+                              widget.customerMeta,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTypographyTokens.caption(
+                                color: tokens.ink2,
+                                isArabic: isArabic,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
+                      const SizedBox(width: AppSpacingTokens.s8),
+                      Flexible(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Text(
+                              widget.dueLabel,
+                              maxLines: 2,
+                              textAlign: TextAlign.end,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTypographyTokens.overline(
+                                color: tokens.warning,
+                                isArabic: isArabic,
+                              ),
+                            ),
+                            KazmoMoneyText(
+                              amount: widget.amount,
+                              currency: widget.currency,
+                              size: 22,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: AppSpacingTokens.s12),
+                  Row(
+                    children: [
+                      Expanded(
+                        flex: 2,
+                        child: AppButton(
+                          text: widget.manageLabel,
+                          variant: AppButtonVariant.outlined,
+                          height: 44,
+                          onPressed: widget.onManage,
+                        ),
+                      ),
+                      const SizedBox(width: AppSpacingTokens.s8),
+                      Expanded(
+                        flex: 3,
+                        child: AppButton(
+                          text: widget.collectLabel,
+                          icon: canCollect
+                              ? Icons.payments_outlined
+                              : Icons.lock_outline_rounded,
+                          variant: widget.isPrimaryCollect && canCollect
+                              ? AppButtonVariant.primary
+                              : AppButtonVariant.outlined,
+                          height: 44,
+                          onPressed: canCollect ? widget.onCollect : null,
+                        ),
+                      ),
+                    ],
+                  ),
+                  if (reason != null && reason.isNotEmpty) ...[
+                    const SizedBox(height: AppSpacingTokens.s8),
+                    KazmoReasonLine(message: reason),
                   ],
-                ),
+                ],
               ),
-              const SizedBox(width: AppSpacingTokens.s8),
-              Flexible(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Text(
-                      dueLabel,
-                      maxLines: 2,
-                      textAlign: TextAlign.end,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTypographyTokens.overline(
-                        color: tokens.warning,
-                        isArabic: isArabic,
-                      ),
-                    ),
-                    KazmoMoneyText(
-                      amount: amount,
-                      currency: currency,
-                      size: 22,
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppSpacingTokens.s8),
-          Row(
-            children: [
-              Expanded(
-                flex: 2,
-                child: AppButton(
-                  text: manageLabel,
-                  variant: AppButtonVariant.outlined,
-                  height: 44,
-                  onPressed: onManage,
-                ),
-              ),
-              const SizedBox(width: AppSpacingTokens.s8),
-              Expanded(
-                flex: 3,
-                child: AppButton(
-                  text: collectLabel,
-                  icon: canCollect
-                      ? Icons.payments_outlined
-                      : Icons.lock_outline_rounded,
-                  variant: isPrimaryCollect && canCollect
-                      ? AppButtonVariant.primary
-                      : AppButtonVariant.outlined,
-                  height: 44,
-                  onPressed: canCollect ? onCollect : null,
-                ),
-              ),
-            ],
-          ),
-          if (reason != null && reason.isNotEmpty) ...[
-            const SizedBox(height: AppSpacingTokens.s8),
-            KazmoReasonLine(message: reason),
+            ),
           ],
-        ],
+        ),
       ),
     );
   }

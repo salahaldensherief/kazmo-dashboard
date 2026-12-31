@@ -1,3 +1,5 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/core/responsive/app_breakpoints.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -44,7 +46,9 @@ class LevelsTab extends StatelessWidget {
       child: LayoutBuilder(
         builder: (context, constraints) {
           final double width = constraints.maxWidth;
-          final int crossAxisCount = width > 1100 ? 4 : (width > 700 ? 2 : 1);
+          final int crossAxisCount = AppBreakpoints.isMobileWidth(width)
+              ? 1
+              : (AppBreakpoints.isTabletWidth(width) ? 2 : 4);
 
           return GridView.builder(
             shrinkWrap: true,
@@ -91,7 +95,7 @@ class LevelsTab extends StatelessWidget {
                               color: levelColor,
                               size: 28.r,
                             ),
-                            SizedBox(width: 8.w),
+                            SizedBox(width: AppSpacingTokens.s8.w),
                             AppText.heading(
                               levelName,
                               fontSize: 20.sp,
@@ -138,7 +142,7 @@ class LevelsTab extends StatelessWidget {
                         ),
                       ],
                     ),
-                    SizedBox(height: 8.h),
+                    SizedBox(height: AppSpacingTokens.s8.h),
 
                     // User Count
                     Row(
@@ -202,7 +206,7 @@ class LevelsTab extends StatelessWidget {
             color: AppColorTokens.of(context).ink2,
             size: 64.r,
           ),
-          SizedBox(height: 16.h),
+          SizedBox(height: AppSpacingTokens.s16.h),
           AppText.body(AppStrings.noResultsMatching, fontSize: 18.sp),
         ],
       ),

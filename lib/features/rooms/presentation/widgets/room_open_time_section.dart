@@ -1,3 +1,5 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -71,25 +73,28 @@ class RoomOpenTimeSection extends StatelessWidget {
                   color: colors.accentInk,
                 ),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: AppSpacingTokens.s12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       'room_open_time_title'.tr(),
-                      style: TextStyle(
+                      style: AppTypographyTokens.body(
                         color: colors.ink,
-                        fontSize: 14.5,
-                        fontWeight: FontWeight.w700,
-                      ),
+                        isArabic:
+                            Localizations.localeOf(context).languageCode ==
+                            "ar",
+                      ).copyWith(fontWeight: FontWeight.w700),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       'room_open_time_subtitle'.tr(),
-                      style: TextStyle(
+                      style: AppTypographyTokens.caption(
                         color: colors.inkSecondary,
-                        fontSize: 12,
+                        isArabic:
+                            Localizations.localeOf(context).languageCode ==
+                            "ar",
                       ),
                     ),
                   ],
@@ -104,16 +109,15 @@ class RoomOpenTimeSection extends StatelessWidget {
             ],
           ),
           if (enabled) ...[
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSpacingTokens.s16),
             Text(
               'room_open_time_mode_label'.tr(),
-              style: TextStyle(
+              style: AppTypographyTokens.label(
                 color: colors.inkSecondary,
-                fontSize: 12.5,
-                fontWeight: FontWeight.w600,
-              ),
+                isArabic: Localizations.localeOf(context).languageCode == "ar",
+              ).copyWith(fontWeight: FontWeight.w600),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacingTokens.s8),
             Wrap(
               spacing: 8,
               runSpacing: 8,
@@ -162,7 +166,9 @@ class RoomOpenTimeSection extends StatelessWidget {
                 ]),
                 builder: (context, _) {
                   final pct =
-                      (double.tryParse(surchargePercentController.text.trim()) ??
+                      (double.tryParse(
+                                surchargePercentController.text.trim(),
+                              ) ??
                               0)
                           .clamp(0, 500);
                   final mult = 1 + (pct / 100.0);
@@ -192,13 +198,14 @@ class RoomOpenTimeSection extends StatelessWidget {
                       children: [
                         Text(
                           'room_open_time_preview_label'.tr(),
-                          style: TextStyle(
+                          style: AppTypographyTokens.caption(
                             color: colors.accentInk,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                          ),
+                            isArabic:
+                                Localizations.localeOf(context).languageCode ==
+                                "ar",
+                          ).copyWith(fontWeight: FontWeight.w700),
                         ),
-                        const SizedBox(height: 4),
+                        const SizedBox(height: AppSpacingTokens.s4),
                         Text(
                           'room_open_time_preview_single'.tr(
                             namedArgs: {
@@ -207,12 +214,20 @@ class RoomOpenTimeSection extends StatelessWidget {
                               'result': singleResult,
                             },
                           ),
-                          style: TextStyle(
-                            color: colors.ink,
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w600,
-                            fontFeatures: const [FontFeature.tabularFigures()],
-                          ),
+                          style:
+                              AppTypographyTokens.label(
+                                color: colors.ink,
+                                isArabic:
+                                    Localizations.localeOf(
+                                      context,
+                                    ).languageCode ==
+                                    "ar",
+                              ).copyWith(
+                                fontWeight: FontWeight.w600,
+                                fontFeatures: const [
+                                  FontFeature.tabularFigures(),
+                                ],
+                              ),
                         ),
                         if (supportsMultiRate && multiBase > 0) ...[
                           const SizedBox(height: 2),
@@ -224,14 +239,20 @@ class RoomOpenTimeSection extends StatelessWidget {
                                 'result': multiResult,
                               },
                             ),
-                            style: TextStyle(
-                              color: colors.inkSecondary,
-                              fontSize: 12.5,
-                              fontWeight: FontWeight.w600,
-                              fontFeatures: const [
-                                FontFeature.tabularFigures(),
-                              ],
-                            ),
+                            style:
+                                AppTypographyTokens.label(
+                                  color: colors.inkSecondary,
+                                  isArabic:
+                                      Localizations.localeOf(
+                                        context,
+                                      ).languageCode ==
+                                      "ar",
+                                ).copyWith(
+                                  fontWeight: FontWeight.w600,
+                                  fontFeatures: const [
+                                    FontFeature.tabularFigures(),
+                                  ],
+                                ),
                           ),
                         ],
                       ],
@@ -269,18 +290,19 @@ class RoomOpenTimeSection extends StatelessWidget {
                     prefixIcon: Icons.hourglass_bottom_rounded,
                   ),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: AppSpacingTokens.s12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         'room_open_time_rounding_minutes'.tr(),
-                        style: TextStyle(
+                        style: AppTypographyTokens.label(
                           color: colors.inkSecondary,
-                          fontSize: 12.5,
-                          fontWeight: FontWeight.w600,
-                        ),
+                          isArabic:
+                              Localizations.localeOf(context).languageCode ==
+                              "ar",
+                        ).copyWith(fontWeight: FontWeight.w600),
                       ),
                       const SizedBox(height: 6),
                       DropdownButtonFormField<int>(
@@ -356,11 +378,10 @@ class _ModeChip extends StatelessWidget {
         ),
         child: Text(
           label,
-          style: TextStyle(
+          style: AppTypographyTokens.label(
             color: selected ? colors.accentInk : colors.inkSecondary,
-            fontSize: 12.5,
-            fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
-          ),
+            isArabic: Localizations.localeOf(context).languageCode == "ar",
+          ).copyWith(fontWeight: selected ? FontWeight.w700 : FontWeight.w600),
         ),
       ),
     );

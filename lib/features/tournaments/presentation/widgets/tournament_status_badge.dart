@@ -25,7 +25,7 @@ class TournamentStatusBadge extends StatelessWidget {
           color: tokens.accentInk,
         );
       case TournamentStatus.completed:
-        return StatusBadge(text: AppStrings.completed, color: Colors.blue);
+        return StatusBadge(text: AppStrings.completed, color: tokens.accent);
       case TournamentStatus.cancelled:
         return StatusBadge(text: AppStrings.cancelled, color: tokens.danger);
       case TournamentStatus.draft:

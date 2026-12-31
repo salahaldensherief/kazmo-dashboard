@@ -49,7 +49,7 @@ class _LoyaltyFiltersBarState extends State<LoyaltyFiltersBar> {
               onSurface: AppColorTokens.of(context).ink,
             ),
           ),
-          child: child!,
+          child: child ?? const SizedBox.shrink(),
         );
       },
     );
@@ -83,9 +83,17 @@ class _LoyaltyFiltersBarState extends State<LoyaltyFiltersBar> {
         context.watch<LoginCubit>().state.user?.isSuperAdmin ?? false;
 
     return BlocBuilder<LoyaltyCubit, LoyaltyState>(
+      buildWhen: (a, b) =>
+          a.startDate != b.startDate ||
+          a.endDate != b.endDate ||
+          a.levels != b.levels ||
+          a.selectedLevelId != b.selectedLevelId ||
+          a.selectedReferralStatus != b.selectedReferralStatus,
       builder: (context, state) {
-        final dateLabel = state.startDate != null && state.endDate != null
-            ? '${DateFormat('yyyy-MM-dd').format(state.startDate!)} - ${DateFormat('yyyy-MM-dd').format(state.endDate!)}'
+        final start = state.startDate;
+        final end = state.endDate;
+        final dateLabel = start != null && end != null
+            ? '${DateFormat('yyyy-MM-dd').format(start)} - ${DateFormat('yyyy-MM-dd').format(end)}'
             : AppStrings.filterByDate;
 
         final isArabic = context.locale.languageCode == 'ar';
@@ -93,18 +101,13 @@ class _LoyaltyFiltersBarState extends State<LoyaltyFiltersBar> {
         final levelItems = ['all', ...state.levels.map((l) => l.id)];
         final statusItems = ['all', 'completed', 'pending'];
 
-        final selectedLevel =
-            (state.selectedLevelId != null &&
-                state.selectedLevelId!.isNotEmpty &&
-                levelItems.contains(state.selectedLevelId))
-            ? state.selectedLevelId!
+        final selectedLevel = levelItems.contains(state.selectedLevelId)
+            ? (state.selectedLevelId ?? "all")
             : 'all';
 
         final selectedStatus =
-            (state.selectedReferralStatus != null &&
-                state.selectedReferralStatus!.isNotEmpty &&
-                statusItems.contains(state.selectedReferralStatus))
-            ? state.selectedReferralStatus!
+            statusItems.contains(state.selectedReferralStatus)
+            ? (state.selectedReferralStatus ?? "all")
             : 'all';
 
         return Container(

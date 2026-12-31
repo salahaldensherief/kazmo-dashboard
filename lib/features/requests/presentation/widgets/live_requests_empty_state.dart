@@ -23,12 +23,36 @@ class LiveRequestsEmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.inbox_outlined, size: 36, color: tokens.inkMuted),
-            const SizedBox(height: AppSpacingTokens.s8),
+            Container(
+              width: 52,
+              height: 52,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: tokens.warningSoft,
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: tokens.warning.withValues(alpha: 0.3),
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: tokens.warning.withValues(
+                      alpha: tokens.isDark ? 0.16 : 0.1,
+                    ),
+                    blurRadius: 16,
+                  ),
+                ],
+              ),
+              child: Icon(
+                Icons.notifications_none_rounded,
+                size: 24,
+                color: tokens.warning,
+              ),
+            ),
+            const SizedBox(height: AppSpacingTokens.s12),
             Text(
               AppStrings.noActiveRequests,
               textAlign: TextAlign.center,
-              style: AppTypographyTokens.caption(
+              style: AppTypographyTokens.label(
                 color: tokens.ink2,
                 isArabic: isArabic,
               ),

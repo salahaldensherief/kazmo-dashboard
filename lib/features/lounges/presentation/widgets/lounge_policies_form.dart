@@ -52,6 +52,7 @@ class _LoungePoliciesFormState extends State<LoungePoliciesForm> {
     _openTimeMaxMinutesController = TextEditingController(text: '720');
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
       final user = context.read<LoginCubit>().state.user;
       final loungeId = user?.loungeId ?? '';
       if (loungeId.isNotEmpty) {
@@ -92,7 +93,7 @@ class _LoungePoliciesFormState extends State<LoungePoliciesForm> {
   }
 
   Future<void> _handleSave() async {
-    if (_formKey.currentState == null || !_formKey.currentState!.validate()) {
+    if (_formKey.currentState?.validate() != true) {
       return;
     }
 
@@ -167,17 +168,21 @@ class _LoungePoliciesFormState extends State<LoungePoliciesForm> {
         user?.isManager == true;
 
     return BlocConsumer<LoungePaymentSettingsCubit, LoungePaymentSettingsState>(
+      buildWhen: (a, b) => a != b,
+      listenWhen: (a, b) =>
+          a.status != b.status || a.errorMessage != b.errorMessage,
       listener: (context, state) {
+        final settings = state.settings;
         if (state.status == LoungePaymentSettingsStatus.loaded &&
-            state.settings != null) {
+            settings != null) {
           if (!_isInitialized) {
-            _populateFromSettings(state.settings!);
+            _populateFromSettings(settings);
           }
         } else if (state.status == LoungePaymentSettingsStatus.failure &&
             state.errorMessage != null) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(state.errorMessage!),
+              content: Text(AppStrings.actionFailed),
               backgroundColor: AppColorTokens.of(context).danger,
             ),
           );
@@ -187,9 +192,24 @@ class _LoungePoliciesFormState extends State<LoungePoliciesForm> {
         final isLoading = state.status == LoungePaymentSettingsStatus.loading;
         final isSaving = state.status == LoungePaymentSettingsStatus.saving;
 
-        if (isLoading && !_isInitialized) {
+        if (!_isInitialized &&
+            state.status == LoungePaymentSettingsStatus.failure) {
           return Center(
-            child: CircularProgressIndicator(color: AppColorTokens.of(context).accentInk),
+            child: AppButton(
+              text: AppStrings.retry,
+              onPressed: () => context
+                  .read<LoungePaymentSettingsCubit>()
+                  .loadSettings(user?.loungeId ?? ''),
+            ),
+          );
+        }
+        if ((isLoading ||
+                state.status == LoungePaymentSettingsStatus.initial) &&
+            !_isInitialized) {
+          return Center(
+            child: CircularProgressIndicator(
+              color: AppColorTokens.of(context).accentInk,
+            ),
           );
         }
 

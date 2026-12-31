@@ -44,6 +44,8 @@ class TournamentRemoteDataSourceImpl implements TournamentRemoteDataSource {
           id,
           tournament_id,
           placement,
+          points,
+          bonus,
           tournament_prize_rewards (*)
         )
       ''');

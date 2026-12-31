@@ -23,7 +23,7 @@ class UsersTableSection extends StatelessWidget {
         if (state.errorMessage != null) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(state.errorMessage!),
+              content: Text((state.errorMessage ?? '')),
               backgroundColor: AppColorTokens.of(context).danger,
             ),
           );

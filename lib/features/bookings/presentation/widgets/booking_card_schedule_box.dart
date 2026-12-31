@@ -19,7 +19,7 @@ class BookingCardScheduleBox extends StatelessWidget {
     required this.isOverdue,
   });
 
-  String _formatTime(String timeStr) {
+  String _formatTime(String timeStr, String localeCode) {
     if (timeStr.isEmpty) return '';
     try {
       final parts = timeStr.split(':');
@@ -29,19 +29,34 @@ class BookingCardScheduleBox extends StatelessWidget {
       );
       final now = DateTime.now();
       final dt = DateTime(now.year, now.month, now.day, time.hour, time.minute);
-      return DateFormat('hh:mm a').format(dt);
+      return DateFormat('hh:mm a', localeCode).format(dt);
     } catch (_) {
       return timeStr;
+    }
+  }
+
+  String _localizedPlayMode(String raw) {
+    switch (raw.trim().toLowerCase()) {
+      case 'single':
+        return AppStrings.playModeSingle;
+      case 'multi':
+        return AppStrings.playModeMulti;
+      default:
+        return raw;
     }
   }
 
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
+    final localeCode = context.locale.languageCode;
     final String durationHrsStr = (booking.durationMinutes / 60.0)
         .toStringAsFixed(1)
         .replaceAll('.0', '');
-    final String formattedDate = DateFormat('MMM dd').format(booking.date);
+    final String formattedDate = DateFormat(
+      'MMM dd',
+      localeCode,
+    ).format(booking.date);
     final String? playMode = booking.playMode;
     final bool hasPlayMode = playMode != null && playMode.isNotEmpty;
 
@@ -72,7 +87,7 @@ class BookingCardScheduleBox extends StatelessWidget {
                     ),
                     SizedBox(width: 4.w),
                     AppText.subHeading(
-                      _formatTime(booking.startTime),
+                      _formatTime(booking.startTime, localeCode),
                       fontSize: 17.sp,
                       fontWeight: FontWeight.bold,
                       color: isOverdue
@@ -148,7 +163,7 @@ class BookingCardScheduleBox extends StatelessWidget {
                       children: [
                         if (hasPlayMode)
                           BookingInfoChip(
-                            label: playMode,
+                            label: _localizedPlayMode(playMode),
                             color: AppColorTokens.of(context).accentInk,
                           ),
                         if (booking.controllersCount > 0)

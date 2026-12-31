@@ -90,6 +90,9 @@ class _ResolvePayoutReviewDialogState extends State<ResolvePayoutReviewDialog> {
         ),
         AppButton(
           text: AppStrings.resolve,
+          variant: _resolution == 'approve'
+              ? AppButtonVariant.success
+              : AppButtonVariant.danger,
           isLoading: _isSubmitting,
           onPressed: _isSubmitting ? null : _submit,
         ),
@@ -101,7 +104,7 @@ class _ResolvePayoutReviewDialogState extends State<ResolvePayoutReviewDialog> {
           Text(
             AppStrings.reconciliationWarning,
             style: TextStyle(
-              color: Colors.orange,
+              color: AppColorTokens.of(context).warning,
               fontWeight: FontWeight.bold,
             ),
           ),

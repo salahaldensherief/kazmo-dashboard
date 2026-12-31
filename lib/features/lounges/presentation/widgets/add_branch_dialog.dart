@@ -71,11 +71,11 @@ class _AddBranchDialogState extends State<AddBranchDialog> {
       if (mounted) {
         Navigator.of(context).pop(true);
       }
-    } catch (e) {
+    } on Object {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(AppStrings.operationError(e.toString())),
+            content: Text(AppStrings.actionFailed),
             backgroundColor: AppColorTokens.of(context).danger,
           ),
         );

@@ -250,7 +250,7 @@ class SupportCubit extends Cubit<SupportState> {
         emit(
           state.copyWith(
             actionStatus: SupportStatus.success,
-            successMessage: 'تم تحديث حالة التذكرة بنجاح',
+            successMessage: AppStrings.ticketStatusUpdatedSuccess,
           ),
         );
         loadTickets();

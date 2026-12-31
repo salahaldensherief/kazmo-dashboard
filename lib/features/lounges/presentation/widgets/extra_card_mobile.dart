@@ -1,3 +1,5 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -47,12 +49,14 @@ class ExtraCardMobile extends StatelessWidget {
             width: 80.r,
             height: 80.r,
             decoration: BoxDecoration(
-              color: AppColorTokens.of(context).surfaceSubtle.withValues(alpha: 0.5),
+              color: AppColorTokens.of(
+                context,
+              ).surfaceSubtle.withValues(alpha: 0.5),
               borderRadius: BorderRadius.circular(12.r),
             ),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(12.r),
-              child: extra.imageUrl != null && extra.imageUrl!.trim().isNotEmpty
+              child: (extra.imageUrl?.trim().isNotEmpty ?? false)
                   ? AppCachedImage(imageUrl: extra.imageUrl, fit: BoxFit.cover)
                   : Center(
                       child: Icon(
@@ -63,7 +67,7 @@ class ExtraCardMobile extends StatelessWidget {
                     ),
             ),
           ),
-          SizedBox(width: 12.w),
+          SizedBox(width: AppSpacingTokens.s12.w),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -79,7 +83,7 @@ class ExtraCardMobile extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
-                SizedBox(height: 4.h),
+                SizedBox(height: AppSpacingTokens.s4.h),
                 Text(
                   '${extra.price.toStringAsFixed(0)} ${AppStrings.egp}',
                   style: TextStyle(
@@ -94,7 +98,7 @@ class ExtraCardMobile extends StatelessWidget {
             ),
           ),
           if (canEdit) ...[
-            SizedBox(width: 8.w),
+            SizedBox(width: AppSpacingTokens.s8.w),
             Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -102,8 +106,20 @@ class ExtraCardMobile extends StatelessWidget {
                   scale: 0.85,
                   child: Switch(
                     value: !extra.isOutOfStock,
-                    activeThumbColor: AppColorTokens.of(context).accentInk,
-                    onChanged: (val) {
+                    activeThumbColor: AppColorTokens.of(context).success,
+                    inactiveThumbColor: AppColorTokens.of(context).danger,
+                    onChanged: (val) async {
+                      if (!val) {
+                        final ok = await AppDialog.confirm(
+                          context: context,
+                          title: AppStrings.inactive,
+                          message:
+                              '${AppStrings.confirmDeactivateItem} (${extra.name})',
+                          confirmText: AppStrings.inactive,
+                          confirmColor: AppColorTokens.of(context).danger,
+                        );
+                        if (!context.mounted || ok != true) return;
+                      }
                       context.read<ExtrasCubit>().toggleStock(
                         extra.id,
                         !val,
@@ -133,7 +149,7 @@ class ExtraCardMobile extends StatelessWidget {
                         );
                       },
                     ),
-                    SizedBox(width: 12.w),
+                    SizedBox(width: AppSpacingTokens.s12.w),
                     IconButton(
                       icon: Icon(Icons.delete_outline, size: 20),
                       color: AppColorTokens.of(context).danger,
@@ -155,13 +171,8 @@ class ExtraCardMobile extends StatelessWidget {
     showDialog(
       context: context,
       useRootNavigator: false,
-      builder: (dialogCtx) => AlertDialog(
-        backgroundColor: AppColorTokens.of(context).surface,
-        title: Text(
-          AppStrings.deleteConfirmation,
-          style: TextStyle(color: AppColorTokens.of(context).ink),
-        ),
-        content: Text('${AppStrings.deleteWarning} "${extra.name}"?'),
+      builder: (dialogCtx) => AppDialog(
+        title: AppStrings.deleteConfirmation,
         actions: [
           AppButton(
             text: AppStrings.cancel,
@@ -177,6 +188,7 @@ class ExtraCardMobile extends StatelessWidget {
             },
           ),
         ],
+        child: Text('${AppStrings.deleteWarning} "${extra.name}"?'),
       ),
     );
   }

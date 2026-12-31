@@ -29,6 +29,42 @@ class BookingsCockpitTabs extends StatelessWidget {
     required this.onToggleTableView,
   });
 
+  Widget _buildTab({
+    required String label,
+    required int count,
+    required Color badgeBg,
+    required Color badgeFg,
+  }) {
+    return Tab(
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Flexible(
+            child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+          ),
+          const SizedBox(width: 6),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1),
+            decoration: BoxDecoration(
+              color: badgeBg,
+              borderRadius: AppRadiusTokens.pillBorderRadius,
+            ),
+            child: Text(
+              '$count',
+              style: TextStyle(
+                color: badgeFg,
+                fontSize: 11.5,
+                fontWeight: FontWeight.w700,
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
@@ -72,6 +108,10 @@ class BookingsCockpitTabs extends StatelessWidget {
                     ),
                     child: TabBar(
                       controller: tabController,
+                      isScrollable: !isDesktop,
+                      tabAlignment: !isDesktop
+                          ? TabAlignment.start
+                          : TabAlignment.fill,
                       indicatorSize: TabBarIndicatorSize.tab,
                       dividerColor: Colors.transparent,
                       indicator: BoxDecoration(
@@ -84,18 +124,44 @@ class BookingsCockpitTabs extends StatelessWidget {
                       labelStyle: AppTypographyTokens.label(
                         color: tokens.accentInk,
                         isArabic: isArabic,
-                      ),
+                      ).copyWith(fontWeight: FontWeight.w700),
                       tabs: [
-                        Tab(
-                          text: '${AppStrings.activeBookings} ($activeCount)',
+                        _buildTab(
+                          label: AppStrings.activeBookings,
+                          count: activeCount,
+                          badgeBg: activeCount > 0
+                              ? tokens.successSoft
+                              : tokens.surfaceSubtle,
+                          badgeFg: activeCount > 0
+                              ? tokens.success
+                              : tokens.ink2,
                         ),
-                        Tab(
-                          text: '${AppStrings.pendingRequests} ($pendingCount)',
+                        _buildTab(
+                          label: AppStrings.pendingRequests,
+                          count: pendingCount,
+                          badgeBg: pendingCount > 0
+                              ? tokens.warningSoft
+                              : tokens.surfaceSubtle,
+                          badgeFg: pendingCount > 0
+                              ? tokens.warning
+                              : tokens.ink2,
                         ),
-                        Tab(
-                          text: '${AppStrings.finishedToday} ($finishedCount)',
+                        _buildTab(
+                          label: AppStrings.finishedToday,
+                          count: finishedCount,
+                          badgeBg: tokens.surfaceSubtle,
+                          badgeFg: tokens.ink2,
                         ),
-                        Tab(text: '${AppStrings.cancelled} ($cancelledCount)'),
+                        _buildTab(
+                          label: AppStrings.cancelled,
+                          count: cancelledCount,
+                          badgeBg: cancelledCount > 0
+                              ? tokens.dangerSoft
+                              : tokens.surfaceSubtle,
+                          badgeFg: cancelledCount > 0
+                              ? tokens.danger
+                              : tokens.ink2,
+                        ),
                       ],
                     ),
                   ),

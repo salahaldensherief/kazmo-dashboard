@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:typed_data';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
 import 'package:kazmo_dashboard/core/services/location_service.dart';
 import 'package:kazmo_dashboard/core/services/storage_service.dart';
 import 'package:kazmo_dashboard/core/utils/app_logger.dart';
@@ -184,8 +185,7 @@ class TournamentCubit extends Cubit<TournamentState> {
               status: TournamentCubitStatus.failure,
               tournaments: [created, ...state.tournaments],
               selectedTournament: created,
-              errorMessage:
-                  'تم حفظ البطولة كمسودة، لكن تعذر حفظ البانر. افتح تعديل البطولة لإعادة المحاولة. $cleanMsg',
+              errorMessage: '${AppStrings.tournamentBannerRetryError} $cleanMsg',
             ),
           );
           return true;
@@ -195,7 +195,7 @@ class TournamentCubit extends Cubit<TournamentState> {
             status: TournamentCubitStatus.actionSuccess,
             tournaments: [entity, ...state.tournaments],
             selectedTournament: entity,
-            successMessage: 'تم إنشاء البطولة بنجاح',
+            successMessage: AppStrings.tournamentCreatedSuccess,
           ),
         );
         _refreshSelectedTournamentData(created.id);
@@ -252,7 +252,7 @@ class TournamentCubit extends Cubit<TournamentState> {
             status: TournamentCubitStatus.actionSuccess,
             tournaments: list,
             selectedTournament: updated,
-            successMessage: 'تم تحديث بيانات البطولة بنجاح',
+            successMessage: AppStrings.tournamentUpdatedSuccess,
           ),
         );
         return true;
@@ -276,12 +276,39 @@ class TournamentCubit extends Cubit<TournamentState> {
           errorMessage: failure.message,
         ),
       ),
-      (_) => emit(
-        state.copyWith(
-          status: TournamentCubitStatus.actionSuccess,
-          successMessage: 'تم حفظ جوائز البطولة بنجاح',
-        ),
-      ),
+      (_) {
+        double cashSum = 0.0;
+        for (final prize in prizes) {
+          for (final reward in prize.rewards) {
+            if (reward.isCash && (reward.value ?? 0) > 0) {
+              cashSum += reward.value!;
+            }
+          }
+        }
+        final updatedList = state.tournaments.map((t) {
+          if (t.id != tournamentId) return t;
+          return t.copyWith(
+            prizes: prizes,
+            prizePool: cashSum > 0 ? cashSum : t.prizePool,
+          );
+        }).toList();
+        final updatedSelected = state.selectedTournament?.id == tournamentId
+            ? state.selectedTournament?.copyWith(
+                prizes: prizes,
+                prizePool: cashSum > 0
+                    ? cashSum
+                    : state.selectedTournament?.prizePool,
+              )
+            : state.selectedTournament;
+        emit(
+          state.copyWith(
+            status: TournamentCubitStatus.actionSuccess,
+            tournaments: updatedList,
+            selectedTournament: updatedSelected,
+            successMessage: AppStrings.tournamentPrizesSavedSuccess,
+          ),
+        );
+      },
     );
   }
 
@@ -311,7 +338,7 @@ class TournamentCubit extends Cubit<TournamentState> {
   Future<void> publishTournament(String id) => _updateTournamentStatus(
     tournamentId: id,
     newStatus: TournamentStatus.registrationOpen,
-    successMessage: 'تم نشر البطولة بنجاح',
+    successMessage: AppStrings.tournamentPublishedSuccess,
     action: () => _publishTournamentUseCase(id),
   );
 
@@ -319,7 +346,7 @@ class TournamentCubit extends Cubit<TournamentState> {
       _updateTournamentStatus(
         tournamentId: id,
         newStatus: TournamentStatus.cancelled,
-        successMessage: 'تم إلغاء البطولة',
+        successMessage: AppStrings.tournamentCancelledSuccess,
         action: () => _cancelTournamentUseCase(
           CancelTournamentParams(tournamentId: id, reason: reason),
         ),
@@ -328,7 +355,7 @@ class TournamentCubit extends Cubit<TournamentState> {
   Future<void> completeTournament(String id) => _updateTournamentStatus(
     tournamentId: id,
     newStatus: TournamentStatus.completed,
-    successMessage: 'تم إنهاء البطولة بنجاح',
+    successMessage: AppStrings.tournamentCompletedSuccess,
     action: () => _completeTournamentUseCase(id),
   );
 
@@ -355,13 +382,13 @@ class TournamentCubit extends Cubit<TournamentState> {
 
   Future<void> deleteDraftTournament(String id) => _deleteHelper(
     tournamentId: id,
-    successMessage: 'تم حذف مسودة البطولة بنجاح',
+    successMessage: AppStrings.tournamentDraftDeletedSuccess,
     action: () => _deleteDraftTournamentUseCase(id),
   );
 
   Future<void> deleteTournament(String id) => _deleteHelper(
     tournamentId: id,
-    successMessage: 'تم حذف البطولة بنجاح',
+    successMessage: AppStrings.tournamentDeletedSuccess,
     action: () => _deleteTournamentUseCase(id),
   );
 
@@ -381,7 +408,7 @@ class TournamentCubit extends Cubit<TournamentState> {
           state.copyWith(
             status: TournamentCubitStatus.actionSuccess,
             lastAwardResult: data,
-            successMessage: 'تم توزيع الجوائز ونقاط XP للمستحقين بنجاح',
+            successMessage: AppStrings.tournamentPrizesAwardedSuccess,
           ),
         );
         loadAuditLogs(tournamentId);

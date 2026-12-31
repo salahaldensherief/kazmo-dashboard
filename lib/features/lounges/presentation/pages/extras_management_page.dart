@@ -1,3 +1,5 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/di/provider_scope.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -64,6 +66,7 @@ class _ExtrasManagementPageState extends State<ExtrasManagementPage> {
         _checkAndLoadData(context, loungeId);
       },
       child: BlocBuilder<LoginCubit, LoginState>(
+        buildWhen: (a, b) => a != b,
         builder: (context, loginState) {
           final user = loginState.user;
           final loungeId = user?.loungeId ?? loginState.userLounge?.id ?? '';
@@ -81,7 +84,7 @@ class _ExtrasManagementPageState extends State<ExtrasManagementPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 _buildHeader(context, loungeId),
-                SizedBox(height: 16.h),
+                SizedBox(height: AppSpacingTokens.s16.h),
                 _buildTabBar(),
                 SizedBox(height: 20.h),
                 _buildTabContent(loungeId),
@@ -129,7 +132,9 @@ class _ExtrasManagementPageState extends State<ExtrasManagementPage> {
         constraints: BoxConstraints(minHeight: 48.h),
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
         decoration: BoxDecoration(
-          color: isSelected ? colors.surface : Colors.transparent,
+          color: isSelected
+              ? colors.surface
+              : AppColorTokens.of(context).surface.withAlpha(0),
           borderRadius: BorderRadius.circular(8.r),
           border: isSelected ? Border.all(color: colors.border) : null,
           boxShadow: isSelected ? colors.cardShadow : null,
@@ -142,7 +147,7 @@ class _ExtrasManagementPageState extends State<ExtrasManagementPage> {
               size: 16.r,
               color: isSelected ? colors.accent : colors.inkSecondary,
             ),
-            SizedBox(width: 8.w),
+            SizedBox(width: AppSpacingTokens.s8.w),
             AppText.body(
               title,
               fontSize: 13.sp,
@@ -211,7 +216,7 @@ class _ExtrasManagementPageState extends State<ExtrasManagementPage> {
 
     showDialog(
       context: context,
-      builder: (diagContext) => MultiBlocProvider(
+      builder: (diagContext) => MultiBlocProviderScope(
         providers: [
           BlocProvider.value(value: loginCubit),
           BlocProvider.value(value: permissionsCubit),

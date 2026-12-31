@@ -40,7 +40,7 @@ class _AddExpenseDialogState extends State<AddExpenseDialog> {
   }
 
   Future<void> _submit() async {
-    if (_formKey.currentState!.validate()) {
+    if (!_isSubmitting && _formKey.currentState?.validate() == true) {
       setState(() => _isSubmitting = true);
 
       final double amount =
@@ -172,7 +172,14 @@ class _AddExpenseDialogState extends State<AddExpenseDialog> {
               keyboardType: const TextInputType.numberWithOptions(
                 decimal: true,
               ),
-              validator: AppValidator.validateNumber,
+              validator: (value) {
+                final error = AppValidator.validateNumber(value);
+                if (error != null) return error;
+                final amount = double.tryParse(value?.trim() ?? '');
+                return amount != null && amount.isFinite && amount > 0
+                    ? null
+                    : AppStrings.invalidNumber;
+              },
             ),
             SizedBox(height: 16.h),
 

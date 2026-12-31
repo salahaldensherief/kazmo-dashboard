@@ -1,3 +1,5 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/core/responsive/app_breakpoints.dart';
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:kazmo_dashboard/art_core/app_strings.dart';
@@ -27,7 +29,7 @@ class CoreInfoSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isCompact = MediaQuery.sizeOf(context).width < 600;
+    final isCompact = AppBreakpoints.isMobile(context);
 
     final imagePickerWidget = AppImagePicker(
       label: AppStrings.mainImage,
@@ -42,21 +44,21 @@ class CoreInfoSection extends StatelessWidget {
           hintText: AppStrings.loungeNameHint,
           validator: AppValidator.validateRequired,
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: AppSpacingTokens.s16),
         AppTextField(
           label: AppStrings.contactPhone,
           controller: contactPhoneController,
           hintText: AppStrings.loungePhoneHint,
           keyboardType: TextInputType.phone,
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: AppSpacingTokens.s16),
         AppTextField(
           textLanguage: TextFieldLanguage.arabic,
           label: AppStrings.descriptionArLabel,
           controller: descArController,
           hintText: AppStrings.descriptionArHint,
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: AppSpacingTokens.s16),
         AppTextField(
           textLanguage: TextFieldLanguage.english,
           label: AppStrings.descriptionEnLabel,
@@ -78,12 +80,12 @@ class CoreInfoSection extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(flex: 1, child: imagePickerWidget),
-              const SizedBox(width: 24),
+              const SizedBox(width: AppSpacingTokens.s24),
               Expanded(flex: 2, child: fieldsWidget),
             ],
           ),
         ],
-        const SizedBox(height: 24),
+        const SizedBox(height: AppSpacingTokens.s24),
         AppMultiImagePicker(
           label: AppStrings.galleryImages,
           onImagesSelected: onGallerySelected,

@@ -13,18 +13,14 @@ class TournamentCard extends StatelessWidget {
   final TournamentEntity tournament;
   final bool isSelected;
   final VoidCallback onSelect;
-  final VoidCallback onManagePrizes;
   final VoidCallback onEdit;
-  final VoidCallback onDelete;
 
   const TournamentCard({
     super.key,
     required this.tournament,
     required this.isSelected,
     required this.onSelect,
-    required this.onManagePrizes,
     required this.onEdit,
-    required this.onDelete,
   });
 
   @override
@@ -33,6 +29,13 @@ class TournamentCard extends StatelessWidget {
     final t = tournament;
     final tokens = AppColorTokens.of(context);
     final isArabic = Directionality.of(context) == TextDirection.rtl;
+    final prizePoolDisplay = t.computedPrizePool;
+    final formattedPrizePool = prizePoolDisplay == prizePoolDisplay.truncateToDouble()
+        ? prizePoolDisplay.toInt().toString()
+        : prizePoolDisplay.toStringAsFixed(0);
+    final formattedEntryFee = t.entryFee == t.entryFee.truncateToDouble()
+        ? t.entryFee.toInt().toString()
+        : t.entryFee.toStringAsFixed(0);
 
     final info = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -43,7 +46,7 @@ class TournamentCard extends StatelessWidget {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             Text(
-              t.title,
+              t.localizedTitle(isArabic),
               style: AppTypographyTokens.title(
                 color: tokens.ink,
                 isArabic: isArabic,
@@ -54,7 +57,7 @@ class TournamentCard extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacingTokens.s8),
         Text(
-          '${AppStrings.gameTitle}: ${t.gameTitle ?? "eSports"} | ${AppStrings.entryFee}: ${t.entryFee} | ${AppStrings.prizePool}: ${t.prizePool}',
+          '${AppStrings.gameTitle}: ${t.gameTitle ?? "eSports"} | ${AppStrings.entryFee}: $formattedEntryFee | ${AppStrings.prizePool}: $formattedPrizePool',
           style: AppTypographyTokens.body(
             color: tokens.ink2,
             isArabic: isArabic,
@@ -76,27 +79,44 @@ class TournamentCard extends StatelessWidget {
             children: t.prizes.map((p) {
               final rewardsSummary = p.rewards
                   .map((r) {
-                    final icon = r.isTrophy
-                        ? '🏆'
-                        : r.isCash
-                        ? '💵 ${r.value ?? ""} ${r.currency ?? "EGP"}'
-                        : r.isPoints
-                        ? '⭐ ${r.value ?? ""} pts'
-                        : r.isVoucher
-                        ? '🎟️ ${r.value ?? ""}%'
-                        : '🎁';
-                    final title = r.titleAr ?? r.title ?? icon;
-                    return '$title ($icon)';
+                    final titleAr = r.titleAr?.trim() ?? '';
+                    final titleEn = r.titleEn?.trim() ?? '';
+                    final titleFallback = r.title?.trim() ?? '';
+                    final label = isArabic
+                        ? (titleAr.isNotEmpty
+                              ? titleAr
+                              : (titleFallback.isNotEmpty
+                                    ? titleFallback
+                                    : titleEn))
+                        : (titleEn.isNotEmpty
+                              ? titleEn
+                              : (titleFallback.isNotEmpty
+                                    ? titleFallback
+                                    : titleAr));
+                    final rewardVal = r.value;
+                    final valStr = rewardVal != null
+                        ? (rewardVal == rewardVal.truncateToDouble()
+                              ? rewardVal.toInt().toString()
+                              : rewardVal.toStringAsFixed(0))
+                        : '';
+                    if (r.isCash && valStr.isNotEmpty) {
+                      return '$valStr ${r.currency ?? "EGP"}';
+                    }
+                    if (r.isPoints && valStr.isNotEmpty) {
+                      return '$valStr XP';
+                    }
+                    if (r.isVoucher && valStr.isNotEmpty) {
+                      return '$valStr%';
+                    }
+                    return label.isNotEmpty ? label : AppStrings.prizeTrophy;
                   })
                   .join(' + ');
 
-              final placementLabel = p.placement == 1
-                  ? '🥇'
+              final medalColor = p.placement == 1
+                  ? tokens.warning
                   : p.placement == 2
-                  ? '🥈'
-                  : p.placement == 3
-                  ? '🥉'
-                  : '#${p.placement}';
+                  ? tokens.ink2
+                  : tokens.accentInk;
 
               return Container(
                 padding: const EdgeInsetsDirectional.symmetric(
@@ -110,12 +130,23 @@ class TournamentCard extends StatelessWidget {
                     color: tokens.border.withAlpha(80),
                   ),
                 ),
-                child: Text(
-                  '$placementLabel $rewardsSummary',
-                  style: AppTypographyTokens.caption(
-                    color: tokens.ink,
-                    isArabic: isArabic,
-                  ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.emoji_events_outlined,
+                      size: 14,
+                      color: medalColor,
+                    ),
+                    const SizedBox(width: AppSpacingTokens.s4),
+                    Text(
+                      '#${p.placement} $rewardsSummary',
+                      style: AppTypographyTokens.caption(
+                        color: tokens.ink,
+                        isArabic: isArabic,
+                      ),
+                    ),
+                  ],
                 ),
               );
             }).toList(),
@@ -129,14 +160,6 @@ class TournamentCard extends StatelessWidget {
       runSpacing: AppSpacingTokens.s8,
       alignment: WrapAlignment.end,
       children: [
-        if (t.canManagePrizes)
-          AppButton(
-            text: AppStrings.managePrizes,
-            icon: Icons.emoji_events_outlined,
-            variant: AppButtonVariant.outlined,
-            height: 40,
-            onPressed: onManagePrizes,
-          ),
         if (t.canEditDetails)
           AppButton(
             text: AppStrings.edit,
@@ -144,17 +167,11 @@ class TournamentCard extends StatelessWidget {
             height: 40,
             onPressed: onEdit,
           ),
-        if (t.canCancel)
-          AppButton(
-            text: t.canDeleteDraft
-                ? AppStrings.deleteDraft
-                : AppStrings.cancelTournament,
-            variant: AppButtonVariant.danger,
-            height: 40,
-            onPressed: onDelete,
-          ),
         AppButton(
-          text: AppStrings.viewAll,
+          text: AppStrings.manageTournament,
+          variant: isSelected
+              ? AppButtonVariant.outlined
+              : AppButtonVariant.primary,
           height: 40,
           onPressed: onSelect,
         ),

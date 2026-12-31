@@ -13,6 +13,7 @@ class NotificationMetadata extends Equatable {
   final String? userPhone;
   final String? userAvatar;
   final String? loungeId;
+  final int? requestedExtensionMinutes;
   final List<Map<String, dynamic>> items;
 
   const NotificationMetadata({
@@ -27,6 +28,7 @@ class NotificationMetadata extends Equatable {
     this.userPhone,
     this.userAvatar,
     this.loungeId,
+    this.requestedExtensionMinutes,
     this.items = const [],
   });
 
@@ -66,6 +68,11 @@ class NotificationMetadata extends Equatable {
           map['user_avatar_url']?.toString() ??
           map['avatar_url']?.toString(),
       loungeId: map['lounge_id']?.toString() ?? map['loungeId']?.toString(),
+      requestedExtensionMinutes:
+          (map['requested_extension_minutes'] as num?)?.toInt() ??
+          (map['extension_minutes'] as num?)?.toInt() ??
+          int.tryParse(map['requested_extension_minutes']?.toString() ?? '') ??
+          int.tryParse(map['extension_minutes']?.toString() ?? ''),
       items: parsedItems,
     );
   }
@@ -83,6 +90,7 @@ class NotificationMetadata extends Equatable {
       'user_phone': userPhone,
       'user_avatar': userAvatar,
       'lounge_id': loungeId,
+      'requested_extension_minutes': requestedExtensionMinutes,
       'items': items,
     };
   }
@@ -100,6 +108,7 @@ class NotificationMetadata extends Equatable {
     userPhone,
     userAvatar,
     loungeId,
+    requestedExtensionMinutes,
     items,
   ];
 }

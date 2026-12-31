@@ -1,7 +1,10 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:intl/intl.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_component_tokens.dart';
 import 'package:kazmo_dashboard/art_core/app_strings.dart';
 import 'package:kazmo_dashboard/art_core/layouts/dashboard_layout.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
@@ -15,6 +18,7 @@ import '../domain/entities/app_settings_entity.dart';
 import '../domain/entities/support_ticket_entity.dart';
 import 'support_cubit.dart';
 import 'support_state.dart';
+import 'widgets/create_support_ticket_dialog.dart';
 
 class LoungeOwnerSupportScreen extends StatefulWidget {
   const LoungeOwnerSupportScreen({super.key});
@@ -36,12 +40,67 @@ class _LoungeOwnerSupportScreenState extends State<LoungeOwnerSupportScreen> {
     });
   }
 
+  void _showCreateTicketDialog() {
+    final cubit = context.read<SupportCubit>();
+    showDialog<bool>(
+      context: context,
+      builder: (_) => BlocProvider.value(
+        value: cubit,
+        child: const CreateSupportTicketDialog(),
+      ),
+    );
+  }
+
+  String _localizedIssueType(String raw) {
+    switch (raw.trim().toLowerCase()) {
+      case 'technical':
+        return AppStrings.ticketIssueTechnical;
+      case 'billing':
+        return AppStrings.ticketIssueBilling;
+      case 'account':
+        return AppStrings.ticketIssueAccount;
+      case 'other':
+        return AppStrings.ticketIssueOther;
+      default:
+        return raw;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
     return DashboardLayout(
       title: AppStrings.supportAndHelp,
       activeRoute: 'Support',
-      child: BlocBuilder<SupportCubit, SupportState>(
+      child: BlocConsumer<SupportCubit, SupportState>(
+        listenWhen: (previous, current) =>
+            previous.actionStatus != current.actionStatus &&
+            (current.actionStatus == SupportStatus.success ||
+                current.actionStatus == SupportStatus.failure),
+        listener: (context, state) {
+          final colors = AppColorTokens.of(context);
+          if (state.actionStatus == SupportStatus.success &&
+              state.successMessage != null) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(state.successMessage ?? ''),
+                backgroundColor: colors.success,
+              ),
+            );
+          } else if (state.actionStatus == SupportStatus.failure &&
+              state.errorMessage != null) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(state.errorMessage ?? AppStrings.error),
+                backgroundColor: colors.danger,
+              ),
+            );
+          }
+        },
+        buildWhen: (previous, current) =>
+            previous.status != current.status ||
+            previous.settings != current.settings ||
+            previous.tickets != current.tickets,
         builder: (context, state) {
           final isLoading = state.status == SupportStatus.loading;
 
@@ -49,27 +108,45 @@ class _LoungeOwnerSupportScreenState extends State<LoungeOwnerSupportScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               AppAdaptivePageHeader(
-                title: AppStrings.supportCenter,
+                title: AppStrings.supportAndHelp,
                 subtitle: AppStrings.supportCenterSubtitle,
-                primaryAction: AppButton(
-                  text: AppStrings.refresh,
-                  icon: Icons.refresh,
-                  variant: AppButtonVariant.outlined,
-                  onPressed: () {
-                    context.read<SupportCubit>().loadAppSettings();
-                    context.read<SupportCubit>().loadTickets();
-                  },
+                primaryAction: Wrap(
+                  spacing: AppSpacingTokens.s8,
+                  runSpacing: AppSpacingTokens.s8,
+                  children: [
+                    AppButton(
+                      text: AppStrings.refresh,
+                      icon: Icons.refresh,
+                      variant: AppButtonVariant.outlined,
+                      onPressed: () {
+                        context.read<SupportCubit>().loadAppSettings();
+                        context.read<SupportCubit>().loadTickets();
+                      },
+                    ),
+                    AppButton(
+                      text: AppStrings.newSupportTicket,
+                      icon: Icons.add_comment_outlined,
+                      variant: AppButtonVariant.primary,
+                      onPressed: _showCreateTicketDialog,
+                    ),
+                  ],
                 ),
               ),
-              SizedBox(height: 24.h),
+              const SizedBox(height: AppSpacingTokens.s24),
 
               // Direct Support Channels
               _buildSupportSettingsCard(state.settings),
-              SizedBox(height: 24.h),
+              const SizedBox(height: AppSpacingTokens.s24),
 
               // User's Support Tickets
-              AppText.heading(AppStrings.supportTickets, fontSize: 18.sp),
-              SizedBox(height: 12.h),
+              AppText(
+                AppStrings.supportTickets,
+                style: AppTypographyTokens.title(
+                  color: AppColorTokens.of(context).ink,
+                  isArabic: Directionality.of(context) == TextDirection.rtl,
+                ),
+              ),
+              const SizedBox(height: AppSpacingTokens.s12),
 
               if (isLoading)
                 const TableShimmer(rows: 4, columns: 4)
@@ -86,86 +163,94 @@ class _LoungeOwnerSupportScreenState extends State<LoungeOwnerSupportScreen> {
 
   Widget _buildSupportSettingsCard(AppSettingsEntity? settings) {
     final colors = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
+    final whatsapp = settings?.whatsappPhone.trim() ?? '';
+    final phone = settings?.supportPhone.trim() ?? '';
+    final email = settings?.supportEmail.trim() ?? '';
+    final configuredTiles = <Widget>[
+      if (whatsapp.isNotEmpty)
+        _buildContactTile(
+          icon: Icons.chat_bubble_outline,
+          color: colors.success,
+          title: AppStrings.whatsappSupport,
+          value: whatsapp,
+        ),
+      if (phone.isNotEmpty)
+        _buildContactTile(
+          icon: Icons.phone_outlined,
+          color: colors.accent,
+          title: AppStrings.phone,
+          value: phone,
+        ),
+      if (email.isNotEmpty)
+        _buildContactTile(
+          icon: Icons.email_outlined,
+          color: colors.warning,
+          title: AppStrings.email,
+          value: email,
+        ),
+    ];
+
     return Container(
-      padding: EdgeInsets.all(20.r),
+      padding: const EdgeInsets.all(AppSpacingTokens.s16),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(16.r),
+        borderRadius: AppRadiusTokens.cardBorderRadius,
         border: Border.all(color: colors.border),
         boxShadow: colors.cardShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Icon(
-                Icons.headset_mic_outlined,
-                color: colors.accent,
-                size: 24.r,
-              ),
-              SizedBox(width: 8.w),
-              AppText.heading(
-                AppStrings.directSupportChannels,
-                fontSize: 18.sp,
-              ),
-            ],
+          AppText(
+            AppStrings.directSupportChannels,
+            style: AppTypographyTokens.title(
+              color: colors.ink,
+              isArabic: isArabic,
+            ),
           ),
-          SizedBox(height: 16.h),
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final isNarrow = constraints.maxWidth < 650;
-              final tiles = [
-                _buildContactTile(
-                  icon: Icons.chat_bubble_outline,
-                  color: colors.success,
-                  title: AppStrings.whatsappSupport,
-                  value: settings?.whatsappPhone ?? '+201000000000',
+          const SizedBox(height: AppSpacingTokens.s16),
+          if (configuredTiles.isEmpty)
+            Row(
+              children: [
+                Icon(
+                  Icons.info_outline_rounded,
+                  color: colors.inkSecondary,
+                  size: AppComponentTokens.buttonIconSize,
                 ),
-                _buildContactTile(
-                  icon: Icons.phone_outlined,
-                  color: colors.accent,
-                  title: AppStrings.phone,
-                  value: settings?.supportPhone ?? '19000',
+                const SizedBox(width: AppSpacingTokens.s12),
+                Expanded(
+                  child: AppText(
+                    AppStrings.noSupportChannelsConfigured,
+                    style: AppTypographyTokens.body(
+                      color: colors.inkSecondary,
+                      isArabic: isArabic,
+                    ),
+                  ),
                 ),
-                _buildContactTile(
-                  icon: Icons.email_outlined,
-                  color: colors.warning,
-                  title: AppStrings.email,
-                  value: settings?.supportEmail ?? 'support@kazmo.app',
-                ),
-                _buildContactTile(
-                  icon: Icons.account_balance_wallet_outlined,
-                  color: colors.success,
-                  title: AppStrings.vodafoneCash,
-                  value: settings?.vodafoneCashNumber ?? '01000000000',
-                ),
-              ];
-
-              if (isNarrow) {
-                return Column(
-                  children: tiles
-                      .map(
-                        (tile) => Padding(
-                          padding: EdgeInsets.only(bottom: 12.h),
-                          child: tile,
-                        ),
-                      )
-                      .toList(),
+              ],
+            )
+          else
+            LayoutBuilder(
+              builder: (context, constraints) {
+                const gap = AppSpacingTokens.s12;
+                final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
+                final narrow =
+                    constraints.maxWidth <
+                    (2 * AppComponentTokens.tableCardWidth + gap) * scale;
+                final width = narrow || configuredTiles.length == 1
+                    ? constraints.maxWidth
+                    : (constraints.maxWidth - gap) / 2;
+                return Wrap(
+                  spacing: gap,
+                  runSpacing: gap,
+                  children: [
+                    for (final tile in configuredTiles)
+                      SizedBox(width: width, child: tile),
+                  ],
                 );
-              }
-
-              return GridView.count(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                crossAxisCount: 2,
-                crossAxisSpacing: 12.w,
-                mainAxisSpacing: 12.h,
-                childAspectRatio: 3.2,
-                children: tiles,
-              );
-            },
-          ),
+              },
+            ),
         ],
       ),
     );
@@ -175,10 +260,10 @@ class _LoungeOwnerSupportScreenState extends State<LoungeOwnerSupportScreen> {
     final colors = AppColorTokens.of(context);
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(32.r),
+      padding: const EdgeInsets.all(AppSpacingTokens.s32),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(16.r),
+        borderRadius: AppRadiusTokens.cardBorderRadius,
         border: Border.all(color: colors.border),
         boxShadow: colors.cardShadow,
       ),
@@ -187,13 +272,10 @@ class _LoungeOwnerSupportScreenState extends State<LoungeOwnerSupportScreen> {
           Icon(
             Icons.assignment_outlined,
             color: colors.inkMuted,
-            size: 48.r,
+            size: AppSpacingTokens.s48,
           ),
-          SizedBox(height: 12.h),
-          AppText.body(
-            AppStrings.noTicketsFound,
-            color: colors.inkSecondary,
-          ),
+          const SizedBox(height: AppSpacingTokens.s12),
+          AppText.body(AppStrings.noTicketsFound, color: colors.inkSecondary),
         ],
       ),
     );
@@ -201,6 +283,7 @@ class _LoungeOwnerSupportScreenState extends State<LoungeOwnerSupportScreen> {
 
   Widget _buildTicketsTable(List<SupportTicketEntity> tickets) {
     final colors = AppColorTokens.of(context);
+    final locale = context.locale.languageCode;
     return DataTableWidget(
       columns: [
         AppStrings.nameAndDetails,
@@ -212,13 +295,13 @@ class _LoungeOwnerSupportScreenState extends State<LoungeOwnerSupportScreen> {
         final ticket = tickets[index];
         final createdAt = ticket.createdAt;
         final dateStr = createdAt != null
-            ? DateFormat('yyyy-MM-dd hh:mm a').format(createdAt)
-            : 'N/A';
+            ? DateFormat('yyyy-MM-dd hh:mm a', locale).format(createdAt)
+            : AppStrings.notAvailable;
         return Container(
-          padding: EdgeInsets.all(16.r),
+          padding: const EdgeInsets.all(AppSpacingTokens.s16),
           decoration: BoxDecoration(
             color: colors.surface,
-            borderRadius: BorderRadius.circular(12.r),
+            borderRadius: AppRadiusTokens.controlBorderRadius,
             border: Border.all(color: colors.border),
             boxShadow: colors.cardShadow,
           ),
@@ -231,10 +314,10 @@ class _LoungeOwnerSupportScreenState extends State<LoungeOwnerSupportScreen> {
                   Expanded(
                     child: Text(
                       ticket.userName,
-                      style: TextStyle(
+                      style: AppTypographyTokens.bodyStrong(
                         color: colors.ink,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 14.sp,
+                        isArabic:
+                            Directionality.of(context) == TextDirection.rtl,
                       ),
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -242,42 +325,45 @@ class _LoungeOwnerSupportScreenState extends State<LoungeOwnerSupportScreen> {
                   _getStatusBadge(ticket.status),
                 ],
               ),
-              SizedBox(height: 8.h),
+              const SizedBox(height: AppSpacingTokens.s8),
               Text(
                 ticket.message,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(
+                style: AppTypographyTokens.body(
                   color: colors.inkSecondary,
-                  fontSize: 13.sp,
+                  isArabic: Directionality.of(context) == TextDirection.rtl,
                 ),
               ),
-              SizedBox(height: 10.h),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              const SizedBox(height: AppSpacingTokens.s12),
+              Wrap(
+                spacing: AppSpacingTokens.s8,
+                runSpacing: AppSpacingTokens.s4,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   Container(
                     padding: EdgeInsets.symmetric(
-                      horizontal: 8.w,
-                      vertical: 3.h,
+                      horizontal: AppSpacingTokens.s8,
+                      vertical: AppSpacingTokens.s4,
                     ),
                     decoration: BoxDecoration(
                       color: colors.surfaceSunken,
-                      borderRadius: BorderRadius.circular(6.r),
+                      borderRadius: AppRadiusTokens.controlBorderRadius,
                     ),
                     child: Text(
-                      ticket.issueType,
-                      style: TextStyle(
+                      _localizedIssueType(ticket.issueType),
+                      style: AppTypographyTokens.label(
                         color: colors.ink,
-                        fontSize: 11.sp,
+                        isArabic:
+                            Directionality.of(context) == TextDirection.rtl,
                       ),
                     ),
                   ),
                   Text(
                     dateStr,
-                    style: TextStyle(
+                    style: AppTypographyTokens.label(
                       color: colors.inkMuted,
-                      fontSize: 11.sp,
+                      isArabic: Directionality.of(context) == TextDirection.rtl,
                     ),
                   ),
                 ],
@@ -289,8 +375,8 @@ class _LoungeOwnerSupportScreenState extends State<LoungeOwnerSupportScreen> {
       rows: tickets.map((ticket) {
         final createdAt = ticket.createdAt;
         final dateStr = createdAt != null
-            ? DateFormat('yyyy-MM-dd hh:mm a').format(createdAt)
-            : 'N/A';
+            ? DateFormat('yyyy-MM-dd hh:mm a', locale).format(createdAt)
+            : AppStrings.notAvailable;
         return DataRow(
           cells: [
             DataCell(
@@ -300,20 +386,19 @@ class _LoungeOwnerSupportScreenState extends State<LoungeOwnerSupportScreen> {
                 children: [
                   Text(
                     ticket.userName,
-                    style: TextStyle(
+                    style: AppTypographyTokens.bodyStrong(
                       color: colors.ink,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 14.sp,
+                      isArabic: Directionality.of(context) == TextDirection.rtl,
                     ),
                   ),
-                  SizedBox(height: 2.h),
+                  const SizedBox(height: AppSpacingTokens.s4),
                   Text(
                     ticket.message,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
+                    style: AppTypographyTokens.label(
                       color: colors.inkSecondary,
-                      fontSize: 12.sp,
+                      isArabic: Directionality.of(context) == TextDirection.rtl,
                     ),
                   ),
                 ],
@@ -321,17 +406,20 @@ class _LoungeOwnerSupportScreenState extends State<LoungeOwnerSupportScreen> {
             ),
             DataCell(
               Text(
-                ticket.issueType,
-                style: TextStyle(color: colors.ink, fontSize: 13.sp),
+                _localizedIssueType(ticket.issueType),
+                style: AppTypographyTokens.body(
+                  color: colors.ink,
+                  isArabic: Directionality.of(context) == TextDirection.rtl,
+                ),
               ),
             ),
             DataCell(_getStatusBadge(ticket.status)),
             DataCell(
               Text(
                 dateStr,
-                style: TextStyle(
+                style: AppTypographyTokens.label(
                   color: colors.inkSecondary,
-                  fontSize: 12.sp,
+                  isArabic: Directionality.of(context) == TextDirection.rtl,
                 ),
               ),
             ),
@@ -345,27 +433,31 @@ class _LoungeOwnerSupportScreenState extends State<LoungeOwnerSupportScreen> {
     required IconData icon,
     required Color color,
     required String title,
-    required String value,
+    required String? value,
   }) {
     final colors = AppColorTokens.of(context);
     return Container(
-      padding: EdgeInsets.all(12.r),
+      padding: const EdgeInsets.all(AppSpacingTokens.s12),
       decoration: BoxDecoration(
         color: colors.surfaceSunken,
-        borderRadius: BorderRadius.circular(10.r),
+        borderRadius: AppRadiusTokens.controlBorderRadius,
         border: Border.all(color: colors.border),
       ),
       child: Row(
         children: [
           Container(
-            padding: EdgeInsets.all(8.r),
+            padding: const EdgeInsets.all(AppSpacingTokens.s8),
             decoration: BoxDecoration(
               color: color.withValues(alpha: 0.14),
-              borderRadius: BorderRadius.circular(8.r),
+              borderRadius: AppRadiusTokens.controlBorderRadius,
             ),
-            child: Icon(icon, color: color, size: 20.r),
+            child: Icon(
+              icon,
+              color: color,
+              size: AppComponentTokens.buttonIconSize,
+            ),
           ),
-          SizedBox(width: 12.w),
+          const SizedBox(width: AppSpacingTokens.s12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -373,20 +465,23 @@ class _LoungeOwnerSupportScreenState extends State<LoungeOwnerSupportScreen> {
               children: [
                 Text(
                   title,
-                  style: TextStyle(
+                  style: AppTypographyTokens.label(
                     color: colors.inkSecondary,
-                    fontSize: 12.sp,
+                    isArabic: Directionality.of(context) == TextDirection.rtl,
                   ),
                 ),
-                SizedBox(height: 2.h),
-                SelectableText(
-                  value,
-                  style: TextStyle(
-                    color: colors.ink,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 14.sp,
-                  ),
-                ),
+                const SizedBox(height: AppSpacingTokens.s4),
+                if (value != null && value.trim().isNotEmpty)
+                  SelectableText(
+                    value,
+                    textDirection: TextDirection.ltr,
+                    style: AppTypographyTokens.bodyStrong(
+                      color: colors.ink,
+                      isArabic: Directionality.of(context) == TextDirection.rtl,
+                    ),
+                  )
+                else
+                  AppText(AppStrings.notAvailable, color: colors.ink2),
               ],
             ),
           ),

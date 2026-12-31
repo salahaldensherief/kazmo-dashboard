@@ -96,7 +96,7 @@ class ClientRequestsCubit extends Cubit<ClientRequestsState>
               } else {
                 audioService.playReceiptVerificationSound();
               }
-            } catch (e) {
+            } on Object catch (e) {
               AppLogger.warning('Audio notification play failed: $e');
             }
           }
@@ -135,6 +135,10 @@ class ClientRequestsCubit extends Cubit<ClientRequestsState>
     _pendingAttendanceIds.clear();
     audioService.stopUrgentAlertSound();
     if (!isClosed) emit(const ClientRequestsState());
+  }
+
+  void retryRequests() {
+    startWatchingRequests(loungeId: _loungeId, forceRefresh: true);
   }
 
   void setFilter(RequestFilter filter) {

@@ -130,40 +130,46 @@ class LoyaltyStatsTab extends StatelessWidget {
       localizedName = AppStrings.levelPlatinum;
     }
 
-    return Container(
-      width: 200.w,
-      padding: EdgeInsets.all(16.r),
-      decoration: BoxDecoration(
-        color: badgeColor.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: badgeColor.withValues(alpha: 0.4)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(
-                Icons.workspace_premium_rounded,
-                color: badgeColor,
-                size: 24.r,
-              ),
-              SizedBox(width: 8.w),
-              AppText.body(
-                localizedName,
-                fontWeight: FontWeight.bold,
-                fontSize: 16.sp,
-              ),
-            ],
-          ),
-          SizedBox(height: 12.h),
-          AppText.heading('$userCount', fontSize: 24.sp, color: badgeColor),
-          AppText.body(
-            AppStrings.usersInLevel,
-            fontSize: 12.sp,
-            color: AppColorTokens.of(context).ink2,
-          ),
-        ],
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minWidth: 160, maxWidth: 220),
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: badgeColor.withValues(alpha: 0.1),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: badgeColor.withValues(alpha: 0.4)),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  Icons.workspace_premium_rounded,
+                  color: badgeColor,
+                  size: 22,
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: AppText.body(
+                    localizedName,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 15,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            AppText.heading('$userCount', fontSize: 24, color: badgeColor),
+            AppText.body(
+              AppStrings.usersInLevel,
+              fontSize: 12,
+              color: AppColorTokens.of(context).ink2,
+            ),
+          ],
+        ),
       ),
     );
   }

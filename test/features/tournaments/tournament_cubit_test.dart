@@ -2,6 +2,7 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:dartz/dartz.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
 import 'package:kazmo_dashboard/core/error/failures.dart';
 import 'package:kazmo_dashboard/core/utils/paginated_result.dart';
 import 'package:kazmo_dashboard/features/tournaments/domain/entities/tournament_audit_log_entity.dart';
@@ -260,7 +261,10 @@ void main() {
       expect(cubit.state.tournaments, [draft]);
       expect(cubit.state.selectedTournament, draft);
       expect(cubit.state.status, TournamentCubitStatus.failure);
-      expect(cubit.state.errorMessage, contains('مسودة'));
+      expect(
+        cubit.state.errorMessage,
+        contains(AppStrings.tournamentBannerRetryError),
+      );
       verifyNever(() => mockRepository.updateTournament(any()));
     },
   );

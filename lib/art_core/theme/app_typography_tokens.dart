@@ -8,20 +8,20 @@ abstract final class AppTypographyTokens {
   static const String wordmarkFontFamily = 'IBMPlexSansArabic';
 
   static TextStyle display({required Color color, bool isArabic = false}) =>
-      _role(28, isArabic ? 38 : 36, FontWeight.w700, color, tabular: true);
+      _role(30, isArabic ? 40 : 38, FontWeight.w700, color, tabular: true);
 
   static TextStyle heading({required Color color, bool isArabic = false}) =>
-      _role(20, isArabic ? 30 : 28, FontWeight.w700, color);
+      _role(22, isArabic ? 32 : 30, FontWeight.w700, color);
 
   static TextStyle title({required Color color, bool isArabic = false}) =>
-      _role(16, isArabic ? 24 : 22, FontWeight.w600, color);
+      _role(17.5, isArabic ? 26 : 24, FontWeight.w600, color);
 
   static TextStyle price({required Color color, bool isArabic = false}) =>
-      _role(18, isArabic ? 26 : 24, FontWeight.w700, color, tabular: true);
+      _role(19.5, isArabic ? 28 : 26, FontWeight.w700, color, tabular: true);
 
   static TextStyle mono({
     required Color color,
-    double size = 14,
+    double size = 15,
     FontWeight weight = FontWeight.w600,
     double letterSpacing = -0.3,
   }) => TextStyle(
@@ -36,24 +36,24 @@ abstract final class AppTypographyTokens {
   );
 
   static TextStyle body({required Color color, bool isArabic = false}) =>
-      _role(14, isArabic ? 22 : 20, FontWeight.w400, color);
+      _role(15, isArabic ? 24 : 22, FontWeight.w400, color);
 
   static TextStyle bodyStrong({required Color color, bool isArabic = false}) =>
-      _role(14, isArabic ? 22 : 20, FontWeight.w600, color);
+      _role(15, isArabic ? 24 : 22, FontWeight.w600, color);
 
   static TextStyle label({required Color color, bool isArabic = false}) =>
-      _role(13, isArabic ? 18 : 16, FontWeight.w600, color);
+      _role(14, isArabic ? 20 : 18, FontWeight.w600, color);
 
   static TextStyle caption({required Color color, bool isArabic = false}) =>
-      _role(12, isArabic ? 20 : 18, FontWeight.w400, color);
+      _role(13, isArabic ? 21 : 19, FontWeight.w400, color);
 
   static TextStyle chip({required Color color, bool isArabic = false}) =>
-      _role(12, isArabic ? 18 : 16, FontWeight.w600, color);
+      _role(13, isArabic ? 19 : 17, FontWeight.w600, color);
 
   static TextStyle overline({required Color color, bool isArabic = false}) =>
       _role(
-        11,
-        isArabic ? 16 : 14,
+        12,
+        isArabic ? 18 : 16,
         FontWeight.w700,
         color,
         letterSpacing: isArabic ? 0 : 0.6,

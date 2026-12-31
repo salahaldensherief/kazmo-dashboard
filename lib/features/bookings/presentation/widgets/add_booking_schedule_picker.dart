@@ -96,17 +96,17 @@ class AddBookingSchedulePicker extends StatelessWidget {
         LayoutBuilder(
           builder: (context, constraints) {
             final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
-            final fieldWidth = constraints.maxWidth >= 680 * scale
-                ? (constraints.maxWidth - 32) / 3
+            final fieldWidth = constraints.maxWidth >= 460 * scale
+                ? (constraints.maxWidth - 16) / 2
                 : constraints.maxWidth;
             return Wrap(
               spacing: 16,
-              runSpacing: 16,
+              runSpacing: 14,
               children: [
                 if (!quickMode)
                   SizedBox(
                     width: fieldWidth,
-                    child: _buildPickerField(context, 
+                    child: _buildPickerField(context,
                       label: AppStrings.date,
                       value: DateFormat('yyyy-MM-dd').format(selectedDate),
                       icon: Icons.calendar_today,
@@ -116,15 +116,15 @@ class AddBookingSchedulePicker extends StatelessWidget {
                 if (!quickMode)
                   SizedBox(
                     width: fieldWidth,
-                    child: _buildPickerField(context, 
-                      label: AppStrings.opensAt,
+                    child: _buildPickerField(context,
+                      label: AppStrings.bookingStartTime,
                       value: startTime.format(context),
                       icon: Icons.access_time,
                       onTap: () => _pickStartTime(context),
                     ),
                   ),
                 SizedBox(
-                  width: fieldWidth,
+                  width: constraints.maxWidth,
                   child: BlocBuilder<BookingCubit, BookingState>(
                     buildWhen: (p, c) =>
                         p.selectedDurationMinutes != c.selectedDurationMinutes,

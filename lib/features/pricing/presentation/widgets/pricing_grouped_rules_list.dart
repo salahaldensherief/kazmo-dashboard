@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/app_strings.dart';
+import '../../../../art_core/widgets/app_button.dart';
 import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../domain/entities/pricing_rule_entity.dart';
 import '../pricing_state.dart';
@@ -25,13 +26,13 @@ class PricingGroupedRulesList extends StatelessWidget {
       case PricingGroupBy.lounge:
         return 'pricing_entire_lounge'.tr();
       case PricingGroupBy.spaceType:
-        return rule.spaceTypeId != null && rule.spaceTypeId!.isNotEmpty
+        return rule.spaceTypeId?.isNotEmpty == true
             ? 'pricing_space_type_scope'.tr(
                 args: [(rule.spaceTypeId).toString()],
               )
             : 'pricing_all_spaces'.tr();
       case PricingGroupBy.room:
-        return rule.roomId != null && rule.roomId!.isNotEmpty
+        return rule.roomId?.isNotEmpty == true
             ? 'pricing_room_scope'.tr(args: [(rule.roomId).toString()])
             : 'pricing_all_rooms'.tr();
     }
@@ -120,7 +121,7 @@ class PricingGroupedRulesList extends StatelessWidget {
       itemCount: groupedMap.keys.length,
       itemBuilder: (context, index) {
         final groupKey = groupedMap.keys.elementAt(index);
-        final groupRules = groupedMap[groupKey]!;
+        final groupRules = groupedMap[groupKey] ?? const <PricingRuleEntity>[];
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -135,12 +136,14 @@ class PricingGroupedRulesList extends StatelessWidget {
                     color: AppColorTokens.of(context).accentInk,
                   ),
                   SizedBox(width: 8.w),
-                  Text(
-                    groupKey,
-                    style: TextStyle(
-                      color: AppColorTokens.of(context).accentInk,
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.bold,
+                  Expanded(
+                    child: Text(
+                      groupKey,
+                      style: TextStyle(
+                        color: AppColorTokens.of(context).accentInk,
+                        fontSize: 14.sp,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                 ],
@@ -158,7 +161,9 @@ class PricingGroupedRulesList extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: AppColorTokens.of(context).surface,
                     borderRadius: BorderRadius.circular(8.r),
-                    border: Border.all(color: AppColorTokens.of(context).border),
+                    border: Border.all(
+                      color: AppColorTokens.of(context).border,
+                    ),
                   ),
                   child: Row(
                     children: [
@@ -166,10 +171,13 @@ class PricingGroupedRulesList extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Row(
+                            Wrap(
                               children: [
                                 Text(
-                                  rule.nameAr,
+                                  context.locale.languageCode == 'en' &&
+                                          rule.nameEn.isNotEmpty
+                                      ? rule.nameEn
+                                      : rule.nameAr,
                                   style: TextStyle(
                                     color: AppColorTokens.of(context).ink,
                                     fontSize: 14.sp,
@@ -206,12 +214,9 @@ class PricingGroupedRulesList extends StatelessWidget {
                         ),
                         onPressed: () => onEdit(rule),
                       ),
-                      IconButton(
-                        icon: Icon(
-                          Icons.delete_outline_rounded,
-                          size: 18.r,
-                          color: AppColorTokens.of(context).danger,
-                        ),
+                      AppButton(
+                        text: AppStrings.delete,
+                        variant: AppButtonVariant.danger,
                         onPressed: () => onDelete(rule),
                       ),
                     ],

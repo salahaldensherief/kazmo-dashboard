@@ -1,15 +1,15 @@
+import 'package:kazmo_dashboard/core/router/router_keys.dart';
 import 'package:kazmo_dashboard/core/utils/operational_branch.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kazmo_dashboard/art_core/app_strings.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
-import 'package:kazmo_dashboard/core/router/router_keys.dart';
 import 'package:kazmo_dashboard/features/auth/domain/entities/user_entity.dart';
 import 'package:kazmo_dashboard/features/auth/presentation/login/login_cubit.dart';
 import 'package:kazmo_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
 import 'package:kazmo_dashboard/features/bookings/presentation/cubit/booking_state.dart';
-import 'package:kazmo_dashboard/features/bookings/presentation/widgets/new_booking_alert_dialog.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/session_time_up_banner.dart';
 import 'package:kazmo_dashboard/features/lounges/presentation/cubit/lounge_cubit.dart';
 import 'package:kazmo_dashboard/features/lounges/presentation/cubit/lounge_state.dart';
 import 'package:kazmo_dashboard/features/permissions/presentation/cubit/permissions_cubit.dart';
@@ -215,18 +215,24 @@ class _DashboardShellContentState extends State<DashboardShellContent> {
             final newBooking = state.latestNewBooking;
             final bookingCubit = context.read<BookingCubit>();
             if (newBooking != null) {
-              showDialog(
-                context: context,
-                useRootNavigator: false,
-                builder: (diagContext) => BlocProvider.value(
-                  value: bookingCubit,
-                  child: NewBookingAlertDialog(booking: newBooking),
+              // Non-blocking notification + sound (played in BookingCubit) so
+              // staff can inspect room availability before confirming.
+              final colors = AppColorTokens.of(context);
+              final guest = newBooking.userName ?? AppStrings.anonymous;
+              final room = newBooking.roomName.isNotEmpty
+                  ? newBooking.roomName
+                  : AppStrings.roomLabel;
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(
+                    '${AppStrings.newBookingArrived} · $guest ($room — ${newBooking.startTime})',
+                  ),
+                  backgroundColor: colors.accent,
+                  behavior: SnackBarBehavior.floating,
+                  duration: const Duration(seconds: 5),
                 ),
-              ).then((_) {
-                if (context.mounted) {
-                  bookingCubit.clearLatestNewBooking();
-                }
-              });
+              );
+              bookingCubit.clearLatestNewBooking();
             }
           },
         ),
@@ -304,32 +310,17 @@ class _DashboardShellContentState extends State<DashboardShellContent> {
                         children: [
                           DashboardTopBar(
                             title: widget.title,
-                            showMenuButton: !showSidebar,
-                            actions: widget.activeRoute == RouterKeys.profile
-                                ? [
-                                    IconButton(
-                                      icon: Icon(
-                                        Icons.edit_outlined,
-                                        color: colors.ink,
-                                      ),
-                                      onPressed: () {
-                                        ScaffoldMessenger.of(
-                                          context,
-                                        ).showSnackBar(
-                                          SnackBar(
-                                            content: Text(
-                                              AppStrings.underConstruction,
-                                            ),
-                                          ),
-                                        );
-                                      },
-                                    ),
-                                  ]
-                                : null,
+                            showMenuButton: showBottomNav,
                           ),
                           if (!widget.isSuperAdmin) const ShiftHeaderBanner(),
+                          if (!widget.isSuperAdmin)
+                            SessionTimeUpBanner(
+                              isLiveOperationsRoute:
+                                  widget.activeRoute ==
+                                  RouterKeys.loungeAdminLiveOps,
+                            ),
                           Expanded(
-                            child: ColoredBox(
+                            child: Material(
                               color: colors.canvas,
                               child: widget.child,
                             ),

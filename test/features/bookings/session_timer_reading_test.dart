@@ -26,27 +26,29 @@ void main() {
     totalPrice: 100,
     serverClockOffset: offset,
   );
-  test('fixed remaining and overdue both positive with explicit mode', () {
+  test('fixed remaining counts down and clamps at 00:00 timeUp without overtime', () {
     final b = fixed();
     expect(SessionTimerReading.at(b, now).text, '45:00');
-    final overdue = SessionTimerReading.at(
+    final expired = SessionTimerReading.at(
       b,
       now.add(const Duration(hours: 1)),
     );
-    expect(overdue.kind, SessionTimerKind.overtime);
-    expect(overdue.text, '15:00');
+    expect(expired.kind, SessionTimerKind.timeUp);
+    expect(expired.duration, Duration.zero);
+    expect(expired.text, '00:00');
     expect(b.status, BookingStatus.inProgress);
     expect(b.totalPrice, 100);
   });
-  test('zero is remaining zero and large overtime has no negative sign', () {
-    expect(SessionTimerReading.at(fixed(utcEnd: now), now).text, '00:00');
-    expect(
-      SessionTimerReading.at(
-        fixed(utcEnd: now.subtract(const Duration(hours: 20))),
-        now,
-      ).text,
-      '20:00:00',
+  test('zero and past-end fixed sessions both stay clamped at 00:00 timeUp', () {
+    final atZero = SessionTimerReading.at(fixed(utcEnd: now), now);
+    expect(atZero.kind, SessionTimerKind.timeUp);
+    expect(atZero.text, '00:00');
+    final longPast = SessionTimerReading.at(
+      fixed(utcEnd: now.subtract(const Duration(hours: 20))),
+      now,
     );
+    expect(longPast.kind, SessionTimerKind.timeUp);
+    expect(longPast.text, '00:00');
   });
   test(
     'Open Time starts from authoritative timestamp and never scheduled expiry',
@@ -158,7 +160,7 @@ void main() {
     testWidgets(
       open
           ? 'native elapsed timer is nonnegative'
-          : 'native overtime timer is nonnegative',
+          : 'native fixed timer clamps at 00:00 when time is up',
       (tester) async {
         final b = open
             ? fixed().copyWith(
@@ -175,8 +177,8 @@ void main() {
           ),
         );
         await tester.pump();
-        expect(find.text(open ? '30:00' : '20:00:00'), findsOneWidget);
-        expect(find.textContaining('-20:'), findsNothing);
+        expect(find.text(open ? '30:00' : '00:00'), findsOneWidget);
+        expect(find.textContaining('20:00'), findsNothing);
         expect(tester.takeException(), isNull);
         await tester.pumpWidget(const SizedBox.shrink());
       },

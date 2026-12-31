@@ -82,11 +82,11 @@ class _StaffPermissionsDialogState extends State<StaffPermissionsDialog> {
         height: 500,
         child: Column(
           children: [
-            if (_error != null)
+            if (_error case final error?)
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
                 child: Text(
-                  _error!,
+                  error,
                   style: TextStyle(color: AppColorTokens.of(context).danger),
                 ),
               ),

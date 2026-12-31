@@ -1,3 +1,5 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
@@ -56,22 +58,29 @@ class LoginBrandPane extends StatelessWidget {
                             const SizedBox(height: 20),
                             Text(
                               'login_hero_title'.tr(),
-                              style: TextStyle(
-                                color: AppColorTokens.darkInk,
-                                fontSize: compact ? 28 : 36,
-                                fontWeight: FontWeight.w700,
-                                height: 1.22,
-                                letterSpacing: -0.4,
-                              ),
+                              style:
+                                  (compact
+                                  ? AppTypographyTokens.title
+                                  : AppTypographyTokens.heading)(
+                                    color: AppColorTokens.darkInk,
+                                    isArabic:
+                                        Localizations.localeOf(
+                                          context,
+                                        ).languageCode ==
+                                        "ar",
+                                  ),
                             ),
                             const SizedBox(height: 14),
                             Text(
                               'login_hero_desc'.tr(),
-                              style: const TextStyle(
+                              style: AppTypographyTokens.body(
                                 color: AppColorTokens.darkInk2,
-                                fontSize: 15,
-                                height: 1.6,
-                              ),
+                                isArabic:
+                                    Localizations.localeOf(
+                                      context,
+                                    ).languageCode ==
+                                    "ar",
+                              ).copyWith(height: 1.6),
                             ),
                             const SizedBox(height: 28),
                             _AuthPillarCard(
@@ -80,7 +89,7 @@ class LoginBrandPane extends StatelessWidget {
                               title: 'login_pillar_1_title'.tr(),
                               subtitle: 'login_pillar_1_desc'.tr(),
                             ),
-                            const SizedBox(height: 12),
+                            const SizedBox(height: AppSpacingTokens.s12),
                             _AuthPillarCard(
                               icon: Icons.lock_outline_rounded,
                               accentColor: AppColorTokens.darkSuccess,
@@ -97,21 +106,28 @@ class LoginBrandPane extends StatelessWidget {
                     children: [
                       Text(
                         'login_footer_copyright'.tr(),
-                        style: TextStyle(
+                        style: AppTypographyTokens.caption(
                           color: AppColorTokens.dark.inkMuted,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w500,
-                        ),
+                          isArabic:
+                              Localizations.localeOf(context).languageCode ==
+                              "ar",
+                        ).copyWith(fontWeight: FontWeight.w500),
                       ),
                       Text(
                         'login_footer_region'.tr(),
                         textDirection: TextDirection.ltr,
-                        style: TextStyle(
-                          color: AppColorTokens.dark.inkMuted,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w500,
-                          letterSpacing: 0.4,
-                        ),
+                        style:
+                            AppTypographyTokens.caption(
+                              color: AppColorTokens.dark.inkMuted,
+                              isArabic:
+                                  Localizations.localeOf(
+                                    context,
+                                  ).languageCode ==
+                                  "ar",
+                            ).copyWith(
+                              fontWeight: FontWeight.w500,
+                              letterSpacing: 0.4,
+                            ),
                       ),
                     ],
                   ),
@@ -152,14 +168,13 @@ class _LiveStatusPill extends StatelessWidget {
               shape: BoxShape.circle,
             ),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: AppSpacingTokens.s8),
           Text(
             label,
-            style: const TextStyle(
+            style: AppTypographyTokens.caption(
               color: AppColorTokens.darkSuccess,
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-            ),
+              isArabic: Localizations.localeOf(context).languageCode == "ar",
+            ).copyWith(fontWeight: FontWeight.w600),
           ),
         ],
       ),
@@ -210,20 +225,20 @@ class _AuthPillarCard extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: const TextStyle(
+                  style: AppTypographyTokens.label(
                     color: AppColorTokens.darkInk,
-                    fontSize: 13.5,
-                    fontWeight: FontWeight.w700,
-                  ),
+                    isArabic:
+                        Localizations.localeOf(context).languageCode == "ar",
+                  ).copyWith(fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 3),
                 Text(
                   subtitle,
-                  style: const TextStyle(
+                  style: AppTypographyTokens.label(
                     color: AppColorTokens.darkInk2,
-                    fontSize: 12.5,
-                    height: 1.45,
-                  ),
+                    isArabic:
+                        Localizations.localeOf(context).languageCode == "ar",
+                  ).copyWith(height: 1.45),
                 ),
               ],
             ),
@@ -246,7 +261,7 @@ class _LoginAmbientGridPainter extends CustomPainter {
         radius: 0.9,
         colors: [
           AppColorTokens.darkAccent.withValues(alpha: 0.2),
-          Colors.transparent,
+          AppColorTokens.dark.accent.withAlpha(0),
         ],
       ).createShader(Offset.zero & size);
     canvas.drawRect(Offset.zero & size, indigoGlow);
@@ -257,7 +272,7 @@ class _LoginAmbientGridPainter extends CustomPainter {
         radius: 0.7,
         colors: [
           AppColorTokens.darkSuccess.withValues(alpha: 0.08),
-          Colors.transparent,
+          AppColorTokens.dark.accent.withAlpha(0),
         ],
       ).createShader(Offset.zero & size);
     canvas.drawRect(Offset.zero & size, emeraldGlow);

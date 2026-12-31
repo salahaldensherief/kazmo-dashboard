@@ -140,6 +140,31 @@ class TournamentEntity extends Equatable {
   bool get isCompleted => status == TournamentStatus.completed;
   bool get isCancelled => status == TournamentStatus.cancelled;
 
+  String localizedTitle(bool isArabic) {
+    if (isArabic) {
+      if (titleAr != null && titleAr!.trim().isNotEmpty) return titleAr!.trim();
+      if (title.trim().isNotEmpty) return title.trim();
+      if (titleEn != null && titleEn!.trim().isNotEmpty) return titleEn!.trim();
+    } else {
+      if (titleEn != null && titleEn!.trim().isNotEmpty) return titleEn!.trim();
+      if (title.trim().isNotEmpty) return title.trim();
+      if (titleAr != null && titleAr!.trim().isNotEmpty) return titleAr!.trim();
+    }
+    return '';
+  }
+
+  double get computedPrizePool {
+    double cashTotal = 0.0;
+    for (final prize in prizes) {
+      for (final reward in prize.rewards) {
+        if (reward.isCash && (reward.value ?? 0) > 0) {
+          cashTotal += reward.value!;
+        }
+      }
+    }
+    return cashTotal > 0 ? cashTotal : prizePool;
+  }
+
   bool get canDeleteDraft => isDraft && registeredCount == 0;
   // Presentation previews; the server also checks all historical participants.
   bool get canEditDetails =>

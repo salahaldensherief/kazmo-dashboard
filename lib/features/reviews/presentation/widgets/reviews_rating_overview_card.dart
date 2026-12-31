@@ -41,11 +41,7 @@ class ReviewsRatingOverviewCard extends StatelessWidget {
                     : colors.warning,
                 fontWeight: FontWeight.bold,
               ),
-              AppText.body(
-                'out of 5.0',
-                fontSize: 11.sp,
-                color: colors.inkMuted,
-              ),
+              AppText.body('/ 5.0', fontSize: 12, color: colors.inkMuted),
             ],
           ),
         ),

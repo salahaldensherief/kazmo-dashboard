@@ -108,7 +108,9 @@ class AllPayoutsHistoryTab extends StatelessWidget {
                   DataCell(
                     Text(
                       '\$${((p['total_amount'] as num?) ?? (p['amount'] as num?) ?? 0).toStringAsFixed(2)}',
-                      style: TextStyle(color: AppColorTokens.of(context).success),
+                      style: TextStyle(
+                        color: AppColorTokens.of(context).success,
+                      ),
                     ),
                   ),
                   DataCell(
@@ -274,12 +276,18 @@ class AllPayoutsHistoryTab extends StatelessWidget {
             children: [
               Text(
                 '${AppStrings.createdAt}: $createdAt',
-                style: TextStyle(color: AppColorTokens.of(context).inkMuted, fontSize: 11.sp),
+                style: TextStyle(
+                  color: AppColorTokens.of(context).inkMuted,
+                  fontSize: 11.sp,
+                ),
               ),
               if (paidAt != '-')
                 Text(
                   '${AppStrings.paidAt}: $paidAt',
-                  style: TextStyle(color: AppColorTokens.of(context).inkMuted, fontSize: 11.sp),
+                  style: TextStyle(
+                    color: AppColorTokens.of(context).inkMuted,
+                    fontSize: 11.sp,
+                  ),
                 ),
             ],
           ),
@@ -303,16 +311,14 @@ class AllPayoutsHistoryTab extends StatelessWidget {
       actionButtons.addAll([
         AppButton(
           text: AppStrings.approve,
-          variant: AppButtonVariant.text,
-          foregroundColor: Colors.blueAccent,
+          variant: AppButtonVariant.success,
           padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
           fontSize: 12.sp,
           onPressed: () => onApprove(payoutId),
         ),
         AppButton(
           text: AppStrings.cancel,
-          variant: AppButtonVariant.text,
-          foregroundColor: AppColorTokens.of(context).danger,
+          variant: AppButtonVariant.danger,
           padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
           fontSize: 12.sp,
           onPressed: () => onCancel(payoutId),
@@ -323,7 +329,7 @@ class AllPayoutsHistoryTab extends StatelessWidget {
         AppButton(
           text: AppStrings.process,
           variant: AppButtonVariant.text,
-          foregroundColor: Colors.purpleAccent,
+          foregroundColor: AppColorTokens.of(context).purple,
           padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
           fontSize: 12.sp,
           onPressed: () => onProcess(payoutId),
@@ -338,8 +344,7 @@ class AllPayoutsHistoryTab extends StatelessWidget {
         ),
         AppButton(
           text: AppStrings.fail,
-          variant: AppButtonVariant.text,
-          foregroundColor: Colors.orangeAccent,
+          variant: AppButtonVariant.danger,
           padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
           fontSize: 12.sp,
           onPressed: () => onFail(payoutId),
@@ -357,8 +362,7 @@ class AllPayoutsHistoryTab extends StatelessWidget {
         ),
         AppButton(
           text: AppStrings.fail,
-          variant: AppButtonVariant.text,
-          foregroundColor: Colors.orangeAccent,
+          variant: AppButtonVariant.danger,
           padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
           fontSize: 12.sp,
           onPressed: () => onFail(payoutId),
@@ -369,7 +373,7 @@ class AllPayoutsHistoryTab extends StatelessWidget {
         AppButton(
           text: AppStrings.resolve,
           variant: AppButtonVariant.text,
-          foregroundColor: Colors.amberAccent,
+          foregroundColor: AppColorTokens.of(context).warning,
           padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
           fontSize: 12.sp,
           onPressed: () => onResolve(payoutId),

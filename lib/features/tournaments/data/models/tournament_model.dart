@@ -1,4 +1,5 @@
 import '../../domain/entities/tournament_entity.dart';
+import 'tournament_prize_model.dart';
 
 class TournamentModel extends TournamentEntity {
   const TournamentModel({
@@ -32,6 +33,7 @@ class TournamentModel extends TournamentEntity {
     required super.maxPlayers,
     super.rules,
     super.registeredCount = 0,
+    super.prizes = const [],
     super.createdAt,
   });
 
@@ -73,6 +75,30 @@ class TournamentModel extends TournamentEntity {
         ? (json['visibility_radius_km'] as num?)?.toDouble()
         : null;
 
+    final parsedPrizes = json['tournament_prizes'] is List
+        ? (json['tournament_prizes'] as List)
+              .whereType<Map>()
+              .map(
+                (p) => TournamentPrizeModel.fromJson(
+                  Map<String, dynamic>.from(p),
+                ),
+              )
+              .toList()
+        : const <TournamentPrizeModel>[];
+
+    double parsedPrizePool = (json['prize_pool'] as num?)?.toDouble() ?? 0.0;
+    if (parsedPrizePool <= 0 && parsedPrizes.isNotEmpty) {
+      double cashSum = 0.0;
+      for (final prize in parsedPrizes) {
+        for (final reward in prize.rewards) {
+          if (reward.isCash && (reward.value ?? 0) > 0) {
+            cashSum += reward.value!;
+          }
+        }
+      }
+      parsedPrizePool = cashSum;
+    }
+
     return TournamentModel(
       id: json['id'] as String? ?? '',
       loungeId: json['lounge_id'] as String?,
@@ -90,7 +116,7 @@ class TournamentModel extends TournamentEntity {
       treeSize: treeSizeVal,
       status: TournamentStatus.fromString(json['status'] as String?),
       entryFee: (json['entry_fee'] as num?)?.toDouble() ?? 0.0,
-      prizePool: (json['prize_pool'] as num?)?.toDouble() ?? 0.0,
+      prizePool: parsedPrizePool,
       startDate: startDateVal ?? DateTime.now(),
       endDate: regDeadlineVal ?? (startDateVal ?? DateTime.now()),
       registrationDeadline: regDeadlineVal ?? DateTime.now(),
@@ -127,6 +153,7 @@ class TournamentModel extends TournamentEntity {
                     )
                     .length
               : 0),
+      prizes: parsedPrizes,
       createdAt: json['created_at'] != null
           ? DateTime.tryParse(json['created_at'].toString())
           : null,
@@ -214,6 +241,7 @@ class TournamentModel extends TournamentEntity {
       maxPlayers: entity.maxPlayers,
       rules: entity.rules,
       registeredCount: entity.registeredCount,
+      prizes: entity.prizes,
       createdAt: entity.createdAt,
     );
   }

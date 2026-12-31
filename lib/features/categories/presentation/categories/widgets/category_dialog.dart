@@ -1,3 +1,4 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -90,7 +91,7 @@ class _CategoryDialogState extends State<CategoryDialog> {
           variant: AppButtonVariant.outlined,
           onPressed: () => Navigator.pop(context),
         ),
-        SizedBox(width: 16.w),
+        SizedBox(width: AppSpacingTokens.s16.w),
         AppButton(text: AppStrings.saveCategory, onPressed: _submit),
       ],
       child: Form(
@@ -106,7 +107,7 @@ class _CategoryDialogState extends State<CategoryDialog> {
               hintText: AppStrings.nameAr,
               validator: AppValidator.validateRequired,
             ),
-            SizedBox(height: 16.h),
+            SizedBox(height: AppSpacingTokens.s16.h),
             AppTextField(
               textLanguage: TextFieldLanguage.english,
               label: AppStrings.nameEn,
@@ -114,7 +115,7 @@ class _CategoryDialogState extends State<CategoryDialog> {
               hintText: AppStrings.nameEn,
               validator: AppValidator.validateRequired,
             ),
-            SizedBox(height: 16.h),
+            SizedBox(height: AppSpacingTokens.s16.h),
             Row(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
@@ -127,7 +128,7 @@ class _CategoryDialogState extends State<CategoryDialog> {
                     onChanged: (_) => setState(() {}),
                   ),
                 ),
-                SizedBox(width: 12.w),
+                SizedBox(width: AppSpacingTokens.s12.w),
                 ClipRRect(
                   borderRadius: BorderRadius.circular(12.r),
                   child: _imageUrlController.text.trim().isNotEmpty
@@ -167,7 +168,7 @@ class _CategoryDialogState extends State<CategoryDialog> {
                 fontWeight: FontWeight.w500,
               ),
             ),
-            SizedBox(height: 12.h),
+            SizedBox(height: AppSpacingTokens.s12.h),
             Container(
               padding: EdgeInsets.all(12.r),
               decoration: BoxDecoration(
@@ -186,13 +187,15 @@ class _CategoryDialogState extends State<CategoryDialog> {
                       padding: EdgeInsets.all(10.r),
                       decoration: BoxDecoration(
                         color: isSelected
-                            ? AppColorTokens.of(context).accentInk.withValues(alpha: 0.1)
-                            : Colors.transparent,
+                            ? AppColorTokens.of(
+                                context,
+                              ).accentInk.withValues(alpha: 0.1)
+                            : AppColorTokens.of(context).surface.withAlpha(0),
                         borderRadius: BorderRadius.circular(8.r),
                         border: Border.all(
                           color: isSelected
                               ? AppColorTokens.of(context).accentInk
-                              : Colors.transparent,
+                              : AppColorTokens.of(context).surface.withAlpha(0),
                           width: 2,
                         ),
                       ),

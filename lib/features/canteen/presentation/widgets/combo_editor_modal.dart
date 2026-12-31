@@ -82,9 +82,7 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
     );
     _availableToController = TextEditingController(text: c?.availableTo ?? '');
 
-    _selectedDays = c?.daysOfWeek != null
-        ? List<int>.from(c!.daysOfWeek!)
-        : List<int>.from(_allDays);
+    _selectedDays = List<int>.from(c?.daysOfWeek ?? _allDays);
     _isActive = c?.isActive ?? true;
     _validFrom = c?.validFrom;
     _validTo = c?.validTo;
@@ -124,7 +122,7 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
   ExtraEntity? _findExtra(String id) {
     try {
       return widget.availableExtras.firstWhere((e) => e.id == id);
-    } catch (_) {
+    } on Object catch (_) {
       return null;
     }
   }
@@ -177,7 +175,11 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
 
   void _addItem() {
     if (widget.availableExtras.isEmpty) return;
-    final firstAvailable = widget.availableExtras.first.id;
+    final unused = widget.availableExtras.where(
+      (extra) => !_items.any((item) => item.extraId == extra.id),
+    );
+    if (unused.isEmpty) return;
+    final firstAvailable = unused.first.id;
     setState(() {
       _items.add(ComboItemDraft(extraId: firstAvailable, quantity: 1));
     });
@@ -243,6 +245,13 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
 
   Future<void> _submit() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
+    if (_items.map((i) => i.extraId).toSet().length != _items.length ||
+        _items.any((i) => i.quantity <= 0 || _findExtra(i.extraId) == null)) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(AppStrings.selectExtra)));
+      return;
+    }
     if (_items.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -287,7 +296,7 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
     }
 
     final price = double.tryParse(_priceController.text.trim()) ?? 0.0;
-    if (price <= 0) {
+    if (!price.isFinite || price <= 0) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(AppStrings.bundlePrice),
@@ -297,9 +306,9 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
       return;
     }
 
-    if (_validFrom != null &&
-        _validTo != null &&
-        _validTo!.isBefore(_validFrom!)) {
+    final from = _validFrom;
+    final to = _validTo;
+    if (from != null && to != null && to.isBefore(from)) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('combo_invalid_date_range'.tr()),
@@ -522,7 +531,9 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
                     decoration: BoxDecoration(
                       color: AppColorTokens.of(context).surfaceSubtle,
                       borderRadius: BorderRadius.circular(10.r),
-                      border: Border.all(color: AppColorTokens.of(context).border),
+                      border: Border.all(
+                        color: AppColorTokens.of(context).border,
+                      ),
                     ),
                     child: Row(
                       children: [
@@ -632,10 +643,14 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
             Container(
               padding: EdgeInsets.all(14.r),
               decoration: BoxDecoration(
-                color: AppColorTokens.of(context).accent.withValues(alpha: 0.06),
+                color: AppColorTokens.of(
+                  context,
+                ).accent.withValues(alpha: 0.06),
                 borderRadius: BorderRadius.circular(12.r),
                 border: Border.all(
-                  color: AppColorTokens.of(context).accent.withValues(alpha: 0.2),
+                  color: AppColorTokens.of(
+                    context,
+                  ).accent.withValues(alpha: 0.2),
                 ),
               ),
               child: Column(
@@ -689,7 +704,9 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
                           vertical: 2.h,
                         ),
                         decoration: BoxDecoration(
-                          color: AppColorTokens.of(context).success.withValues(alpha: 0.15),
+                          color: AppColorTokens.of(
+                            context,
+                          ).success.withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(6.r),
                         ),
                         child: AppText.body(
@@ -703,7 +720,10 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
                   ),
                   if (_estimatedCostTotal > 0) ...[
                     SizedBox(height: 6.h),
-                    Divider(color: AppColorTokens.of(context).border, height: 1.h),
+                    Divider(
+                      color: AppColorTokens.of(context).border,
+                      height: 1.h,
+                    ),
                     SizedBox(height: 6.h),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -743,7 +763,9 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
                 return FilterChip(
                   label: Text(_dayLabels[i]),
                   selected: isSelected,
-                  selectedColor: AppColorTokens.of(context).accent.withValues(alpha: 0.25),
+                  selectedColor: AppColorTokens.of(
+                    context,
+                  ).accent.withValues(alpha: 0.25),
                   checkmarkColor: AppColorTokens.of(context).accent,
                   labelStyle: TextStyle(
                     color: isSelected
@@ -812,8 +834,21 @@ class _ComboEditorModalState extends State<ComboEditorModal> {
                 fontWeight: FontWeight.w600,
               ),
               value: _isActive,
-              activeThumbColor: AppColorTokens.of(context).accent,
-              onChanged: (val) => setState(() => _isActive = val),
+              activeThumbColor: AppColorTokens.of(context).success,
+              inactiveThumbColor: AppColorTokens.of(context).danger,
+              onChanged: (val) async {
+                if (!val) {
+                  final ok = await AppDialog.confirm(
+                    context: context,
+                    title: AppStrings.inactive,
+                    message: '${AppStrings.inactive}?',
+                    confirmText: AppStrings.inactive,
+                    confirmColor: AppColorTokens.of(context).danger,
+                  );
+                  if (!mounted || ok != true) return;
+                }
+                setState(() => _isActive = val);
+              },
             ),
           ],
         ),

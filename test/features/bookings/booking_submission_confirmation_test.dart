@@ -119,6 +119,10 @@ void main() {
       const Offset(0, -2500),
     );
     await tester.pumpAndSettle();
+    if (!quickMode) {
+      await tester.tap(find.byType(Switch));
+      await tester.pumpAndSettle();
+    }
     await tester.tap(
       find.byWidgetPredicate(
         (widget) =>

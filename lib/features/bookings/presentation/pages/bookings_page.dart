@@ -245,14 +245,17 @@ class _BookingsPageState extends State<BookingsPage>
                   Expanded(
                     flex: 7,
                     child: Padding(
-                      padding: EdgeInsetsDirectional.only(
-                        end: showRequestsSidebar ? 40 : 0,
+                      padding: EdgeInsetsDirectional.fromSTEB(
+                        showRequestsSidebar ? 24 : 0,
+                        0,
+                        showRequestsSidebar ? 20 : 0,
+                        0,
                       ),
                       child: CustomScrollView(
                         controller: _mainScrollController,
                         physics: const AlwaysScrollableScrollPhysics(),
                         slivers: [
-                          const SliverToBoxAdapter(child: SizedBox(height: 16)),
+                          const SliverToBoxAdapter(child: SizedBox(height: 20)),
                           if (loungeId.isNotEmpty)
                             SliverToBoxAdapter(
                               child: BlocBuilder<ShiftCubit, ShiftState>(
@@ -279,29 +282,64 @@ class _BookingsPageState extends State<BookingsPage>
                                   _showBookingDetails(context, b),
                             ),
                           ),
-                          const SliverToBoxAdapter(child: SizedBox(height: 24)),
+                          const SliverToBoxAdapter(child: SizedBox(height: 20)),
                           SliverToBoxAdapter(
-                            child: Align(
-                              alignment: AlignmentDirectional.centerStart,
-                              child: AppButton(
-                                text: 'offline_workspace.title'.tr(),
-                                icon: Icons.cloud_off,
-                                onPressed: loungeId.isEmpty
-                                    ? null
-                                    : () => context.push(
-                                        RouterKeys.loungeAdminOffline,
+                            child: Container(
+                              padding: const EdgeInsetsDirectional.symmetric(
+                                horizontal: 14,
+                                vertical: 8,
+                              ),
+                              decoration: BoxDecoration(
+                                color: colors.surface,
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(color: colors.border),
+                                boxShadow: colors.cardShadow,
+                              ),
+                              child: LayoutBuilder(
+                                builder: (context, constraints) {
+                                  final compact = constraints.maxWidth < 640;
+                                  final offlineBtn = AppButton(
+                                    text: 'offline_workspace.title'.tr(),
+                                    icon: Icons.cloud_off_rounded,
+                                    variant: AppButtonVariant.outlined,
+                                    height: 40,
+                                    fontSize: 13,
+                                    onPressed: loungeId.isEmpty
+                                        ? null
+                                        : () => context.push(
+                                            RouterKeys.loungeAdminOffline,
+                                          ),
+                                  );
+                                  if (compact) {
+                                    return Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.stretch,
+                                      children: [
+                                        OnlineBookingStatus(loungeId: loungeId),
+                                        const SizedBox(height: 6),
+                                        offlineBtn,
+                                      ],
+                                    );
+                                  }
+                                  return Row(
+                                    children: [
+                                      Expanded(
+                                        child: OnlineBookingStatus(
+                                          loungeId: loungeId,
+                                        ),
                                       ),
+                                      const SizedBox(width: 12),
+                                      offlineBtn,
+                                    ],
+                                  );
+                                },
                               ),
                             ),
-                          ),
-
-                          SliverToBoxAdapter(
-                            child: OnlineBookingStatus(loungeId: loungeId),
                           ),
                           SliverToBoxAdapter(
                             child: LoungeDiscountBanner(lounge: userLounge),
                           ),
-                          SliverToBoxAdapter(child: SizedBox(height: 12)),
+                          const SliverToBoxAdapter(child: SizedBox(height: 14)),
 
                           SliverToBoxAdapter(
                             child: BookingFilterBar(
@@ -313,11 +351,11 @@ class _BookingsPageState extends State<BookingsPage>
                               ),
                             ),
                           ),
-                          SliverToBoxAdapter(child: SizedBox(height: 14)),
+                          const SliverToBoxAdapter(child: SizedBox(height: 14)),
                           SliverToBoxAdapter(
                             child: Container(
                               color: colors.canvas,
-                              padding: EdgeInsets.symmetric(vertical: 4),
+                              padding: const EdgeInsets.symmetric(vertical: 4),
                               child: BookingsCockpitTabs(
                                 tabController: _tabController,
                                 userLounge: userLounge,
@@ -329,18 +367,21 @@ class _BookingsPageState extends State<BookingsPage>
                               ),
                             ),
                           ),
-                          SliverToBoxAdapter(child: SizedBox(height: 14)),
+                          const SliverToBoxAdapter(child: SizedBox(height: 14)),
                           ..._buildActiveBookingsView(context, userLounge),
-                          SliverToBoxAdapter(child: SizedBox(height: 40)),
+                          const SliverToBoxAdapter(child: SizedBox(height: 40)),
                         ],
                       ),
                     ),
                   ),
 
                   if (showRequestsSidebar) ...[
-                    const SizedBox(
-                      width: 328,
-                      child: BookingsRequestsSidebar(),
+                    const Padding(
+                      padding: EdgeInsetsDirectional.fromSTEB(0, 20, 20, 20),
+                      child: SizedBox(
+                        width: 328,
+                        child: BookingsRequestsSidebar(),
+                      ),
                     ),
                   ],
                 ],

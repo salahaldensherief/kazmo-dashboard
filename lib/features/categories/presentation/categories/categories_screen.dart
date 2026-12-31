@@ -1,3 +1,5 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_dialog.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -162,7 +164,7 @@ class _CategoriesScreenState extends State<CategoriesScreen>
                   controller: _tabController,
                   isScrollable: true,
                   tabAlignment: TabAlignment.start,
-                  dividerColor: Colors.transparent,
+                  dividerColor: AppColorTokens.of(context).surface.withAlpha(0),
                   indicatorSize: TabBarIndicatorSize.tab,
                   indicator: BoxDecoration(
                     color: colors.surface,
@@ -326,9 +328,9 @@ class _CategoriesScreenState extends State<CategoriesScreen>
                               width: 52.r,
                               height: 52.r,
                               decoration: BoxDecoration(
-                                color: AppColorTokens.of(context).accentInk.withValues(
-                                  alpha: 0.08,
-                                ),
+                                color: AppColorTokens.of(
+                                  context,
+                                ).accentInk.withValues(alpha: 0.08),
                                 borderRadius: BorderRadius.circular(12.r),
                               ),
                               child: Icon(
@@ -341,7 +343,9 @@ class _CategoriesScreenState extends State<CategoriesScreen>
                             width: 52.r,
                             height: 52.r,
                             decoration: BoxDecoration(
-                              color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.08),
+                              color: AppColorTokens.of(
+                                context,
+                              ).accentInk.withValues(alpha: 0.08),
                               borderRadius: BorderRadius.circular(12.r),
                             ),
                             child: Icon(
@@ -350,7 +354,7 @@ class _CategoriesScreenState extends State<CategoriesScreen>
                             ),
                           ),
                   ),
-                  SizedBox(width: 12.w),
+                  SizedBox(width: AppSpacingTokens.s12.w),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -358,24 +362,28 @@ class _CategoriesScreenState extends State<CategoriesScreen>
                       children: [
                         Text(
                           activity.label,
-                          style: TextStyle(color: AppColorTokens.of(context).ink,
+                          style: TextStyle(
+                            color: AppColorTokens.of(context).ink,
                             fontWeight: FontWeight.bold,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
-                        SizedBox(height: 4.h),
+                        SizedBox(height: AppSpacingTokens.s4.h),
                         Text(
                           activity.name,
-                          style: TextStyle(color: AppColorTokens.of(context).ink2,
+                          style: TextStyle(
+                            color: AppColorTokens.of(context).ink2,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
-                        SizedBox(height: 4.h),
+                        SizedBox(height: AppSpacingTokens.s4.h),
                         Text(
                           '${activity.category} • ${activity.pricingModel}',
-                          style: TextStyle(color: AppColorTokens.of(context).inkMuted),
+                          style: TextStyle(
+                            color: AppColorTokens.of(context).inkMuted,
+                          ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -430,7 +438,8 @@ class _CategoriesScreenState extends State<CategoriesScreen>
 
         return ListView.separated(
           itemCount: state.cities.length,
-          separatorBuilder: (_, _) => Divider(color: AppColorTokens.of(context).border),
+          separatorBuilder: (_, _) =>
+              Divider(color: AppColorTokens.of(context).border),
           itemBuilder: (context, index) {
             final city = state.cities[index];
             return ListTile(
@@ -460,7 +469,10 @@ class _CategoriesScreenState extends State<CategoriesScreen>
                         _showCityDialog(context, cubit, city: city),
                   ),
                   IconButton(
-                    icon: Icon(Icons.delete, color: AppColorTokens.of(context).danger),
+                    icon: Icon(
+                      Icons.delete,
+                      color: AppColorTokens.of(context).danger,
+                    ),
                     onPressed: () => _confirmCityDelete(context, cubit, city),
                   ),
                 ],
@@ -479,16 +491,8 @@ class _CategoriesScreenState extends State<CategoriesScreen>
   ) {
     showDialog(
       context: context,
-      builder: (diagContext) => AlertDialog(
-        backgroundColor: AppColorTokens.of(context).surface,
-        title: Text(
-          AppStrings.deleteConfirmation,
-          style: TextStyle(color: AppColorTokens.of(context).ink),
-        ),
-        content: Text(
-          '${AppStrings.deleteWarning} "${category.nameEn}"?',
-          style: TextStyle(color: AppColorTokens.of(context).ink2),
-        ),
+      builder: (diagContext) => AppDialog(
+        title: AppStrings.deleteConfirmation,
         actions: [
           AppButton(
             text: AppStrings.cancel,
@@ -504,6 +508,10 @@ class _CategoriesScreenState extends State<CategoriesScreen>
             },
           ),
         ],
+        child: Text(
+          '${AppStrings.deleteWarning} "${category.nameEn}"?',
+          style: TextStyle(color: AppColorTokens.of(context).ink2),
+        ),
       ),
     );
   }
@@ -515,16 +523,8 @@ class _CategoriesScreenState extends State<CategoriesScreen>
   ) {
     showDialog(
       context: context,
-      builder: (diagContext) => AlertDialog(
-        backgroundColor: AppColorTokens.of(context).surface,
-        title: Text(
-          AppStrings.deleteConfirmation,
-          style: TextStyle(color: AppColorTokens.of(context).ink),
-        ),
-        content: Text(
-          '${AppStrings.deleteWarning} "${activity.label}"?',
-          style: TextStyle(color: AppColorTokens.of(context).ink2),
-        ),
+      builder: (diagContext) => AppDialog(
+        title: AppStrings.deleteConfirmation,
         actions: [
           AppButton(
             text: AppStrings.cancel,
@@ -540,6 +540,10 @@ class _CategoriesScreenState extends State<CategoriesScreen>
             },
           ),
         ],
+        child: Text(
+          '${AppStrings.deleteWarning} "${activity.label}"?',
+          style: TextStyle(color: AppColorTokens.of(context).ink2),
+        ),
       ),
     );
   }
@@ -551,13 +555,8 @@ class _CategoriesScreenState extends State<CategoriesScreen>
   ) {
     showDialog(
       context: context,
-      builder: (diagContext) => AlertDialog(
-        backgroundColor: AppColorTokens.of(context).surface,
-        title: Text(
-          AppStrings.deleteCity,
-          style: TextStyle(color: AppColorTokens.of(context).ink),
-        ),
-        content: Text('${AppStrings.deleteCityWarning} "${city.nameEn}"?'),
+      builder: (diagContext) => AppDialog(
+        title: AppStrings.deleteCity,
         actions: [
           AppButton(
             text: AppStrings.cancel,
@@ -573,6 +572,7 @@ class _CategoriesScreenState extends State<CategoriesScreen>
             },
           ),
         ],
+        child: Text('${AppStrings.deleteCityWarning} "${city.nameEn}"?'),
       ),
     );
   }

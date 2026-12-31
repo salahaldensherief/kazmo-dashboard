@@ -1,3 +1,4 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 
 import 'package:flutter/material.dart';
@@ -98,7 +99,7 @@ class _AuditScreenContentState extends State<_AuditScreenContent> {
                   size: 56.r,
                   color: colors.inkSecondary,
                 ),
-                SizedBox(height: 16.h),
+                SizedBox(height: AppSpacingTokens.s16.h),
                 Text(
                   AppStrings.accessDeniedAudit,
                   textAlign: TextAlign.center,
@@ -128,10 +129,10 @@ class _AuditScreenContentState extends State<_AuditScreenContent> {
             ),
           );
         } else if (state.errorMessage != null &&
-            state.errorMessage!.isNotEmpty) {
+            (state.errorMessage?.isNotEmpty ?? false)) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(state.errorMessage!.tr()),
+              content: Text((state.errorMessage ?? '').tr()),
               backgroundColor: colors.danger,
             ),
           );
@@ -151,7 +152,7 @@ class _AuditScreenContentState extends State<_AuditScreenContent> {
                 icon: Icons.history_rounded,
                 iconColor: colors.accent,
               ),
-              SizedBox(height: 16.h),
+              SizedBox(height: AppSpacingTokens.s16.h),
 
               // Filters Bar
               BlocBuilder<AuditCubit, AuditState>(
@@ -205,7 +206,7 @@ class _AuditScreenContentState extends State<_AuditScreenContent> {
                   );
                 },
               ),
-              SizedBox(height: 16.h),
+              SizedBox(height: AppSpacingTokens.s16.h),
 
               // Main Content Table / List / States
               Expanded(
@@ -239,7 +240,7 @@ class _AuditScreenContentState extends State<_AuditScreenContent> {
                                 size: 48.r,
                                 color: colors.danger,
                               ),
-                              SizedBox(height: 12.h),
+                              SizedBox(height: AppSpacingTokens.s12.h),
                               Text(
                                 state.errorMessage?.tr() ??
                                     AppStrings.operationError(''),
@@ -249,7 +250,7 @@ class _AuditScreenContentState extends State<_AuditScreenContent> {
                                   fontSize: 14.sp,
                                 ),
                               ),
-                              SizedBox(height: 16.h),
+                              SizedBox(height: AppSpacingTokens.s16.h),
                               AppButton(
                                 text: AppStrings.retry,
                                 icon: Icons.refresh,
@@ -281,7 +282,7 @@ class _AuditScreenContentState extends State<_AuditScreenContent> {
                                 size: 48.r,
                                 color: colors.inkSecondary,
                               ),
-                              SizedBox(height: 12.h),
+                              SizedBox(height: AppSpacingTokens.s12.h),
                               Text(
                                 AppStrings.noAuditLogs,
                                 style: TextStyle(
@@ -298,7 +299,7 @@ class _AuditScreenContentState extends State<_AuditScreenContent> {
                                   fontSize: 12.sp,
                                 ),
                               ),
-                              SizedBox(height: 16.h),
+                              SizedBox(height: AppSpacingTokens.s16.h),
                               AppButton(
                                 text: AppStrings.resetFilters,
                                 icon: Icons.restart_alt_rounded,

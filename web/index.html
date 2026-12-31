@@ -53,13 +53,12 @@
     }
 
     .app-logo {
-      width: 280px;
-      height: 280px;
-      object-fit: contain;
+      width: 240px;
+      height: auto;
     }
 
     @keyframes elastic-scale {
-      0% { transform: scale(0.85); opacity: 0; }
+      0% { transform: scale(0.88); opacity: 0; }
       100% { transform: scale(1); opacity: 1; }
     }
   </style>
@@ -67,7 +66,11 @@
 <body>
   <div id="splash">
     <div class="logo-container">
-      <img class="app-logo" src="icons/Icon-512.png" alt="KAZMO Logo" />
+      <svg class="app-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 104" fill-rule="evenodd" role="img" aria-label="KAZMO K.O">
+        <path fill="#F8FAFC" transform="matrix(1 0 -0.18 1 20 2)" d="M0 0H28V35L58 0H94L50 50L94 100H58L28 65V100H0Z"/>
+        <path fill="#F8FAFC" transform="matrix(1 0 -0.18 1 20 2)" d="M104 0 H167L188 22V78L167 100H104L86 80V68L102 50L86 32V20Z M122 24H152L161 34V66L152 76H122L113 66V34Z"/>
+        <path fill="#6265F1" transform="matrix(1 0 -0.18 1 6 2)" d="M89 31L106 50L89 69L72 50Z"/>
+      </svg>
     </div>
   </div>
 

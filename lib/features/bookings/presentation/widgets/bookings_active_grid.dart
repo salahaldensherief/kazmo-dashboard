@@ -59,36 +59,40 @@ class BookingsActiveGrid extends StatelessWidget {
       );
     }
 
-    return GridView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-        maxCrossAxisExtent: 420.w,
-        mainAxisExtent: 520.h,
-        crossAxisSpacing: 14.r,
-        mainAxisSpacing: 14.r,
-      ),
-      itemCount: bookings.length,
-      itemBuilder: (context, index) {
-        final b = bookings[index];
-        if (b.status == BookingStatus.inProgress) {
-          return LiveSessionCard(
-            key: ValueKey('live_${b.id}'),
-            booking: b,
-            width: double.infinity,
-          );
-        }
-        return BookingCard(
-          key: ValueKey('booking_${b.id}'),
-          booking: b,
-          width: double.infinity,
-          onApprove: b.status == BookingStatus.pending
-              ? () => onApprove(b.id)
-              : null,
-          onReject: b.status == BookingStatus.pending
-              ? () => onReject(b.id)
-              : null,
-          onConfirmPayment: () => onShowDetails(b),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final maxW = constraints.maxWidth;
+        final cols = maxW >= 1100 ? 3 : (maxW >= 680 ? 2 : 1);
+        const spacing = 14.0;
+        final itemWidth = (maxW - (cols - 1) * spacing) / cols;
+
+        return Wrap(
+          spacing: spacing,
+          runSpacing: spacing,
+          children: [
+            for (final b in bookings)
+              SizedBox(
+                width: itemWidth,
+                child: b.status == BookingStatus.inProgress
+                    ? LiveSessionCard(
+                        key: ValueKey('live_${b.id}'),
+                        booking: b,
+                        width: itemWidth,
+                      )
+                    : BookingCard(
+                        key: ValueKey('booking_${b.id}'),
+                        booking: b,
+                        width: itemWidth,
+                        onApprove: b.status == BookingStatus.pending
+                            ? () => onApprove(b.id)
+                            : null,
+                        onReject: b.status == BookingStatus.pending
+                            ? () => onReject(b.id)
+                            : null,
+                        onConfirmPayment: () => onShowDetails(b),
+                      ),
+              ),
+          ],
         );
       },
     );

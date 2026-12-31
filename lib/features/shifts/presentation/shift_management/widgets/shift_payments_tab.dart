@@ -11,13 +11,52 @@ import '../shift_state.dart';
 class ShiftPaymentsTab extends StatelessWidget {
   const ShiftPaymentsTab({super.key});
 
+  String _localizedCategory(String raw) {
+    switch (raw.trim().toLowerCase()) {
+      case 'gaming_time':
+      case 'play_time':
+      case 'booking':
+      case 'session':
+        return AppStrings.paymentCategoryGamingTime;
+      case 'extras':
+      case 'canteen':
+      case 'food_beverage':
+        return AppStrings.paymentCategoryExtras;
+      case 'deposit':
+        return AppStrings.paymentCategoryDeposit;
+      default:
+        return raw.replaceAll('_', ' ');
+    }
+  }
+
+  String _localizedMethod(String raw) {
+    switch (raw.trim().toLowerCase()) {
+      case 'cash':
+        return AppStrings.paymentMethodCash;
+      case 'instapay':
+        return AppStrings.paymentMethodInstapay;
+      case 'wallet':
+      case 'vodafone_cash':
+      case 'e_wallet':
+        return AppStrings.paymentMethodWallet;
+      case 'card':
+      case 'credit_card':
+        return AppStrings.paymentMethodCard;
+      default:
+        return raw.toUpperCase();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
+    final locale = context.locale.languageCode;
     return BlocBuilder<ShiftCubit, ShiftState>(
       buildWhen: (prev, curr) =>
           prev.payments != curr.payments ||
-          prev.paymentsUnavailable != curr.paymentsUnavailable,
+          prev.paymentsUnavailable != curr.paymentsUnavailable ||
+          prev.selectedShiftDetails?.financialsVisible !=
+              curr.selectedShiftDetails?.financialsVisible,
       builder: (context, state) {
         if (state.paymentsUnavailable) {
           return Center(child: AppText.body('cashier.unavailable'.tr()));
@@ -41,6 +80,9 @@ class ShiftPaymentsTab extends StatelessWidget {
             ),
           );
         }
+
+        final showAmounts =
+            state.selectedShiftDetails?.financialsVisible ?? true;
 
         return ListView.separated(
           itemCount: state.payments.length,
@@ -66,21 +108,23 @@ class ShiftPaymentsTab extends StatelessWidget {
                 ),
               ),
               title: Text(
-                AppStrings.paymentItem(item.category),
+                AppStrings.paymentItem(_localizedCategory(item.category)),
                 style: TextStyle(
                   color: AppColorTokens.of(context).ink,
                   fontWeight: FontWeight.bold,
                 ),
               ),
               subtitle: Text(
-                '${AppStrings.paymentMethodLabel(item.paymentMethod.toUpperCase())} | ${DateFormat('hh:mm a').format(item.createdAt)}',
+                '${AppStrings.paymentMethodLabel(_localizedMethod(item.paymentMethod))} | ${DateFormat('MMM dd, hh:mm a', locale).format(item.createdAt.toLocal())}',
                 style: TextStyle(
                   color: AppColorTokens.of(context).ink2,
-                  fontSize: 12,
+                  fontSize: 13,
                 ),
               ),
               trailing: Text(
-                '${item.amount.toStringAsFixed(2)} ${AppStrings.egp}',
+                showAmounts
+                    ? '${item.amount.toStringAsFixed(2)} ${AppStrings.egp}'
+                    : AppStrings.shiftReconciliationMasked,
                 style: TextStyle(
                   color: isCash
                       ? AppColorTokens.of(context).success

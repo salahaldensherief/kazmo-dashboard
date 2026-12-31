@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
 
 class ActionButton extends StatefulWidget {
   final IconData icon;
@@ -26,13 +28,8 @@ class _ActionButtonState extends State<ActionButton> {
   @override
   Widget build(BuildContext context) {
     final colors = AppColorTokens.of(context);
-    final effectiveBg = _isHovered
-        ? widget.color.withValues(alpha: colors.isDark ? 0.18 : 0.16)
-        : widget.color.withValues(alpha: colors.isDark ? 0.06 : 0.09);
-
-    final effectiveBorderColor = _isHovered
-        ? widget.color
-        : widget.color.withValues(alpha: colors.isDark ? 0.25 : 0.3);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
+    final accent = widget.color;
 
     return MouseRegion(
       cursor: SystemMouseCursors.click,
@@ -50,60 +47,87 @@ class _ActionButtonState extends State<ActionButton> {
           });
         }
       },
-      child: GestureDetector(
-        onTap: widget.onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 150),
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-          decoration: BoxDecoration(
-            color: colors.isDark ? effectiveBg : null,
-            gradient: colors.isDark
-                ? null
-                : LinearGradient(
-                    colors: [
-                      widget.color.withValues(alpha: _isHovered ? 0.18 : 0.11),
-                      widget.color.withValues(alpha: _isHovered ? 0.09 : 0.04),
-                    ],
-                    begin: AlignmentDirectional.topStart,
-                    end: AlignmentDirectional.bottomEnd,
-                  ),
-            borderRadius: BorderRadius.circular(12.r),
-            border: Border.all(
-              color: effectiveBorderColor,
-              width: _isHovered ? 1.5 : 1.0,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: widget.onTap,
+          borderRadius: AppRadiusTokens.controlBorderRadius,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 160),
+            curve: Curves.easeOut,
+            constraints: const BoxConstraints(minHeight: 54),
+            padding: const EdgeInsetsDirectional.symmetric(
+              horizontal: AppSpacingTokens.s12,
+              vertical: 10,
             ),
-            boxShadow: _isHovered
-                ? [
-                    BoxShadow(
-                      color: widget.color.withValues(alpha: 0.25),
-                      blurRadius: 10,
-                      offset: const Offset(0, 3),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: AlignmentDirectional.topStart,
+                end: AlignmentDirectional.bottomEnd,
+                colors: [
+                  Color.alphaBlend(
+                    accent.withValues(
+                      alpha: _isHovered
+                          ? (colors.isDark ? 0.22 : 0.16)
+                          : (colors.isDark ? 0.11 : 0.08),
                     ),
-                  ]
-                : (colors.isDark
-                      ? null
-                      : [
-                          BoxShadow(
-                            color: widget.color.withValues(alpha: 0.08),
-                            blurRadius: 8,
-                            offset: const Offset(0, 2),
-                          ),
-                        ]),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(widget.icon, color: widget.color, size: 20.r),
-              SizedBox(width: 8.w),
-              Text(
-                widget.label,
-                style: TextStyle(
-                  color: colors.ink,
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                ),
+                    colors.surfaceSubtle,
+                  ),
+                  colors.surfaceSubtle,
+                ],
               ),
-            ],
+              borderRadius: AppRadiusTokens.controlBorderRadius,
+              border: Border.all(
+                color: _isHovered
+                    ? accent.withValues(alpha: 0.7)
+                    : accent.withValues(alpha: colors.isDark ? 0.26 : 0.24),
+                width: _isHovered ? 1.3 : 1.0,
+              ),
+              boxShadow: _isHovered
+                  ? [
+                      BoxShadow(
+                        color: accent.withValues(
+                          alpha: colors.isDark ? 0.22 : 0.14,
+                        ),
+                        blurRadius: 14,
+                        offset: const Offset(0, 4),
+                      ),
+                    ]
+                  : null,
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 34,
+                  height: 34,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: accent.withValues(alpha: colors.isDark ? 0.2 : 0.14),
+                    borderRadius: BorderRadius.circular(9),
+                    border: Border.all(color: accent.withValues(alpha: 0.3)),
+                  ),
+                  child: Icon(widget.icon, color: accent, size: 18),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    widget.label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypographyTokens.label(
+                      color: colors.ink,
+                      isArabic: isArabic,
+                    ).copyWith(fontWeight: FontWeight.w700),
+                  ),
+                ),
+                const SizedBox(width: 6),
+                Icon(
+                  Icons.chevron_right_rounded,
+                  size: 18,
+                  color: _isHovered ? accent : colors.inkMuted,
+                ),
+              ],
+            ),
           ),
         ),
       ),

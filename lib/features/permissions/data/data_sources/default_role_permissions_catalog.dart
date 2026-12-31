@@ -177,6 +177,15 @@ class DefaultRolePermissionsCatalog {
         isEnabled: isManager,
       ),
       PermissionItemModel(
+        key: 'tournaments_view',
+        nameAr: 'إدارة البطولات',
+        nameEn: 'Manage Tournaments',
+        category: 'permissions',
+        descriptionAr: 'إنشاء وإدارة بطولات الصالة والمشاركين والقرعة',
+        descriptionEn: 'Create and manage lounge tournaments, participants, and brackets',
+        isEnabled: isManager,
+      ),
+      PermissionItemModel(
         key: 'staff_management',
         nameAr: 'إدارة الموظفين والصلحيات',
         nameEn: 'Manage Staff & Roles',

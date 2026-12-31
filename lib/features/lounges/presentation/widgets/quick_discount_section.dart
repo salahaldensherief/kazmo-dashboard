@@ -1,3 +1,5 @@
+import 'package:kazmo_dashboard/art_core/widgets/app_field_pair.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -65,9 +67,7 @@ class _QuickDiscountSectionState extends State<QuickDiscountSection> {
     );
     _discountExpiresAt = lounge?.discountExpiresAt;
     _discountExpirationController = TextEditingController(
-      text: _discountExpiresAt != null
-          ? _discountExpiresAt!.toLocal().toString().split(' ')[0]
-          : '',
+      text: _discountExpiresAt?.toLocal().toString().split(' ').first ?? '',
     );
   }
 
@@ -197,11 +197,11 @@ class _QuickDiscountSectionState extends State<QuickDiscountSection> {
           forceRefresh: true,
         );
       }
-    } catch (e) {
+    } on Object {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(AppStrings.operationError(e.toString())),
+            content: Text(AppStrings.actionFailed),
             backgroundColor: AppColorTokens.of(context).danger,
           ),
         );
@@ -227,101 +227,88 @@ class _QuickDiscountSectionState extends State<QuickDiscountSection> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            spacing: AppSpacingTokens.s12,
             children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    AppStrings.directDiscount,
-                    style: TextStyle(
-                      color: colors.ink,
-                      fontSize: 18.sp,
-                      fontWeight: FontWeight.bold,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      AppStrings.directDiscount,
+                      style: TextStyle(
+                        color: colors.ink,
+                        fontSize: 18.sp,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
-                  ),
-                  SizedBox(height: 4.h),
-                  Text(
-                    AppStrings.activateDiscount,
-                    style: TextStyle(
-                      color: colors.inkSecondary,
-                      fontSize: 12.sp,
+                    SizedBox(height: 4.h),
+                    Text(
+                      AppStrings.activateDiscount,
+                      style: TextStyle(
+                        color: colors.inkSecondary,
+                        fontSize: 12.sp,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-              Switch(
-                value: _hasDiscount,
-                onChanged: (v) => setState(() {
-                  _hasDiscount = v;
-                  if (!v) {
-                    _discountExpiresAt = null;
-                    _discountExpirationController.clear();
-                  }
-                }),
-                activeThumbColor: colors.accent,
+              Semantics(
+                label: AppStrings.directDiscount,
+                child: Switch(
+                  value: _hasDiscount,
+                  onChanged: (v) => setState(() {
+                    _hasDiscount = v;
+                    if (!v) {
+                      _discountExpiresAt = null;
+                      _discountExpirationController.clear();
+                    }
+                  }),
+                  activeThumbColor: colors.accent,
+                ),
               ),
             ],
           ),
           if (_hasDiscount) ...[
             SizedBox(height: 24.h),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: _buildField(
-                    label: AppStrings.discountPercentage,
-                    controller: _discountPercentageController,
-                    keyboardType: TextInputType.number,
-                    inputFormatters: [
-                      FilteringTextInputFormatter.digitsOnly,
-                      LengthLimitingTextInputFormatter(2),
-                    ],
-                    hint: AppStrings.hintPercentRange,
-                  ),
-                ),
-                SizedBox(width: 16.w),
-                Expanded(
-                  child: _buildField(
-                    label: AppStrings.discountExpiration,
-                    controller: _discountExpirationController,
-                    readOnly: true,
-                    onTap: _selectDate,
-                    hint: AppStrings.hintDateFormat,
-                    suffixIcon: const Icon(
-                      Icons.calendar_today_outlined,
-                      size: 20,
-                    ),
-                  ),
-                ),
-              ],
+            AppFieldPair(
+              first: _buildField(
+                label: AppStrings.discountPercentage,
+                controller: _discountPercentageController,
+                keyboardType: TextInputType.number,
+                inputFormatters: [
+                  FilteringTextInputFormatter.digitsOnly,
+                  LengthLimitingTextInputFormatter(2),
+                ],
+                hint: AppStrings.hintPercentRange,
+              ),
+              second: _buildField(
+                label: AppStrings.discountExpiration,
+                controller: _discountExpirationController,
+                readOnly: true,
+                onTap: _selectDate,
+                hint: AppStrings.hintDateFormat,
+                suffixIcon: const Icon(Icons.calendar_today_outlined, size: 20),
+              ),
             ),
             SizedBox(height: 16.h),
-            Row(
-              children: [
-                Expanded(
-                  child: _buildField(
-                    label: AppStrings.discountTitleAr,
-                    controller: _discountTitleArController,
-                    textLanguage: TextFieldLanguage.arabic,
-                    hint: AppStrings.promoTitleArHint,
-                  ),
-                ),
-                SizedBox(width: 16.w),
-                Expanded(
-                  child: _buildField(
-                    label: AppStrings.discountTitleEn,
-                    controller: _discountTitleEnController,
-                    textLanguage: TextFieldLanguage.english,
-                    hint: AppStrings.promoTitleEnHint,
-                  ),
-                ),
-              ],
+            AppFieldPair(
+              first: _buildField(
+                label: AppStrings.discountTitleAr,
+                controller: _discountTitleArController,
+                textLanguage: TextFieldLanguage.arabic,
+                hint: AppStrings.promoTitleArHint,
+              ),
+              second: _buildField(
+                label: AppStrings.discountTitleEn,
+                controller: _discountTitleEnController,
+                textLanguage: TextFieldLanguage.english,
+                hint: AppStrings.promoTitleEnHint,
+              ),
             ),
           ],
           SizedBox(height: 24.h),
           Align(
-            alignment: Alignment.centerRight,
+            alignment: AlignmentDirectional.centerEnd,
             child: AppButton(
               text: AppStrings.saveChanges,
               isLoading: _isSavingDiscount,

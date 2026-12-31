@@ -23,6 +23,7 @@ import 'booking_details_customer_card.dart';
 import 'booking_details_financial_summary.dart';
 import 'booking_receipt_card.dart';
 import 'booking_specifications_card.dart';
+import 'package:kazmo_dashboard/features/rooms/presentation/cubit/room_cubit.dart';
 import 'package:kazmo_dashboard/features/shifts/presentation/shift_management/shift_cubit.dart';
 
 class BookingDetailsDialog extends StatefulWidget {
@@ -52,6 +53,7 @@ class BookingDetailsDialog extends StatefulWidget {
     final dashboard = context.read<DashboardCubit?>();
     final shifts = context.read<ShiftCubit>();
     final permissions = context.read<PermissionsCubit?>();
+    final rooms = context.read<RoomCubit?>();
     return showDialog<void>(
       context: context,
       useRootNavigator: false,
@@ -60,6 +62,7 @@ class BookingDetailsDialog extends StatefulWidget {
           BlocProvider.value(value: bookings),
           BlocProvider.value(value: login),
           BlocProvider.value(value: shifts),
+          if (rooms != null) BlocProvider.value(value: rooms),
           if (permissions != null) BlocProvider.value(value: permissions),
           if (dashboard != null) BlocProvider.value(value: dashboard),
         ],
@@ -213,7 +216,7 @@ class _BookingDetailsDialogState extends State<BookingDetailsDialog> {
                     ),
                     const SizedBox(height: 2),
                     KazmoNumText(
-                      '#${booking.id}',
+                      '#${booking.id.length > 8 ? booking.id.substring(0, 8) : booking.id}',
                       size: 12,
                       weight: FontWeight.w500,
                       color: tokens.ink2,
@@ -266,6 +269,9 @@ class _BookingDetailsDialogState extends State<BookingDetailsDialog> {
                 ? activeBookingList.first
                 : widget.booking;
             final isLoading = state.status == BookingStatusState.loading;
+            final showReceiptCard =
+                !currentBooking.isCashPayment ||
+                (currentBooking.receiptUrl?.trim().isNotEmpty ?? false);
 
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -286,6 +292,10 @@ class _BookingDetailsDialogState extends State<BookingDetailsDialog> {
                                 controller: _leftScrollController,
                                 child: SingleChildScrollView(
                                   controller: _leftScrollController,
+                                  padding: const EdgeInsetsDirectional.only(
+                                    end: 8,
+                                    bottom: 12,
+                                  ),
                                   child: Column(
                                     children: [
                                       BookingDetailsCustomerCard(
@@ -295,15 +305,18 @@ class _BookingDetailsDialogState extends State<BookingDetailsDialog> {
                                       AuditTimeline(
                                         entityType: 'booking',
                                         entityId: currentBooking.id,
+                                        loungeId: currentBooking.loungeId,
                                       ),
                                       SizedBox(height: 12.h),
                                       BookingSpecificationsCard(
                                         booking: currentBooking,
                                       ),
-                                      SizedBox(height: 12.h),
-                                      BookingReceiptCard(
-                                        booking: currentBooking,
-                                      ),
+                                      if (showReceiptCard) ...[
+                                        SizedBox(height: 12.h),
+                                        BookingReceiptCard(
+                                          booking: currentBooking,
+                                        ),
+                                      ],
                                     ],
                                   ),
                                 ),
@@ -311,7 +324,7 @@ class _BookingDetailsDialogState extends State<BookingDetailsDialog> {
                             ),
                             SizedBox(width: 16.w),
                             Expanded(
-                              flex: 4,
+                              flex: 5,
                               child: Column(
                                 children: [
                                   Expanded(
@@ -320,13 +333,17 @@ class _BookingDetailsDialogState extends State<BookingDetailsDialog> {
                                       controller: _rightScrollController,
                                       child: SingleChildScrollView(
                                         controller: _rightScrollController,
+                                        padding: const EdgeInsetsDirectional.only(
+                                          end: 8,
+                                          bottom: 12,
+                                        ),
                                         child: BookingDetailsFinancialSummary(
                                           booking: currentBooking,
                                         ),
                                       ),
                                     ),
                                   ),
-                                  SizedBox(height: 12.h),
+                                  const SizedBox(height: AppSpacingTokens.s12),
                                   BookingDetailsActionPanel(
                                     booking: currentBooking,
                                     isLoading:
@@ -353,6 +370,7 @@ class _BookingDetailsDialogState extends State<BookingDetailsDialog> {
                                 AuditTimeline(
                                   entityType: 'booking',
                                   entityId: currentBooking.id,
+                                  loungeId: currentBooking.loungeId,
                                 ),
                                 SizedBox(height: 12.h),
                                 BookingSpecificationsCard(
@@ -362,8 +380,10 @@ class _BookingDetailsDialogState extends State<BookingDetailsDialog> {
                                 BookingDetailsFinancialSummary(
                                   booking: currentBooking,
                                 ),
-                                SizedBox(height: 12.h),
-                                BookingReceiptCard(booking: currentBooking),
+                                if (showReceiptCard) ...[
+                                  SizedBox(height: 12.h),
+                                  BookingReceiptCard(booking: currentBooking),
+                                ],
                                 SizedBox(height: 16.h),
                                 BookingDetailsActionPanel(
                                   booking: currentBooking,

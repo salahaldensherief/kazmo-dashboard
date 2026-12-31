@@ -1,3 +1,4 @@
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -87,8 +88,25 @@ class ComboCard extends StatelessWidget {
                         // Active Switch
                         Switch(
                           value: combo.isActive,
-                          activeThumbColor: colors.accent,
-                          onChanged: canManage ? onToggleActive : null,
+                          activeThumbColor: AppColorTokens.of(context).success,
+                          inactiveThumbColor: AppColorTokens.of(context).danger,
+                          onChanged: canManage
+                              ? (val) async {
+                                  if (!val) {
+                                    final ok = await AppDialog.confirm(
+                                      context: context,
+                                      title: AppStrings.inactive,
+                                      message: AppStrings.confirmDeactivateItem,
+                                      confirmText: AppStrings.inactive,
+                                      confirmColor: AppColorTokens.of(
+                                        context,
+                                      ).danger,
+                                    );
+                                    if (!context.mounted || ok != true) return;
+                                  }
+                                  onToggleActive(val);
+                                }
+                              : null,
                         ),
                       ],
                     ),
@@ -215,19 +233,14 @@ class ComboCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 IconButton(
-                  icon: Icon(
-                    Icons.edit_outlined,
-                    color: colors.inkSecondary,
-                  ),
+                  icon: Icon(Icons.edit_outlined, color: colors.inkSecondary),
                   tooltip: AppStrings.edit,
                   onPressed: onEdit,
                 ),
-                IconButton(
-                  icon: Icon(
-                    Icons.delete_outline,
-                    color: colors.danger,
-                  ),
-                  tooltip: AppStrings.delete,
+                AppButton(
+                  icon: Icons.delete_outline,
+                  text: AppStrings.delete,
+                  variant: AppButtonVariant.danger,
                   onPressed: () async {
                     final confirmed = await AppDialog.confirm(
                       context: context,
@@ -235,7 +248,7 @@ class ComboCard extends StatelessWidget {
                       message: 'delete_combo_confirmation'.tr(),
                       confirmColor: colors.danger,
                     );
-                    if (confirmed == true) {
+                    if (context.mounted && confirmed == true) {
                       onDelete();
                     }
                   },

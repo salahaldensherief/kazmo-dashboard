@@ -11,18 +11,14 @@ class TournamentListTab extends StatelessWidget {
   final List<TournamentEntity> tournaments;
   final TournamentEntity? selectedTournament;
   final ValueChanged<TournamentEntity> onSelect;
-  final ValueChanged<TournamentEntity> onManagePrizes;
   final ValueChanged<TournamentEntity> onEdit;
-  final ValueChanged<TournamentEntity> onDelete;
 
   const TournamentListTab({
     super.key,
     required this.tournaments,
     required this.selectedTournament,
     required this.onSelect,
-    required this.onManagePrizes,
     required this.onEdit,
-    required this.onDelete,
   });
 
   @override
@@ -53,9 +49,7 @@ class TournamentListTab extends StatelessWidget {
           tournament: t,
           isSelected: isSelected,
           onSelect: () => onSelect(t),
-          onManagePrizes: () => onManagePrizes(t),
           onEdit: () => onEdit(t),
-          onDelete: () => onDelete(t),
         );
       },
     );

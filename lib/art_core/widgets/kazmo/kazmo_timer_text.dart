@@ -22,33 +22,24 @@ class KazmoTimerText extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
     final effectiveColor = color ?? tokens.ink;
-    final digitWidth = size * 0.62;
-    final colonWidth = size * 0.34;
     final style = AppTypographyTokens.mono(
       color: effectiveColor,
       size: size,
       weight: weight,
       letterSpacing: 0,
-    ).copyWith(height: 1.05);
+    ).copyWith(
+      height: 1.05,
+      fontFeatures: const [FontFeature.tabularFigures()],
+    );
 
     return Directionality(
       textDirection: TextDirection.ltr,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (var i = 0; i < formatted.length; i++)
-            SizedBox(
-              width: formatted[i] == ':' ? colonWidth : digitWidth,
-              child: Center(
-                child: Text(
-                  formatted[i],
-                  maxLines: 1,
-                  softWrap: false,
-                  style: style,
-                ),
-              ),
-            ),
-        ],
+      child: Text(
+        formatted,
+        maxLines: 1,
+        softWrap: false,
+        overflow: TextOverflow.visible,
+        style: style,
       ),
     );
   }

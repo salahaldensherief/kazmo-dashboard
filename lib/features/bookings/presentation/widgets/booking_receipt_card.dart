@@ -46,7 +46,7 @@ class _BookingReceiptCardState extends State<BookingReceiptCard> {
             '🟢 [RECEIPT_CARD] Direct DB query fallback found raw receiptUrl: $rawPath',
           );
         }
-      } catch (e) {
+      } on Object catch (e) {
         debugPrint('⚠️ [RECEIPT_CARD] Direct DB fallback query failed: $e');
       }
     }
@@ -108,7 +108,7 @@ class _BookingReceiptCardState extends State<BookingReceiptCard> {
             }
             return;
           }
-        } catch (_) {}
+        } on Object catch (_) {}
 
         try {
           final pubUrl = Supabase.instance.client.storage
@@ -126,7 +126,7 @@ class _BookingReceiptCardState extends State<BookingReceiptCard> {
             }
             return;
           }
-        } catch (_) {}
+        } on Object catch (_) {}
       }
     }
 
@@ -134,11 +134,28 @@ class _BookingReceiptCardState extends State<BookingReceiptCard> {
     if (mounted) setState(() => _isLoadingUrl = false);
   }
 
+  String _localizedPaymentMethod(String? raw) {
+    switch (raw?.trim().toLowerCase()) {
+      case 'cash':
+        return 'payment_method_cash'.tr();
+      case 'instapay':
+        return 'InstaPay';
+      case 'vodafone_cash':
+      case 'wallet':
+        return AppStrings.paymentMethod;
+      default:
+        return raw ?? '';
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
     final b = widget.booking;
     final colors = AppColorTokens.of(context);
+    final paymentMethod = b.paymentMethod?.trim() ?? '';
+    final methodLabel = _localizedPaymentMethod(paymentMethod);
+    final receiptUrl = _signedReceiptUrl?.trim() ?? '';
 
     return Container(
       padding: EdgeInsets.all(16.r),
@@ -160,7 +177,7 @@ class _BookingReceiptCardState extends State<BookingReceiptCard> {
                 color: colors.ink,
               ),
               const Spacer(),
-              if (b.paymentMethod != null && b.paymentMethod!.isNotEmpty)
+              if (paymentMethod.isNotEmpty)
                 Container(
                   padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
                   decoration: BoxDecoration(
@@ -168,8 +185,8 @@ class _BookingReceiptCardState extends State<BookingReceiptCard> {
                     borderRadius: BorderRadius.circular(6.r),
                   ),
                   child: AppText.body(
-                    b.paymentMethod!,
-                    fontSize: 11.sp,
+                    methodLabel,
+                    fontSize: 12.sp,
                     color: colors.accent,
                     fontWeight: FontWeight.bold,
                   ),
@@ -188,7 +205,7 @@ class _BookingReceiptCardState extends State<BookingReceiptCard> {
             clipBehavior: Clip.antiAlias,
             child: _isLoadingUrl
                 ? const Center(child: CircularProgressIndicator())
-                : (_signedReceiptUrl != null && _signedReceiptUrl!.isNotEmpty)
+                : receiptUrl.isNotEmpty
                 ? GestureDetector(
                     onTap: () {
                       showDialog(
@@ -200,14 +217,14 @@ class _BookingReceiptCardState extends State<BookingReceiptCard> {
                               Center(
                                 child: InteractiveViewer(
                                   child: AppCachedImage(
-                                    imageUrl: _signedReceiptUrl!,
+                                    imageUrl: receiptUrl,
                                     fit: BoxFit.contain,
                                   ),
                                 ),
                               ),
-                              Positioned(
+                              PositionedDirectional(
                                 top: 16.h,
-                                right: 16.w,
+                                end: 16.w,
                                 child: IconButton(
                                   icon: const Icon(
                                     Icons.close,
@@ -226,12 +243,12 @@ class _BookingReceiptCardState extends State<BookingReceiptCard> {
                       fit: StackFit.expand,
                       children: [
                         AppCachedImage(
-                          imageUrl: _signedReceiptUrl!,
+                          imageUrl: receiptUrl,
                           fit: BoxFit.cover,
                         ),
-                        Positioned(
+                        PositionedDirectional(
                           bottom: 8.h,
-                          right: 8.w,
+                          end: 8.w,
                           child: Container(
                             padding: EdgeInsets.symmetric(
                               horizontal: 8.w,
@@ -254,7 +271,7 @@ class _BookingReceiptCardState extends State<BookingReceiptCard> {
                                   'zoom'.tr(),
                                   style: TextStyle(
                                     color: Colors.white,
-                                    fontSize: 11.sp,
+                                    fontSize: 12.sp,
                                   ),
                                 ),
                               ],
@@ -279,14 +296,11 @@ class _BookingReceiptCardState extends State<BookingReceiptCard> {
                           fontSize: 13.sp,
                           color: colors.inkSecondary,
                         ),
-                        if (b.paymentMethod != null &&
-                            b.paymentMethod!.isNotEmpty) ...[
+                        if (paymentMethod.isNotEmpty) ...[
                           SizedBox(height: 4.h),
                           AppText.body(
-                            'payment_method_label'.tr(
-                              args: [(b.paymentMethod).toString()],
-                            ),
-                            fontSize: 11.sp,
+                            'payment_method_label'.tr(args: [methodLabel]),
+                            fontSize: 12.sp,
                             color: colors.accent,
                           ),
                         ],

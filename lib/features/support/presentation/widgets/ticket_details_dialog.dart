@@ -5,6 +5,7 @@ import '../../../../art_core/app_strings.dart';
 import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../../../../art_core/widgets/app_dialog.dart';
+import '../../../../art_core/widgets/app_text_field.dart';
 import '../../domain/entities/support_ticket_entity.dart';
 
 class TicketDetailsDialog extends StatefulWidget {
@@ -46,9 +47,12 @@ class _TicketDetailsDialogState extends State<TicketDetailsDialog> {
     super.dispose();
   }
 
-  String _formatDate(DateTime? dt) {
+  String _formatDate(BuildContext context, DateTime? dt) {
     if (dt == null) return AppStrings.unspecified;
-    return DateFormat('yyyy/MM/dd - hh:mm a').format(dt);
+    return DateFormat(
+      'yyyy/MM/dd - hh:mm a',
+      context.locale.languageCode,
+    ).format(dt);
   }
 
   @override
@@ -97,13 +101,13 @@ class _TicketDetailsDialogState extends State<TicketDetailsDialog> {
           ),
           _buildInfoRow(
             AppStrings.sentDate,
-            _formatDate(widget.ticket.createdAt),
+            _formatDate(context, widget.ticket.createdAt),
             Icons.calendar_today_outlined,
           ),
           if (widget.ticket.resolvedAt != null)
             _buildInfoRow(
               AppStrings.resolvedDate,
-              _formatDate(widget.ticket.resolvedAt),
+              _formatDate(context, widget.ticket.resolvedAt),
               Icons.check_circle_outline,
             ),
           SizedBox(height: 16.h),
@@ -177,24 +181,11 @@ class _TicketDetailsDialogState extends State<TicketDetailsDialog> {
             ),
           ),
           SizedBox(height: 16.h),
-          Text(
-            AppStrings.adminNotes,
-            style: TextStyle(color: AppColorTokens.of(context).ink2, fontSize: 13.sp),
-          ),
-          SizedBox(height: 6.h),
-          TextField(
+          AppTextField(
             controller: _notesController,
+            label: AppStrings.adminNotes,
+            hintText: AppStrings.adminNotesHint,
             maxLines: 3,
-            style: TextStyle(color: AppColorTokens.of(context).ink, fontSize: 13.sp),
-            decoration: InputDecoration(
-              hintText: AppStrings.adminNotesHint,
-              hintStyle: TextStyle(color: AppColorTokens.of(context).inkMuted, fontSize: 12.sp),
-              filled: true,
-              fillColor: AppColorTokens.of(context).surfaceSubtle,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8.r),
-              ),
-            ),
           ),
         ],
       ),

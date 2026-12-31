@@ -15,12 +15,18 @@ class ShiftModalHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
+    final locale = context.locale.languageCode;
     final formattedStart = DateFormat(
       'yyyy-MM-dd hh:mm a',
+      locale,
     ).format(shift.startTime);
-    final formattedEnd = shift.endTime != null
-        ? DateFormat('yyyy-MM-dd hh:mm a').format(shift.endTime!)
+    final endTime = shift.endTime;
+    final formattedEnd = endTime != null
+        ? DateFormat('yyyy-MM-dd hh:mm a', locale).format(endTime)
         : AppStrings.currentShiftOngoing;
+    final shortId = shift.id.length > 8
+        ? shift.id.substring(0, 8).toUpperCase()
+        : shift.id.toUpperCase();
 
     return Row(
       children: [
@@ -41,15 +47,17 @@ class ShiftModalHeader extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
+              Wrap(
+                spacing: 12.w,
+                runSpacing: 4.h,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   AppText.heading(
-                    AppStrings.shiftDetailsTitle(shift.id),
+                    AppStrings.shiftDetailsTitle('\u2066$shortId\u2069'),
                     fontSize: 18.sp,
                   ),
-                  SizedBox(width: 12.w),
                   shift.status == 'open'
-                      ? StatusBadge.info(AppStrings.open)
+                      ? StatusBadge.info(AppStrings.active)
                       : shift.isApproved
                       ? StatusBadge.success(AppStrings.approved)
                       : StatusBadge.warning(AppStrings.pendingApproval),
@@ -63,7 +71,7 @@ class ShiftModalHeader extends StatelessWidget {
                   formattedEnd,
                 ),
                 color: AppColorTokens.of(context).ink2,
-                fontSize: 12.sp,
+                fontSize: 13.sp,
               ),
             ],
           ),

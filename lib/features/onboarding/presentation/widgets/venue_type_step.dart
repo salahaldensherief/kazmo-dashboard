@@ -221,9 +221,13 @@ class VenueTypeStep extends StatelessWidget {
                     height: 24,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: isSelected ? tokens.accent : Colors.transparent,
+                      color: isSelected
+                          ? tokens.accent
+                          : AppColorTokens.of(context).surface.withAlpha(0),
                       border: Border.all(
-                        color: isSelected ? tokens.accent : tokens.borderControl,
+                        color: isSelected
+                            ? tokens.accent
+                            : tokens.borderControl,
                         width: 2,
                       ),
                     ),

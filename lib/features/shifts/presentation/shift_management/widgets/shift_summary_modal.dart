@@ -19,6 +19,10 @@ class ShiftSummaryModal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final discrepancy = shift.discrepancy;
+    String amount(num? value) => value == null
+        ? AppStrings.notAvailable
+        : '${value.toStringAsFixed(2)} ${AppStrings.egp}';
     return AppDialog(
       title: AppStrings.zReport,
       icon: Icons.receipt_long_outlined,
@@ -29,42 +33,52 @@ class ShiftSummaryModal extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          _buildRow(context, AppStrings.cashier, shift.cashierName ?? 'N/A'),
-          _buildRow(context, 
+          _buildRow(
+            context,
+            AppStrings.cashier,
+            shift.cashierName ?? AppStrings.notAvailable,
+          ),
+          _buildRow(
+            context,
             AppStrings.startTimeLabel,
             DateFormat('yyyy-MM-dd hh:mm a').format(shift.startTime),
           ),
           Divider(color: AppColorTokens.of(context).border),
           if (shift.financialsVisible) ...[
-            _buildRow(context, 
+            _buildRow(
+              context,
               AppStrings.startingCash,
               '${shift.startingCash.toStringAsFixed(2)} ${AppStrings.egp}',
             ),
-            _buildRow(context, 
+            _buildRow(
+              context,
               AppStrings.cashRevenue,
-              '${shift.cashRevenue?.toStringAsFixed(2)} ${AppStrings.egp}',
+              amount(shift.cashRevenue),
             ),
-            _buildRow(context, 
+            _buildRow(
+              context,
               AppStrings.digitalRevenue,
-              '${shift.digitalRevenue?.toStringAsFixed(2)} ${AppStrings.egp}',
+              amount(shift.digitalRevenue),
               isInfo: true,
             ),
             Divider(color: AppColorTokens.of(context).border),
-            _buildRow(context, 
+            _buildRow(
+              context,
               AppStrings.expectedCash,
-              '${shift.expectedCash?.toStringAsFixed(2)} ${AppStrings.egp}',
+              amount(shift.expectedCash),
               isBold: true,
             ),
           ] else
             Text(AppStrings.shiftFinancialsWithheld),
-          _buildRow(context, 
+          _buildRow(
+            context,
             AppStrings.actualCash,
-            '${shift.actualCash?.toStringAsFixed(2)} ${AppStrings.egp}',
+            amount(shift.actualCash),
             isBold: true,
           ),
           Divider(color: AppColorTokens.of(context).border),
-          if (shift.financialsVisible && shift.discrepancy != null)
-            _buildDiscrepancyRow(context, shift.discrepancy!),
+          if (shift.financialsVisible && discrepancy != null)
+            _buildDiscrepancyRow(context, discrepancy),
         ],
       ),
     );
@@ -79,17 +93,24 @@ class ShiftSummaryModal extends StatelessWidget {
   }) {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 8.h),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        spacing: 8,
+        runSpacing: 4,
         children: [
           Text(
             label,
-            style: TextStyle(color: AppColorTokens.of(context).ink2, fontSize: 14.sp),
+            style: TextStyle(
+              color: AppColorTokens.of(context).ink2,
+              fontSize: 14.sp,
+            ),
           ),
           Text(
             value,
             style: TextStyle(
-              color: isInfo ? AppColorTokens.of(context).accentInk : AppColorTokens.of(context).ink,
+              color: isInfo
+                  ? AppColorTokens.of(context).accentInk
+                  : AppColorTokens.of(context).ink,
               fontSize: 14.sp,
               fontWeight: isBold ? FontWeight.bold : FontWeight.normal,
             ),
@@ -102,7 +123,9 @@ class ShiftSummaryModal extends StatelessWidget {
   Widget _buildDiscrepancyRow(BuildContext context, double val) {
     final color = val == 0
         ? AppColorTokens.of(context).success
-        : (val < 0 ? AppColorTokens.of(context).danger : AppColorTokens.of(context).warning);
+        : (val < 0
+              ? AppColorTokens.of(context).danger
+              : AppColorTokens.of(context).warning);
     final statusText = val == 0
         ? AppStrings.matched
         : (val < 0 ? AppStrings.deficit : AppStrings.surplus);
@@ -116,8 +139,10 @@ class ShiftSummaryModal extends StatelessWidget {
           borderRadius: BorderRadius.circular(8.r),
           border: Border.all(color: color.withValues(alpha: 0.3)),
         ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        child: Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          spacing: 8,
+          runSpacing: 4,
           children: [
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,

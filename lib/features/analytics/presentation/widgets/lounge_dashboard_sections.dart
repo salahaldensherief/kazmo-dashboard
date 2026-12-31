@@ -7,7 +7,6 @@ import 'cockpit_kpi_grid.dart';
 import 'dashboard_flow_layout.dart';
 import 'growth_opportunities_panel.dart';
 import 'live_bookings_feed.dart';
-import 'lounge_capabilities_grid.dart';
 import 'needs_attention_panel.dart';
 import 'quick_actions.dart';
 import 'recent_activities.dart';
@@ -58,10 +57,6 @@ class LoungeDashboardSections extends StatelessWidget {
             ],
           ],
         ),
-        if (!isCashier) ...[
-          const SizedBox(height: DashboardFlowLayout.gap),
-          const RepaintBoundary(child: LoungeCapabilitiesGrid()),
-        ],
       ],
     );
   }

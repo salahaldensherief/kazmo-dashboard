@@ -132,7 +132,14 @@ void main() {
         testWidgets('management $language width $width scale $scale', (
           tester,
         ) async {
-          tester.view.physicalSize = Size(width, 1200);
+          tester.view.physicalSize = Size(
+            width,
+            width == 360
+                ? 740
+                : width == 1440
+                ? 900
+                : 1200,
+          );
           tester.view.devicePixelRatio = 1;
           addTearDown(tester.view.resetPhysicalSize);
           addTearDown(tester.view.resetDevicePixelRatio);

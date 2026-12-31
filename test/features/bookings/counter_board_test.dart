@@ -238,7 +238,7 @@ void main() {
           );
           expect(
             cards.map((e) => e.counterValue),
-            orderedEquals(['00:04:32', '00:17:00', '00:43:00']),
+            orderedEquals(['00:00:00', '00:17:00', '00:43:00']),
           );
           expect(cards.every((e) => e.onCollect != null), sameBranch);
           expect(find.text('Other branch'), findsNothing);
@@ -282,7 +282,7 @@ void main() {
             tester
                 .widgetList<KazmoStationCard>(find.byType(KazmoStationCard))
                 .map((c) => c.counterValue),
-            orderedEquals(['00:04:33', '00:16:59', '00:43:01']),
+            orderedEquals(['00:00:00', '00:16:59', '00:43:01']),
           );
           await tester.pumpWidget(const SizedBox.shrink());
         });

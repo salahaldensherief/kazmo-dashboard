@@ -145,16 +145,62 @@ class _CashierSessionsWorkspaceState extends State<CashierSessionsWorkspace> {
     EasyLocalization.of(context);
     final active = _ordered;
     if (active.isEmpty) {
+      final tokens = AppColorTokens.of(context);
       return Container(
-        padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 16),
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(vertical: 36, horizontal: 20),
         decoration: BoxDecoration(
-          color: AppColorTokens.of(context).surface,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: AppColorTokens.of(context).border),
+          gradient: RadialGradient(
+            center: Alignment.center,
+            radius: 0.9,
+            colors: [
+              Color.alphaBlend(
+                tokens.accent.withValues(alpha: tokens.isDark ? 0.1 : 0.05),
+                tokens.isDark ? tokens.live : tokens.surfaceSubtle,
+              ),
+              tokens.isDark ? tokens.live : tokens.surfaceSubtle,
+            ],
+          ),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: tokens.border.withValues(alpha: 0.7)),
         ),
-        child: AppEmptyStateWidget(
-          icon: Icons.sports_esports_outlined,
-          title: AppStrings.noActiveBookings,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 56,
+              height: 56,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: tokens.accentSoft,
+                shape: BoxShape.circle,
+                border: Border.all(color: tokens.accentBorder),
+                boxShadow: [
+                  BoxShadow(
+                    color: tokens.accent.withValues(
+                      alpha: tokens.isDark ? 0.25 : 0.14,
+                    ),
+                    blurRadius: 18,
+                  ),
+                ],
+              ),
+              child: Icon(
+                Icons.sports_esports_outlined,
+                color: tokens.accentInk,
+                size: 26,
+              ),
+            ),
+            const SizedBox(height: 14),
+            Text(
+              AppStrings.noActiveBookings,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: tokens.ink,
+                fontSize: 15,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ],
         ),
       );
     }

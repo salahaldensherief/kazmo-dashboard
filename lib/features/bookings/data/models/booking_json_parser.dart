@@ -43,7 +43,9 @@ class BookingJsonParser {
     if (rawOrders is String && rawOrders.trim().isNotEmpty) {
       try {
         rawOrders = jsonDecode(rawOrders);
-      } catch (_) {}
+      } on FormatException {
+        /* Ignore malformed legacy JSON. */
+      }
     }
     if (rawOrders is List) {
       return rawOrders
@@ -132,7 +134,9 @@ class BookingJsonParser {
     if (rawExtras is String && rawExtras.trim().isNotEmpty) {
       try {
         rawExtras = jsonDecode(rawExtras);
-      } catch (_) {}
+      } on FormatException {
+        /* Ignore malformed legacy JSON. */
+      }
     }
     if (rawExtras is List) {
       for (final e in rawExtras) {
@@ -144,6 +148,19 @@ class BookingJsonParser {
       addNormalizedItem(rawExtras);
     }
 
+    // Each booking item may mirror one canteen line with a different row ID.
+    // Never collapse repeated purchases within the same source.
+    final mirrors = <(String, int, double), int>{};
+    (String, int, double)? keyOf(Map<String, dynamic> item) {
+      final id = item['extra_id'] as String?;
+      if (id == null || id.isEmpty) return null;
+      return (id, item['quantity'] as int, item['total_price'] as double);
+    }
+
+    for (final item in itemsList) {
+      final key = keyOf(item);
+      if (key != null) mirrors[key] = (mirrors[key] ?? 0) + 1;
+    }
     if (parsedCanteenOrders.isNotEmpty) {
       for (final order in parsedCanteenOrders) {
         final List<dynamic> sourceLists = [
@@ -157,14 +174,22 @@ class BookingJsonParser {
           if (items is String && items.trim().isNotEmpty) {
             try {
               items = jsonDecode(items);
-            } catch (_) {}
+            } on FormatException {
+              /* Ignore malformed legacy JSON. */
+            }
           }
-          if (items is List) {
+          if (items is List && items.whereType<Map>().isNotEmpty) {
             for (final it in items) {
               if (it is Map) {
                 addNormalizedItem(it);
+                final key = keyOf(itemsList.last);
+                if (key != null && (mirrors[key] ?? 0) > 0) {
+                  mirrors[key] = (mirrors[key] ?? 0) - 1;
+                  itemsList.removeLast();
+                }
               }
             }
+            break;
           }
         }
       }

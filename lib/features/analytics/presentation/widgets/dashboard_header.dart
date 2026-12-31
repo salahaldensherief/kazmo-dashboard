@@ -1,10 +1,11 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kazmo_dashboard/art_core/app_strings.dart';
-import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
 import 'package:kazmo_dashboard/art_core/widgets/live_indicator_badge.dart';
 import '../dashboard_cubit.dart';
 import '../dashboard_state.dart';
@@ -25,6 +26,8 @@ class DashboardHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
     final colors = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
+
     final header = Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -35,38 +38,39 @@ class DashboardHeader extends StatelessWidget {
             children: [
               Wrap(
                 crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: 12.w,
-                runSpacing: 8.h,
+                spacing: AppSpacingTokens.s12,
+                runSpacing: AppSpacingTokens.s8,
                 children: [
                   Text(
                     isSuperAdmin
                         ? AppStrings.globalOverview
                         : AppStrings.loungePerformance,
-                    style: TextStyle(
+                    style: AppTypographyTokens.display(
                       color: colors.ink,
-                      fontSize: 32.sp,
-                      fontWeight: FontWeight.bold,
-                      fontFamily: AppTypographyTokens.uiFontFamily,
-                    ),
+                      isArabic: isArabic,
+                    ).copyWith(fontSize: 24),
                   ),
                   if (!isSuperAdmin) const LiveIndicatorBadge(),
                 ],
               ),
-              SizedBox(height: 8.h),
+              const SizedBox(height: AppSpacingTokens.s4),
               Text(
                 isSuperAdmin
                     ? AppStrings.globalPerformanceDesc
                     : AppStrings.loungeOperationsDesc,
-                style: TextStyle(color: colors.inkSecondary, fontSize: 14),
+                style: AppTypographyTokens.body(
+                  color: colors.inkSecondary,
+                  isArabic: isArabic,
+                ),
               ),
             ],
           ),
         ),
-        SizedBox(width: 16.w),
+        const SizedBox(width: AppSpacingTokens.s16),
         BlocSelector<DashboardCubit, DashboardState, FeatureStatus>(
           selector: (state) => state.status,
           builder: (context, status) {
-            final bool isLoading = status == FeatureStatus.loading;
+            final isLoading = status == FeatureStatus.loading;
 
             return IconButton(
               tooltip: AppStrings.refreshData,
@@ -82,25 +86,26 @@ class DashboardHeader extends StatelessWidget {
                     },
               style: IconButton.styleFrom(
                 backgroundColor: colors.surface,
+                hoverColor: colors.surfaceSubtle,
                 minimumSize: const Size(48, 48),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10.r),
+                  borderRadius: AppRadiusTokens.controlBorderRadius,
                   side: BorderSide(color: colors.border),
                 ),
               ),
               icon: isLoading
                   ? SizedBox(
-                      width: 20.r,
-                      height: 20.r,
+                      width: 20,
+                      height: 20,
                       child: CircularProgressIndicator(
                         strokeWidth: 2,
-                        color: colors.accent,
+                        color: colors.accentInk,
                       ),
                     )
                   : Icon(
                       Icons.refresh_rounded,
-                      color: colors.accent,
-                      size: 22.r,
+                      color: colors.accentInk,
+                      size: 20,
                     ),
             );
           },
@@ -119,7 +124,7 @@ class DashboardHeader extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               header,
-              SizedBox(height: 16.h),
+              const SizedBox(height: AppSpacingTokens.s16),
               Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: trailingAction,
@@ -131,7 +136,7 @@ class DashboardHeader extends StatelessWidget {
         return Row(
           children: [
             Expanded(child: header),
-            SizedBox(width: 12.w),
+            const SizedBox(width: AppSpacingTokens.s12),
             trailingAction,
           ],
         );

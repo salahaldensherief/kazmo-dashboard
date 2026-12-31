@@ -109,7 +109,7 @@ class JoinRequestCard extends StatelessWidget {
               children: [
                 AppButton(
                   text: 'join_request_approve_btn'.tr(),
-                  variant: AppButtonVariant.primary,
+                  variant: AppButtonVariant.success,
                   icon: Icons.check_circle_outline,
                   onPressed: onApprove,
                 ),

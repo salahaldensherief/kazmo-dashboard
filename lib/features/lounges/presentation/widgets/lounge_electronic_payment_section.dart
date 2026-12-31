@@ -1,3 +1,4 @@
+import 'payment_destination_validation.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -34,10 +35,7 @@ class LoungeElectronicPaymentSection extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(
-                Icons.account_balance_wallet_outlined,
-                color: colors.accent,
-              ),
+              Icon(Icons.account_balance_wallet_outlined, color: colors.accent),
               SizedBox(width: 8.w),
               Text(
                 AppStrings.paymentMethodsTitle,
@@ -57,6 +55,7 @@ class LoungeElectronicPaymentSection extends StatelessWidget {
           SizedBox(height: 16.h),
           AppTextField(
             controller: walletNumberController,
+            validator: validateWalletNumber,
             label: AppStrings.walletNumberFieldLabel,
             hintText: AppStrings.hintPhoneNumber,
             enabled: canEdit,
@@ -66,6 +65,7 @@ class LoungeElectronicPaymentSection extends StatelessWidget {
           SizedBox(height: 16.h),
           AppTextField(
             controller: instapayHandleController,
+            validator: validateInstaPayHandle,
             label: AppStrings.instapayHandleFieldLabel,
             hintText: AppStrings.hintInstapay,
             enabled: canEdit,

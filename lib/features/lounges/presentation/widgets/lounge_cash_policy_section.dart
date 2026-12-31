@@ -1,8 +1,10 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kazmo_dashboard/art_core/app_strings.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
 import 'package:kazmo_dashboard/art_core/widgets/app_text_field.dart';
 
 class LoungeCashPolicySection extends StatelessWidget {
@@ -27,37 +29,124 @@ class LoungeCashPolicySection extends StatelessWidget {
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
     final colors = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
+
+    final (
+      modeIcon,
+      modeTitle,
+      modeDesc,
+      modeFg,
+      modeBg,
+      modeBorder,
+    ) = !allowCashPayment
+        ? (
+            Icons.account_balance_wallet_outlined,
+            AppStrings.cashModePrepaidTitle,
+            AppStrings.cashModePrepaidDesc,
+            colors.danger,
+            colors.dangerSoft,
+            colors.danger.withValues(alpha: 0.35),
+          )
+        : requirePrepaidFirstTime
+        ? (
+            Icons.verified_user_outlined,
+            AppStrings.cashModeStrictTitle,
+            AppStrings.cashModeStrictDesc,
+            colors.warning,
+            colors.warningSoft,
+            colors.warning.withValues(alpha: 0.35),
+          )
+        : (
+            Icons.shield_outlined,
+            AppStrings.cashModeTrustTitle,
+            AppStrings.cashModeTrustDesc,
+            colors.success,
+            colors.successSoft,
+            colors.success.withValues(alpha: 0.35),
+          );
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Container(
-          padding: EdgeInsets.all(20.r),
+          padding: const EdgeInsets.all(AppSpacingTokens.s24),
           decoration: BoxDecoration(
             color: colors.surface,
-            borderRadius: BorderRadius.circular(16.r),
+            borderRadius: AppRadiusTokens.cardBorderRadius,
             border: Border.all(color: colors.border),
-            boxShadow: colors.cardShadow,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
-                  Icon(Icons.payments_outlined, color: colors.warning),
-                  SizedBox(width: 8.w),
-                  Text(
-                    AppStrings.cashPoliciesTitle,
-                    style: TextStyle(
-                      color: colors.ink,
-                      fontSize: 15.sp,
-                      fontWeight: FontWeight.bold,
+                  Container(
+                    width: 36,
+                    height: 36,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: colors.warningSoft,
+                      borderRadius: AppRadiusTokens.controlBorderRadius,
+                    ),
+                    child: Icon(
+                      Icons.payments_outlined,
+                      color: colors.warning,
+                      size: 20,
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacingTokens.s12),
+                  Expanded(
+                    child: Text(
+                      AppStrings.cashPoliciesTitle,
+                      style: AppTypographyTokens.title(
+                        color: colors.ink,
+                        isArabic: isArabic,
+                      ).copyWith(fontWeight: FontWeight.w700),
                     ),
                   ),
                 ],
               ),
-              SizedBox(height: 16.h),
+              const SizedBox(height: AppSpacingTokens.s16),
+              Container(
+                padding: const EdgeInsets.all(AppSpacingTokens.s12),
+                decoration: BoxDecoration(
+                  color: modeBg,
+                  borderRadius: AppRadiusTokens.controlBorderRadius,
+                  border: Border.all(color: modeBorder),
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(modeIcon, color: modeFg, size: 20),
+                    const SizedBox(width: AppSpacingTokens.s12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            modeTitle,
+                            style: AppTypographyTokens.label(
+                              color: modeFg,
+                              isArabic: isArabic,
+                            ).copyWith(fontWeight: FontWeight.w700),
+                          ),
+                          const SizedBox(height: AppSpacingTokens.s4),
+                          Text(
+                            modeDesc,
+                            style: AppTypographyTokens.caption(
+                              color: colors.ink2,
+                              isArabic: isArabic,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: AppSpacingTokens.s12),
               Material(
-                color: Colors.transparent,
+                color: AppColorTokens.of(context).surface.withAlpha(0),
                 child: SwitchListTile(
                   value: allowCashPayment,
                   onChanged: canEdit ? onAllowCashChanged : null,
@@ -65,42 +154,45 @@ class LoungeCashPolicySection extends StatelessWidget {
                   contentPadding: EdgeInsets.zero,
                   title: Text(
                     AppStrings.allowCashPaymentLabel,
-                    style: TextStyle(
+                    style: AppTypographyTokens.bodyStrong(
                       color: colors.ink,
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.w600,
+                      isArabic: isArabic,
                     ),
                   ),
                   subtitle: Text(
                     AppStrings.allowCashPaymentHint,
-                    style: TextStyle(
+                    style: AppTypographyTokens.caption(
                       color: colors.inkSecondary,
-                      fontSize: 11.5.sp,
+                      isArabic: isArabic,
                     ),
                   ),
                 ),
               ),
               Divider(color: colors.border),
-              Material(
-                color: Colors.transparent,
-                child: SwitchListTile(
-                  value: requirePrepaidFirstTime,
-                  onChanged: canEdit ? onRequirePrepaidChanged : null,
-                  activeThumbColor: colors.warning,
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(
-                    AppStrings.requirePrepaidFirstTimeLabel,
-                    style: TextStyle(
-                      color: colors.ink,
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.w600,
+              Opacity(
+                opacity: allowCashPayment ? 1.0 : 0.55,
+                child: Material(
+                  color: AppColorTokens.of(context).surface.withAlpha(0),
+                  child: SwitchListTile(
+                    value: requirePrepaidFirstTime,
+                    onChanged: (canEdit && allowCashPayment)
+                        ? onRequirePrepaidChanged
+                        : null,
+                    activeThumbColor: colors.warning,
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(
+                      AppStrings.requirePrepaidFirstTimeLabel,
+                      style: AppTypographyTokens.bodyStrong(
+                        color: colors.ink,
+                        isArabic: isArabic,
+                      ),
                     ),
-                  ),
-                  subtitle: Text(
-                    AppStrings.requirePrepaidFirstTimeHint,
-                    style: TextStyle(
-                      color: colors.inkSecondary,
-                      fontSize: 11.5.sp,
+                    subtitle: Text(
+                      AppStrings.requirePrepaidFirstTimeHint,
+                      style: AppTypographyTokens.caption(
+                        color: colors.inkSecondary,
+                        isArabic: isArabic,
+                      ),
                     ),
                   ),
                 ),
@@ -108,41 +200,59 @@ class LoungeCashPolicySection extends StatelessWidget {
             ],
           ),
         ),
-        SizedBox(height: 20.h),
+        const SizedBox(height: AppSpacingTokens.s24),
         Container(
-          padding: EdgeInsets.all(20.r),
+          padding: const EdgeInsets.all(AppSpacingTokens.s24),
           decoration: BoxDecoration(
             color: colors.surface,
-            borderRadius: BorderRadius.circular(16.r),
+            borderRadius: AppRadiusTokens.cardBorderRadius,
             border: Border.all(color: colors.border),
-            boxShadow: colors.cardShadow,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
-                  Icon(Icons.timer_outlined, color: colors.purple),
-                  SizedBox(width: 8.w),
-                  Text(
-                    AppStrings.cashGracePeriodLabel,
-                    style: TextStyle(
-                      color: colors.ink,
-                      fontSize: 15.sp,
-                      fontWeight: FontWeight.bold,
+                  Container(
+                    width: 36,
+                    height: 36,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: colors.purpleSoft,
+                      borderRadius: AppRadiusTokens.controlBorderRadius,
+                    ),
+                    child: Icon(
+                      Icons.timer_outlined,
+                      color: colors.purple,
+                      size: 20,
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacingTokens.s12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          AppStrings.cashGracePeriodLabel,
+                          style: AppTypographyTokens.title(
+                            color: colors.ink,
+                            isArabic: isArabic,
+                          ).copyWith(fontWeight: FontWeight.w700),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          AppStrings.cashGracePeriodHint,
+                          style: AppTypographyTokens.caption(
+                            color: colors.inkSecondary,
+                            isArabic: isArabic,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],
               ),
-              SizedBox(height: 6.h),
-              Text(
-                AppStrings.cashGracePeriodHint,
-                style: TextStyle(
-                  color: colors.inkSecondary,
-                  fontSize: 12.sp,
-                ),
-              ),
-              SizedBox(height: 16.h),
+              const SizedBox(height: AppSpacingTokens.s16),
               AppTextField(
                 controller: gracePeriodController,
                 label: AppStrings.gracePeriodFieldLabel,

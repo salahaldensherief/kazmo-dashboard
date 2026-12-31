@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/di/provider_scope.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
 import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
@@ -68,14 +69,26 @@ class ShiftHeaderBanner extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsetsDirectional.symmetric(
         horizontal: AppSpacingTokens.s16,
-        vertical: AppSpacingTokens.s8,
+        vertical: 10,
       ),
       decoration: BoxDecoration(
-        color: isMandatory ? tokens.dangerSoft : tokens.warningSoft,
+        gradient: LinearGradient(
+          begin: AlignmentDirectional.centerStart,
+          end: AlignmentDirectional.centerEnd,
+          colors: [
+            Color.alphaBlend(
+              (isMandatory ? tokens.danger : tokens.warning).withValues(
+                alpha: tokens.isDark ? 0.18 : 0.1,
+              ),
+              tokens.surface,
+            ),
+            tokens.surface,
+          ],
+        ),
         border: Border(
           bottom: BorderSide(
             color: (isMandatory ? tokens.danger : tokens.warning).withValues(
-              alpha: 0.28,
+              alpha: 0.34,
             ),
           ),
         ),
@@ -126,7 +139,10 @@ class ShiftHeaderBanner extends StatelessWidget {
     ShiftEntity shift,
     String loungeId,
   ) {
-    final startTime = DateFormat('hh:mm a').format(shift.startTime);
+    final startTime = DateFormat(
+      'hh:mm a',
+      context.locale.languageCode,
+    ).format(shift.startTime);
     final user = context.read<LoginCubit>().state.user;
     final bool isMyShift = user?.id == shift.cashierId;
     final permissions = context.watch<PermissionsCubit>();
@@ -149,11 +165,28 @@ class ShiftHeaderBanner extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsetsDirectional.symmetric(
         horizontal: AppSpacingTokens.s16,
-        vertical: AppSpacingTokens.s8,
+        vertical: 10,
       ),
       decoration: BoxDecoration(
-        color: tokens.surface,
-        border: Border(bottom: BorderSide(color: tokens.border)),
+        gradient: LinearGradient(
+          begin: AlignmentDirectional.centerStart,
+          end: AlignmentDirectional.centerEnd,
+          colors: [
+            Color.alphaBlend(
+              tokens.success.withValues(alpha: tokens.isDark ? 0.1 : 0.05),
+              tokens.surface,
+            ),
+            tokens.surface,
+          ],
+        ),
+        border: Border(
+          bottom: BorderSide(
+            color: Color.alphaBlend(
+              tokens.success.withValues(alpha: 0.22),
+              tokens.border,
+            ),
+          ),
+        ),
       ),
       child: Wrap(
         spacing: AppSpacingTokens.s12,
@@ -168,7 +201,7 @@ class ShiftHeaderBanner extends StatelessWidget {
           _buildInfoItem(
             context,
             AppStrings.cashier,
-            shift.cashierName ?? 'N/A',
+            shift.cashierName ?? AppStrings.notAvailable,
           ),
           _buildInfoItem(
             context,
@@ -189,14 +222,14 @@ class ShiftHeaderBanner extends StatelessWidget {
                 text: AppStrings.closeShift,
                 onPressed: () =>
                     _showCloseShiftDialog(context, shift, loungeId),
-                variant: AppButtonVariant.outlined,
+                variant: AppButtonVariant.danger,
                 height: 36,
               ),
           ] else if (canClose) ...[
             AppButton(
               text: 'close_shift_handover'.tr(),
               onPressed: () => _showCloseShiftDialog(context, shift, loungeId),
-              variant: AppButtonVariant.outlined,
+              variant: AppButtonVariant.danger,
               height: 36,
             ),
           ],
@@ -253,7 +286,7 @@ class ShiftHeaderBanner extends StatelessWidget {
     showDialog(
       context: context,
       barrierDismissible: isDismissible,
-      builder: (diagContext) => MultiBlocProvider(
+      builder: (diagContext) => MultiBlocProviderScope(
         providers: [
           BlocProvider.value(value: shiftCubit),
           BlocProvider.value(value: loginCubit),
@@ -286,14 +319,13 @@ class ShiftHeaderBanner extends StatelessWidget {
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (diagContext) => MultiBlocProvider(
+      builder: (diagContext) => MultiBlocProviderScope(
         providers: [
           BlocProvider.value(value: shiftCubit),
           BlocProvider.value(value: loginCubit),
           BlocProvider.value(value: permissionsCubit),
         ],
         child: CloseShiftDialog(
-          expectedCash: shift.expectedCash,
           onConfirm: (actualCash, notes) async {
             Navigator.pop(diagContext);
             await shiftCubit.closeShift(shift.id, actualCash, notes, loungeId);

@@ -18,21 +18,23 @@ class SessionActivityFacts extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final locale = context.locale.languageCode;
+    final selectedActivityName = summary.booking.selectedActivityName;
+    final agreedActivityRate = summary.booking.agreedActivityHourlyRate;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         OperationsFactsGrid(
           children: [
-            if (summary.booking.selectedActivityName != null)
+            if (selectedActivityName != null)
               SessionFact(
                 label: 'selected_activity'.tr(),
-                value: summary.booking.selectedActivityName!,
+                value: selectedActivityName,
               ),
-            if (summary.booking.agreedActivityHourlyRate != null)
+            if (agreedActivityRate != null)
               SessionFact(
                 label: 'agreed_activity_rate'.tr(),
                 value:
-                    '${summary.booking.agreedActivityHourlyRate!.toStringAsFixed(2)} ${AppStrings.egp}',
+                    '${agreedActivityRate.toStringAsFixed(2)} ${AppStrings.egp}',
               ),
             SessionFact(
               label: 'cashier.next'.tr(),

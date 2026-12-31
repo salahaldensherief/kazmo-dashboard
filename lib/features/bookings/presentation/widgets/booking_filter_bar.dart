@@ -123,25 +123,26 @@ class _BookingFilterBarState extends State<BookingFilterBar> {
     final isNarrow = MediaQuery.sizeOf(context).width < 800;
 
     final panel = Container(
-      padding: EdgeInsets.all(12.r),
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(12.r),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: colors.border),
+        boxShadow: colors.cardShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (isNarrow) ...[
             _buildSearchTextField(),
-            SizedBox(height: 10.h),
+            const SizedBox(height: 10),
             _buildRoomDropdown(context),
-            SizedBox(height: 10.h),
+            const SizedBox(height: 10),
             _buildStatusDropdown(),
-            SizedBox(height: 10.h),
+            const SizedBox(height: 10),
             _buildTimeDropdown(),
             if (widget.filterState.hasActiveFilters) ...[
-              SizedBox(height: 8.h),
+              const SizedBox(height: 8),
               Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: AppButton(
@@ -155,21 +156,22 @@ class _BookingFilterBarState extends State<BookingFilterBar> {
             ],
           ] else ...[
             Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Expanded(flex: 3, child: _buildSearchTextField()),
-                SizedBox(width: 10.w),
+                const SizedBox(width: 10),
                 Expanded(flex: 2, child: _buildRoomDropdown(context)),
-                SizedBox(width: 10.w),
+                const SizedBox(width: 10),
                 Expanded(flex: 2, child: _buildStatusDropdown()),
-                SizedBox(width: 10.w),
+                const SizedBox(width: 10),
                 Expanded(flex: 2, child: _buildTimeDropdown()),
                 if (widget.filterState.hasActiveFilters) ...[
-                  SizedBox(width: 10.w),
+                  const SizedBox(width: 10),
                   IconButton(
                     icon: Icon(
                       Icons.clear_all_rounded,
                       color: colors.danger,
-                      size: 20.r,
+                      size: 20,
                     ),
                     tooltip: AppStrings.resetFilters,
                     onPressed: widget.onResetFilters,

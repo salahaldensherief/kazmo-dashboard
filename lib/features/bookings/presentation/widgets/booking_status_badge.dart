@@ -10,24 +10,37 @@ import 'package:kazmo_dashboard/features/bookings/domain/entities/booking.dart';
 class BookingStatusBadge extends StatelessWidget {
   final BookingStatus status;
   final bool isCancelledByClient;
+  final bool isTimeUp;
 
   const BookingStatusBadge({
     super.key,
     required this.status,
     this.isCancelledByClient = false,
+    this.isTimeUp = false,
   });
 
   factory BookingStatusBadge.fromBooking(Booking booking, {Key? key}) {
+    final now = DateTime.now().toUtc().add(booking.serverClockOffset);
+    final endUtc = booking.endDateTime?.toUtc();
+    final expired =
+        booking.status == BookingStatus.inProgress &&
+        !booking.isOpenEnded &&
+        endUtc != null &&
+        !endUtc.isAfter(now);
     return BookingStatusBadge(
       key: key,
       status: booking.status,
       isCancelledByClient: booking.isCancelledByClient,
+      isTimeUp: expired,
     );
   }
 
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
+    if (isTimeUp) {
+      return StatusBadge.danger(AppStrings.timeUp.toUpperCase());
+    }
     if (isCancelledByClient) {
       return Container(
         padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),

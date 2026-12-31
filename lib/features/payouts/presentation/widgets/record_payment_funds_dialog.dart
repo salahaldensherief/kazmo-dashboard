@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:kazmo_dashboard/art_core/app_strings.dart';
 import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
 import 'package:kazmo_dashboard/art_core/widgets/app_dialog.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text_field.dart';
 import 'package:kazmo_dashboard/core/di/di.dart';
 import '../../domain/entities/payment_funds_review.dart';
 import '../../domain/repositories/payout_repository.dart';
@@ -100,13 +101,11 @@ class _RecordPaymentFundsDialogState extends State<RecordPaymentFundsDialog> {
                   value == null ? AppStrings.selectFundsHolder : null,
             ),
             const SizedBox(height: 16),
-            TextFormField(
+            AppTextField(
               controller: _evidence,
               enabled: !_saving,
               maxLength: 500,
-              decoration: InputDecoration(
-                labelText: AppStrings.fundsEvidenceReference,
-              ),
+              label: AppStrings.fundsEvidenceReference,
               validator: (value) => (value?.trim().isEmpty ?? true)
                   ? AppStrings.fundsEvidenceRequired
                   : null,

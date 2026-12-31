@@ -1,3 +1,5 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text_field.dart';
 import 'package:flutter/material.dart';
 import '../../../../art_core/app_strings.dart';
 import '../../../categories/domain/entities/activity_type_entity.dart';
@@ -34,15 +36,13 @@ class _RoomActivitySelectorState extends State<RoomActivitySelector> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        TextField(
-          decoration: InputDecoration(
-            labelText: AppStrings.searchHint,
-            prefixIcon: const Icon(Icons.search),
-          ),
+        AppTextField(
+          label: AppStrings.searchHint,
+          prefixIcon: Icons.search,
           onChanged: (value) =>
               setState(() => _query = value.trim().toLowerCase()),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: AppSpacingTokens.s8),
         if (visible.isEmpty)
           Text(AppStrings.noResultsMatching.replaceFirst('{}', _query))
         else
@@ -63,7 +63,7 @@ class _RoomActivitySelectorState extends State<RoomActivitySelector> {
                       if (activity.loungeId != null && widget.onEdit != null)
                         IconButton(
                           tooltip: AppStrings.editActivity,
-                          onPressed: () => widget.onEdit!(activity),
+                          onPressed: () => widget.onEdit?.call(activity),
                           icon: const Icon(Icons.edit_outlined, size: 18),
                         ),
                     ],

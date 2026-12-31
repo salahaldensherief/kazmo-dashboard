@@ -113,7 +113,7 @@ class _BookingCardState extends State<BookingCard> {
       final now = DateTime.now();
       return now.isAfter(scheduledStart) ||
           now.isAtSameMomentAs(scheduledStart);
-    } catch (_) {
+    } on Object catch (_) {
       return false;
     }
   }
@@ -156,9 +156,7 @@ class _BookingCardState extends State<BookingCard> {
 
     final Color borderColor = _isHovered
         ? accent.withValues(alpha: 0.75)
-        : (hasAlertState
-              ? accent.withValues(alpha: 0.45)
-              : tokens.border);
+        : (hasAlertState ? accent.withValues(alpha: 0.45) : tokens.border);
 
     final String shortId = booking.id.length > 8
         ? booking.id.substring(0, 8)
@@ -180,12 +178,35 @@ class _BookingCardState extends State<BookingCard> {
         curve: Curves.easeOut,
         width: widget.width ?? 320.w,
         decoration: BoxDecoration(
-          color: tokens.surface,
+          gradient: LinearGradient(
+            begin: AlignmentDirectional.topStart,
+            end: AlignmentDirectional.bottomEnd,
+            colors: [
+              Color.alphaBlend(
+                accent.withValues(
+                  alpha: hasAlertState
+                      ? (tokens.isDark ? 0.09 : 0.045)
+                      : (tokens.isDark ? 0.04 : 0.02),
+                ),
+                tokens.surface,
+              ),
+              tokens.surface,
+            ],
+          ),
           borderRadius: AppRadiusTokens.cardBorderRadius,
           border: Border.all(
             color: borderColor,
             width: _isHovered || isOverdue ? 1.5 : 1.0,
           ),
+          boxShadow: [
+            ...tokens.cardShadow,
+            if (_isHovered || isOverdue)
+              BoxShadow(
+                color: accent.withValues(alpha: tokens.isDark ? 0.2 : 0.12),
+                blurRadius: 18,
+                offset: const Offset(0, 6),
+              ),
+          ],
         ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(AppRadiusTokens.card - 1),
@@ -205,7 +226,10 @@ class _BookingCardState extends State<BookingCard> {
                   ),
 
                   Padding(
-                    padding: EdgeInsets.fromLTRB(12.w, 12.h, 12.w, 12.h),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 12.w,
+                      vertical: 12.h,
+                    ),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -240,10 +264,7 @@ class _BookingCardState extends State<BookingCard> {
                         BookingProductsPreview(booking: booking),
 
                         SizedBox(height: 12.h),
-                        Container(
-                          height: 1,
-                          color: tokens.border,
-                        ),
+                        Container(height: 1, color: tokens.border),
                         SizedBox(height: 10.h),
 
                         // 6) Money

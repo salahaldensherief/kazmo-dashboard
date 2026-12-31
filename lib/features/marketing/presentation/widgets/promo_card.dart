@@ -23,12 +23,12 @@ class PromoCard extends StatelessWidget {
   bool get isArchived => !promo.isActive;
 
   bool get isExpired {
-    if (promo.expiresAt == null) return false;
-    return promo.expiresAt!.isBefore(DateTime.now());
+    return !(promo.expiresAt?.isAfter(DateTime.now()) ?? true);
   }
 
   @override
   Widget build(BuildContext context) {
+    final imageUrl = promo.imageUrl?.trim() ?? '';
     final arabic = context.locale.languageCode == 'ar';
     final title = arabic
         ? (promo.titleAr.isNotEmpty ? promo.titleAr : promo.titleEn)
@@ -48,9 +48,9 @@ class PromoCard extends StatelessWidget {
               ? AppColorTokens.of(context).danger.withAlpha(128)
               : AppColorTokens.of(context).accentInk.withAlpha(77),
         ),
-        image: (promo.imageUrl != null && promo.imageUrl!.trim().isNotEmpty)
+        image: imageUrl.isNotEmpty
             ? DecorationImage(
-                image: CachedNetworkImageProvider(promo.imageUrl!.trim()),
+                image: CachedNetworkImageProvider(imageUrl),
                 fit: BoxFit.cover,
                 colorFilter: ColorFilter.mode(
                   Colors.black.withAlpha(128),
@@ -114,10 +114,14 @@ class PromoCard extends StatelessWidget {
                           vertical: 4.h,
                         ),
                         decoration: BoxDecoration(
-                          color: AppColorTokens.of(context).accentInk.withAlpha(51),
+                          color: AppColorTokens.of(
+                            context,
+                          ).accentInk.withAlpha(51),
                           borderRadius: BorderRadius.circular(4.r),
                           border: Border.all(
-                            color: AppColorTokens.of(context).accentInk.withAlpha(128),
+                            color: AppColorTokens.of(
+                              context,
+                            ).accentInk.withAlpha(128),
                           ),
                         ),
                         child: Text(
@@ -144,18 +148,27 @@ class PromoCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
                 SizedBox(height: 4.h),
-                if (promo.expiresAt != null)
+                if (promo.expiresAt case final expiresAt?)
                   Text(
-                    '${AppStrings.expirationDate}: ${DateFormat.yMMMd(context.locale.languageCode).format(promo.expiresAt!.toLocal())}',
+                    '${AppStrings.expirationDate}: ${DateFormat.yMMMd(context.locale.languageCode).format(expiresAt.toLocal())}',
                     style: TextStyle(
-                      color: isExpired ? Colors.redAccent : Colors.white70,
-                      fontSize: 11.sp,
+                      color: isExpired
+                          ? AppColorTokens.of(context).danger
+                          : (imageUrl.isNotEmpty
+                                ? Colors.white.withValues(alpha: 0.75)
+                                : AppColorTokens.of(context).ink2),
+                      fontSize: 12.sp,
                     ),
                   )
                 else
                   Text(
                     promo.deepLink ?? AppStrings.promotionsTab,
-                    style: TextStyle(color: Colors.white70, fontSize: 12.sp),
+                    style: TextStyle(
+                      color: imageUrl.isNotEmpty
+                          ? Colors.white.withValues(alpha: 0.75)
+                          : AppColorTokens.of(context).ink2,
+                      fontSize: 12.sp,
+                    ),
                   ),
               ],
             ),

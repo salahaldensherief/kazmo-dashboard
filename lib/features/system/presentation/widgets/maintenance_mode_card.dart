@@ -1,3 +1,4 @@
+import 'package:kazmo_dashboard/art_core/widgets/app_field_pair.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -144,8 +145,9 @@ class _MaintenanceModeCardState extends State<MaintenanceModeCard> {
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
-    final String formattedDate = _expectedEndTime != null
-        ? intl.DateFormat('yyyy/MM/dd - hh:mm a').format(_expectedEndTime!)
+    final end = _expectedEndTime;
+    final String formattedDate = end != null
+        ? intl.DateFormat('yyyy/MM/dd - hh:mm a').format(end)
         : AppStrings.unspecified;
 
     return SectionContainer(
@@ -232,110 +234,97 @@ class _MaintenanceModeCardState extends State<MaintenanceModeCard> {
           ),
         ),
         SizedBox(height: 20.h),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: AppTextField(
-                textLanguage: TextFieldLanguage.arabic,
-                label: AppStrings.maintenanceMsgAr,
-                hintText: AppStrings.maintenanceMsgArHint,
-                controller: _msgArController,
-                maxLines: 2,
-              ),
-            ),
-            SizedBox(width: 16.w),
-            Expanded(
-              child: AppTextField(
-                textLanguage: TextFieldLanguage.english,
-                label: AppStrings.maintenanceMsgEn,
-                hintText: AppStrings.maintenanceMsgEnHint,
-                controller: _msgEnController,
-                maxLines: 2,
-              ),
-            ),
-          ],
+        AppFieldPair(
+          first: AppTextField(
+            textLanguage: TextFieldLanguage.arabic,
+            label: AppStrings.maintenanceMsgAr,
+            hintText: AppStrings.maintenanceMsgArHint,
+            controller: _msgArController,
+            maxLines: 2,
+          ),
+          second: AppTextField(
+            textLanguage: TextFieldLanguage.english,
+            label: AppStrings.maintenanceMsgEn,
+            hintText: AppStrings.maintenanceMsgEnHint,
+            controller: _msgEnController,
+            maxLines: 2,
+          ),
         ),
         SizedBox(height: 20.h),
-        Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    AppStrings.expectedEndTime,
-                    style: TextStyle(
-                      color: AppColorTokens.of(context).ink,
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  SizedBox(height: 8.h),
-                  InkWell(
-                    onTap: _pickDateTime,
-                    borderRadius: BorderRadius.circular(8.r),
-                    child: Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 16.w,
-                        vertical: 12.h,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColorTokens.of(context).surfaceSubtle,
-                        borderRadius: BorderRadius.circular(8.r),
-                        border: Border.all(
-                          color: AppColorTokens.of(context).border,
-                        ),
-                      ),
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.calendar_today,
-                            color: AppColorTokens.of(context).accentInk,
-                            size: 20.r,
-                          ),
-                          SizedBox(width: 12.w),
-                          Text(
-                            formattedDate,
-                            style: TextStyle(
-                              color: AppColorTokens.of(context).ink,
-                              fontSize: 14.sp,
-                            ),
-                          ),
-                          const Spacer(),
-                          if (_expectedEndTime != null)
-                            IconButton(
-                              icon: Icon(
-                                Icons.clear,
-                                color: AppColorTokens.of(context).ink2,
-                                size: 18.r,
-                              ),
-                              onPressed: () =>
-                                  setState(() => _expectedEndTime = null),
-                            ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            SizedBox(width: 16.w),
-            Expanded(
-              child: Padding(
-                padding: EdgeInsets.only(top: 24.h),
-                child: AppButton(
-                  text: AppStrings.saveAndUpdateMaintenance,
-                  icon: Icons.save_outlined,
-                  isLoading: widget.isLoading,
-                  backgroundColor: _isMaintenanceMode
-                      ? AppColorTokens.of(context).danger
-                      : AppColorTokens.of(context).accentInk,
-                  onPressed: _submit,
+        AppFieldPair(
+          alignment: WrapCrossAlignment.end,
+          first: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                AppStrings.expectedEndTime,
+                style: TextStyle(
+                  color: AppColorTokens.of(context).ink,
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
-            ),
-          ],
+              SizedBox(height: 8.h),
+              InkWell(
+                onTap: _pickDateTime,
+                borderRadius: BorderRadius.circular(8.r),
+                child: Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 16.w,
+                    vertical: 12.h,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColorTokens.of(context).surfaceSubtle,
+                    borderRadius: BorderRadius.circular(8.r),
+                    border: Border.all(
+                      color: AppColorTokens.of(context).border,
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.calendar_today,
+                        color: AppColorTokens.of(context).accentInk,
+                        size: 20.r,
+                      ),
+                      SizedBox(width: 12.w),
+                      Expanded(
+                        child: Text(
+                          formattedDate,
+                          style: TextStyle(
+                            color: AppColorTokens.of(context).ink,
+                            fontSize: 14.sp,
+                          ),
+                        ),
+                      ),
+                      if (_expectedEndTime != null)
+                        IconButton(
+                          tooltip: MaterialLocalizations.of(
+                            context,
+                          ).deleteButtonTooltip,
+                          icon: Icon(
+                            Icons.clear,
+                            color: AppColorTokens.of(context).ink2,
+                            size: 18.r,
+                          ),
+                          onPressed: () =>
+                              setState(() => _expectedEndTime = null),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+          second: AppButton(
+            text: AppStrings.saveAndUpdateMaintenance,
+            icon: Icons.save_outlined,
+            isLoading: widget.isLoading,
+            backgroundColor: _isMaintenanceMode
+                ? AppColorTokens.of(context).danger
+                : AppColorTokens.of(context).accentInk,
+            onPressed: _submit,
+          ),
         ),
       ],
     );

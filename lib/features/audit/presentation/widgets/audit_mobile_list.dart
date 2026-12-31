@@ -1,3 +1,4 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'audit_labels.dart';
 import 'package:flutter/material.dart';
@@ -63,7 +64,7 @@ class AuditMobileList extends StatelessWidget {
           final log = logs[index];
 
           return Material(
-            color: Colors.transparent,
+            color: AppColorTokens.of(context).surface.withAlpha(0),
             child: InkWell(
               onTap: () {
                 showDialog(
@@ -102,7 +103,7 @@ class AuditMobileList extends StatelessWidget {
                             ),
                           ),
                         ),
-                        SizedBox(width: 8.w),
+                        SizedBox(width: AppSpacingTokens.s8.w),
                         Expanded(
                           child: Text(
                             auditActionLabel(log.action, payload: log.newData),
@@ -117,7 +118,7 @@ class AuditMobileList extends StatelessWidget {
                         SeverityChip(severity: log.severity),
                       ],
                     ),
-                    SizedBox(height: 8.h),
+                    SizedBox(height: AppSpacingTokens.s8.h),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -128,7 +129,7 @@ class AuditMobileList extends StatelessWidget {
                               size: 14.r,
                               color: AppColorTokens.of(context).ink2,
                             ),
-                            SizedBox(width: 4.w),
+                            SizedBox(width: AppSpacingTokens.s4.w),
                             Text(
                               log.actorName ??
                                   log.actorUserId ??
@@ -147,7 +148,7 @@ class AuditMobileList extends StatelessWidget {
                               size: 14.r,
                               color: AppColorTokens.of(context).ink2,
                             ),
-                            SizedBox(width: 4.w),
+                            SizedBox(width: AppSpacingTokens.s4.w),
                             Text(
                               _formatDateTime(log.createdAt),
                               style: TextStyle(

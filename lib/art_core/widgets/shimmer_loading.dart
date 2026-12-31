@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../theme/app_color_tokens.dart';
+import '../theme/app_radius_tokens.dart';
 
 class ShimmerLoading extends StatelessWidget {
   final double? width;
@@ -56,40 +57,46 @@ class TableShimmer extends StatelessWidget {
     final colors = AppColorTokens.of(context);
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(16.r),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(12.r),
+        borderRadius: BorderRadius.circular(AppRadiusTokens.card),
         border: Border.all(color: colors.border),
       ),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
           Row(
             children: List.generate(
               columns,
               (index) => Expanded(
                 child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 8.w,
-                    vertical: 12.h,
+                  padding: const EdgeInsetsDirectional.symmetric(
+                    horizontal: 8,
+                    vertical: 10,
                   ),
-                  child: ShimmerLoading.rectangular(height: 20.h),
+                  child: ShimmerLoading.rounded(height: 16, borderRadius: 6),
                 ),
               ),
             ),
           ),
-          const Divider(),
+          Divider(color: colors.border, height: 16),
           ...List.generate(
             rows,
             (index) => Padding(
-              padding: EdgeInsets.symmetric(vertical: 12.h),
+              padding: const EdgeInsets.symmetric(vertical: 10),
               child: Row(
                 children: List.generate(
                   columns,
                   (index) => Expanded(
                     child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 8.w),
-                      child: ShimmerLoading.rectangular(height: 15.h),
+                      padding: const EdgeInsetsDirectional.symmetric(
+                        horizontal: 8,
+                      ),
+                      child: ShimmerLoading.rounded(
+                        height: 14,
+                        borderRadius: 6,
+                      ),
                     ),
                   ),
                 ),

@@ -1,3 +1,5 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -56,7 +58,7 @@ class _LoungesDataTableState extends State<LoungesDataTable> {
         if (state.errorMessage != null) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(state.errorMessage ?? ''),
+              content: Text(AppStrings.actionFailed),
               backgroundColor: AppColorTokens.of(context).danger,
             ),
           );
@@ -84,10 +86,14 @@ class _LoungesDataTableState extends State<LoungesDataTable> {
             child: Column(
               children: [
                 Icon(Icons.business_outlined, size: 44, color: colors.inkMuted),
-                const SizedBox(height: 12),
+                const SizedBox(height: AppSpacingTokens.s12),
                 Text(
                   AppStrings.noLoungesFound,
-                  style: TextStyle(color: colors.inkSecondary, fontSize: 14),
+                  style: AppTypographyTokens.body(
+                    color: colors.inkSecondary,
+                    isArabic:
+                        Localizations.localeOf(context).languageCode == "ar",
+                  ),
                 ),
               ],
             ),
@@ -162,7 +168,11 @@ class _LoungesDataTableState extends State<LoungesDataTable> {
                   child: Text(
                     AppStrings.noResultsMatching.replaceFirst('"{}"', _query),
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: colors.inkSecondary, fontSize: 13.5),
+                    style: AppTypographyTokens.label(
+                      color: colors.inkSecondary,
+                      isArabic:
+                          Localizations.localeOf(context).languageCode == "ar",
+                    ),
                   ),
                 )
               else
@@ -192,11 +202,10 @@ class _LoungesDataTableState extends State<LoungesDataTable> {
   }
 
   Widget _buildHeaderRow(AppColorTokens colors) {
-    final style = TextStyle(
+    final style = AppTypographyTokens.caption(
       color: colors.inkMuted,
-      fontSize: 12,
-      fontWeight: FontWeight.w600,
-    );
+      isArabic: Localizations.localeOf(context).languageCode == "ar",
+    ).copyWith(fontWeight: FontWeight.w600);
     return Container(
       color: colors.surfaceSubtle,
       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 11),
@@ -252,7 +261,7 @@ class _LoungesDataTableState extends State<LoungesDataTable> {
                     color: colors.accentInk,
                   ),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: AppSpacingTokens.s12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -261,20 +270,23 @@ class _LoungesDataTableState extends State<LoungesDataTable> {
                         lounge.name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
+                        style: AppTypographyTokens.body(
                           color: colors.ink,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700,
-                        ),
+                          isArabic:
+                              Localizations.localeOf(context).languageCode ==
+                              "ar",
+                        ).copyWith(fontWeight: FontWeight.w700),
                       ),
                       const SizedBox(height: 2),
                       Text(
                         '${lounge.availableRooms ?? 0} ${AppStrings.rooms} · ${AppStrings.pricedPerRoom}',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
+                        style: AppTypographyTokens.caption(
                           color: colors.inkMuted,
-                          fontSize: 12,
+                          isArabic:
+                              Localizations.localeOf(context).languageCode ==
+                              "ar",
                         ),
                       ),
                     ],
@@ -292,18 +304,22 @@ class _LoungesDataTableState extends State<LoungesDataTable> {
                   lounge.ownerName ?? AppStrings.notAssigned,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
+                  style: AppTypographyTokens.label(
                     color: colors.ink,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                  ),
+                    isArabic:
+                        Localizations.localeOf(context).languageCode == "ar",
+                  ).copyWith(fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(height: 2),
                 Text(
                   lounge.ownerEmail ?? '-',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(color: colors.inkSecondary, fontSize: 12),
+                  style: AppTypographyTokens.caption(
+                    color: colors.inkSecondary,
+                    isArabic:
+                        Localizations.localeOf(context).languageCode == "ar",
+                  ),
                 ),
               ],
             ),
@@ -314,7 +330,10 @@ class _LoungesDataTableState extends State<LoungesDataTable> {
               lounge.city ?? lounge.location ?? '-',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(color: colors.inkSecondary, fontSize: 13),
+              style: AppTypographyTokens.label(
+                color: colors.inkSecondary,
+                isArabic: Localizations.localeOf(context).languageCode == "ar",
+              ),
             ),
           ),
           Expanded(
@@ -372,20 +391,23 @@ class _LoungesDataTableState extends State<LoungesDataTable> {
                       lounge.name,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
+                      style: AppTypographyTokens.body(
                         color: colors.ink,
-                        fontSize: 15,
-                        fontWeight: FontWeight.w700,
-                      ),
+                        isArabic:
+                            Localizations.localeOf(context).languageCode ==
+                            "ar",
+                      ).copyWith(fontWeight: FontWeight.w700),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       '${lounge.ownerName ?? AppStrings.notAssigned} · ${lounge.city ?? lounge.location ?? '-'}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
+                      style: AppTypographyTokens.label(
                         color: colors.inkSecondary,
-                        fontSize: 12.5,
+                        isArabic:
+                            Localizations.localeOf(context).languageCode ==
+                            "ar",
                       ),
                     ),
                   ],
@@ -403,7 +425,11 @@ class _LoungesDataTableState extends State<LoungesDataTable> {
                   '${lounge.availableRooms ?? 0} ${AppStrings.rooms} · ${AppStrings.pricedPerRoom}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(color: colors.inkMuted, fontSize: 12),
+                  style: AppTypographyTokens.caption(
+                    color: colors.inkMuted,
+                    isArabic:
+                        Localizations.localeOf(context).languageCode == "ar",
+                  ),
                 ),
               ),
               Row(
@@ -465,11 +491,14 @@ class _LoungesDataTableState extends State<LoungesDataTable> {
       context: context,
       builder: (diagContext) => BlocConsumer<LoungeCubit, LoungeState>(
         bloc: cubit,
+        buildWhen: (a, b) => a.status != b.status,
+        listenWhen: (a, b) =>
+            a.status != b.status || a.errorMessage != b.errorMessage,
         listener: (context, state) {
           if (state.status == LoungeStatus.failure) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text(state.errorMessage ?? AppStrings.error),
+                content: Text(AppStrings.actionFailed),
                 backgroundColor: AppColorTokens.of(context).danger,
               ),
             );
@@ -538,11 +567,10 @@ class _LoungeFilterPill extends StatelessWidget {
         ),
         child: Text(
           label,
-          style: TextStyle(
+          style: AppTypographyTokens.label(
             color: selected ? colors.accentInk : colors.inkSecondary,
-            fontSize: 12.5,
-            fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
-          ),
+            isArabic: Localizations.localeOf(context).languageCode == "ar",
+          ).copyWith(fontWeight: selected ? FontWeight.w700 : FontWeight.w600),
         ),
       ),
     );

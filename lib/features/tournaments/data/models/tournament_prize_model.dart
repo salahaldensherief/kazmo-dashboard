@@ -1,4 +1,5 @@
 import '../../domain/entities/tournament_prize_entity.dart';
+import '../../domain/entities/tournament_prize_reward_entity.dart';
 import 'tournament_prize_reward_model.dart';
 
 class TournamentPrizeModel extends TournamentPrizeEntity {
@@ -11,6 +12,7 @@ class TournamentPrizeModel extends TournamentPrizeEntity {
   });
 
   factory TournamentPrizeModel.fromJson(Map<String, dynamic> json) {
+    final prizeId = json['id'] as String? ?? '';
     List<TournamentPrizeRewardModel> rewardsList = [];
     if (json['tournament_prize_rewards'] != null &&
         json['tournament_prize_rewards'] is List) {
@@ -23,8 +25,38 @@ class TournamentPrizeModel extends TournamentPrizeEntity {
           .toList();
     }
 
+    if (rewardsList.isEmpty) {
+      final bonus = (json['bonus'] as num?)?.toDouble();
+      final points = (json['points'] as num?)?.toDouble();
+      if (bonus != null && bonus > 0) {
+        rewardsList.add(
+          TournamentPrizeRewardModel(
+            id: '${prizeId}_bonus',
+            prizeId: prizeId,
+            type: TournamentPrizeType.cash,
+            titleAr: 'جائزة نقدية',
+            titleEn: 'Cash Prize',
+            value: bonus,
+            currency: 'EGP',
+          ),
+        );
+      }
+      if (points != null && points > 0) {
+        rewardsList.add(
+          TournamentPrizeRewardModel(
+            id: '${prizeId}_points',
+            prizeId: prizeId,
+            type: TournamentPrizeType.points,
+            titleAr: 'نقاط XP',
+            titleEn: 'XP Points',
+            value: points,
+          ),
+        );
+      }
+    }
+
     return TournamentPrizeModel(
-      id: json['id'] as String? ?? '',
+      id: prizeId,
       tournamentId: json['tournament_id'] as String? ?? '',
       placement: json['placement'] as int? ?? 1,
       rewards: rewardsList,

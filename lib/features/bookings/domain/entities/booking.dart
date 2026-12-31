@@ -42,6 +42,7 @@ class Booking extends Equatable {
   final String? shiftId;
   final String? playMode;
   final double? roomPrice;
+  final bool cashWarning;
   final int? visitNumber;
   final String? paymentMethod;
   final String? receiptUrl;
@@ -112,6 +113,7 @@ class Booking extends Equatable {
     this.playMode,
     this.roomPrice,
     this.visitNumber,
+    this.cashWarning = false,
     this.paymentMethod,
     this.receiptUrl,
     this.expiresAt,
@@ -225,6 +227,7 @@ class Booking extends Equatable {
     playMode,
     roomPrice,
     visitNumber,
+    cashWarning,
     paymentMethod,
     receiptUrl,
     expiresAt,
@@ -292,6 +295,7 @@ class Booking extends Equatable {
     String? playMode,
     double? roomPrice,
     int? visitNumber,
+    bool? cashWarning,
     String? paymentMethod,
     String? receiptUrl,
     DateTime? expiresAt,
@@ -358,6 +362,7 @@ class Booking extends Equatable {
       shiftId: shiftId ?? this.shiftId,
       playMode: playMode ?? this.playMode,
       roomPrice: roomPrice ?? this.roomPrice,
+      cashWarning: cashWarning ?? this.cashWarning,
       visitNumber: visitNumber ?? this.visitNumber,
       paymentMethod: paymentMethod ?? this.paymentMethod,
       receiptUrl: receiptUrl ?? this.receiptUrl,

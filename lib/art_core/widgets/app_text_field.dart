@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_component_tokens.dart';
 import '../theme/app_color_tokens.dart';
 import '../../core/utils/app_validator.dart';
 import '../../core/utils/text_field_language.dart';
@@ -74,19 +77,24 @@ class AppTextField extends StatelessWidget {
   Widget build(BuildContext context) {
     final effectiveLabel = labelText ?? label;
     final colors = AppColorTokens.of(context);
+    final base = AppTypographyTokens.body(
+      color: enabled ? colors.ink : colors.ink2,
+      isArabic: Directionality.of(context) == TextDirection.rtl,
+    );
+    final fieldStyle = base.copyWith(
+      fontSize: fontSize
+          ?.clamp(base.fontSize ?? 14, double.infinity)
+          .toDouble(),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (effectiveLabel.isNotEmpty) ...[
           Text(
             effectiveLabel,
-            style: TextStyle(
-              color: enabled ? colors.ink : colors.inkMuted,
-              fontSize: fontSize ?? 14.sp,
-              fontWeight: FontWeight.w500,
-            ),
+            style: fieldStyle.copyWith(fontWeight: FontWeight.w500),
           ),
-          SizedBox(height: 8.h),
+          const SizedBox(height: AppSpacingTokens.s8),
         ],
         TextFormField(
           initialValue: controller == null ? initialValue : null,
@@ -117,23 +125,17 @@ class AppTextField extends StatelessWidget {
           maxLines: maxLines,
           minLines: minLines,
           maxLength: maxLength,
-          style: TextStyle(
-            color: enabled ? colors.ink : colors.inkMuted,
-            fontSize: fontSize ?? 14.sp,
-          ),
+          style: fieldStyle,
           decoration: InputDecoration(
             hintText: hintText,
-            hintStyle: TextStyle(
-              color: colors.inkMuted,
-              fontSize: fontSize ?? 14.sp,
-            ),
+            hintStyle: fieldStyle.copyWith(color: colors.ink2),
             prefixIcon:
                 prefixWidget ??
                 (prefixIcon != null
                     ? Icon(
                         prefixIcon,
                         color: colors.inkSecondary,
-                        size: 20.r,
+                        size: AppComponentTokens.buttonIconSize,
                       )
                     : null),
             suffixIcon: suffix,
@@ -142,24 +144,29 @@ class AppTextField extends StatelessWidget {
                 fillColor ??
                 (enabled ? colors.surfaceSunken : colors.surfaceRaised),
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8.r),
+              borderRadius: AppRadiusTokens.controlBorderRadius,
               borderSide: BorderSide(color: colors.border),
             ),
             enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8.r),
+              borderRadius: AppRadiusTokens.controlBorderRadius,
               borderSide: BorderSide(color: colors.border),
             ),
             disabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8.r),
-              borderSide: BorderSide(color: colors.border.withValues(alpha: 0.6)),
+              borderRadius: AppRadiusTokens.controlBorderRadius,
+              borderSide: BorderSide(
+                color: colors.border.withValues(alpha: 0.6),
+              ),
             ),
             focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8.r),
+              borderRadius: AppRadiusTokens.controlBorderRadius,
               borderSide: BorderSide(color: colors.accent),
             ),
             contentPadding:
                 contentPadding ??
-                EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+                const EdgeInsetsDirectional.symmetric(
+                  horizontal: AppSpacingTokens.s16,
+                  vertical: AppSpacingTokens.s12,
+                ),
           ),
         ),
       ],

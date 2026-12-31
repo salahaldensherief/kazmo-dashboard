@@ -68,6 +68,7 @@ class BookingsRequestsSidebar extends StatelessWidget {
         color: tokens.surface,
         borderRadius: AppRadiusTokens.cardBorderRadius,
         border: Border.all(color: tokens.border),
+        boxShadow: tokens.cardShadow,
       ),
       child: Column(
         children: [

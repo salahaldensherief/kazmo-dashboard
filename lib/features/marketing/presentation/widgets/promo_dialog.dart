@@ -37,11 +37,11 @@ class _PromoDialogState extends State<PromoDialog> {
   late TextEditingController _expirationDateController;
   late TextEditingController _discountValueController;
 
-  static const List<List<Color>> _colorTemplates = [
-    [Color(0xFF4338CA), Color(0xFF6265F1)],
-    [Colors.orange, Colors.red],
-    [Colors.green, Colors.teal],
-    [Colors.blue, Colors.indigo],
+  static final List<List<Color>> _colorTemplates = [
+    [AppColorTokens.light.accent, AppColorTokens.dark.accent],
+    [AppColorTokens.light.warning, AppColorTokens.light.danger],
+    [AppColorTokens.light.success, AppColorTokens.dark.success],
+    [AppColorTokens.light.accent, AppColorTokens.light.purple],
   ];
 
   int _selectedTemplate = 0;
@@ -91,10 +91,11 @@ class _PromoDialogState extends State<PromoDialog> {
       if (result != null && result.files.isNotEmpty && mounted) {
         final file = result.files.first;
         Uint8List? bytes = file.bytes;
-        if (bytes == null && file.path != null && file.path!.isNotEmpty) {
+        final filePath = file.path;
+        if (bytes == null && filePath != null && filePath.isNotEmpty) {
           try {
-            bytes = await io.File(file.path!).readAsBytes();
-          } catch (_) {}
+            bytes = await io.File(filePath).readAsBytes();
+          } on Object catch (_) {}
         }
 
         if (bytes != null) {
@@ -104,18 +105,19 @@ class _PromoDialogState extends State<PromoDialog> {
           });
         }
       }
-    } catch (e) {
+    } on Object catch (e) {
       AppLogger.error('Error picking image: $e', e);
     }
   }
 
   Future<void> _submit() async {
-    if (_formKey.currentState!.validate()) {
+    if (_formKey.currentState?.validate() ?? false) {
       if (mounted) setState(() => _isUploading = true);
 
       try {
         String? imageUrl = _currentImageUrl;
-        if (_selectedImageBytes != null) {
+        final imageBytes = _selectedImageBytes;
+        if (imageBytes != null) {
           final loungeId = widget.promo.loungeId?.trim() ?? '';
           if (loungeId.isEmpty) {
             throw Exception(
@@ -123,7 +125,7 @@ class _PromoDialogState extends State<PromoDialog> {
             );
           }
           imageUrl = await context.read<MarketingCubit>().uploadPromoPoster(
-            _selectedImageBytes!,
+            imageBytes,
             _selectedImageName ?? 'promo_poster.png',
             loungeId,
           );
@@ -134,14 +136,16 @@ class _PromoDialogState extends State<PromoDialog> {
 
         if (!mounted) return;
 
+        final selectedRoomId = _selectedRoomId;
         final String? formattedDeepLink =
             (_isRoomSpecific &&
-                _selectedRoomId != null &&
-                _selectedRoomId!.isNotEmpty)
-            ? '/room/$_selectedRoomId'
+                selectedRoomId != null &&
+                selectedRoomId.isNotEmpty)
+            ? '/room/$selectedRoomId'
             : (_selectedDeepLink != 'Specific Room' ? _selectedDeepLink : null);
 
-        if (widget.onSave != null) {
+        final onSave = widget.onSave;
+        if (onSave != null) {
           final updatedPromo = PromoEntity(
             id: widget.promo.id,
             titleAr: _titleArController.text.trim(),
@@ -164,14 +168,14 @@ class _PromoDialogState extends State<PromoDialog> {
                 double.tryParse(_discountValueController.text.trim()) ?? 0,
             imageUrl: imageUrl,
           );
-          final saved = await widget.onSave!(updatedPromo);
+          final saved = await onSave(updatedPromo);
           if (!saved) return;
         }
 
         if (mounted) {
           Navigator.pop(context);
         }
-      } catch (e) {
+      } on Object catch (e) {
         AppLogger.error('[PROMO_DIALOG] Error submitting promo: $e', e);
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -209,9 +213,16 @@ class _PromoDialogState extends State<PromoDialog> {
     final dialogPadding = isCompact ? 16.r : 24.r;
     final contentWidth = dialogWidth - dialogPadding * 2;
     return BlocBuilder<RoomCubit, RoomState>(
+      buildWhen: (previous, current) => previous.rooms != current.rooms,
       builder: (context, roomState) {
+        final tokens = AppColorTokens.of(context);
+        final selectedBytes = _selectedImageBytes;
+        final currentUrl = _currentImageUrl?.trim() ?? '';
+        final cachedProvider = currentUrl.isNotEmpty
+            ? AppCachedImage.provider(currentUrl)
+            : null;
         return Dialog(
-          backgroundColor: AppColorTokens.of(context).surface,
+          backgroundColor: tokens.surface,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16.r),
           ),
@@ -338,41 +349,34 @@ class _PromoDialogState extends State<PromoDialog> {
                                           height: 300.h,
                                           width: double.infinity,
                                           decoration: BoxDecoration(
-                                            color: AppColorTokens.of(context).surfaceSubtle,
+                                            color: AppColorTokens.of(
+                                              context,
+                                            ).surfaceSubtle,
                                             borderRadius: BorderRadius.circular(
                                               12.r,
                                             ),
                                             border: Border.all(
-                                              color: AppColorTokens.of(context).border,
+                                              color: AppColorTokens.of(
+                                                context,
+                                              ).border,
                                             ),
-                                            image: (_selectedImageBytes != null)
+                                            image: (selectedBytes != null)
                                                 ? DecorationImage(
                                                     image: MemoryImage(
-                                                      _selectedImageBytes!,
+                                                      selectedBytes,
                                                     ),
                                                     fit: BoxFit.cover,
                                                   )
-                                                : (_currentImageUrl != null &&
-                                                      _currentImageUrl!
-                                                          .trim()
-                                                          .isNotEmpty &&
-                                                      AppCachedImage.provider(
-                                                            _currentImageUrl,
-                                                          ) !=
-                                                          null)
+                                                : (cachedProvider != null)
                                                 ? DecorationImage(
-                                                    image:
-                                                        AppCachedImage.provider(
-                                                              _currentImageUrl,
-                                                            )
-                                                            as ImageProvider,
+                                                    image: cachedProvider,
                                                     fit: BoxFit.cover,
                                                   )
                                                 : null,
                                           ),
                                           child:
-                                              (_selectedImageBytes == null &&
-                                                  _currentImageUrl == null)
+                                              (selectedBytes == null &&
+                                                  currentUrl.isEmpty)
                                               ? Column(
                                                   mainAxisAlignment:
                                                       MainAxisAlignment.center,
@@ -381,21 +385,24 @@ class _PromoDialogState extends State<PromoDialog> {
                                                       Icons
                                                           .add_photo_alternate_outlined,
                                                       size: 48.r,
-                                                      color: AppColorTokens.of(context).ink2,
+                                                      color: tokens.ink2,
                                                     ),
                                                     SizedBox(height: 8.h),
                                                     Text(
                                                       AppStrings.uploadPoster,
                                                       style: TextStyle(
-                                                        color: AppColorTokens.of(context).ink2,
+                                                        color: tokens.ink2,
                                                         fontSize: 12.sp,
                                                       ),
                                                     ),
                                                   ],
                                                 )
                                               : Align(
-                                                  alignment: Alignment.topRight,
+                                                  alignment:
+                                                      AlignmentDirectional
+                                                          .topEnd,
                                                   child: IconButton(
+                                                    tooltip: AppStrings.close,
                                                     onPressed: () => setState(
                                                       () {
                                                         _selectedImageBytes =
@@ -407,16 +414,16 @@ class _PromoDialogState extends State<PromoDialog> {
                                                       padding: EdgeInsets.all(
                                                         4.r,
                                                       ),
-                                                      decoration:
-                                                          BoxDecoration(
-                                                            color:
-                                                                Colors.black54,
-                                                            shape:
-                                                                BoxShape.circle,
-                                                          ),
+                                                      decoration: BoxDecoration(
+                                                        color: tokens.live
+                                                            .withValues(
+                                                              alpha: 0.72,
+                                                            ),
+                                                        shape: BoxShape.circle,
+                                                      ),
                                                       child: Icon(
                                                         Icons.close,
-                                                        color: AppColorTokens.of(context).ink,
+                                                        color: tokens.onAccent,
                                                         size: 16,
                                                       ),
                                                     ),

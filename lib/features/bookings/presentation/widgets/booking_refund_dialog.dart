@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import '../../../../art_core/app_strings.dart';
+import '../../../../art_core/di/provider_scope.dart';
 import '../../../../art_core/widgets/app_button.dart';
+import '../../../../art_core/widgets/app_dialog.dart';
+import '../../../../art_core/widgets/app_text_field.dart';
 import '../../../../core/utils/permission_extension.dart';
 import '../../../../core/utils/operational_branch.dart';
 import '../../../auth/domain/entities/user_entity.dart';
@@ -36,7 +39,7 @@ class BookingRefundButton extends StatelessWidget {
         showDialog<void>(
           context: context,
           useRootNavigator: false,
-          builder: (_) => MultiBlocProvider(
+          builder: (_) => MultiBlocProviderScope(
             providers: [
               BlocProvider.value(value: login),
               BlocProvider.value(value: shifts),
@@ -107,11 +110,18 @@ class _BookingRefundDialogState extends State<BookingRefundDialog> {
         shift?.status == 'open' &&
         shift?.loungeId == widget.booking.loungeId &&
         shift?.cashierId == user?.id;
-    _guard ??= BranchOperationGuard.capture(context, widget.booking.loungeId);
+    final guard =
+        _guard ??= BranchOperationGuard.capture(context, widget.booking.loungeId);
     final allowed =
-        _guard!.allows('billing_checkout') &&
+        guard.allows('billing_checkout') &&
         _authorized(context, user, widget.booking.loungeId);
     return BlocBuilder<BookingRefundCubit, BookingRefundState>(
+      buildWhen: (prev, curr) =>
+          prev.summary != curr.summary ||
+          prev.busy != curr.busy ||
+          prev.fresh != curr.fresh ||
+          prev.error != curr.error ||
+          prev.receipt != curr.receipt,
       builder: (context, state) {
         final cubit = context.read<BookingRefundCubit>(),
             summary = state.summary;
@@ -145,196 +155,12 @@ class _BookingRefundDialogState extends State<BookingRefundDialog> {
             .where((r) => r.id == _request)
             .firstOrNull;
         final amount = refundAmountMinor(_amount.text);
-        return AlertDialog(
-          title: Text(AppStrings.refundManage),
-          content: SizedBox(
-            width: 540,
-            child: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(AppStrings.refundSeparation),
-                  if (state.busy) const LinearProgressIndicator(),
-                  if (!allowed) Text(AppStrings.refundPermissionLost),
-                  if (!cubit.repository.writesEnabled)
-                    Text(AppStrings.refundRolloutBlocked),
-                  if (state.error != null)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 8),
-                      child: Text(switch (state.error!) {
-                        RefundFailureKind.uncertain ||
-                        RefundFailureKind.pending => AppStrings.refundUncertain,
-                        RefundFailureKind.denied =>
-                          AppStrings.refundPermissionLost,
-                        _ => AppStrings.refundFailed,
-                      }),
-                    ),
-                  if (state.receipt case final receipt? when allowed)
-                    SelectableText(
-                      '${receipt.moneyReturned ? AppStrings.refundReturnConfirmed : AppStrings.refundRequestConfirmed}'
-                      '\n${_money(receipt.amountMinor)}\n${receipt.movementId ?? receipt.requestId}',
-                    ),
-                  if (summary != null && allowed) ...[
-                    const SizedBox(height: 12),
-                    _row(AppStrings.refundGross, _money(summary.grossMinor)),
-                    _row(
-                      AppStrings.refundReturned,
-                      _money(summary.refundedMinor),
-                    ),
-                    _row(AppStrings.refundNet, _money(summary.netMinor)),
-                    _row(
-                      AppStrings.refundPending,
-                      _money(summary.pendingMinor),
-                    ),
-                    _row(
-                      AppStrings.refundRemaining,
-                      _money(summary.remainingMinor),
-                    ),
-                    Text(AppStrings.refundRemainingHelp),
-                    for (final request in summary.requests)
-                      ListTile(
-                        dense: true,
-                        contentPadding: EdgeInsets.zero,
-                        title: Text(_money(request.amountMinor)),
-                        subtitle: Text(switch (request.status) {
-                          'completed' => AppStrings.refundReturnConfirmed,
-                          'cancelled' => AppStrings.refundRequestCancelled,
-                          _ => AppStrings.refundRequestConfirmed,
-                        }),
-                      ),
-                    const Divider(),
-                    Text(AppStrings.refundCashScope),
-                    DropdownButtonFormField<String>(
-                      initialValue: selectedCollection?.id,
-                      isExpanded: true,
-                      decoration: InputDecoration(
-                        labelText: AppStrings.refundCollection,
-                      ),
-                      items: collections
-                          .map(
-                            (m) => DropdownMenuItem(
-                              value: m.id,
-                              child: Text(
-                                '${_money(summary.availableFor(m))} · ${m.id.substring(0, 8)}',
-                              ),
-                            ),
-                          )
-                          .toList(),
-                      onChanged: enabled
-                          ? (v) => setState(() => _collection = v)
-                          : null,
-                    ),
-                    TextField(
-                      controller: _amount,
-                      enabled: enabled,
-                      keyboardType: const TextInputType.numberWithOptions(
-                        decimal: true,
-                      ),
-                      decoration: InputDecoration(
-                        labelText: AppStrings.amountEgp,
-                      ),
-                      onChanged: (_) => setState(() {}),
-                    ),
-                    TextField(
-                      controller: _reason,
-                      enabled: enabled,
-                      maxLength: 500,
-                      decoration: InputDecoration(
-                        labelText: AppStrings.reasonDetails,
-                      ),
-                      onChanged: (_) => setState(() {}),
-                    ),
-                    if (user?.isLoungeAdmin == true)
-                      CheckboxListTile(
-                        contentPadding: EdgeInsets.zero,
-                        value: _override,
-                        title: Text(AppStrings.refundPolicyOverride),
-                        onChanged: enabled
-                            ? (v) => setState(() => _override = v ?? false)
-                            : null,
-                      ),
-                    AppButton(
-                      text: AppStrings.refundCreateRequest,
-                      variant: AppButtonVariant.primary,
-                      onPressed:
-                          enabled &&
-                              selectedCollection != null &&
-                              amount != null &&
-                              amount <=
-                                  summary.availableFor(selectedCollection) &&
-                              _reason.text.trim().isNotEmpty
-                          ? () => cubit.initiate(
-                              selectedCollection.id,
-                              amount,
-                              _reason.text,
-                              _override,
-                            )
-                          : null,
-                    ),
-                    const Divider(),
-                    DropdownButtonFormField<String>(
-                      initialValue: selectedRequest?.id,
-                      isExpanded: true,
-                      decoration: InputDecoration(
-                        labelText: AppStrings.refundPending,
-                      ),
-                      items: requests
-                          .map(
-                            (r) => DropdownMenuItem(
-                              value: r.id,
-                              child: Text(
-                                '${_money(r.amountMinor)} · ${r.id.substring(0, 8)}',
-                              ),
-                            ),
-                          )
-                          .toList(),
-                      onChanged: enabled
-                          ? (v) => setState(() {
-                              _request = v;
-                              _attested = false;
-                            })
-                          : null,
-                    ),
-                    TextField(
-                      controller: _evidence,
-                      enabled: enabled,
-                      maxLength: 500,
-                      decoration: InputDecoration(
-                        labelText: AppStrings.fundsEvidenceReference,
-                      ),
-                      onChanged: (_) => setState(() {}),
-                    ),
-                    CheckboxListTile(
-                      contentPadding: EdgeInsets.zero,
-                      value: _attested,
-                      title: Text(AppStrings.refundAttestation),
-                      onChanged: enabled
-                          ? (v) => setState(() => _attested = v ?? false)
-                          : null,
-                    ),
-                    if (!ownOpenShift) Text(AppStrings.refundOwnShift),
-                    AppButton(
-                      text: AppStrings.refundRecordReturn,
-                      variant: AppButtonVariant.primary,
-                      onPressed:
-                          enabled &&
-                              ownOpenShift &&
-                              selectedRequest != null &&
-                              _attested &&
-                              _evidence.text.trim().isNotEmpty
-                          ? () => cubit.execute(
-                              selectedRequest,
-                              shift!.id,
-                              _evidence.text,
-                            )
-                          : null,
-                    ),
-                  ],
-                ],
-              ),
-            ),
-          ),
+        final error = state.error;
+        final activeShiftId = shift?.id;
+        return AppDialog(
+          title: AppStrings.refundManage,
+          width: 540,
+          showCloseIcon: false,
           actions: [
             AppButton(
               text: AppStrings.retry,
@@ -347,6 +173,185 @@ class _BookingRefundDialogState extends State<BookingRefundDialog> {
               onPressed: state.busy ? null : () => Navigator.of(context).pop(),
             ),
           ],
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(AppStrings.refundSeparation),
+              if (state.busy) const LinearProgressIndicator(),
+              if (!allowed) Text(AppStrings.refundPermissionLost),
+              if (!cubit.repository.writesEnabled)
+                Text(AppStrings.refundRolloutBlocked),
+              if (error != null)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: Text(switch (error) {
+                    RefundFailureKind.uncertain ||
+                    RefundFailureKind.pending => AppStrings.refundUncertain,
+                    RefundFailureKind.denied => AppStrings.refundPermissionLost,
+                    _ => AppStrings.refundFailed,
+                  }),
+                ),
+              if (state.receipt case final receipt? when allowed)
+                SelectableText(
+                  '${receipt.moneyReturned ? AppStrings.refundReturnConfirmed : AppStrings.refundRequestConfirmed}'
+                  '\n${_money(receipt.amountMinor)}\n${receipt.movementId ?? receipt.requestId}',
+                ),
+              if (summary != null && allowed) ...[
+                const SizedBox(height: 12),
+                _row(AppStrings.refundGross, _money(summary.grossMinor)),
+                _row(
+                  AppStrings.refundReturned,
+                  _money(summary.refundedMinor),
+                ),
+                _row(AppStrings.refundNet, _money(summary.netMinor)),
+                _row(
+                  AppStrings.refundPending,
+                  _money(summary.pendingMinor),
+                ),
+                _row(
+                  AppStrings.refundRemaining,
+                  _money(summary.remainingMinor),
+                ),
+                Text(AppStrings.refundRemainingHelp),
+                for (final request in summary.requests)
+                  ListTile(
+                    dense: true,
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(_money(request.amountMinor)),
+                    subtitle: Text(switch (request.status) {
+                      'completed' => AppStrings.refundReturnConfirmed,
+                      'cancelled' => AppStrings.refundRequestCancelled,
+                      _ => AppStrings.refundRequestConfirmed,
+                    }),
+                  ),
+                const Divider(),
+                Text(AppStrings.refundCashScope),
+                DropdownButtonFormField<String>(
+                  initialValue: selectedCollection?.id,
+                  isExpanded: true,
+                  decoration: InputDecoration(
+                    labelText: AppStrings.refundCollection,
+                  ),
+                  items: collections
+                      .map(
+                        (m) => DropdownMenuItem(
+                          value: m.id,
+                          child: Text(
+                            '${_money(summary.availableFor(m))} · ${m.id.substring(0, 8)}',
+                          ),
+                        ),
+                      )
+                      .toList(),
+                  onChanged: enabled
+                      ? (v) => setState(() => _collection = v)
+                      : null,
+                ),
+                const SizedBox(height: 12),
+                AppTextField(
+                  controller: _amount,
+                  enabled: enabled,
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
+                  label: AppStrings.amountEgp,
+                  onChanged: (_) => setState(() {}),
+                ),
+                const SizedBox(height: 12),
+                AppTextField(
+                  controller: _reason,
+                  enabled: enabled,
+                  maxLength: 500,
+                  label: AppStrings.reasonDetails,
+                  onChanged: (_) => setState(() {}),
+                ),
+                if (user?.isLoungeAdmin == true)
+                  CheckboxListTile(
+                    contentPadding: EdgeInsets.zero,
+                    value: _override,
+                    title: Text(AppStrings.refundPolicyOverride),
+                    onChanged: enabled
+                        ? (v) => setState(() => _override = v ?? false)
+                        : null,
+                  ),
+                AppButton(
+                  text: AppStrings.refundCreateRequest,
+                  variant: AppButtonVariant.primary,
+                  onPressed:
+                      enabled &&
+                          selectedCollection != null &&
+                          amount != null &&
+                          amount <= summary.availableFor(selectedCollection) &&
+                          _reason.text.trim().isNotEmpty
+                      ? () => cubit.initiate(
+                          selectedCollection.id,
+                          amount,
+                          _reason.text,
+                          _override,
+                        )
+                      : null,
+                ),
+                const Divider(),
+                DropdownButtonFormField<String>(
+                  initialValue: selectedRequest?.id,
+                  isExpanded: true,
+                  decoration: InputDecoration(
+                    labelText: AppStrings.refundPending,
+                  ),
+                  items: requests
+                      .map(
+                        (r) => DropdownMenuItem(
+                          value: r.id,
+                          child: Text(
+                            '${_money(r.amountMinor)} · ${r.id.substring(0, 8)}',
+                          ),
+                        ),
+                      )
+                      .toList(),
+                  onChanged: enabled
+                      ? (v) => setState(() {
+                          _request = v;
+                          _attested = false;
+                        })
+                      : null,
+                ),
+                const SizedBox(height: 12),
+                AppTextField(
+                  controller: _evidence,
+                  enabled: enabled,
+                  maxLength: 500,
+                  label: AppStrings.fundsEvidenceReference,
+                  onChanged: (_) => setState(() {}),
+                ),
+                CheckboxListTile(
+                  contentPadding: EdgeInsets.zero,
+                  value: _attested,
+                  title: Text(AppStrings.refundAttestation),
+                  onChanged: enabled
+                      ? (v) => setState(() => _attested = v ?? false)
+                      : null,
+                ),
+                if (!ownOpenShift) Text(AppStrings.refundOwnShift),
+                AppButton(
+                  text: AppStrings.refundRecordReturn,
+                  variant: AppButtonVariant.primary,
+                  onPressed:
+                      enabled &&
+                          ownOpenShift &&
+                          activeShiftId != null &&
+                          selectedRequest != null &&
+                          _attested &&
+                          _evidence.text.trim().isNotEmpty
+                      ? () => cubit.execute(
+                          selectedRequest,
+                          activeShiftId,
+                          _evidence.text,
+                        )
+                      : null,
+                ),
+              ],
+            ],
+          ),
         );
       },
     );

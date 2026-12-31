@@ -37,12 +37,12 @@ class LoungeInfoForm extends StatelessWidget {
           controller: nameController,
           validator: AppValidator.validateRequired,
         ),
-        if (cityController != null) ...[
+        if (cityController case final city?) ...[
           SizedBox(height: 20.h),
           AppTextField(
             label: AppStrings.city,
             hintText: AppStrings.cityHint,
-            controller: cityController!,
+            controller: city,
             validator: AppValidator.validateRequired,
           ),
         ],

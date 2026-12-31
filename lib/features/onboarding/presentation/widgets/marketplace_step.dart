@@ -1,3 +1,4 @@
+import 'package:kazmo_dashboard/art_core/di/provider_scope.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -161,7 +162,7 @@ class MarketplaceStep extends StatelessWidget {
     final permissionsCubit = context.read<PermissionsCubit>();
     showDialog(
       context: context,
-      builder: (_) => MultiBlocProvider(
+      builder: (_) => MultiBlocProviderScope(
         providers: [
           BlocProvider<LoginCubit>.value(value: loginCubit),
           BlocProvider<PermissionsCubit>.value(value: permissionsCubit),

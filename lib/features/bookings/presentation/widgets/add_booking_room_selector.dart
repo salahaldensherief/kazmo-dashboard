@@ -24,12 +24,18 @@ class AddBookingRoomSelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
+    final isArabic = context.locale.languageCode == 'ar';
+    final fixedRoom = initialRoom;
+    String roomDisplayName(RoomEntity room) => isArabic
+        ? (room.nameAr.isNotEmpty ? room.nameAr : room.nameEn)
+        : (room.nameEn.isNotEmpty ? room.nameEn : room.nameAr);
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         AppText.body(AppStrings.roomLabel, fontWeight: FontWeight.bold),
         SizedBox(height: 8.h),
-        if (initialRoom != null)
+        if (fixedRoom != null)
           Container(
             width: double.infinity,
             padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
@@ -37,7 +43,9 @@ class AddBookingRoomSelector extends StatelessWidget {
               color: AppColorTokens.of(context).surface,
               borderRadius: BorderRadius.circular(8.r),
               border: Border.all(
-                color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.5),
+                color: AppColorTokens.of(
+                  context,
+                ).accentInk.withValues(alpha: 0.5),
               ),
             ),
             child: Row(
@@ -50,9 +58,7 @@ class AddBookingRoomSelector extends StatelessWidget {
                 SizedBox(width: 10.w),
                 Expanded(
                   child: Text(
-                    initialRoom!.nameAr.isNotEmpty
-                        ? initialRoom!.nameAr
-                        : initialRoom!.nameEn,
+                    roomDisplayName(fixedRoom),
                     style: TextStyle(
                       color: AppColorTokens.of(context).ink,
                       fontWeight: FontWeight.bold,
@@ -60,21 +66,23 @@ class AddBookingRoomSelector extends StatelessWidget {
                     ),
                   ),
                 ),
-                if (initialRoom!.activityNames.isNotEmpty)
+                if (fixedRoom.activityNames.isNotEmpty)
                   Container(
                     padding: EdgeInsets.symmetric(
                       horizontal: 8.w,
                       vertical: 4.h,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColorTokens.of(context).accentInk.withValues(alpha: 0.15),
+                      color: AppColorTokens.of(
+                        context,
+                      ).accentInk.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(6.r),
                     ),
                     child: Text(
-                      initialRoom!.activityNames.first,
+                      fixedRoom.activityNames.first,
                       style: TextStyle(
                         color: AppColorTokens.of(context).accentInk,
-                        fontSize: 11.sp,
+                        fontSize: 12.sp,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -84,6 +92,7 @@ class AddBookingRoomSelector extends StatelessWidget {
           )
         else
           BlocBuilder<RoomCubit, RoomState>(
+            buildWhen: (prev, curr) => prev.rooms != curr.rooms,
             builder: (context, state) {
               final rooms = state.rooms
                   .where(
@@ -118,11 +127,7 @@ class AddBookingRoomSelector extends StatelessWidget {
                         .map(
                           (room) => DropdownMenuItem<RoomEntity>(
                             value: room,
-                            child: AppText.body(
-                              room.nameAr.isNotEmpty
-                                  ? room.nameAr
-                                  : room.nameEn,
-                            ),
+                            child: AppText.body(roomDisplayName(room)),
                           ),
                         )
                         .toList(),

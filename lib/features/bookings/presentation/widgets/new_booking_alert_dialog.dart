@@ -193,8 +193,7 @@ class NewBookingAlertDialog extends StatelessWidget {
                 Expanded(
                   child: AppButton(
                     text: AppStrings.confirmBooking,
-                    variant: AppButtonVariant.primary,
-                    backgroundColor: colors.success,
+                    variant: AppButtonVariant.success,
                     icon: Icons.check_circle_rounded,
                     height: 44.h,
                     onPressed: () {

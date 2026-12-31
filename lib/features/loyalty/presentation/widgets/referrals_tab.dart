@@ -33,8 +33,9 @@ class ReferralsTab extends StatelessWidget {
           AppStrings.inviteePoints,
         ],
         rows: referrals.map((ref) {
-          final formattedDate = ref.createdAt != null
-              ? DateFormat('yyyy-MM-dd hh:mm a').format(ref.createdAt!)
+          final date = ref.createdAt;
+          final formattedDate = date != null
+              ? DateFormat('yyyy-MM-dd hh:mm a').format(date)
               : '--';
 
           final isCompleted = ref.status == 'completed';
@@ -73,7 +74,9 @@ class ReferralsTab extends StatelessWidget {
               DataCell(
                 StatusBadge(
                   text: isCompleted ? AppStrings.completed : AppStrings.pending,
-                  color: isCompleted ? AppColorTokens.of(context).success : AppColorTokens.of(context).warning,
+                  color: isCompleted
+                      ? AppColorTokens.of(context).success
+                      : AppColorTokens.of(context).warning,
                 ),
               ),
               DataCell(
