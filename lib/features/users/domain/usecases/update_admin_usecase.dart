@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/core/usecases/base_usecase.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/core/usecases/base_usecase.dart';
 import '../repositories/admin_management_repository.dart';
 
 class UpdateAdminParams extends Equatable {
@@ -9,11 +9,7 @@ class UpdateAdminParams extends Equatable {
   final String? name;
   final String? email;
 
-  const UpdateAdminParams({
-    required this.adminId,
-    this.name,
-    this.email,
-  });
+  const UpdateAdminParams({required this.adminId, this.name, this.email});
 
   @override
   List<Object?> get props => [adminId, name, email];

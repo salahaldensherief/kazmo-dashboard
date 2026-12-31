@@ -1,7 +1,9 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/core/responsive/app_breakpoints.dart';
 import 'package:flutter/material.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
-import 'package:play_spot_dashboard/art_core/widgets/section_container.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text_field.dart';
+import 'package:kazmo_dashboard/art_core/widgets/section_container.dart';
 
 class WorkingHoursSection extends StatelessWidget {
   final TextEditingController opensAtController;
@@ -19,34 +21,42 @@ class WorkingHoursSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isCompact = AppBreakpoints.isMobile(context);
+
+    final opensAtField = AppTextField(
+      label: AppStrings.opensAt,
+      controller: opensAtController,
+      hintText: AppStrings.timeHint,
+      prefixIcon: Icons.access_time,
+      readOnly: true,
+      onTap: onOpensAtTap,
+    );
+
+    final closesAtField = AppTextField(
+      label: AppStrings.closesAt,
+      controller: closesAtController,
+      hintText: AppStrings.timeHint,
+      prefixIcon: Icons.access_time,
+      readOnly: true,
+      onTap: onClosesAtTap,
+    );
+
     return SectionContainer(
       title: AppStrings.schedule,
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: AppTextField(
-                label: AppStrings.opensAt,
-                controller: opensAtController,
-                hintText: AppStrings.timeHint,
-                prefixIcon: Icons.access_time,
-                readOnly: true,
-                onTap: onOpensAtTap,
-              ),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: AppTextField(
-                label: AppStrings.closesAt,
-                controller: closesAtController,
-                hintText: AppStrings.timeHint,
-                prefixIcon: Icons.access_time,
-                readOnly: true,
-                onTap: onClosesAtTap,
-              ),
-            ),
-          ],
-        ),
+        if (isCompact) ...[
+          opensAtField,
+          const SizedBox(height: AppSpacingTokens.s16),
+          closesAtField,
+        ] else ...[
+          Row(
+            children: [
+              Expanded(child: opensAtField),
+              const SizedBox(width: AppSpacingTokens.s16),
+              Expanded(child: closesAtField),
+            ],
+          ),
+        ],
       ],
     );
   }

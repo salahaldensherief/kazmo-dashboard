@@ -1,8 +1,9 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:uuid/uuid.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../../../../art_core/widgets/app_dialog.dart';
 import '../../domain/entities/tournament_entity.dart';
@@ -57,7 +58,7 @@ class _TournamentPrizesDialogState extends State<TournamentPrizesDialog> {
             id: 'temp_reward_1_2',
             prizeId: 'temp_1',
             type: TournamentPrizeType.cash,
-            titleAr: 'جائزة مالية',
+            titleAr: 'جائزة نقدية',
             titleEn: 'Cash Prize',
             value: pool > 0 ? pool * 0.6 : 500,
             currency: 'EGP',
@@ -89,7 +90,7 @@ class _TournamentPrizesDialogState extends State<TournamentPrizesDialog> {
             id: 'temp_reward_3_1',
             prizeId: 'temp_3',
             type: TournamentPrizeType.points,
-            titleAr: 'نقاط مكافأة',
+            titleAr: 'نقاط إضافية',
             titleEn: 'Bonus Points',
             value: 500,
           ),
@@ -112,7 +113,7 @@ class _TournamentPrizesDialogState extends State<TournamentPrizesDialog> {
               id: 'temp_reward_${const Uuid().v4()}',
               prizeId: tempId,
               type: TournamentPrizeType.points,
-              titleAr: 'نقاط مكافأة',
+              titleAr: 'نقاط إضافية',
               titleEn: 'Bonus Points',
               value: 100,
             ),
@@ -156,7 +157,11 @@ class _TournamentPrizesDialogState extends State<TournamentPrizesDialog> {
     });
   }
 
-  void _updateReward(int placementIndex, int rewardIndex, TournamentPrizeRewardEntity updatedReward) {
+  void _updateReward(
+    int placementIndex,
+    int rewardIndex,
+    TournamentPrizeRewardEntity updatedReward,
+  ) {
     setState(() {
       final prize = _prizes[placementIndex];
       final updatedRewards = [...prize.rewards];
@@ -174,9 +179,15 @@ class _TournamentPrizesDialogState extends State<TournamentPrizesDialog> {
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
+    final displayTitle = widget.tournament.localizedTitle(isArabic);
+    final dialogTitle = displayTitle.isNotEmpty
+        ? '${AppStrings.managePrizes} - $displayTitle'
+        : AppStrings.managePrizes;
     return AppDialog(
-      title: '${AppStrings.managePrizes} - ${widget.tournament.title}',
-      width: 800.w,
+      title: dialogTitle,
+      width: 820.w,
       actions: [
         AppButton(
           text: AppStrings.cancel,
@@ -192,57 +203,56 @@ class _TournamentPrizesDialogState extends State<TournamentPrizesDialog> {
       ],
       child: Form(
         key: _formKey,
-        child: SizedBox(
-          height: 550.h,
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      AppStrings.tournamentPrizes,
-                      style: TextStyle(
-                        color: AppColors.textPrimary,
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    AppButton(
-                      text: AppStrings.addPlacement,
-                      icon: Icons.add_circle_outline,
-                      variant: AppButtonVariant.outlined,
-                      fontSize: 12.sp,
-                      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
-                      onPressed: _addPlacement,
-                    ),
-                  ],
+                Text(
+                  AppStrings.tournamentPrizes,
+                  style: TextStyle(
+                    color: AppColorTokens.of(context).ink,
+                    fontSize: 16.sp,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
-                SizedBox(height: 16.h),
-                ListView.builder(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemCount: _prizes.length,
-                  itemBuilder: (context, placementIndex) {
-                    final prize = _prizes[placementIndex];
-                    return TournamentPlacementCard(
-                      key: ValueKey(prize.id),
-                      prize: prize,
-                      placementIndex: placementIndex,
-                      canDeletePlacement: _prizes.length > 1,
-                      onAddReward: () => _addReward(placementIndex),
-                      onRemovePlacement: () => _removePlacement(placementIndex),
-                      onUpdateReward: (rewardIdx, updated) =>
-                          _updateReward(placementIndex, rewardIdx, updated),
-                      onRemoveReward: (rewardIdx) =>
-                          _removeReward(placementIndex, rewardIdx),
-                    );
-                  },
+                AppButton(
+                  text: AppStrings.addPlacement,
+                  icon: Icons.add_circle_outline,
+                  variant: AppButtonVariant.outlined,
+                  fontSize: 12.sp,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 10.w,
+                    vertical: 6.h,
+                  ),
+                  onPressed: _addPlacement,
                 ),
               ],
             ),
-          ),
+            SizedBox(height: 16.h),
+            ListView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: _prizes.length,
+              itemBuilder: (context, placementIndex) {
+                final prize = _prizes[placementIndex];
+                return TournamentPlacementCard(
+                  key: ValueKey(prize.id),
+                  prize: prize,
+                  placementIndex: placementIndex,
+                  canDeletePlacement: _prizes.length > 1,
+                  onAddReward: () => _addReward(placementIndex),
+                  onRemovePlacement: () => _removePlacement(placementIndex),
+                  onUpdateReward: (rewardIdx, updated) =>
+                      _updateReward(placementIndex, rewardIdx, updated),
+                  onRemoveReward: (rewardIdx) =>
+                      _removeReward(placementIndex, rewardIdx),
+                );
+              },
+            ),
+          ],
         ),
       ),
     );

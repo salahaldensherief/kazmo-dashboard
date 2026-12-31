@@ -1,38 +1,45 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
-import 'package:play_spot_dashboard/core/utils/paginated_result.dart';
-import 'package:play_spot_dashboard/features/reviews/domain/entities/lounge_review_entity.dart';
-import 'package:play_spot_dashboard/features/reviews/domain/repositories/reviews_repository.dart';
-import 'package:play_spot_dashboard/features/reviews/domain/usecases/watch_lounge_reviews_usecase.dart';
-import 'package:play_spot_dashboard/features/reviews/presentation/reviews_cubit.dart';
-import 'package:play_spot_dashboard/features/reviews/presentation/reviews_state.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/core/utils/paginated_result.dart';
+import 'package:kazmo_dashboard/features/reviews/domain/entities/lounge_review_entity.dart';
+import 'package:kazmo_dashboard/features/reviews/domain/repositories/reviews_repository.dart';
+import 'package:kazmo_dashboard/features/reviews/domain/usecases/watch_lounge_reviews_usecase.dart';
+import 'package:kazmo_dashboard/features/reviews/presentation/reviews_cubit.dart';
+import 'package:kazmo_dashboard/features/reviews/presentation/reviews_state.dart';
 
 class FakeReviewsRepository implements ReviewsRepository {
   List<LoungeReviewEntity> reviewsToEmit = [];
 
   @override
-  Stream<List<LoungeReviewEntity>> watchLoungeReviews({required String loungeId}) {
+  Stream<List<LoungeReviewEntity>> watchLoungeReviews({
+    required String loungeId,
+  }) {
     return Stream.value(reviewsToEmit);
   }
 
   @override
-  Future<Either<Failure, List<LoungeReviewEntity>>> getLoungeReviews({required String loungeId}) async {
+  Future<Either<Failure, List<LoungeReviewEntity>>> getLoungeReviews({
+    required String loungeId,
+  }) async {
     return Right(reviewsToEmit);
   }
 
   @override
-  Future<Either<Failure, PaginatedResult<LoungeReviewEntity>>> getLoungeReviewsPage({
+  Future<Either<Failure, PaginatedResult<LoungeReviewEntity>>>
+  getLoungeReviewsPage({
     required String loungeId,
     int page = 1,
     int pageSize = 20,
   }) async {
-    return Right(PaginatedResult<LoungeReviewEntity>(
-      items: reviewsToEmit,
-      totalCount: reviewsToEmit.length,
-      page: page,
-      pageSize: pageSize,
-    ));
+    return Right(
+      PaginatedResult<LoungeReviewEntity>(
+        items: reviewsToEmit,
+        totalCount: reviewsToEmit.length,
+        page: page,
+        pageSize: pageSize,
+      ),
+    );
   }
 }
 
@@ -52,6 +59,30 @@ void main() {
       cubit.close();
     });
 
+    test(
+      'switching branches clears old ratings before new data arrives',
+      () async {
+        repository.reviewsToEmit = [
+          LoungeReviewEntity(
+            id: 'r',
+            loungeId: 'a',
+            rating: 4,
+            comment: 'ok',
+            createdAt: DateTime(2026),
+          ),
+        ];
+        cubit.startWatchingReviews(loungeId: 'a');
+        await Future<void>.delayed(Duration.zero);
+        expect(cubit.state.averageRating, 4);
+        repository.reviewsToEmit = [];
+        cubit.startWatchingReviews(loungeId: 'b');
+        expect(cubit.state.reviews, isEmpty);
+        expect(cubit.state.averageRating, 0);
+        cubit.clearReviews();
+        await Future<void>.delayed(Duration.zero);
+        expect(cubit.state, const ReviewsState());
+      },
+    );
     test('Initial state should be ReviewsStatus.initial', () {
       expect(cubit.state.status, ReviewsStatus.initial);
       expect(cubit.state.reviews, isEmpty);

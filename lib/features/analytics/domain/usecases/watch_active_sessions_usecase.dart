@@ -1,5 +1,5 @@
-import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
-import 'package:play_spot_dashboard/features/analytics/domain/repositories/dashboard_repository.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/entities/booking.dart';
+import 'package:kazmo_dashboard/features/analytics/domain/repositories/dashboard_repository.dart';
 
 class WatchActiveSessionsUseCase {
   final DashboardRepository repository;

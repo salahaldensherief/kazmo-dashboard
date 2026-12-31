@@ -1,121 +1,179 @@
+import 'package:kazmo_dashboard/core/utils/operational_branch.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:play_spot_dashboard/core/router/router_keys.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/widgets/add_booking_dialog.dart';
-import 'package:play_spot_dashboard/features/users/presentation/widgets/add_lounge_admin_dialog.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
+import 'package:kazmo_dashboard/core/router/router_keys.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/widgets/add_booking_dialog.dart';
 import 'action_button.dart';
 
 class QuickActionsCard extends StatelessWidget {
   final bool isSuperAdmin;
 
-  const QuickActionsCard({
-    super.key,
-    this.isSuperAdmin = false,
-  });
+  const QuickActionsCard({super.key, this.isSuperAdmin = false});
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
+    final colors = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
+    final actions = isSuperAdmin
+        ? _buildSuperAdminActions(context, colors)
+        : _buildLoungeOwnerActions(context, colors);
+
     return Container(
-      padding: EdgeInsets.all(20.r),
+      padding: const EdgeInsets.all(AppSpacingTokens.s16),
       decoration: BoxDecoration(
-        color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: AppColors.borderDefault),
+        color: colors.surface,
+        borderRadius: AppRadiusTokens.cardBorderRadius,
+        border: Border.all(color: colors.border),
+        boxShadow: colors.cardShadow,
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            AppStrings.quickActions,
-            style: TextStyle(
-              color: AppColors.textPrimary,
-              fontSize: 18.sp,
-              fontWeight: FontWeight.bold,
-            ),
+          Row(
+            children: [
+              Container(
+                width: 32,
+                height: 32,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: colors.accentSoft,
+                  borderRadius: BorderRadius.circular(9),
+                  border: Border.all(color: colors.accentBorder),
+                ),
+                child: Icon(
+                  Icons.bolt_rounded,
+                  color: colors.accentInk,
+                  size: 17,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  AppStrings.quickActions,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTypographyTokens.title(
+                    color: colors.ink,
+                    isArabic: isArabic,
+                  ).copyWith(fontSize: 16),
+                ),
+              ),
+            ],
           ),
-          SizedBox(height: 20.h),
-          Wrap(
-            spacing: 12.w,
-            runSpacing: 12.h,
-            children: isSuperAdmin ? _buildSuperAdminActions(context) : _buildLoungeOwnerActions(context),
+          const SizedBox(height: AppSpacingTokens.s12),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final cols = constraints.maxWidth >= 320 ? 2 : 1;
+              const gap = 10.0;
+              final tileWidth =
+                  (constraints.maxWidth - (cols - 1) * gap) / cols;
+              return Wrap(
+                spacing: gap,
+                runSpacing: gap,
+                children: [
+                  for (var i = 0; i < actions.length; i++)
+                    SizedBox(
+                      width:
+                          (cols == 2 &&
+                              actions.length.isOdd &&
+                              i == actions.length - 1)
+                          ? constraints.maxWidth
+                          : tileWidth,
+                      child: actions[i],
+                    ),
+                ],
+              );
+            },
           ),
         ],
       ),
     );
   }
 
-  List<Widget> _buildSuperAdminActions(BuildContext context) {
+  List<Widget> _buildSuperAdminActions(
+    BuildContext context,
+    AppColorTokens colors,
+  ) {
     return [
       ActionButton(
         icon: Icons.add_business_outlined,
         label: AppStrings.addLounge,
-        color: AppColors.neonPurple,
-        onTap: () {
-          showDialog(
-            context: context,
-            builder: (context) => const AddLoungeAdminDialog(),
-          );
-        },
+        color: colors.purple,
+        onTap: () => context.push(RouterKeys.superAdminLounges),
       ),
       ActionButton(
         icon: Icons.category_outlined,
         label: AppStrings.categories,
-        color: AppColors.neonBlue,
+        color: colors.accent,
         onTap: () => context.push(RouterKeys.superAdminCategories),
       ),
       ActionButton(
         icon: Icons.people_outline,
         label: AppStrings.roleLabel,
-        color: AppColors.neonCyan,
+        color: colors.cyan,
         onTap: () => context.push(RouterKeys.superAdminUsers),
       ),
       ActionButton(
         icon: Icons.payments_outlined,
         label: AppStrings.payouts,
-        color: AppColors.neonGreen,
+        color: colors.success,
         onTap: () => context.push(RouterKeys.superAdminPayouts),
       ),
     ];
   }
 
-  List<Widget> _buildLoungeOwnerActions(BuildContext context) {
+  List<Widget> _buildLoungeOwnerActions(
+    BuildContext context,
+    AppColorTokens colors,
+  ) {
+    final branch = context.operationalLoungeId(watch: true);
+    final guard = branch == null
+        ? null
+        : BranchOperationGuard.capture(context, branch);
+    final canCreate =
+        guard != null &&
+        (guard.allows('bookings.manage') || guard.allows('bookings_create'));
     return [
+      if (canCreate)
+        ActionButton(
+          icon: Icons.add_circle_outline_rounded,
+          label: AppStrings.newBooking,
+          color: colors.accent,
+          onTap: () {
+            final loungeId = context.operationalLoungeId();
+            if (loungeId != null) {
+              showDialog(
+                context: context,
+                useRootNavigator: false,
+                builder: (context) => AddBookingDialog(loungeId: loungeId),
+              );
+            }
+          },
+        ),
       ActionButton(
-        icon: Icons.add_circle_outline,
-        label: AppStrings.newBooking,
-        color: AppColors.neonBlue,
-        onTap: () {
-          final loungeId = context.read<LoginCubit>().state.user?.loungeId;
-          if (loungeId != null) {
-            showDialog(
-              context: context,
-              builder: (context) => AddBookingDialog(loungeId: loungeId),
-            );
-          }
-        },
-      ),
-      ActionButton(
-        icon: Icons.fastfood_outlined,
-        label: AppStrings.extras,
-        color: AppColors.neonPurple,
-        onTap: () => context.push(RouterKeys.loungeAdminExtras),
+        icon: Icons.live_tv_rounded,
+        label: AppStrings.bookings,
+        color: colors.cyan,
+        onTap: () => context.push(RouterKeys.loungeAdminLiveOps),
       ),
       ActionButton(
         icon: Icons.meeting_room_outlined,
         label: AppStrings.rooms,
-        color: AppColors.neonGreen,
+        color: colors.success,
         onTap: () => context.push(RouterKeys.loungeAdminRooms),
       ),
       ActionButton(
-        icon: Icons.live_tv_outlined,
-        label: AppStrings.bookings,
-        color: AppColors.neonCyan,
-        onTap: () => context.push(RouterKeys.loungeAdminLiveOps),
+        icon: Icons.fastfood_outlined,
+        label: AppStrings.extras,
+        color: colors.purple,
+        onTap: () => context.push(RouterKeys.loungeAdminExtras),
       ),
     ];
   }

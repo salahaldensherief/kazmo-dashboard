@@ -1,4 +1,5 @@
-import 'package:play_spot_dashboard/core/utils/app_logger.dart';
+import '../../../../../core/services/lounge_staff_provisioner.dart';
+import 'package:kazmo_dashboard/core/utils/app_logger.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../models/staff_model.dart';
 import '../../models/staff_params.dart';
@@ -45,7 +46,7 @@ class StaffRemoteSourceImpl implements StaffRemoteSource {
           return staffMap.values.toList();
         }
       }
-    } catch (e) {
+    } on Object catch (e) {
       AppLogger.warning('RPC get_lounge_staff error ($e)');
     }
 
@@ -86,7 +87,7 @@ class StaffRemoteSourceImpl implements StaffRemoteSource {
           staffMap[id] = model;
         }
       }
-    } catch (e) {
+    } on Object catch (e) {
       AppLogger.warning('lounge_staff join query error ($e)');
     }
 
@@ -108,7 +109,7 @@ class StaffRemoteSourceImpl implements StaffRemoteSource {
             staffMap[model.id] = model;
           }
         }
-      } catch (e) {
+      } on Object catch (e) {
         AppLogger.warning('profiles query error ($e)');
       }
     }
@@ -127,17 +128,14 @@ class StaffRemoteSourceImpl implements StaffRemoteSource {
     }
 
     AppLogger.info('Adding staff member via create-lounge-staff Edge Function');
-    await _supabase.functions.invoke(
-      'create-lounge-staff',
-      body: {
-        'full_name': params.name.trim(),
-        'email': params.email.trim().toLowerCase(),
-        'phone': params.phone.trim(),
-        'password': params.password,
-        'role': roleClean,
-        'lounge_id': params.loungeId.trim(),
-      },
-    );
+    await LoungeStaffProvisioner(_supabase).create({
+      'full_name': params.name.trim(),
+      'email': params.email.trim().toLowerCase(),
+      'phone': params.phone.trim(),
+      'password': params.password,
+      'role': roleClean,
+      'lounge_id': params.loungeId.trim(),
+    });
     AppLogger.info('create-lounge-staff Edge Function executed successfully');
   }
 

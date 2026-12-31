@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text.dart';
 
 class ActivityItem extends StatelessWidget {
   final String user;
@@ -23,6 +23,7 @@ class ActivityItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColorTokens.of(context);
     return Padding(
       padding: EdgeInsets.only(bottom: 20.h),
       child: Row(
@@ -42,25 +43,28 @@ class ActivityItem extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 RichText(
+                  textScaler: MediaQuery.textScalerOf(context),
                   text: TextSpan(
                     style: TextStyle(
-                      color: AppColors.textSecondary,
-                      fontSize: 13.sp,
-                      fontFamily: 'Inter',
+                      color: colors.inkSecondary,
+                      fontSize: 14,
+                      fontFamily: Theme.of(
+                        context,
+                      ).textTheme.bodyMedium?.fontFamily,
                     ),
                     children: [
                       TextSpan(
                         text: user,
-                        style: const TextStyle(
-                          color: AppColors.textPrimary,
+                        style: TextStyle(
+                          color: colors.ink,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                       TextSpan(text: ' $action '),
                       TextSpan(
                         text: target,
-                        style: const TextStyle(
-                          color: AppColors.textPrimary,
+                        style: TextStyle(
+                          color: colors.ink,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -68,11 +72,7 @@ class ActivityItem extends StatelessWidget {
                   ),
                 ),
                 SizedBox(height: 4.h),
-                AppText.body(
-                  time,
-                  color: AppColors.textMuted,
-                  fontSize: 11.sp,
-                ),
+                AppText.body(time, color: colors.inkMuted, fontSize: 11.sp),
               ],
             ),
           ),

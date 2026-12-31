@@ -1,7 +1,8 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 
 class TournamentDisputesAlertBanner extends StatelessWidget {
@@ -20,18 +21,23 @@ class TournamentDisputesAlertBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
     if (disputedCount <= 0) return const SizedBox.shrink();
 
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: AppColors.danger.withAlpha(25),
+        color: AppColorTokens.of(context).danger.withAlpha(25),
         borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: AppColors.danger, width: 2),
+        border: Border.all(color: AppColorTokens.of(context).danger, width: 2),
       ),
       child: Row(
         children: [
-          const Icon(Icons.warning_amber_rounded, color: AppColors.danger, size: 28),
+          Icon(
+            Icons.warning_amber_rounded,
+            color: AppColorTokens.of(context).danger,
+            size: 28,
+          ),
           SizedBox(width: 12.w),
           Expanded(
             child: Column(
@@ -40,7 +46,7 @@ class TournamentDisputesAlertBanner extends StatelessWidget {
                 Text(
                   '${AppStrings.disputesRoom}: $disputedCount ${AppStrings.pendingRequests}',
                   style: TextStyle(
-                    color: AppColors.danger,
+                    color: AppColorTokens.of(context).danger,
                     fontSize: 16.sp,
                     fontWeight: FontWeight.bold,
                   ),
@@ -48,14 +54,17 @@ class TournamentDisputesAlertBanner extends StatelessWidget {
                 SizedBox(height: 2.h),
                 Text(
                   '${AppStrings.resolveDispute} $player1Name vs $player2Name',
-                  style: TextStyle(color: AppColors.textPrimary, fontSize: 13.sp),
+                  style: TextStyle(
+                    color: AppColorTokens.of(context).ink,
+                    fontSize: 13.sp,
+                  ),
                 ),
               ],
             ),
           ),
           AppButton(
             text: AppStrings.resolveDispute,
-            backgroundColor: AppColors.danger,
+            backgroundColor: AppColorTokens.of(context).danger,
             onPressed: onResolve,
           ),
         ],

@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 import 'package:dartz/dartz.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
 import '../../../../core/utils/paginated_result.dart';
 import '../entities/promo_entity.dart';
 import '../entities/notification_entity.dart';
@@ -13,6 +13,7 @@ abstract class MarketingRepository {
   Future<Either<Failure, void>> createPromotion(PromoEntity promo);
   Future<Either<Failure, void>> updatePromotion(PromoEntity promo);
   Future<Either<Failure, void>> deletePromotion(String id);
+  Future<Either<Failure, void>> resharePromotion(String id);
   Future<Either<Failure, String>> uploadPromoPoster(
     Uint8List fileBytes,
     String fileName,

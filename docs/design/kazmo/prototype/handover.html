@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAZMO — ملخص تسليم الوردية</title>
+<link rel="stylesheet" href="styles.css">
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search);
+    var theme = p.get('theme') === 'light' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = theme;
+    window.addEventListener('DOMContentLoaded', function () {
+      var f = document.getElementById('behind');
+      if (f) f.src = 'live-ops.html?theme=' + theme + '&state=noshift';
+    });
+  })();
+</script>
+</head>
+<body>
+<script src="icons.js"></script>
+
+<iframe class="behind ib-behind" id="behind" title="" aria-hidden="true"></iframe>
+<div class="scrim ib-scrim"></div>
+
+<aside class="close-sheet" role="dialog" aria-label="ملخص تسليم الوردية">
+  <div class="sheet-head">
+    <div class="title-wrap">
+      <div class="kicker">فرع المعادي · الأربعاء <span class="num">16</span> ديسمبر · أحمد محمود</div>
+      <h1>ملخص تسليم الوردية</h1>
+    </div>
+    <button class="iconbtn outline" aria-label="إغلاق"><svg class="i sm"><use href="#i-x"/></svg></button>
+  </div>
+
+  <div class="close-body">
+    <div class="row">
+      <span class="tag ok"><svg class="i"><use href="#i-check"/></svg> تم إغلاق الوردية <span class="num">11:46</span> م</span>
+      <span class="tag"><svg class="i"><use href="#i-lock"/></svg> إغلاق أعمى · اتكشف بعد الإغلاق</span>
+    </div>
+
+    <!-- the revealed drawer difference -->
+    <div class="hero-diff">
+      <span class="k">ملخص الدرج</span>
+      <div class="between">
+        <span class="t-cap muted">المتوقع في الدرج (من الخادم)</span>
+        <b class="t-title"><span class="money"><span class="num">615.00</span><span class="cur">ج.م</span></span></b>
+      </div>
+      <div class="between">
+        <span class="t-cap muted">الكاش المعدود في الدرج</span>
+        <b class="t-title"><span class="money"><span class="num">608.00</span><span class="cur">ج.م</span></span></b>
+      </div>
+      <div class="between" style="border-top:1px solid var(--border);padding-top:8px;margin-top:4px">
+        <span class="t-cap muted">الفرق · <b class="danger">عجز</b></span>
+        <span class="var"><span class="money"><span class="num">7.00</span><span class="cur">ج.م</span></span></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <svg class="i sm"><use href="#i-cash"/></svg>
+        <h2>تحصيلات الوردية النقدية</h2>
+        <div class="right"><span class="tag ok"><svg class="i"><use href="#i-check"/></svg> 2 جلسة</span></div>
+      </div>
+      <div class="hsum">
+        <span><b style="font-size:12.5px;display:block">غرفة 3 — PS5 · كريم السيد</b><span class="t-cap muted">11:44 م · نقد كامل</span></span>
+        <b><span class="money"><span class="num">330.00</span><span class="cur">ج.م</span></span></b>
+      </div>
+      <div class="hsum">
+        <span><b style="font-size:12.5px;display:block">غرفة 2 — PS5 · يوسف عمرو</b><span class="t-cap muted">11:43 م · نقد كامل</span></span>
+        <b><span class="money"><span class="num">285.00</span><span class="cur">ج.م</span></span></b>
+      </div>
+      <div class="hsum"><span>الإجمالي المحصّل نقداً</span><b><span class="money"><span class="num">615.00</span><span class="cur">ج.م</span></span></b></div>
+      <div class="hsum"><span>مصروفات الوردية</span><b><span class="money"><span class="num">0.00</span><span class="cur">ج.م</span></span></b></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <svg class="i sm"><use href="#i-transfer"/></svg>
+        <h2>معلّق ومش داخل درج النقد</h2>
+        <div class="right"><span class="tag warn">5 عناصر</span></div>
+      </div>
+      <div class="kv"><span class="k">طلبات خدمة لسه معلّقة</span><span class="v"><span class="num">3</span></span></div>
+      <div class="kv"><span class="k">تحويلات بانتظار المراجعة</span><span class="v"><span class="num">2</span> · <span class="money"><span class="num">360.00</span><span class="cur">ج.م</span></span></span></div>
+      <div class="note"><svg class="i"><use href="#i-info"/></svg><span>الطلبات والتحويلات المعلّقة بتتصرّف من مركز الخدمة أو المدير — مش من الدرج.</span></div>
+    </div>
+
+    <div class="note">
+      <svg class="i"><use href="#i-shield"/></svg>
+      <span>فرق العجز اتسجّل باسمك في سجل التدقيق مع ملخص الوردية. بلّغ المدير المسؤول قبل تسليم الدرج — العجز مش بيتصلّح لوحده.</span>
+    </div>
+    <div class="note">
+      <svg class="i"><use href="#i-lock"/></svg>
+      <span>الوردية اتقفلت: مش هتقدر تحصّل أو تقبل طلبات لحد ما تفتح وردية جديدة.</span>
+    </div>
+  </div>
+
+  <footer class="sheet-foot">
+    <div class="foot-row">
+      <button class="btn btn-primary lg grow"><svg class="i sm"><use href="#i-print"/></svg> طباعة ملخص التسليم</button>
+      <button class="btn lg"><svg class="i sm"><use href="#i-pulse"/></svg> الوردية</button>
+    </div>
+    <div class="foot-row">
+      <span class="foot-meta"><svg class="i xs"><use href="#i-check"/></svg> الملخص محفوظ في سجل الورديات باسم أحمد محمود</span>
+    </div>
+  </footer>
+</aside>
+</body>
+</html>

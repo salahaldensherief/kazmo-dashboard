@@ -1,14 +1,14 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/core/utils/app_logger.dart';
-import 'package:play_spot_dashboard/features/auth/domain/entities/user_entity.dart';
-import 'package:play_spot_dashboard/features/staff/data/models/staff_params.dart';
-import 'package:play_spot_dashboard/features/staff/domain/usecases/add_staff_member_usecase.dart';
-import 'package:play_spot_dashboard/features/staff/domain/usecases/delete_staff_usecase.dart';
-import 'package:play_spot_dashboard/features/staff/domain/usecases/get_lounge_staff_usecase.dart';
-import 'package:play_spot_dashboard/features/staff/domain/usecases/update_staff_member_usecase.dart';
-import 'package:play_spot_dashboard/features/staff/domain/usecases/update_staff_status_usecase.dart';
-import 'package:play_spot_dashboard/features/staff/presentation/staff_management/staff_state.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/core/utils/app_logger.dart';
+import 'package:kazmo_dashboard/features/auth/domain/entities/user_entity.dart';
+import 'package:kazmo_dashboard/features/staff/data/models/staff_params.dart';
+import 'package:kazmo_dashboard/features/staff/domain/usecases/add_staff_member_usecase.dart';
+import 'package:kazmo_dashboard/features/staff/domain/usecases/delete_staff_usecase.dart';
+import 'package:kazmo_dashboard/features/staff/domain/usecases/get_lounge_staff_usecase.dart';
+import 'package:kazmo_dashboard/features/staff/domain/usecases/update_staff_member_usecase.dart';
+import 'package:kazmo_dashboard/features/staff/domain/usecases/update_staff_status_usecase.dart';
+import 'package:kazmo_dashboard/features/staff/presentation/staff_management/staff_state.dart';
 
 class StaffCubit extends Cubit<StaffState> {
   final GetLoungeStaffUseCase _getLoungeStaffUseCase;
@@ -23,60 +23,99 @@ class StaffCubit extends Cubit<StaffState> {
     required UpdateStaffMemberUseCase updateStaffMemberUseCase,
     required UpdateStaffStatusUseCase updateStaffStatusUseCase,
     required DeleteStaffUseCase deleteStaffUseCase,
-  })  : _getLoungeStaffUseCase = getLoungeStaffUseCase,
-        _addStaffMemberUseCase = addStaffMemberUseCase,
-        _updateStaffMemberUseCase = updateStaffMemberUseCase,
-        _updateStaffStatusUseCase = updateStaffStatusUseCase,
-        _deleteStaffUseCase = deleteStaffUseCase,
-        super(StaffState.init());
+  }) : _getLoungeStaffUseCase = getLoungeStaffUseCase,
+       _addStaffMemberUseCase = addStaffMemberUseCase,
+       _updateStaffMemberUseCase = updateStaffMemberUseCase,
+       _updateStaffStatusUseCase = updateStaffStatusUseCase,
+       _deleteStaffUseCase = deleteStaffUseCase,
+       super(StaffState.init());
+
+  String? _loungeId;
+  int _scope = 0;
+  int _request = 0;
 
   Future<void> fetchStaff(String loungeId) async {
+    if (isClosed) return;
     final cleanLoungeId = loungeId.trim();
+    final request = ++_request;
+    if (cleanLoungeId != _loungeId) {
+      _scope++;
+      _loungeId = cleanLoungeId;
+      emit(StaffState.init());
+    }
     if (cleanLoungeId.isEmpty) {
-      AppLogger.debug('StaffCubit: fetchStaff skipped because loungeId is empty');
+      AppLogger.debug(
+        'StaffCubit: fetchStaff skipped because loungeId is empty',
+      );
       return;
     }
-    
-    AppLogger.debug('StaffCubit: fetchStaff started for loungeId: $cleanLoungeId');
+
+    AppLogger.debug(
+      'StaffCubit: fetchStaff started for loungeId: $cleanLoungeId',
+    );
     emit(state.copyWith(status: StaffStatus.loading));
+    final scope = _scope;
     final result = await _getLoungeStaffUseCase(cleanLoungeId);
-    
-    if (isClosed) return;
+
+    if (isClosed || scope != _scope || request != _request) return;
 
     result.fold(
       (failure) {
         AppLogger.warning('StaffCubit: fetchStaff failed: ${failure.message}');
-        emit(state.copyWith(status: StaffStatus.failure, errorMessage: failure.message));
+        emit(
+          state.copyWith(
+            status: StaffStatus.failure,
+            errorMessage: failure.message,
+          ),
+        );
       },
       (staff) {
-        AppLogger.info('StaffCubit: fetchStaff success, found ${staff.length} staff members');
+        AppLogger.info(
+          'StaffCubit: fetchStaff success, found ${staff.length} staff members',
+        );
         emit(state.copyWith(status: StaffStatus.success, staffList: staff));
       },
     );
   }
 
-  Future<void> addStaffMember(AddStaffParams params, {UserEntity? currentUser}) async {
-    if (currentUser != null && !currentUser.canManageStaff && !currentUser.isSuperAdmin) {
-      emit(state.copyWith(
-        status: StaffStatus.failure,
-        errorMessage: AppStrings.managerOverrideRequired,
-      ));
+  Future<void> addStaffMember(
+    AddStaffParams params, {
+    UserEntity? currentUser,
+  }) async {
+    if (currentUser != null &&
+        !currentUser.canManageStaff &&
+        !currentUser.isSuperAdmin) {
+      emit(
+        state.copyWith(
+          status: StaffStatus.failure,
+          errorMessage: AppStrings.managerOverrideRequired,
+        ),
+      );
       return;
     }
 
-    AppLogger.debug('StaffCubit: addStaffMember started for ${params.email}');
     emit(state.copyWith(status: StaffStatus.loading));
+    final scope = _scope;
     final result = await _addStaffMemberUseCase(params);
-    
-    if (isClosed) return;
+
+    if (isClosed || scope != _scope) return;
 
     result.fold(
       (failure) {
-        AppLogger.warning('StaffCubit: addStaffMember failed: ${failure.message}');
-        emit(state.copyWith(status: StaffStatus.failure, errorMessage: failure.message));
+        AppLogger.warning(
+          'StaffCubit: addStaffMember failed: ${failure.message}',
+        );
+        emit(
+          state.copyWith(
+            status: StaffStatus.failure,
+            errorMessage: failure.message,
+          ),
+        );
       },
       (_) {
-        AppLogger.info('StaffCubit: addStaffMember success, refetching staff list');
+        AppLogger.info(
+          'StaffCubit: addStaffMember success, refetching staff list',
+        );
         fetchStaff(params.loungeId);
       },
     );
@@ -92,28 +131,42 @@ class StaffCubit extends Cubit<StaffState> {
     String loungeId, {
     UserEntity? currentUser,
   }) async {
-    if (currentUser != null && !currentUser.canManageStaff && !currentUser.isSuperAdmin) {
-      emit(state.copyWith(
-        status: StaffStatus.failure,
-        errorMessage: AppStrings.managerOverrideRequired,
-      ));
+    if (currentUser != null &&
+        !currentUser.canManageStaff &&
+        !currentUser.isSuperAdmin) {
+      emit(
+        state.copyWith(
+          status: StaffStatus.failure,
+          errorMessage: AppStrings.managerOverrideRequired,
+        ),
+      );
       return;
     }
 
     emit(state.copyWith(status: StaffStatus.loading));
+    final scope = _scope;
     final result = await _updateStaffMemberUseCase(
       UpdateStaffParams(staffId: staffId, data: data),
     );
-    
-    if (isClosed) return;
+
+    if (isClosed || scope != _scope) return;
 
     result.fold(
       (failure) {
-        AppLogger.warning('StaffCubit: updateStaffMember failed: ${failure.message}');
-        emit(state.copyWith(status: StaffStatus.failure, errorMessage: failure.message));
+        AppLogger.warning(
+          'StaffCubit: updateStaffMember failed: ${failure.message}',
+        );
+        emit(
+          state.copyWith(
+            status: StaffStatus.failure,
+            errorMessage: failure.message,
+          ),
+        );
       },
       (_) async {
-        AppLogger.info('StaffCubit: updateStaffMember success, refreshing staff list');
+        AppLogger.info(
+          'StaffCubit: updateStaffMember success, refreshing staff list',
+        );
         await fetchStaff(loungeId);
       },
     );
@@ -125,11 +178,15 @@ class StaffCubit extends Cubit<StaffState> {
     String loungeId, {
     UserEntity? currentUser,
   }) async {
-    if (currentUser != null && !currentUser.canManageStaff && !currentUser.isSuperAdmin) {
-      emit(state.copyWith(
-        status: StaffStatus.failure,
-        errorMessage: AppStrings.managerOverrideRequired,
-      ));
+    if (currentUser != null &&
+        !currentUser.canManageStaff &&
+        !currentUser.isSuperAdmin) {
+      emit(
+        state.copyWith(
+          status: StaffStatus.failure,
+          errorMessage: AppStrings.managerOverrideRequired,
+        ),
+      );
       return;
     }
 
@@ -141,19 +198,24 @@ class StaffCubit extends Cubit<StaffState> {
     }).toList();
     emit(state.copyWith(staffList: updatedList));
 
+    final scope = _scope;
     final result = await _updateStaffStatusUseCase(
       UpdateStaffStatusParams(staffId: staffId, isActive: !currentStatus),
     );
-    if (isClosed) return;
+    if (isClosed || scope != _scope) return;
 
-    result.fold(
-      (failure) {
-        AppLogger.warning('StaffCubit: toggleStaffStatus failed: ${failure.message}');
-        emit(state.copyWith(status: StaffStatus.failure, errorMessage: failure.message));
-        fetchStaff(loungeId);
-      },
-      (_) => fetchStaff(loungeId),
-    );
+    result.fold((failure) {
+      AppLogger.warning(
+        'StaffCubit: toggleStaffStatus failed: ${failure.message}',
+      );
+      emit(
+        state.copyWith(
+          status: StaffStatus.failure,
+          errorMessage: failure.message,
+        ),
+      );
+      fetchStaff(loungeId);
+    }, (_) => fetchStaff(loungeId));
   }
 
   Future<void> deleteStaff(
@@ -161,27 +223,36 @@ class StaffCubit extends Cubit<StaffState> {
     String loungeId, {
     UserEntity? currentUser,
   }) async {
-    if (currentUser != null && !currentUser.canManageStaff && !currentUser.isSuperAdmin) {
-      emit(state.copyWith(
-        status: StaffStatus.failure,
-        errorMessage: AppStrings.managerOverrideRequired,
-      ));
+    if (currentUser != null &&
+        !currentUser.canManageStaff &&
+        !currentUser.isSuperAdmin) {
+      emit(
+        state.copyWith(
+          status: StaffStatus.failure,
+          errorMessage: AppStrings.managerOverrideRequired,
+        ),
+      );
       return;
     }
 
-    final updatedList = state.staffList.where((staff) => staff.id != staffId).toList();
+    final updatedList = state.staffList
+        .where((staff) => staff.id != staffId)
+        .toList();
     emit(state.copyWith(staffList: updatedList));
 
+    final scope = _scope;
     final result = await _deleteStaffUseCase(staffId);
-    if (isClosed) return;
+    if (isClosed || scope != _scope) return;
 
-    result.fold(
-      (failure) {
-        AppLogger.warning('StaffCubit: deleteStaff failed: ${failure.message}');
-        emit(state.copyWith(status: StaffStatus.failure, errorMessage: failure.message));
-        fetchStaff(loungeId);
-      },
-      (_) => fetchStaff(loungeId),
-    );
+    result.fold((failure) {
+      AppLogger.warning('StaffCubit: deleteStaff failed: ${failure.message}');
+      emit(
+        state.copyWith(
+          status: StaffStatus.failure,
+          errorMessage: failure.message,
+        ),
+      );
+      fetchStaff(loungeId);
+    }, (_) => fetchStaff(loungeId));
   }
 }

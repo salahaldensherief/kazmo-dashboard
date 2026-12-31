@@ -30,6 +30,10 @@ abstract class LoyaltyRemoteDataSource {
 
   Future<void> updateLevel(String id, Map<String, dynamic> data);
 
+  Future<List<({String id, String label})>> adjustmentUsers();
+
+  Future<int> verifiedPoints(String userId);
+
   Future<void> adjustUserPoints({
     required String userId,
     required int pointsDelta,

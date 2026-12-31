@@ -13,6 +13,7 @@ class NotificationMetadata extends Equatable {
   final String? userPhone;
   final String? userAvatar;
   final String? loungeId;
+  final int? requestedExtensionMinutes;
   final List<Map<String, dynamic>> items;
 
   const NotificationMetadata({
@@ -27,6 +28,7 @@ class NotificationMetadata extends Equatable {
     this.userPhone,
     this.userAvatar,
     this.loungeId,
+    this.requestedExtensionMinutes,
     this.items = const [],
   });
 
@@ -53,10 +55,24 @@ class NotificationMetadata extends Equatable {
       notes: map['notes']?.toString(),
       roomId: map['room_id']?.toString() ?? map['roomId']?.toString(),
       roomName: map['room_name']?.toString() ?? map['roomName']?.toString(),
-      userName: map['user_name']?.toString() ?? map['userName']?.toString() ?? map['full_name']?.toString(),
-      userPhone: map['user_phone']?.toString() ?? map['userPhone']?.toString() ?? map['phone']?.toString(),
-      userAvatar: map['user_avatar']?.toString() ?? map['user_avatar_url']?.toString() ?? map['avatar_url']?.toString(),
+      userName:
+          map['user_name']?.toString() ??
+          map['userName']?.toString() ??
+          map['full_name']?.toString(),
+      userPhone:
+          map['user_phone']?.toString() ??
+          map['userPhone']?.toString() ??
+          map['phone']?.toString(),
+      userAvatar:
+          map['user_avatar']?.toString() ??
+          map['user_avatar_url']?.toString() ??
+          map['avatar_url']?.toString(),
       loungeId: map['lounge_id']?.toString() ?? map['loungeId']?.toString(),
+      requestedExtensionMinutes:
+          (map['requested_extension_minutes'] as num?)?.toInt() ??
+          (map['extension_minutes'] as num?)?.toInt() ??
+          int.tryParse(map['requested_extension_minutes']?.toString() ?? '') ??
+          int.tryParse(map['extension_minutes']?.toString() ?? ''),
       items: parsedItems,
     );
   }
@@ -74,23 +90,25 @@ class NotificationMetadata extends Equatable {
       'user_phone': userPhone,
       'user_avatar': userAvatar,
       'lounge_id': loungeId,
+      'requested_extension_minutes': requestedExtensionMinutes,
       'items': items,
     };
   }
 
   @override
   List<Object?> get props => [
-        bookingId,
-        userId,
-        requestType,
-        reason,
-        notes,
-        roomId,
-        roomName,
-        userName,
-        userPhone,
-        userAvatar,
-        loungeId,
-        items,
-      ];
+    bookingId,
+    userId,
+    requestType,
+    reason,
+    notes,
+    roomId,
+    roomName,
+    userName,
+    userPhone,
+    userAvatar,
+    loungeId,
+    requestedExtensionMinutes,
+    items,
+  ];
 }

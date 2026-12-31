@@ -12,11 +12,12 @@ abstract class AudioService extends ChangeNotifier {
   Future<void> playCanteenOrderSound();
   Future<void> playServiceCallSound();
   Future<void> playReceiptVerificationSound();
+  Future<void> playSessionTimeUpAlarm();
 }
 
 class AudioServiceImpl extends ChangeNotifier implements AudioService {
   static const String _prefMuteKey = 'audio_alerts_muted';
-  
+
   late final AudioPlayer _player;
   late final AudioPlayer _urgentPlayer;
   bool _isMuted = false;
@@ -33,10 +34,10 @@ class AudioServiceImpl extends ChangeNotifier implements AudioService {
     try {
       _player.setPlayerMode(PlayerMode.mediaPlayer);
       _player.setReleaseMode(ReleaseMode.stop);
-      
+
       _urgentPlayer.setPlayerMode(PlayerMode.mediaPlayer);
       _urgentPlayer.setReleaseMode(ReleaseMode.loop);
-    } catch (e) {
+    } on Object catch (e) {
       debugPrint('AudioPlayer init error: $e');
     }
   }
@@ -46,7 +47,7 @@ class AudioServiceImpl extends ChangeNotifier implements AudioService {
       final prefs = await SharedPreferences.getInstance();
       _isMuted = prefs.getBool(_prefMuteKey) ?? false;
       notifyListeners();
-    } catch (e) {
+    } on Object catch (e) {
       debugPrint('Failed to load audio preference: $e');
     }
   }
@@ -55,7 +56,7 @@ class AudioServiceImpl extends ChangeNotifier implements AudioService {
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setBool(_prefMuteKey, muted);
-    } catch (e) {
+    } on Object catch (e) {
       debugPrint('Failed to save audio preference: $e');
     }
   }
@@ -89,13 +90,13 @@ class AudioServiceImpl extends ChangeNotifier implements AudioService {
       if (kIsWeb) {
         try {
           await _player.play(AssetSource('audio/notification.wav'));
-        } catch (_) {
+        } on Object catch (_) {
           await _player.play(UrlSource('assets/assets/audio/notification.wav'));
         }
       } else {
         await _player.play(AssetSource('audio/notification.wav'));
       }
-    } catch (e) {
+    } on Object catch (e) {
       debugPrint('Audio playback error: $e');
     }
   }
@@ -110,13 +111,15 @@ class AudioServiceImpl extends ChangeNotifier implements AudioService {
       if (kIsWeb) {
         try {
           await _urgentPlayer.play(AssetSource('audio/notification.wav'));
-        } catch (_) {
-          await _urgentPlayer.play(UrlSource('assets/assets/audio/notification.wav'));
+        } on Object catch (_) {
+          await _urgentPlayer.play(
+            UrlSource('assets/assets/audio/notification.wav'),
+          );
         }
       } else {
         await _urgentPlayer.play(AssetSource('audio/notification.wav'));
       }
-    } catch (e) {
+    } on Object catch (e) {
       _isUrgentPlaying = false;
       debugPrint('Urgent audio playback error: $e');
     }
@@ -128,7 +131,7 @@ class AudioServiceImpl extends ChangeNotifier implements AudioService {
     try {
       _isUrgentPlaying = false;
       await _urgentPlayer.stop();
-    } catch (e) {
+    } on Object catch (e) {
       debugPrint('Error stopping urgent audio: $e');
     }
   }
@@ -151,6 +154,13 @@ class AudioServiceImpl extends ChangeNotifier implements AudioService {
   Future<void> playReceiptVerificationSound() async {
     if (_isMuted) return;
     debugPrint('🔔 [AUDIO] Playing Receipt Verification chime sound');
+    await playNotificationSound();
+  }
+
+  @override
+  Future<void> playSessionTimeUpAlarm() async {
+    if (_isMuted) return;
+    debugPrint('⏰ [AUDIO] Playing Session Time-Up alarm sound');
     await playNotificationSound();
   }
 }

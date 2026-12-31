@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../../../../art_core/widgets/app_text_field.dart';
 import '../../../../art_core/widgets/custom_dropdown.dart';
@@ -22,7 +22,9 @@ class LoyaltyFiltersBar extends StatefulWidget {
 
 class _LoyaltyFiltersBarState extends State<LoyaltyFiltersBar> {
   final TextEditingController _userSearchController = TextEditingController();
-  final _userSearchDebouncer = Debouncer(delay: const Duration(milliseconds: 400));
+  final _userSearchDebouncer = Debouncer(
+    delay: const Duration(milliseconds: 400),
+  );
 
   @override
   void dispose() {
@@ -40,14 +42,14 @@ class _LoyaltyFiltersBarState extends State<LoyaltyFiltersBar> {
       builder: (context, child) {
         return Theme(
           data: ThemeData.dark().copyWith(
-            colorScheme: const ColorScheme.dark(
-              primary: AppColors.neonBlue,
-              onPrimary: AppColors.textPrimary,
-              surface: AppColors.cardBackground,
-              onSurface: AppColors.textPrimary,
+            colorScheme: ColorScheme.dark(
+              primary: AppColorTokens.of(context).accentInk,
+              onPrimary: AppColorTokens.of(context).onAccent,
+              surface: AppColorTokens.of(context).surface,
+              onSurface: AppColorTokens.of(context).ink,
             ),
           ),
-          child: child!,
+          child: child ?? const SizedBox.shrink(),
         );
       },
     );
@@ -61,8 +63,10 @@ class _LoyaltyFiltersBarState extends State<LoyaltyFiltersBar> {
     showDialog(
       context: context,
       builder: (dialogCtx) => AdjustUserPointsDialog(
+        loadUsers: cubit.adjustmentUsers,
+        loadBalance: cubit.verifiedPoints,
         onAdjust: (userId, pointsDelta, reason) {
-          cubit.adjustUserPoints(
+          return cubit.adjustUserPoints(
             userId: userId,
             pointsDelta: pointsDelta,
             reason: reason,
@@ -75,12 +79,21 @@ class _LoyaltyFiltersBarState extends State<LoyaltyFiltersBar> {
   @override
   Widget build(BuildContext context) {
     final loyaltyCubit = context.read<LoyaltyCubit>();
-    final isSuperAdmin = context.watch<LoginCubit>().state.user?.isSuperAdmin ?? false;
+    final isSuperAdmin =
+        context.watch<LoginCubit>().state.user?.isSuperAdmin ?? false;
 
     return BlocBuilder<LoyaltyCubit, LoyaltyState>(
+      buildWhen: (a, b) =>
+          a.startDate != b.startDate ||
+          a.endDate != b.endDate ||
+          a.levels != b.levels ||
+          a.selectedLevelId != b.selectedLevelId ||
+          a.selectedReferralStatus != b.selectedReferralStatus,
       builder: (context, state) {
-        final dateLabel = state.startDate != null && state.endDate != null
-            ? '${DateFormat('yyyy-MM-dd').format(state.startDate!)} - ${DateFormat('yyyy-MM-dd').format(state.endDate!)}'
+        final start = state.startDate;
+        final end = state.endDate;
+        final dateLabel = start != null && end != null
+            ? '${DateFormat('yyyy-MM-dd').format(start)} - ${DateFormat('yyyy-MM-dd').format(end)}'
             : AppStrings.filterByDate;
 
         final isArabic = context.locale.languageCode == 'ar';
@@ -88,24 +101,21 @@ class _LoyaltyFiltersBarState extends State<LoyaltyFiltersBar> {
         final levelItems = ['all', ...state.levels.map((l) => l.id)];
         final statusItems = ['all', 'completed', 'pending'];
 
-        final selectedLevel = (state.selectedLevelId != null &&
-                state.selectedLevelId!.isNotEmpty &&
-                levelItems.contains(state.selectedLevelId))
-            ? state.selectedLevelId!
+        final selectedLevel = levelItems.contains(state.selectedLevelId)
+            ? (state.selectedLevelId ?? "all")
             : 'all';
 
-        final selectedStatus = (state.selectedReferralStatus != null &&
-                state.selectedReferralStatus!.isNotEmpty &&
-                statusItems.contains(state.selectedReferralStatus))
-            ? state.selectedReferralStatus!
+        final selectedStatus =
+            statusItems.contains(state.selectedReferralStatus)
+            ? (state.selectedReferralStatus ?? "all")
             : 'all';
 
         return Container(
           padding: EdgeInsets.all(16.r),
           decoration: BoxDecoration(
-            color: AppColors.cardBackground,
+            color: AppColorTokens.of(context).surface,
             borderRadius: BorderRadius.circular(16.r),
-            border: Border.all(color: AppColors.borderDefault),
+            border: Border.all(color: AppColorTokens.of(context).border),
           ),
           child: Wrap(
             spacing: 16.w,
@@ -120,7 +130,7 @@ class _LoyaltyFiltersBarState extends State<LoyaltyFiltersBar> {
                   Text(
                     AppStrings.filterByDate,
                     style: TextStyle(
-                      color: AppColors.textPrimary,
+                      color: AppColorTokens.of(context).ink,
                       fontSize: 14.sp,
                       fontWeight: FontWeight.w500,
                     ),
@@ -152,7 +162,9 @@ class _LoyaltyFiltersBarState extends State<LoyaltyFiltersBar> {
                     return AppStrings.all;
                   },
                   onChanged: (val) {
-                    loyaltyCubit.updateFilters(levelId: val == 'all' ? '' : val);
+                    loyaltyCubit.updateFilters(
+                      levelId: val == 'all' ? '' : val,
+                    );
                   },
                 ),
               ),
@@ -198,7 +210,10 @@ class _LoyaltyFiltersBarState extends State<LoyaltyFiltersBar> {
                   _userSearchController.clear();
                   loyaltyCubit.clearFilters();
                 },
-                icon: const Icon(Icons.filter_alt_off_outlined, color: AppColors.danger),
+                icon: Icon(
+                  Icons.filter_alt_off_outlined,
+                  color: AppColorTokens.of(context).danger,
+                ),
                 tooltip: AppStrings.resetFilters,
               ),
 
@@ -208,7 +223,8 @@ class _LoyaltyFiltersBarState extends State<LoyaltyFiltersBar> {
                   text: AppStrings.adjustUserPoints,
                   icon: Icons.edit_attributes_outlined,
                   variant: AppButtonVariant.gradient,
-                  onPressed: () => _showAdjustPointsDialog(context, loyaltyCubit),
+                  onPressed: () =>
+                      _showAdjustPointsDialog(context, loyaltyCubit),
                 ),
             ],
           ),

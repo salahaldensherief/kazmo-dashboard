@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../theme/app_colors.dart';
+import 'dart:math' as math;
 
 class AppText extends StatelessWidget {
+  final TextStyle? style;
   final String text;
   final double? fontSize;
   final FontWeight? fontWeight;
@@ -14,6 +14,7 @@ class AppText extends StatelessWidget {
 
   const AppText(
     this.text, {
+    this.style,
     super.key,
     this.fontSize,
     this.fontWeight,
@@ -29,33 +30,36 @@ class AppText extends StatelessWidget {
     super.key,
     this.fontSize,
     this.fontWeight = FontWeight.bold,
-    this.color = AppColors.textPrimary,
+    this.color,
     this.textAlign,
     this.overflow,
     this.maxLines,
-  }) : fontFamily = null;
+  }) : style = null,
+       fontFamily = null;
 
   const AppText.subHeading(
     this.text, {
     super.key,
     this.fontSize,
     this.fontWeight = FontWeight.w600,
-    this.color = AppColors.textPrimary,
+    this.color,
     this.textAlign,
     this.overflow,
     this.maxLines,
-  }) : fontFamily = null;
+  }) : style = null,
+       fontFamily = null;
 
   const AppText.body(
     this.text, {
     super.key,
     this.fontSize,
     this.fontWeight = FontWeight.normal,
-    this.color = AppColors.textSecondary,
+    this.color,
     this.textAlign,
     this.overflow,
     this.maxLines,
-  }) : fontFamily = null;
+  }) : style = null,
+       fontFamily = null;
 
   @override
   Widget build(BuildContext context) {
@@ -64,12 +68,19 @@ class AppText extends StatelessWidget {
       textAlign: textAlign,
       overflow: overflow,
       maxLines: maxLines,
-      style: TextStyle(
-        fontSize: fontSize ?? 14.sp,
-        fontWeight: fontWeight,
-        color: color ?? AppColors.textPrimary,
-        fontFamily: fontFamily,
-      ),
+      style:
+          style ??
+          TextStyle(
+            fontSize: math.max(fontSize ?? 15, 14),
+            height: 1.4,
+            fontWeight: fontWeight,
+            color:
+                color ??
+                (fontWeight == FontWeight.bold
+                    ? Theme.of(context).colorScheme.onSurface
+                    : Theme.of(context).colorScheme.onSurfaceVariant),
+            fontFamily: fontFamily,
+          ),
     );
   }
 }

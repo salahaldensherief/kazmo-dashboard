@@ -11,22 +11,27 @@ class ClientRequestsRepositoryImpl implements ClientRequestsRepository {
   ClientRequestsRepositoryImpl(this.remoteDataSource);
 
   @override
-  Stream<List<ClientRequestEntity>> watchClientRequests({required String loungeId}) {
+  Stream<List<ClientRequestEntity>> watchClientRequests({
+    required String loungeId,
+  }) {
     return remoteDataSource.watchClientRequests(loungeId: loungeId);
   }
 
   @override
-  Future<Either<Failure, List<ClientRequestEntity>>> getClientRequests({required String loungeId}) async {
+  Future<Either<Failure, List<ClientRequestEntity>>> getClientRequests({
+    required String loungeId,
+  }) async {
     try {
       final list = await remoteDataSource.getClientRequests(loungeId: loungeId);
       return Right(list);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
 
   @override
-  Future<Either<Failure, PaginatedResult<ClientRequestEntity>>> getActiveLoungeRequestsPage({
+  Future<Either<Failure, PaginatedResult<ClientRequestEntity>>>
+  getActiveLoungeRequestsPage({
     required String loungeId,
     int page = 1,
     int pageSize = 20,
@@ -38,7 +43,7 @@ class ClientRequestsRepositoryImpl implements ClientRequestsRepository {
         pageSize: pageSize,
       );
       return Right(result);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -54,7 +59,7 @@ class ClientRequestsRepositoryImpl implements ClientRequestsRepository {
         isCanteenOrder: isCanteenOrder,
       );
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }

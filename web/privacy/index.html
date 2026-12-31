@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KAZMO — سياسة الخصوصية | Privacy Policy</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #131926;
+      --border: #232c3f;
+      --ink: #f4f6fb;
+      --ink2: #9aa6be;
+      --accent: #6c63ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+    .brand { font-size: 1.4rem; font-weight: 800; letter-spacing: 0.08em; }
+    .lang-btn {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.7rem; }
+    h2 { margin: 0 0 10px; font-size: 1.15rem; color: #c7c4ff; }
+    p, li { color: var(--ink2); margin: 0 0 10px; }
+    ul { padding-inline-start: 20px; margin: 0; }
+    a { color: #9c95ff; }
+    .meta { font-size: 0.9rem; color: var(--ink2); margin-bottom: 20px; }
+    .hidden { display: none; }
+    footer { margin-top: 28px; font-size: 0.85rem; color: var(--ink2); text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">KAZMO</div>
+      <button class="lang-btn" id="toggleLang" type="button">English</button>
+    </header>
+
+    <main id="ar">
+      <h1>سياسة الخصوصية — تطبيق KAZMO</h1>
+      <p class="meta">آخر تحديث: 28 ديسمبر 2026 &middot; معرّف التطبيق: <code>com.kazmo.app</code></p>
+
+      <section class="card">
+        <h2>1. البيانات التي نجمعها</h2>
+        <ul>
+          <li><strong>بيانات الحساب:</strong> الاسم، البريد الإلكتروني، رقم الهاتف، وصورة الملف الشخصي (اختيارية) لإنشاء حسابك وإدارة حجوزاتك والتواصل معك بشأنها.</li>
+          <li><strong>الموقع الجغرافي (اختياري):</strong> يُستخدم فقط لعرض صالات الألعاب القريبة منك وحساب المسافة؛ ولا يُباع أو يُستخدم للإعلانات.</li>
+          <li><strong>بيانات الحجز والمدفوعات:</strong> تفاصيل الغرف والأوقات وصور إيصالات التحويل ورقم المحفظة المُرسِلة عند الدفع المسبق أو العربون ليتمكن كاشير الصالة من تأكيد الحجز.</li>
+          <li><strong>الإشعارات والأعطال الفنية:</strong> رمز إشعارات Firebase لإرسال تنبيهات الحجز، وسجلات الأعطال (Firebase Crashlytics) لتحسين استقرار التطبيق.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>2. كيف نستخدم بياناتك</h2>
+        <ul>
+          <li>إتمام حجوزات صالات الألعاب وتأكيد الدفع وإرسال تنبيهات حالة الحجز.</li>
+          <li>حماية الصالات والمستخدمين من الحجوزات الوهمية أو إساءة الاستخدام (بما في ذلك سجل عدم الحضور ونقاط الولاء).</li>
+          <li>تقديم الدعم الفني ومعالجة طلبات الاسترداد أو الشكاوى.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>3. عدم التتبع الإعلاني ومشاركة البيانات</h2>
+        <p>لا نبيع بياناتك الشخصية أبداً ولا نجمع معرّفات الإعلانات (Advertising ID / <code>AD_ID</code>). تتم مشاركة بيانات الحجز اللازمة فقط (مثل الاسم ورقم الهاتف وتفاصيل الحجز وإيصال التحويل) مع الصالة التي حجزت بها، بالإضافة إلى مزوّدي البنية التحتية السحابية الآمنة (Supabase و Firebase).</p>
+      </section>
+
+      <section class="card">
+        <h2>4. أمن البيانات والاحتفاظ بها وحذف الحساب</h2>
+        <p>تُنقل جميع البيانات عبر اتصال مشفّر (HTTPS/TLS). يمكنك حذف حسابك وبياناتك في أي وقت من داخل التطبيق أو عبر صفحة <a href="/delete-account/">حذف الحساب</a>. قد نحتفظ ببعض السجلات المالية المجهّلة أو المؤرشفة فقط للمدة اللازمة لتسوية المعاملات مع الصالات أو الالتزامات القانونية.</p>
+      </section>
+
+      <section class="card">
+        <h2>5. التواصل معنا</h2>
+        <p>لأي استفسار يتعلق بالخصوصية أو بياناتك، تواصل معنا عبر قسم <strong>المساعدة والدعم</strong> داخل تطبيق KAZMO أو عبر البريد الإلكتروني الرسمي للدعم: <a href="mailto:support@kazmo.app">support@kazmo.app</a>.</p>
+      </section>
+    </main>
+
+    <main id="en" class="hidden" dir="ltr">
+      <h1>Privacy Policy — KAZMO</h1>
+      <p class="meta">Last updated: December 28, 2026 &middot; Android Package: <code>com.kazmo.app</code></p>
+
+      <section class="card">
+        <h2>1. Information We Collect</h2>
+        <ul>
+          <li><strong>Account Information:</strong> Name, email address, phone number, and optional profile photo to create your account and manage bookings.</li>
+          <li><strong>Location (Optional):</strong> Used solely to show nearby gaming lounges and distances. Never sold or used for ad targeting.</li>
+          <li><strong>Booking &amp; Transfer Details:</strong> Selected rooms, schedule, and uploaded transfer receipts / sender wallet number when paying a deposit so the lounge cashier can verify payment.</li>
+          <li><strong>Notifications &amp; Diagnostics:</strong> Firebase Cloud Messaging tokens for booking updates and Firebase Crashlytics diagnostics to fix crashes.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>2. How We Use Information</h2>
+        <ul>
+          <li>Process room reservations, payment verification, and booking reminders.</li>
+          <li>Prevent spam/no-show abuse and manage lounge loyalty points and credits.</li>
+          <li>Provide customer support and resolve refund or booking disputes.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>3. No Advertising Tracking &amp; Limited Sharing</h2>
+        <p>KAZMO never sells personal data and explicitly removes Android Advertising ID (<code>AD_ID</code>) permissions. Relevant booking details (name, phone number, reservation info, and transfer receipt) are shared only with the gaming lounge you book, alongside secure cloud infrastructure providers (Supabase and Firebase).</p>
+      </section>
+
+      <section class="card">
+        <h2>4. Security, Retention &amp; Account Deletion</h2>
+        <p>All traffic is encrypted in transit (HTTPS/TLS). You can permanently delete your account at any time inside the app or via our <a href="/delete-account/">Account Deletion page</a>. Limited financial ledger records may be retained only where needed for lounge settlement or legal compliance.</p>
+      </section>
+
+      <section class="card">
+        <h2>5. Contact Us</h2>
+        <p>For privacy questions or data requests, reach us through <strong>Help &amp; Support</strong> inside the KAZMO app or email <a href="mailto:support@kazmo.app">support@kazmo.app</a>.</p>
+      </section>
+    </main>
+
+    <footer>&copy; 2026 KAZMO. <a href="/delete-account/">حذف الحساب / Account Deletion</a></footer>
+  </div>
+
+  <script>
+    const btn = document.getElementById('toggleLang');
+    const ar = document.getElementById('ar');
+    const en = document.getElementById('en');
+    btn.addEventListener('click', () => {
+      const showingAr = !ar.classList.contains('hidden');
+      ar.classList.toggle('hidden', showingAr);
+      en.classList.toggle('hidden', !showingAr);
+      document.documentElement.lang = showingAr ? 'en' : 'ar';
+      document.documentElement.dir = showingAr ? 'ltr' : 'rtl';
+      btn.textContent = showingAr ? 'العربية' : 'English';
+    });
+  </script>
+</body>
+</html>

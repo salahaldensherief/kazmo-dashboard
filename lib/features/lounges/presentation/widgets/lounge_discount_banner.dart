@@ -1,9 +1,12 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
-import 'package:play_spot_dashboard/features/lounges/domain/entities/lounge.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text.dart';
+import 'package:kazmo_dashboard/features/lounges/domain/entities/lounge.dart';
 
 /// Neon Lounge Promo Discount Banner
 /// Prominently displays active lounge-wide direct discounts at the top of the dashboard.
@@ -19,6 +22,7 @@ class LoungeDiscountBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
     if (lounge == null) return const SizedBox.shrink();
 
     bool hasDiscount = false;
@@ -33,28 +37,36 @@ class LoungeDiscountBanner extends StatelessWidget {
       discountPercentage = l.discountPercentage;
       titleAr = l.discountTitleAr ?? '';
       titleEn = l.discountTitleEn ?? '';
-      expiration = l.discountExpiresAt != null ? l.discountExpiresAt.toString().split(' ').first : '';
+      expiration = l.discountExpiresAt != null
+          ? l.discountExpiresAt.toString().split(' ').first
+          : '';
     } else if (lounge is Map) {
       final Map m = lounge as Map;
       hasDiscount = (m['has_discount'] ?? m['hasDiscount'] ?? false) as bool;
-      discountPercentage = (m['discount_percentage'] ?? m['discountPercentage'] ?? 0) as num;
-      titleAr = (m['discount_title_ar'] ?? m['discountTitleAr'] ?? '').toString();
-      titleEn = (m['discount_title_en'] ?? m['discountTitleEn'] ?? '').toString();
-      expiration = (m['discount_expiration'] ?? m['discountExpiration'] ?? '').toString();
+      discountPercentage =
+          (m['discount_percentage'] ?? m['discountPercentage'] ?? 0) as num;
+      titleAr = (m['discount_title_ar'] ?? m['discountTitleAr'] ?? '')
+          .toString();
+      titleEn = (m['discount_title_en'] ?? m['discountTitleEn'] ?? '')
+          .toString();
+      expiration = (m['discount_expiration'] ?? m['discountExpiration'] ?? '')
+          .toString();
     } else {
       try {
         hasDiscount = (lounge.hasDiscount ?? false) as bool;
         discountPercentage = (lounge.discountPercentage ?? 0) as num;
         titleAr = (lounge.discountTitleAr ?? '').toString();
         titleEn = (lounge.discountTitleEn ?? '').toString();
-      } catch (_) {}
+      } on Object catch (_) {}
     }
 
     if (!hasDiscount || discountPercentage <= 0) {
       return const SizedBox.shrink();
     }
 
-    final String promoTitle = titleAr.isNotEmpty ? titleAr : (titleEn.isNotEmpty ? titleEn : AppStrings.directDiscount);
+    final String promoTitle = titleAr.isNotEmpty
+        ? titleAr
+        : (titleEn.isNotEmpty ? titleEn : AppStrings.directDiscount);
 
     return Container(
       margin: EdgeInsets.only(bottom: 12.h),
@@ -62,15 +74,18 @@ class LoungeDiscountBanner extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            AppColors.warning.withValues(alpha: 0.2),
-            AppColors.neonPurple.withValues(alpha: 0.2),
+            AppColorTokens.of(context).warning.withValues(alpha: 0.2),
+            AppColorTokens.of(context).accentInk.withValues(alpha: 0.2),
           ],
         ),
         borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: AppColors.warning.withValues(alpha: 0.5), width: 1.2),
+        border: Border.all(
+          color: AppColorTokens.of(context).warning.withValues(alpha: 0.5),
+          width: 1.2,
+        ),
         boxShadow: [
           BoxShadow(
-            color: AppColors.warning.withValues(alpha: 0.15),
+            color: AppColorTokens.of(context).warning.withValues(alpha: 0.15),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -84,11 +99,15 @@ class LoungeDiscountBanner extends StatelessWidget {
               children: [
                 Container(
                   padding: EdgeInsets.all(6.r),
-                  decoration: const BoxDecoration(
-                    color: AppColors.warning,
+                  decoration: BoxDecoration(
+                    color: AppColorTokens.of(context).warning,
                     shape: BoxShape.circle,
                   ),
-                  child: Icon(Icons.celebration_rounded, color: Colors.black, size: 16.r),
+                  child: Icon(
+                    Icons.celebration_rounded,
+                    color: AppColorTokens.light.ink,
+                    size: 16.r,
+                  ),
                 ),
                 SizedBox(width: 10.w),
                 Expanded(
@@ -100,20 +119,29 @@ class LoungeDiscountBanner extends StatelessWidget {
                           AppText.subHeading(
                             '🎉 $promoTitle',
                             fontSize: 13.sp,
-                            color: AppColors.textPrimary,
+                            color: AppColorTokens.of(context).ink,
                             fontWeight: FontWeight.bold,
                           ),
-                          SizedBox(width: 8.w),
+                          SizedBox(width: AppSpacingTokens.s8.w),
                           Container(
-                            padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 6.w,
+                              vertical: 2.h,
+                            ),
                             decoration: BoxDecoration(
-                              color: AppColors.warning,
+                              color: AppColorTokens.of(context).warning,
                               borderRadius: BorderRadius.circular(10.r),
                             ),
                             child: Text(
-                              'خصم ${discountPercentage.toStringAsFixed(0)}% شامل',
+                              'lounge_discount_percent'.tr(
+                                args: [
+                                  (discountPercentage.toStringAsFixed(
+                                    0,
+                                  )).toString(),
+                                ],
+                              ),
                               style: TextStyle(
-                                color: Colors.black,
+                                color: AppColorTokens.light.ink,
                                 fontSize: 10.sp,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -124,9 +152,11 @@ class LoungeDiscountBanner extends StatelessWidget {
                       if (expiration.isNotEmpty) ...[
                         SizedBox(height: 2.h),
                         AppText.body(
-                          'ينتهي العرض في: $expiration',
+                          'promotion_expiration_label'.tr(
+                            args: [(expiration).toString()],
+                          ),
                           fontSize: 10.sp,
-                          color: AppColors.textSecondary,
+                          color: AppColorTokens.of(context).ink2,
                         ),
                       ],
                     ],
@@ -136,17 +166,12 @@ class LoungeDiscountBanner extends StatelessWidget {
             ),
           ),
           if (onManageDiscount != null)
-            TextButton.icon(
+            AppButton(
+              text: 'manage_lounge_discount'.tr(),
+              variant: AppButtonVariant.text,
+              icon: Icons.tune_rounded,
+              foregroundColor: AppColorTokens.of(context).warning,
               onPressed: onManageDiscount,
-              icon: Icon(Icons.tune_rounded, size: 14.r, color: AppColors.warning),
-              label: Text(
-                'إدارة الخصم',
-                style: TextStyle(
-                  color: AppColors.warning,
-                  fontSize: 11.sp,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
             ),
         ],
       ),

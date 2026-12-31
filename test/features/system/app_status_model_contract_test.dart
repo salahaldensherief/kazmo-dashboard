@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:play_spot_dashboard/features/system/data/models/app_status_model.dart';
+import 'package:kazmo_dashboard/features/system/data/models/app_status_model.dart';
 
 void main() {
   // Regression coverage for canonical platform version columns.

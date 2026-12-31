@@ -1,14 +1,17 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/core/responsive/app_breakpoints.dart';
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_image_picker.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_multi_image_picker.dart';
-import 'package:play_spot_dashboard/art_core/widgets/section_container.dart';
-import 'package:play_spot_dashboard/core/utils/app_validator.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text_field.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_image_picker.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_multi_image_picker.dart';
+import 'package:kazmo_dashboard/art_core/widgets/section_container.dart';
+import 'package:kazmo_dashboard/core/utils/app_validator.dart';
 
 class CoreInfoSection extends StatelessWidget {
   final TextEditingController nameController;
+  final TextEditingController contactPhoneController;
   final TextEditingController descArController;
   final TextEditingController descEnController;
   final Function(Uint8List? bytes, String? name) onMainImageSelected;
@@ -17,6 +20,7 @@ class CoreInfoSection extends StatelessWidget {
   const CoreInfoSection({
     super.key,
     required this.nameController,
+    required this.contactPhoneController,
     required this.descArController,
     required this.descEnController,
     required this.onMainImageSelected,
@@ -25,48 +29,63 @@ class CoreInfoSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isCompact = AppBreakpoints.isMobile(context);
+
+    final imagePickerWidget = AppImagePicker(
+      label: AppStrings.mainImage,
+      onImageSelected: onMainImageSelected,
+    );
+
+    final fieldsWidget = Column(
+      children: [
+        AppTextField(
+          label: AppStrings.loungeName,
+          controller: nameController,
+          hintText: AppStrings.loungeNameHint,
+          validator: AppValidator.validateRequired,
+        ),
+        const SizedBox(height: AppSpacingTokens.s16),
+        AppTextField(
+          label: AppStrings.contactPhone,
+          controller: contactPhoneController,
+          hintText: AppStrings.loungePhoneHint,
+          keyboardType: TextInputType.phone,
+        ),
+        const SizedBox(height: AppSpacingTokens.s16),
+        AppTextField(
+          textLanguage: TextFieldLanguage.arabic,
+          label: AppStrings.descriptionArLabel,
+          controller: descArController,
+          hintText: AppStrings.descriptionArHint,
+        ),
+        const SizedBox(height: AppSpacingTokens.s16),
+        AppTextField(
+          textLanguage: TextFieldLanguage.english,
+          label: AppStrings.descriptionEnLabel,
+          controller: descEnController,
+          hintText: AppStrings.descriptionEnHint,
+        ),
+      ],
+    );
+
     return SectionContainer(
       title: AppStrings.coreInfo,
       children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              flex: 1,
-              child: AppImagePicker(
-                label: AppStrings.mainImage,
-                onImageSelected: onMainImageSelected,
-              ),
-            ),
-            const SizedBox(width: 24),
-            Expanded(
-              flex: 2,
-              child: Column(
-                children: [
-                  AppTextField(
-                    label: AppStrings.loungeName,
-                    controller: nameController,
-                    hintText: AppStrings.loungeNameHint,
-                    validator: AppValidator.validateRequired,
-                  ),
-                  const SizedBox(height: 16),
-                  AppTextField(
-                    label: AppStrings.descriptionArLabel,
-                    controller: descArController,
-                    hintText: AppStrings.descriptionArHint,
-                  ),
-                  const SizedBox(height: 16),
-                  AppTextField(
-                    label: AppStrings.descriptionEnLabel,
-                    controller: descEnController,
-                    hintText: AppStrings.descriptionEnHint,
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 24),
+        if (isCompact) ...[
+          imagePickerWidget,
+          const SizedBox(height: 20),
+          fieldsWidget,
+        ] else ...[
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(flex: 1, child: imagePickerWidget),
+              const SizedBox(width: AppSpacingTokens.s24),
+              Expanded(flex: 2, child: fieldsWidget),
+            ],
+          ),
+        ],
+        const SizedBox(height: AppSpacingTokens.s24),
         AppMultiImagePicker(
           label: AppStrings.galleryImages,
           onImagesSelected: onGallerySelected,

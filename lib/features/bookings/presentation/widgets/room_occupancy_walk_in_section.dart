@@ -1,56 +1,63 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/features/rooms/domain/entities/room_entity.dart';
-import 'package:play_spot_dashboard/features/rooms/presentation/cubit/room_cubit.dart';
-import 'package:play_spot_dashboard/features/rooms/presentation/cubit/room_state.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/features/rooms/domain/entities/room_entity.dart';
+import 'package:kazmo_dashboard/features/rooms/presentation/cubit/room_cubit.dart';
+import 'package:kazmo_dashboard/features/rooms/presentation/cubit/room_state.dart';
 
 import 'add_booking_dialog.dart';
 
 class RoomOccupancyWalkInSection extends StatelessWidget {
   final RoomEntity room;
 
-  const RoomOccupancyWalkInSection({
-    super.key,
-    required this.room,
-  });
+  const RoomOccupancyWalkInSection({super.key, required this.room});
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
+    final tokens = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Container(
-          padding: EdgeInsets.all(12.r),
+          padding: const EdgeInsetsDirectional.all(AppSpacingTokens.s12),
           decoration: BoxDecoration(
-            color: AppColors.danger.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(10.r),
-            border: Border.all(color: AppColors.danger.withValues(alpha: 0.3)),
+            color: tokens.danger.withValues(alpha: 0.1),
+            borderRadius: AppRadiusTokens.controlBorderRadius,
+            border: Border.all(color: tokens.danger.withValues(alpha: 0.3)),
           ),
           child: Row(
             children: [
-              Icon(Icons.directions_walk_rounded, color: AppColors.danger, size: 18.r),
-              SizedBox(width: 8.w),
+              Icon(
+                Icons.directions_walk_rounded,
+                color: tokens.danger,
+                size: 18,
+              ),
+              const SizedBox(width: AppSpacingTokens.s8),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       AppStrings.walkInBooking,
-                      style: TextStyle(
-                        color: AppColors.danger,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 12.sp,
-                      ),
+                      style: AppTypographyTokens.caption(
+                        color: tokens.danger,
+                        isArabic: isArabic,
+                      ).copyWith(fontWeight: FontWeight.w700),
                     ),
                     Text(
                       AppStrings.roomOccupiedByWalkIn,
-                      style: TextStyle(
-                        color: AppColors.textSecondary,
-                        fontSize: 11.sp,
+                      style: AppTypographyTokens.overline(
+                        color: tokens.ink2,
+                        isArabic: isArabic,
                       ),
                     ),
                   ],
@@ -59,7 +66,7 @@ class RoomOccupancyWalkInSection extends StatelessWidget {
             ],
           ),
         ),
-        SizedBox(height: 10.h),
+        const SizedBox(height: AppSpacingTokens.s12),
         Row(
           children: [
             Expanded(
@@ -67,7 +74,7 @@ class RoomOccupancyWalkInSection extends StatelessWidget {
                 text: AppStrings.bookingAndClientDetails,
                 icon: Icons.play_arrow_rounded,
                 variant: AppButtonVariant.primary,
-                height: 36.h,
+                height: 40,
                 onPressed: () {
                   showDialog(
                     context: context,
@@ -80,7 +87,7 @@ class RoomOccupancyWalkInSection extends StatelessWidget {
                 },
               ),
             ),
-            SizedBox(width: 8.w),
+            const SizedBox(width: AppSpacingTokens.s8),
             BlocBuilder<RoomCubit, RoomState>(
               buildWhen: (prev, curr) =>
                   prev.isRoomUpdating(room.id) != curr.isRoomUpdating(room.id),
@@ -90,21 +97,21 @@ class RoomOccupancyWalkInSection extends StatelessWidget {
                   text: AppStrings.vacateRoom,
                   icon: Icons.check_circle_outline_rounded,
                   variant: AppButtonVariant.outlined,
-                  height: 36.h,
+                  height: 40,
                   isLoading: isUpdating,
                   onPressed: isUpdating
                       ? null
                       : () {
-                          context
-                              .read<RoomCubit>()
-                              .toggleWalkInStatus(room.id, room.status);
+                          context.read<RoomCubit>().toggleWalkInStatus(
+                            room.id,
+                            room.status,
+                          );
                         },
                 );
               },
             ),
           ],
         ),
-
       ],
     );
   }

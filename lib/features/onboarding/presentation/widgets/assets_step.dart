@@ -1,12 +1,16 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/features/categories/presentation/categories/category_cubit.dart';
-import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
-import '../../../../art_core/widgets/app_button.dart';
-import '../../../../art_core/widgets/app_text.dart';
-import '../../../rooms/presentation/widgets/room_dialog.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/features/categories/presentation/categories/category_cubit.dart';
+import 'package:kazmo_dashboard/features/rooms/presentation/cubit/room_cubit.dart';
+import 'package:kazmo_dashboard/features/rooms/presentation/widgets/room_dialog.dart';
+
 import '../cubit/onboarding_cubit.dart';
 import '../cubit/onboarding_state.dart';
 
@@ -17,13 +21,29 @@ class AssetsStep extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
+    final tokens = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        AppText.subHeading(AppStrings.assets, fontSize: 18.sp),
-        SizedBox(height: 8.h),
-        AppText.body(AppStrings.assetsSubtitle),
-        SizedBox(height: 24.h),
+        Text(
+          AppStrings.assets,
+          style: AppTypographyTokens.heading(
+            color: tokens.ink,
+            isArabic: isArabic,
+          ),
+        ),
+        const SizedBox(height: AppSpacingTokens.s8),
+        Text(
+          AppStrings.assetsSubtitle,
+          style: AppTypographyTokens.body(
+            color: tokens.ink2,
+            isArabic: isArabic,
+          ),
+        ),
+        const SizedBox(height: AppSpacingTokens.s24),
         BlocBuilder<OnboardingCubit, OnboardingState>(
           buildWhen: (previous, current) => previous.rooms != current.rooms,
           builder: (context, state) {
@@ -34,19 +54,18 @@ class AssetsStep extends StatelessWidget {
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: state.rooms.length,
-              separatorBuilder: (_, _) => SizedBox(height: 12.h),
-              itemBuilder: (context, index) {
-                final room = state.rooms[index];
-                return _buildRoomItem(context, room);
-              },
+              separatorBuilder: (_, _) =>
+                  const SizedBox(height: AppSpacingTokens.s12),
+              itemBuilder: (context, index) =>
+                  _buildRoomItem(context, state.rooms[index]),
             );
           },
         ),
-        SizedBox(height: 24.h),
+        const SizedBox(height: AppSpacingTokens.s24),
         AppButton(
           text: AppStrings.addRoomStation,
           variant: AppButtonVariant.outlined,
-          icon: Icons.add,
+          icon: Icons.add_rounded,
           onPressed: () => _showAddRoomDialog(context),
         ),
       ],
@@ -54,19 +73,28 @@ class AssetsStep extends StatelessWidget {
   }
 
   Widget _buildEmptyState(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
     return Container(
-      padding: EdgeInsets.all(32.r),
+      padding: const EdgeInsetsDirectional.all(AppSpacingTokens.s32),
       decoration: BoxDecoration(
-        color: AppColors.cardBackground.withValues(alpha: 0.5),
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: AppColors.borderDefault, style: BorderStyle.solid),
+        color: tokens.surfaceSubtle,
+        borderRadius: AppRadiusTokens.cardBorderRadius,
+        border: Border.all(color: tokens.border),
       ),
       child: Center(
         child: Column(
           children: [
-            Icon(Icons.meeting_room_outlined, color: AppColors.textSecondary, size: 48.r),
-            SizedBox(height: 16.h),
-            AppText.body(AppStrings.noRoomsAdded, fontSize: 16.sp),
+            Icon(Icons.meeting_room_outlined, color: tokens.ink2, size: 40),
+            const SizedBox(height: AppSpacingTokens.s12),
+            Text(
+              AppStrings.noRoomsAdded,
+              textAlign: TextAlign.center,
+              style: AppTypographyTokens.body(
+                color: tokens.ink2,
+                isArabic: isArabic,
+              ),
+            ),
           ],
         ),
       ),
@@ -74,39 +102,61 @@ class AssetsStep extends StatelessWidget {
   }
 
   Widget _buildRoomItem(BuildContext context, dynamic room) {
+    final tokens = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
     return Container(
-      padding: EdgeInsets.all(16.r),
+      padding: const EdgeInsetsDirectional.all(AppSpacingTokens.s16),
       decoration: BoxDecoration(
-        color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: AppColors.borderDefault),
+        color: tokens.surfaceSubtle,
+        borderRadius: AppRadiusTokens.controlBorderRadius,
+        border: Border.all(color: tokens.border),
       ),
       child: Row(
         children: [
           Container(
-            width: 48.w,
-            height: 48.h,
+            width: 44,
+            height: 44,
             decoration: BoxDecoration(
-              color: AppColors.neonBlue.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(8.r),
+              color: tokens.accentSoft,
+              borderRadius: AppRadiusTokens.controlBorderRadius,
+              border: Border.all(color: tokens.accentBorder),
             ),
-            child: const Icon(Icons.videogame_asset, color: AppColors.neonBlue),
+            child: Icon(
+              Icons.videogame_asset_outlined,
+              color: tokens.accentInk,
+              size: 22,
+            ),
           ),
-          SizedBox(width: 16.w),
+          const SizedBox(width: AppSpacingTokens.s12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                AppText.subHeading(room.nameEn),
-                AppText.body(
+                Text(
+                  room.nameEn,
+                  style: AppTypographyTokens.title(
+                    color: tokens.ink,
+                    isArabic: isArabic,
+                  ),
+                ),
+                const SizedBox(height: AppSpacingTokens.s4),
+                Text(
                   '${room.capacity} ${AppStrings.persons} • ${room.pricePerHour} ${AppStrings.priceEgp}/hr',
-                  fontSize: 12.sp,
+                  style: AppTypographyTokens.caption(
+                    color: tokens.ink2,
+                    isArabic: isArabic,
+                  ),
                 ),
               ],
             ),
           ),
           IconButton(
-            icon: Icon(Icons.delete_outline, color: AppColors.danger, size: 20.r),
+            tooltip: AppStrings.delete,
+            icon: Icon(
+              Icons.delete_outline_rounded,
+              color: tokens.danger,
+              size: 20,
+            ),
             onPressed: () {
               context.read<OnboardingCubit>().removeRoom(room.id);
             },
@@ -119,13 +169,17 @@ class AssetsStep extends StatelessWidget {
   void _showAddRoomDialog(BuildContext context) {
     final onboardingCubit = context.read<OnboardingCubit>();
     final categoryCubit = context.read<CategoryCubit>();
+    final roomCubit = context.read<RoomCubit>();
 
     showDialog(
       context: context,
-      builder: (diagContext) => RoomDialog(
-        loungeId: loungeId,
-        categoryCubit: categoryCubit,
-        onSave: (newRoom) => onboardingCubit.addNewRoom(newRoom),
+      builder: (_) => BlocProvider<RoomCubit>.value(
+        value: roomCubit,
+        child: RoomDialog(
+          loungeId: loungeId,
+          categoryCubit: categoryCubit,
+          onSave: (newRoom) => onboardingCubit.addNewRoom(newRoom),
+        ),
       ),
     );
   }

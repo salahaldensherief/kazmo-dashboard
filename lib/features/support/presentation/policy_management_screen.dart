@@ -1,11 +1,14 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../art_core/app_strings.dart';
-import '../../../art_core/theme/app_colors.dart';
-import '../../../art_core/widgets/app_adaptive_page_header.dart';
+import '../../../art_core/theme/app_color_tokens.dart';
 import '../../../art_core/widgets/app_button.dart';
+import '../../../art_core/widgets/app_text_field.dart';
+import '../../../art_core/widgets/kazmo/kazmo_page_header.dart';
 import '../../../art_core/widgets/section_container.dart';
+import '../../../core/utils/app_validator.dart';
 import '../domain/entities/app_policy_entity.dart';
 import 'support_cubit.dart';
 import 'support_state.dart';
@@ -19,6 +22,7 @@ class PolicyManagementScreen extends StatefulWidget {
 
 class _PolicyManagementScreenState extends State<PolicyManagementScreen> {
   String _selectedPolicyType = 'terms_of_service';
+  List<AppPolicyEntity>? _loadedPolicies;
 
   final _titleArController = TextEditingController();
   final _titleEnController = TextEditingController();
@@ -40,18 +44,23 @@ class _PolicyManagementScreenState extends State<PolicyManagementScreen> {
     super.dispose();
   }
 
-  void _loadPolicyToForm(List<AppPolicyEntity> policies) {
-    final policy = policies.firstWhere(
-      (p) => p.policyType == _selectedPolicyType,
-      orElse: () => AppPolicyEntity(
-        id: '',
-        policyType: _selectedPolicyType,
-        titleAr: _getDefaultTitleAr(_selectedPolicyType),
-        titleEn: _getDefaultTitleEn(_selectedPolicyType),
-        contentAr: '',
-        contentEn: '',
-      ),
+  AppPolicyEntity _policyFor(Iterable<AppPolicyEntity> policies) {
+    for (final policy in policies) {
+      if (policy.policyType == _selectedPolicyType) return policy;
+    }
+    return AppPolicyEntity(
+      id: '',
+      policyType: _selectedPolicyType,
+      titleAr: _getDefaultTitleAr(_selectedPolicyType),
+      titleEn: _getDefaultTitleEn(_selectedPolicyType),
+      contentAr: '',
+      contentEn: '',
     );
+  }
+
+  void _loadPolicyToForm(List<AppPolicyEntity> policies) {
+    final policy = _policyFor(policies);
+    _loadedPolicies = policies;
 
     _titleArController.text = policy.titleAr;
     _titleEnController.text = policy.titleEn;
@@ -62,31 +71,73 @@ class _PolicyManagementScreenState extends State<PolicyManagementScreen> {
   String _getDefaultTitleAr(String type) {
     switch (type) {
       case 'terms_of_service':
-        return AppStrings.termsOfService;
+        return 'شروط الاستخدام';
       case 'privacy_policy':
-        return AppStrings.privacyPolicy;
+        return 'سياسة الخصوصية';
       case 'refund_policy':
-        return AppStrings.refundPolicy;
+        return 'سياسة الإلغاء والاسترجاع';
       default:
-        return AppStrings.policy;
+        return 'السياسة';
     }
   }
 
   String _getDefaultTitleEn(String type) {
     switch (type) {
       case 'terms_of_service':
-        return AppStrings.termsOfService;
+        return 'Terms of Service';
       case 'privacy_policy':
-        return AppStrings.privacyPolicy;
+        return 'Privacy Policy';
       case 'refund_policy':
-        return AppStrings.refundPolicy;
+        return 'Cancellation & Refund Policy';
       default:
-        return AppStrings.policy;
+        return 'Policy';
     }
+  }
+
+  void _savePolicy(AppPolicyEntity currentPolicy, {bool publish = false}) {
+    final languageError =
+        AppValidator.validateLanguage(
+          _titleArController.text,
+          TextFieldLanguage.arabic,
+        ) ??
+        AppValidator.validateLanguage(
+          _contentArController.text,
+          TextFieldLanguage.arabic,
+        ) ??
+        AppValidator.validateLanguage(
+          _titleEnController.text,
+          TextFieldLanguage.english,
+        ) ??
+        AppValidator.validateLanguage(
+          _contentEnController.text,
+          TextFieldLanguage.english,
+        );
+    if (languageError != null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(languageError),
+          backgroundColor: AppColorTokens.of(context).danger,
+        ),
+      );
+      return;
+    }
+
+    context.read<SupportCubit>().savePolicy(
+      AppPolicyEntity(
+        id: currentPolicy.id,
+        policyType: _selectedPolicyType,
+        titleAr: _titleArController.text.trim(),
+        titleEn: _titleEnController.text.trim(),
+        contentAr: _contentArController.text.trim(),
+        contentEn: _contentEnController.text.trim(),
+        isPublished: publish,
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
     return BlocConsumer<SupportCubit, SupportState>(
       listenWhen: (prev, curr) =>
           prev.status != curr.status ||
@@ -95,104 +146,113 @@ class _PolicyManagementScreenState extends State<PolicyManagementScreen> {
           prev.successMessage != curr.successMessage ||
           prev.errorMessage != curr.errorMessage,
       listener: (context, state) {
-        if (state.policies.isNotEmpty) {
+        if (state.status == SupportStatus.success &&
+            !identical(_loadedPolicies, state.policies)) {
           _loadPolicyToForm(state.policies);
         }
-        if (state.actionStatus == SupportStatus.success && state.successMessage != null) {
+        if (state.actionStatus == SupportStatus.success &&
+            state.successMessage != null) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(state.successMessage!),
-              backgroundColor: AppColors.success,
+              backgroundColor: AppColorTokens.of(context).success,
             ),
           );
-        } else if (state.actionStatus == SupportStatus.failure && state.errorMessage != null) {
+        } else if (state.actionStatus == SupportStatus.failure &&
+            state.errorMessage != null) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(state.errorMessage!),
-              backgroundColor: AppColors.danger,
+              backgroundColor: AppColorTokens.of(context).danger,
             ),
           );
         }
       },
       builder: (context, state) {
-        final currentPolicy = state.policies.firstWhere(
-          (p) => p.policyType == _selectedPolicyType,
-          orElse: () => AppPolicyEntity(
-            id: '',
-            policyType: _selectedPolicyType,
-            titleAr: _getDefaultTitleAr(_selectedPolicyType),
-            titleEn: _getDefaultTitleEn(_selectedPolicyType),
-            contentAr: '',
-            contentEn: '',
-          ),
-        );
+        final currentPolicy = _policyFor(state.policies);
 
         return Scaffold(
-          backgroundColor: AppColors.scaffoldBackground,
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           body: SingleChildScrollView(
             padding: EdgeInsets.all(24.r),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                AppAdaptivePageHeader(
+                KazmoPageHeader(
                   title: AppStrings.policiesManagement,
                   subtitle: AppStrings.policiesManagementSubtitle,
-                  primaryAction: AppButton(
-                    text: AppStrings.savePolicy,
-                    icon: Icons.save_outlined,
-                    isLoading: state.actionStatus == SupportStatus.loading,
-                    onPressed: () {
-                      final updated = AppPolicyEntity(
-                        id: currentPolicy.id,
-                        policyType: _selectedPolicyType,
-                        titleAr: _titleArController.text.trim(),
-                        titleEn: _titleEnController.text.trim(),
-                        contentAr: _contentArController.text.trim(),
-                        contentEn: _contentEnController.text.trim(),
-                      );
-                      context.read<SupportCubit>().savePolicy(updated);
-                    },
-                  ),
+                  actions: [
+                    AppButton(
+                      text: AppStrings.savePolicy,
+                      icon: Icons.save_outlined,
+                      isLoading: state.actionStatus == SupportStatus.loading,
+                      onPressed: () => _savePolicy(currentPolicy),
+                    ),
+                  ],
                 ),
-                SizedBox(height: 24.h),
+                const SizedBox(height: 20),
                 SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
                   child: Row(
                     children: [
-                      _buildTabButton('terms_of_service', AppStrings.termsOfService, Icons.assignment_outlined),
+                      _buildTabButton(
+                        'terms_of_service',
+                        AppStrings.termsOfService,
+                        Icons.assignment_outlined,
+                      ),
                       SizedBox(width: 12.w),
-                      _buildTabButton('privacy_policy', AppStrings.privacyPolicy, Icons.privacy_tip_outlined),
+                      _buildTabButton(
+                        'privacy_policy',
+                        AppStrings.privacyPolicy,
+                        Icons.privacy_tip_outlined,
+                      ),
                       SizedBox(width: 12.w),
-                      _buildTabButton('refund_policy', AppStrings.refundPolicy, Icons.event_busy_outlined),
+                      _buildTabButton(
+                        'refund_policy',
+                        AppStrings.refundPolicy,
+                        Icons.event_busy_outlined,
+                      ),
                     ],
                   ),
                 ),
                 SizedBox(height: 24.h),
-                if (state.status == SupportStatus.loading && state.policies.isEmpty)
-                  const Center(child: CircularProgressIndicator(color: AppColors.neonBlue))
+                if (state.status == SupportStatus.loading &&
+                    state.policies.isEmpty)
+                  Center(
+                    child: CircularProgressIndicator(
+                      color: AppColorTokens.of(context).accentInk,
+                    ),
+                  )
                 else
                   SectionContainer(
                     title: _getDefaultTitleAr(_selectedPolicyType),
                     children: [
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(
-                            child: _buildPolicyColumn(
+                      LayoutBuilder(
+                        builder: (context, constraints) {
+                          final editors = [
+                            _buildPolicyColumn(
                               isArabic: true,
                               titleController: _titleArController,
                               contentController: _contentArController,
                             ),
-                          ),
-                          SizedBox(width: 24.w),
-                          Expanded(
-                            child: _buildPolicyColumn(
+                            _buildPolicyColumn(
                               isArabic: false,
                               titleController: _titleEnController,
                               contentController: _contentEnController,
                             ),
-                          ),
-                        ],
+                          ];
+                          if (constraints.maxWidth < 680) {
+                            return Column(spacing: 24, children: editors);
+                          }
+                          return Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            spacing: 24,
+                            children: [
+                              for (final editor in editors)
+                                Expanded(child: editor),
+                            ],
+                          );
+                        },
                       ),
                       SizedBox(height: 32.h),
                       Align(
@@ -201,19 +261,10 @@ class _PolicyManagementScreenState extends State<PolicyManagementScreen> {
                           text: AppStrings.savePolicy,
                           variant: AppButtonVariant.gradient,
                           icon: Icons.publish_outlined,
-                          isLoading: state.actionStatus == SupportStatus.loading,
-                          onPressed: () {
-                            final policyToSave = AppPolicyEntity(
-                              id: currentPolicy.id,
-                              policyType: _selectedPolicyType,
-                              titleAr: _titleArController.text.trim(),
-                              titleEn: _titleEnController.text.trim(),
-                              contentAr: _contentArController.text.trim(),
-                              contentEn: _contentEnController.text.trim(),
-                              isPublished: true,
-                            );
-                            context.read<SupportCubit>().savePolicy(policyToSave);
-                          },
+                          isLoading:
+                              state.actionStatus == SupportStatus.loading,
+                          onPressed: () =>
+                              _savePolicy(currentPolicy, publish: true),
                         ),
                       ),
                     ],
@@ -239,10 +290,14 @@ class _PolicyManagementScreenState extends State<PolicyManagementScreen> {
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.neonBlue.withValues(alpha: 0.15) : AppColors.cardBackground,
+          color: isSelected
+              ? AppColorTokens.of(context).accentInk.withValues(alpha: 0.15)
+              : AppColorTokens.of(context).surface,
           borderRadius: BorderRadius.circular(10.r),
           border: Border.all(
-            color: isSelected ? AppColors.neonBlue : AppColors.borderDefault,
+            color: isSelected
+                ? AppColorTokens.of(context).accentInk
+                : AppColorTokens.of(context).border,
             width: isSelected ? 1.5 : 1.0,
           ),
         ),
@@ -250,14 +305,18 @@ class _PolicyManagementScreenState extends State<PolicyManagementScreen> {
           children: [
             Icon(
               icon,
-              color: isSelected ? AppColors.neonBlue : AppColors.textSecondary,
+              color: isSelected
+                  ? AppColorTokens.of(context).accentInk
+                  : AppColorTokens.of(context).ink2,
               size: 18.r,
             ),
             SizedBox(width: 8.w),
             Text(
               label,
               style: TextStyle(
-                color: isSelected ? AppColors.neonBlue : AppColors.textPrimary,
+                color: isSelected
+                    ? AppColorTokens.of(context).accentInk
+                    : AppColorTokens.of(context).ink,
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
                 fontSize: 14.sp,
               ),
@@ -280,14 +339,14 @@ class _PolicyManagementScreenState extends State<PolicyManagementScreen> {
           children: [
             Icon(
               isArabic ? Icons.language : Icons.translate,
-              color: AppColors.neonPurple,
+              color: AppColorTokens.of(context).accentInk,
               size: 20.r,
             ),
             SizedBox(width: 8.w),
             Text(
               isArabic ? AppStrings.arabicLanguage : AppStrings.englishLanguage,
               style: TextStyle(
-                color: AppColors.textPrimary,
+                color: AppColorTokens.of(context).ink,
                 fontSize: 16.sp,
                 fontWeight: FontWeight.bold,
               ),
@@ -295,37 +354,26 @@ class _PolicyManagementScreenState extends State<PolicyManagementScreen> {
           ],
         ),
         SizedBox(height: 16.h),
-        Text(
-          isArabic ? AppStrings.policyTitleAr : AppStrings.policyTitleEn,
-          style: TextStyle(color: AppColors.textSecondary, fontSize: 13.sp),
-        ),
-        SizedBox(height: 6.h),
-        TextField(
+        AppTextField(
           controller: titleController,
-          style: TextStyle(color: AppColors.textPrimary, fontSize: 14.sp),
-          decoration: InputDecoration(
-            filled: true,
-            fillColor: AppColors.scaffoldBackground,
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(8.r)),
-          ),
+          textLanguage: isArabic
+              ? TextFieldLanguage.arabic
+              : TextFieldLanguage.english,
+          label: isArabic ? AppStrings.policyTitleAr : AppStrings.policyTitleEn,
         ),
         SizedBox(height: 16.h),
-        Text(
-          isArabic ? AppStrings.policyContentAr : AppStrings.policyContentEn,
-          style: TextStyle(color: AppColors.textSecondary, fontSize: 13.sp),
-        ),
-        SizedBox(height: 6.h),
-        TextField(
+        AppTextField(
           controller: contentController,
+          textLanguage: isArabic
+              ? TextFieldLanguage.arabic
+              : TextFieldLanguage.english,
+          label: isArabic
+              ? AppStrings.policyContentAr
+              : AppStrings.policyContentEn,
+          hintText: isArabic
+              ? AppStrings.policyContentArHint
+              : AppStrings.policyContentEnHint,
           maxLines: 12,
-          style: TextStyle(color: AppColors.textPrimary, fontSize: 14.sp),
-          decoration: InputDecoration(
-            hintText: isArabic ? AppStrings.policyContentArHint : AppStrings.policyContentEnHint,
-            hintStyle: TextStyle(color: AppColors.textMuted, fontSize: 13.sp),
-            filled: true,
-            fillColor: AppColors.scaffoldBackground,
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(8.r)),
-          ),
         ),
       ],
     );

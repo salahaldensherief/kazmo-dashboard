@@ -1,5 +1,5 @@
 import 'package:dartz/dartz.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
 
 class CacheEntry<T> {
   final T data;
@@ -33,12 +33,9 @@ class CachedRepositoryDecorator<T> {
 
     final result = await fetchFromNetwork();
 
-    result.fold(
-      (_) => null,
-      (data) {
-        _cache[key] = CacheEntry(data, DateTime.now());
-      },
-    );
+    result.fold((_) => null, (data) {
+      _cache[key] = CacheEntry(data, DateTime.now());
+    });
 
     return result;
   }

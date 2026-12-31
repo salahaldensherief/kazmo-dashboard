@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAZMO — إغلاق الوردية</title>
+<link rel="stylesheet" href="styles.css">
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search);
+    var theme = p.get('theme') === 'light' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = theme;
+    window.addEventListener('DOMContentLoaded', function () {
+      var f = document.getElementById('behind');
+      if (f) f.src = 'live-ops.html?theme=' + theme;
+    });
+  })();
+</script>
+</head>
+<body>
+<script src="icons.js"></script>
+
+<iframe class="behind ib-behind" id="behind" title="" aria-hidden="true"></iframe>
+<div class="scrim ib-scrim"></div>
+
+<aside class="close-sheet" role="dialog" aria-label="إغلاق الوردية">
+  <div class="sheet-head">
+    <div class="title-wrap">
+      <div class="kicker">فرع المعادي · وردية أحمد محمود · بدأت <span class="num">8:12</span> م</div>
+      <h1>إغلاق الوردية</h1>
+    </div>
+    <button class="iconbtn outline" aria-label="تراجع"><svg class="i sm"><use href="#i-x"/></svg></button>
+  </div>
+
+  <div class="close-body">
+    <!-- blind close guard -->
+    <div class="blind-card">
+      <span class="ico"><svg class="i"><use href="#i-lock"/></svg></span>
+      <div>
+        <b>إغلاق أعمى</b>
+        <p>المتوقع في الصندوق مش بيتعرض قبل الإغلاق. عُدّ الدرج بإيدك واكتب اللي لقيته فعلًا — المتوقع بيتكشف في ملخص التسليم بعد الإغلاق.</p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="counted">الكاش المعدود في الدرج</label>
+      <div class="big-input">
+        <span class="cur">ج.م</span>
+        <span class="hint">اكتب اللي في الدرج فعلًا</span>
+        <span class="val" id="counted">608.00</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="notes">ملاحظات على الوردية (اختياري)</label>
+      <div class="notes-area" id="notes">مثال: 7.00 ج.م فكة مش موجودة، أو فرق بسبب مشتريات…</div>
+    </div>
+
+    <!-- pre-close summary: only what the cashier is allowed to see -->
+    <div class="card">
+      <div class="card-head">
+        <svg class="i sm"><use href="#i-receipt"/></svg>
+        <h2>قبل ما تقفل</h2>
+      </div>
+      <div class="kv"><span class="k">جلسات عليها مستحقات</span><span class="v"><span class="num">2</span> جلسة</span></div>
+      <div class="kv"><span class="k">غير محصّل على الجلسات</span><span class="v warning"><span class="money"><span class="num">615.00</span><span class="cur">ج.م</span></span></span></div>
+      <div class="kv"><span class="k">مصروفات الوردية</span><span class="v"><span class="money"><span class="num">0.00</span><span class="cur">ج.م</span></span></span></div>
+      <div class="kv"><span class="k">تحويلات بانتظار المراجعة</span><span class="v"><span class="num">2</span> · خارج درج النقد</span></div>
+      <div class="note"><svg class="i"><use href="#i-info"/></svg><span>التحويلات بتراجع من مركز الخدمة ومش بتنزل على درج النقد.</span></div>
+    </div>
+
+    <div class="note">
+      <svg class="i"><use href="#i-shield"/></svg>
+      <span>بعد الإغلاق مش هتقدر تعدّل الوردية. الفرق بين المعدود والمتوقع بيتسجّل باسمك في سجل التدقيق.</span>
+    </div>
+  </div>
+
+  <footer class="sheet-foot">
+    <div class="foot-row">
+      <button class="btn btn-primary lg block"><svg class="i sm"><use href="#i-lock"/></svg> إغلاق الوردية</button>
+    </div>
+    <div class="foot-row">
+      <span class="foot-meta"><svg class="i xs"><use href="#i-check"/></svg> هيتم تسجيل الكاش المعدود <span class="num">608.00</span> ج.م باسمك وورديتك</span>
+      <button class="link-danger end">تراجع</button>
+    </div>
+  </footer>
+</aside>
+</body>
+</html>

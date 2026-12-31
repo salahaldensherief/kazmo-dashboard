@@ -29,76 +29,71 @@ class ShiftDetailsRemoteHelper {
     );
   }
 
+  Future<Map<String, String>> _loadProfileNames(
+    Iterable<String?> rawIds,
+  ) async {
+    final ids = rawIds
+        .whereType<String>()
+        .map((id) => id.trim())
+        .where((id) => id.isNotEmpty)
+        .toSet()
+        .toList();
+    if (ids.isEmpty) return const {};
+    try {
+      final rows = await _supabase
+          .from('profiles')
+          .select('id, full_name')
+          .inFilter('id', ids);
+      final map = <String, String>{};
+      for (final raw in (rows as List)) {
+        final row = Map<String, dynamic>.from(raw as Map);
+        final id = row['id']?.toString() ?? '';
+        final name = row['full_name']?.toString().trim() ?? '';
+        if (id.isNotEmpty && name.isNotEmpty) {
+          map[id] = name;
+        }
+      }
+      return map;
+    } on Object catch (e) {
+      debugPrint('⚠️ [ShiftDetailsRemoteHelper] _loadProfileNames error: $e');
+      return const {};
+    }
+  }
+
   Future<List<ShiftExpenseModel>> fetchShiftExpenses(String shiftId) async {
     debugPrint(
       '🔵 [ShiftDetailsRemoteHelper] Fetching shift expenses for shiftId: $shiftId',
     );
     final response = await _supabase
         .from('shift_expenses')
-        .select('*, profiles:created_by(full_name)')
+        .select('*')
         .eq('shift_id', shiftId)
         .order('created_at', ascending: false);
 
-    return (response as List)
-        .map(
-          (json) => ShiftExpenseModel.fromJson(
-            Map<String, dynamic>.from(json as Map),
-          ),
-        )
+    final rows = (response as List)
+        .map((json) => Map<String, dynamic>.from(json as Map))
         .toList();
+    final names = await _loadProfileNames(
+      rows.map((r) => r['created_by']?.toString()),
+    );
+
+    return rows.map((json) {
+      final createdBy = json['created_by']?.toString();
+      if (createdBy != null && names.containsKey(createdBy)) {
+        json['created_by_name'] = names[createdBy];
+      }
+      return ShiftExpenseModel.fromJson(json);
+    }).toList();
   }
 
   Future<List<ShiftPaymentModel>> fetchShiftPayments(String shiftId) async {
-    try {
-      debugPrint(
-        '🔵 [ShiftDetailsRemoteHelper] Fetching shift payments for shiftId: $shiftId',
-      );
-      final response = await _supabase
-          .from('shift_payments')
-          .select('*')
-          .eq('shift_id', shiftId)
-          .order('created_at', ascending: false);
-
-      return (response as List)
-          .map(
-            (json) => ShiftPaymentModel.fromJson(
-              Map<String, dynamic>.from(json as Map),
-            ),
-          )
-          .toList();
-    } catch (e) {
-      debugPrint(
-        '⚠️ [ShiftDetailsRemoteHelper] fetchShiftPayments table query failed ($e), falling back to bookings',
-      );
-      try {
-        final response = await _supabase
-            .from('bookings')
-            .select('*')
-            .eq('shift_id', shiftId)
-            .order('created_at', ascending: false);
-
-        return (response as List).map((b) {
-          final amount = (b['total_price'] ?? b['price'] ?? 0).toDouble();
-          final method = (b['payment_method'] ?? 'cash').toString();
-          return ShiftPaymentModel(
-            id: (b['id'] ?? '').toString(),
-            shiftId: shiftId,
-            amount: amount,
-            paymentMethod: method,
-            category: 'play_time',
-            bookingId: (b['id'] ?? '').toString(),
-            createdAt: b['created_at'] != null
-                ? DateTime.parse(b['created_at'].toString())
-                : DateTime.now(),
-          );
-        }).toList();
-      } catch (fallbackErr) {
-        debugPrint(
-          '⚠️ [ShiftDetailsRemoteHelper] Fallback fetchShiftPayments failed: $fallbackErr',
-        );
-        return [];
-      }
-    }
+    // A booking price is not a receipt. Surface ledger errors to the caller.
+    final response = await _supabase
+        .from('shift_payments')
+        .select('*')
+        .eq('shift_id', shiftId)
+        .order('created_at', ascending: false);
+    return response.map(ShiftPaymentModel.fromJson).toList();
   }
 
   Future<List<Map<String, dynamic>>> fetchShiftBookings(String shiftId) async {
@@ -108,16 +103,25 @@ class ShiftDetailsRemoteHelper {
       );
       final response = await _supabase
           .from('bookings')
-          .select(
-            '*, profiles:user_id(full_name, phone_number), rooms:room_id(name)',
-          )
+          .select('*, rooms:room_id(name, name_ar, name_en)')
           .eq('shift_id', shiftId)
           .order('created_at', ascending: false);
 
-      return (response as List)
+      final rows = (response as List)
           .map((json) => Map<String, dynamic>.from(json as Map))
           .toList();
-    } catch (e) {
+      final names = await _loadProfileNames(
+        rows.map((r) => r['user_id']?.toString()),
+      );
+      for (final row in rows) {
+        final userId = row['user_id']?.toString();
+        final fullName = userId != null ? names[userId] : null;
+        if (fullName != null && fullName.isNotEmpty) {
+          row['profiles'] = {'full_name': fullName};
+        }
+      }
+      return rows;
+    } on Object catch (e) {
       debugPrint('⚠️ [ShiftDetailsRemoteHelper] fetchShiftBookings error: $e');
       return [];
     }
@@ -130,18 +134,25 @@ class ShiftDetailsRemoteHelper {
       );
       final response = await _supabase
           .from('shift_audit_logs')
-          .select('*, profiles:actor_user_id(full_name)')
+          .select('*')
           .eq('shift_id', shiftId)
           .order('created_at', ascending: false);
 
-      return (response as List)
-          .map(
-            (json) => ShiftAuditLogModel.fromJson(
-              Map<String, dynamic>.from(json as Map),
-            ),
-          )
+      final rows = (response as List)
+          .map((json) => Map<String, dynamic>.from(json as Map))
           .toList();
-    } catch (e) {
+      final names = await _loadProfileNames(
+        rows.map((r) => r['actor_user_id']?.toString()),
+      );
+
+      return rows.map((json) {
+        final actorId = json['actor_user_id']?.toString();
+        if (actorId != null && names.containsKey(actorId)) {
+          json['actor_name'] = names[actorId];
+        }
+        return ShiftAuditLogModel.fromJson(json);
+      }).toList();
+    } on Object catch (e) {
       debugPrint('⚠️ [ShiftDetailsRemoteHelper] fetchShiftAuditLogs error: $e');
       return [];
     }

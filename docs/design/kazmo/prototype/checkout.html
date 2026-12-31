@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAZMO — التحصيل</title>
+<link rel="stylesheet" href="styles.css">
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search);
+    var theme = p.get('theme') === 'light' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = theme;
+    window.addEventListener('DOMContentLoaded', function () {
+      var f = document.getElementById('behind');
+      if (f) f.src = 'live-ops.html?theme=' + theme;
+    });
+  })();
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0l-7.2-7.2A2 2 0 0 1 3 12V5a2 2 0 0 1 2-2h7a2 2 0 0 1 1.4.6l7.2 7.2a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.1"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/><path d="M6.5 14.5h3"/></symbol>
+  <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 14h10v7H7z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 20h18.4L12 4Z"/><path d="M12 10v4"/><circle cx="12" cy="17.2" r=".9" fill="currentColor" stroke="none"/></symbol>
+</defs></svg>
+
+<iframe class="behind" id="behind" title="" aria-hidden="true"></iframe>
+<div class="scrim"></div>
+
+<div class="co-page">
+  <header class="co-top">
+    <button class="iconbtn outline" aria-label="رجوع للوردية"><svg class="i"><use href="#i-chev-r"/></svg></button>
+    <div class="ttl">
+      <div class="kicker">تحصيل نقدي · وردية أحمد محمود المفتوحة</div>
+      <h1>غرفة <span class="num">3</span> — PS5 · كريم السيد</h1>
+    </div>
+    <div class="spacer"></div>
+    <div class="stepper">
+      <span class="step done"><svg class="i"><use href="#i-check"/></svg> إنهاء الجلسة</span>
+      <span class="step-line"></span>
+      <span class="step on"><span class="num">2</span> التحصيل</span>
+    </div>
+    <span class="conn"><span class="dot"></span> متصل</span>
+  </header>
+
+  <div class="co-wrap">
+    <section class="co-sheet" aria-label="تحصيل نقدي">
+      <div class="sheet-head">
+        <div class="title-wrap">
+          <div class="kicker">تحصيل نقدي · وردية أحمد محمود المفتوحة</div>
+          <h1>غرفة <span class="num">3</span> — PS5 · كريم السيد</h1>
+          <div class="id"><span class="num">#BK-261216-0087</span> · <span class="num">10:00 م</span> – <span class="num">12:00 ص</span></div>
+        </div>
+        <button class="iconbtn outline" aria-label="إغلاق"><svg class="i sm"><use href="#i-x"/></svg></button>
+      </div>
+
+      <div class="ctx">
+        <div class="row who">
+          <div class="avatar sm">كس</div>
+          <div>
+            <div class="t-label">كريم السيد</div>
+            <div class="t-cap muted2"><span class="num">01023456789</span> · <span class="num">2</span> لاعب</div>
+          </div>
+        </div>
+        <div class="vr"></div>
+        <div class="timer">
+          <div class="col">
+            <span class="t-overline muted2">مدة الجلسة</span>
+            <span class="t-cap muted">انتهت <span class="num">12:00 ص</span></span>
+          </div>
+          <span class="val ok" style="font-size:20px;line-height:26px">02:00:00</span>
+        </div>
+        <div class="spacer"></div>
+        <div class="stepper">
+          <span class="step done"><svg class="i"><use href="#i-check"/></svg> إنهاء الجلسة</span>
+          <span class="step-line"></span>
+          <span class="step on"><span class="num">2</span> التحصيل</span>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab on">الحساب</button>
+        <button class="tab">بيانات الحجز</button>
+        <button class="tab">الإيصال والتحويل</button>
+        <button class="tab">سجل العملية</button>
+      </div>
+
+      <div class="co-body">
+        <div class="co-grid">
+          <div class="co-flow">
+            <!-- bill -->
+            <div class="card">
+              <div class="card-head">
+                <svg class="i sm"><use href="#i-receipt"/></svg>
+                <h2>الحساب</h2>
+                <div class="right"><span class="tag ok"><svg class="i"><use href="#i-check"/></svg> الفاتورة نهائية</span></div>
+              </div>
+              <div class="billline">
+                <div class="what">
+                  <b>غرفة <span class="num">3</span> — PS5 · جلسة ساعتان</b>
+                  <small><span class="num">120.00</span> ج.م/ساعة · <span class="num">10:00</span> م – <span class="num">12:00</span> ص</small>
+                </div>
+                <span class="amt">240.00</span>
+              </div>
+              <div class="billline">
+                <div class="what">
+                  <b>إضافة: يد تحكم إضافية × <span class="num">1</span></b>
+                  <small>أُضيفت <span class="num">10:04</span> م</small>
+                </div>
+                <span class="amt">45.00</span>
+              </div>
+              <div class="billline">
+                <div class="what">
+                  <b>طلب المقصف: شاي × <span class="num">1</span> · مياه × <span class="num">1</span></b>
+                  <small>سُلّم <span class="num">11:34</span> م</small>
+                </div>
+                <span class="amt">45.00</span>
+              </div>
+              <div class="totalrow"><span>الإجمالي</span><b><span class="money"><span class="num">330.00</span><span class="cur">ج.م</span></span></b></div>
+              <div class="totalrow" style="border-top:0;padding-top:2px"><span class="muted">المدفوع مقدماً</span><b class="muted"><span class="money"><span class="num">0.00</span><span class="cur">ج.م</span></span></b></div>
+              <div class="duebox">
+                <div class="label">
+                  <b>المتبقي للدفع</b>
+                  <small>لا يوجد خصم مطبّق · لم يُحصَّل منه شيء</small>
+                </div>
+                <span class="v"><span class="money"><span class="num">330.00</span><span class="cur">ج.م</span></span></span>
+              </div>
+              <div class="note"><svg class="i"><use href="#i-info"/></svg><span>المعروض تقديري حتى يؤكده الخادم؛ عند التحصيل يعيد الخادم حساب المبلغ النهائي.</span></div>
+            </div>
+
+            <!-- discount -->
+            <div class="card">
+              <div class="card-head">
+                <svg class="i sm"><use href="#i-tag"/></svg>
+                <h2>خصم يدوي</h2>
+                <div class="right"><span class="tag warn"><svg class="i"><use href="#i-shield"/></svg> حدّك <span class="num">10%</span> · <span class="num">33.00</span> ج.م</span></div>
+              </div>
+              <div class="row" style="gap:8px;align-items:flex-end">
+                <div class="field grow">
+                  <label>مبلغ الخصم</label>
+                  <div class="input"><span class="prefix">ج.م</span><span class="val" style="margin-inline-start:auto">0.00</span></div>
+                </div>
+                <div class="field">
+                  <label>الوحدة</label>
+                  <div class="units"><button class="on">ج.م</button><button>%</button></div>
+                </div>
+              </div>
+              <div class="field" style="margin-top:8px">
+                <label>سبب الخصم (مطلوب)</label>
+                <div class="input placeholder"><span class="val">اكتب السبب…</span></div>
+              </div>
+              <div class="note"><svg class="i"><use href="#i-info"/></svg><span>لا يُطبَّق خصم من غير سبب مكتوب، ويُسجَّل الخصم باسمك في سجل التدقيق.</span></div>
+              <div class="note warn"><svg class="i"><use href="#i-alert"/></svg><span>ما يتجاوز <span class="num">10%</span> (<span class="num">33.00</span> ج.م) يحتاج موافقة مدير — مش هتقدر تأكده بحسابك.</span></div>
+            </div>
+
+            <!-- payment -->
+            <div class="card">
+              <div class="card-head">
+                <svg class="i sm"><use href="#i-card"/></svg>
+                <h2>طريقة التحصيل</h2>
+                <div class="right"><span class="tag ok"><svg class="i"><use href="#i-check"/></svg> وردية مفتوحة</span></div>
+              </div>
+              <div class="method">
+                <button class="moption on">
+                  <span class="radio"></span>
+                  <span><b>نقد كامل</b><small><span class="num">330.00</span> ج.م نقداً</small></span>
+                </button>
+                <button class="moption off" disabled>
+                  <span class="radio"></span>
+                  <span><b>نقد جزئي</b><small>غير متاح — الخادم يقبل الكل فقط</small></span>
+                </button>
+              </div>
+              <div class="note"><svg class="i"><use href="#i-lock"/></svg><span>نقد جزئي بيتفعّل أول ما يتأكد إن الخادم يقبل مبلغ أقل من المستحق؛ حاليًا الخادم بيقبل المبلغ الكامل بس.</span></div>
+              <div class="between" style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border)">
+                <span class="t-cap muted">طريقة الدفع على الحجز</span>
+                <b class="t-label">نقدي</b>
+              </div>
+              <div class="between" style="margin-top:4px">
+                <span class="t-cap muted">تُسجَّل على</span>
+                <b class="t-label">وردية أحمد محمود · مفتوحة <span class="num">8:12</span> م</b>
+              </div>
+            </div>
+          </div>
+
+          <!-- sticky summary for 601–1199 -->
+          <aside class="summary">
+            <div class="t-cap muted">المتبقي للتحصيل</div>
+            <div class="big"><span class="money"><span class="num">330.00</span><span class="cur">ج.م</span></span></div>
+            <div class="sline"><span>الإجمالي</span><b><span class="money"><span class="num">330.00</span><span class="cur">ج.م</span></span></b></div>
+            <div class="sline"><span>المدفوع مقدماً</span><b><span class="money"><span class="num">0.00</span><span class="cur">ج.م</span></span></b></div>
+            <div class="sline"><span>طريقة التحصيل</span><b>نقد كامل</b></div>
+            <div class="sline"><span>تُسجَّل على</span><b>وردية أحمد محمود</b></div>
+            <button class="btn btn-primary lg block"><svg class="i sm"><use href="#i-cash"/></svg> تأكيد تحصيل <span class="num">330.00</span> ج.م</button>
+            <div class="note" style="margin-top:0"><svg class="i"><use href="#i-shield"/></svg><span>المبلغ النهائي يحسبه الخادم · يُسجَّل باسمك وورديتك.</span></div>
+            <button class="link-danger" style="align-self:flex-start">إلغاء الحجز</button>
+          </aside>
+        </div>
+      </div>
+
+      <footer class="sheet-foot">
+        <div class="foot-row">
+          <button class="iconbtn outline" aria-label="طباعة الإيصال"><svg class="i sm"><use href="#i-print"/></svg></button>
+          <button class="btn btn-primary lg grow"><svg class="i sm"><use href="#i-cash"/></svg> تأكيد تحصيل <span class="num">330.00</span> ج.م</button>
+        </div>
+        <div class="foot-row">
+          <button class="link-danger">إلغاء الحجز</button>
+          <span class="foot-meta"><svg class="i xs"><use href="#i-shield"/></svg> المبلغ النهائي يحسبه الخادم · يُسجَّل باسمك وورديتك</span>
+        </div>
+      </footer>
+    </section>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>KAZMO Dashboard — Phase 1 Redesign Preview (8 Representative Screens)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="dark" data-font="ibm">
+  <div class="wb-bar">
+    <div class="wb-brand">KAZMO <span class="tag">Phase 1 · 8 Screens</span></div>
+    <select id="screenSelect" class="wb-select" aria-label="Select screen"></select>
+    <div class="wb-group" id="vpGroup">
+      <button class="wb-btn active" data-vp="1440">1440px</button>
+      <button class="wb-btn" data-vp="1024">1024px</button>
+      <button class="wb-btn" data-vp="390">390px</button>
+    </div>
+    <div class="wb-group" id="themeGroup">
+      <button class="wb-btn active" data-theme="dark">Dark</button>
+      <button class="wb-btn" data-theme="light">Light</button>
+    </div>
+    <div class="wb-group" id="langGroup">
+      <button class="wb-btn active" data-lang="ar">العربية RTL</button>
+      <button class="wb-btn" data-lang="en">English LTR</button>
+    </div>
+    <div class="wb-group" id="fontGroup" title="Compare IBM Plex + Mono vs Tajawal live">
+      <button class="wb-btn active" data-font="ibm">IBM Plex + Mono</button>
+      <button class="wb-btn" data-font="tajawal">Tajawal</button>
+    </div>
+    <div class="wb-spacer"></div>
+    <span style="font-size:11px;color:#64748b">Synthetic preview data · No production code touched</span>
+  </div>
+
+  <main class="wb-stage">
+    <div id="deviceFrame" class="device-frame vp-1440"></div>
+  </main>
+
+  <script src="icons.js"></script>
+  <script src="data.js"></script>
+  <script src="screens.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const state = {
+      screen: params.get('screen') || '01-overview',
+      vp: params.get('vp') || '1440',
+      theme: params.get('theme') || 'dark',
+      lang: params.get('lang') || 'ar',
+      font: params.get('font') || 'ibm',
+    };
+    if (params.get('chrome') === '0') document.body.classList.add('capture-mode');
+
+    const sel = document.getElementById('screenSelect');
+    SCREEN_REGISTRY.forEach(s => {
+      const opt = document.createElement('option');
+      opt.value = s.id; opt.textContent = s.label;
+      if (s.id === state.screen) opt.selected = true;
+      sel.appendChild(opt);
+    });
+    sel.addEventListener('change', () => { state.screen = sel.value; render(); });
+
+    function wireGroup(id, key) {
+      document.getElementById(id).querySelectorAll('.wb-btn').forEach(btn => {
+        btn.addEventListener('click', () => { state[key] = btn.dataset[key]; render(); });
+      });
+    }
+    wireGroup('vpGroup', 'vp');
+    wireGroup('themeGroup', 'theme');
+    wireGroup('langGroup', 'lang');
+    wireGroup('fontGroup', 'font');
+
+    function syncActive(id, key) {
+      document.getElementById(id).querySelectorAll('.wb-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset[key] === state[key]);
+      });
+    }
+
+    function render() {
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+      document.body.dataset.theme = state.theme;
+      document.body.dataset.font = state.font;
+      const frame = document.getElementById('deviceFrame');
+      frame.className = `device-frame vp-${state.vp}`;
+      const def = SCREEN_REGISTRY.find(s => s.id === state.screen) || SCREEN_REGISTRY[0];
+      frame.innerHTML = def.render(state);
+      syncActive('vpGroup', 'vp');
+      syncActive('themeGroup', 'theme');
+      syncActive('langGroup', 'lang');
+      syncActive('fontGroup', 'font');
+    }
+    render();
+  </script>
+</body>
+</html>

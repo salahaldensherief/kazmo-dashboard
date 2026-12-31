@@ -1,10 +1,13 @@
+import 'package:kazmo_dashboard/art_core/widgets/app_field_pair.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
-import 'package:play_spot_dashboard/art_core/widgets/section_container.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text_field.dart';
+import 'package:kazmo_dashboard/art_core/widgets/section_container.dart';
+import 'package:kazmo_dashboard/core/utils/app_validator.dart';
 import '../../domain/entities/app_status_entity.dart';
 
 class AppVersionsCard extends StatefulWidget {
@@ -36,14 +39,30 @@ class _AppVersionsCardState extends State<AppVersionsCard> {
   @override
   void initState() {
     super.initState();
-    _minAndroidController = TextEditingController(text: widget.appStatus.minAndroidVersion);
-    _minIosController = TextEditingController(text: widget.appStatus.minIosVersion);
-    _latestAndroidController = TextEditingController(text: widget.appStatus.latestAndroidVersion);
-    _latestIosController = TextEditingController(text: widget.appStatus.latestIosVersion);
-    _storeAndroidController = TextEditingController(text: widget.appStatus.storeUrlAndroid);
-    _storeIosController = TextEditingController(text: widget.appStatus.storeUrlIos);
-    _msgArController = TextEditingController(text: widget.appStatus.updateMessageAr);
-    _msgEnController = TextEditingController(text: widget.appStatus.updateMessageEn);
+    _minAndroidController = TextEditingController(
+      text: widget.appStatus.minAndroidVersion,
+    );
+    _minIosController = TextEditingController(
+      text: widget.appStatus.minIosVersion,
+    );
+    _latestAndroidController = TextEditingController(
+      text: widget.appStatus.latestAndroidVersion,
+    );
+    _latestIosController = TextEditingController(
+      text: widget.appStatus.latestIosVersion,
+    );
+    _storeAndroidController = TextEditingController(
+      text: widget.appStatus.storeUrlAndroid,
+    );
+    _storeIosController = TextEditingController(
+      text: widget.appStatus.storeUrlIos,
+    );
+    _msgArController = TextEditingController(
+      text: widget.appStatus.updateMessageAr,
+    );
+    _msgEnController = TextEditingController(
+      text: widget.appStatus.updateMessageEn,
+    );
   }
 
   @override
@@ -75,6 +94,21 @@ class _AppVersionsCardState extends State<AppVersionsCard> {
   }
 
   void _submit() {
+    final languageError =
+        AppValidator.validateLanguage(
+          _msgArController.text,
+          TextFieldLanguage.arabic,
+        ) ??
+        AppValidator.validateLanguage(
+          _msgEnController.text,
+          TextFieldLanguage.english,
+        );
+    if (languageError != null) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(languageError)));
+      return;
+    }
     final updated = widget.appStatus.copyWith(
       minAndroidVersion: _minAndroidController.text.trim(),
       minIosVersion: _minIosController.text.trim(),
@@ -90,109 +124,86 @@ class _AppVersionsCardState extends State<AppVersionsCard> {
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
     return SectionContainer(
       title: AppStrings.appVersionsAndUpdate,
       children: [
         Text(
           AppStrings.appVersionsDesc,
-          style: TextStyle(color: AppColors.textSecondary, fontSize: 13.sp),
+          style: TextStyle(
+            color: AppColorTokens.of(context).ink2,
+            fontSize: 13.sp,
+          ),
         ),
         SizedBox(height: 20.h),
 
         // Android & iOS minimum versions
-        Row(
-          children: [
-            Expanded(
-              child: AppTextField(
-                label: AppStrings.minAndroidVersion,
-                hintText: AppStrings.hintVersionNumber,
-                controller: _minAndroidController,
-                prefixIcon: Icons.android,
-              ),
-            ),
-            SizedBox(width: 16.w),
-            Expanded(
-              child: AppTextField(
-                label: AppStrings.minIosVersion,
-                hintText: AppStrings.hintVersionNumber,
-                controller: _minIosController,
-                prefixIcon: Icons.apple,
-              ),
-            ),
-          ],
+        AppFieldPair(
+          first: AppTextField(
+            label: AppStrings.minAndroidVersion,
+            hintText: AppStrings.hintVersionNumber,
+            controller: _minAndroidController,
+            prefixIcon: Icons.android,
+          ),
+          second: AppTextField(
+            label: AppStrings.minIosVersion,
+            hintText: AppStrings.hintVersionNumber,
+            controller: _minIosController,
+            prefixIcon: Icons.apple,
+          ),
         ),
         SizedBox(height: 16.h),
 
         // Android & iOS latest versions
-        Row(
-          children: [
-            Expanded(
-              child: AppTextField(
-                label: AppStrings.latestAndroidVersion,
-                hintText: AppStrings.hintVersionNumber,
-                controller: _latestAndroidController,
-                prefixIcon: Icons.system_update_alt,
-              ),
-            ),
-            SizedBox(width: 16.w),
-            Expanded(
-              child: AppTextField(
-                label: AppStrings.latestIosVersion,
-                hintText: AppStrings.hintVersionNumber,
-                controller: _latestIosController,
-                prefixIcon: Icons.system_update_alt,
-              ),
-            ),
-          ],
+        AppFieldPair(
+          first: AppTextField(
+            label: AppStrings.latestAndroidVersion,
+            hintText: AppStrings.hintVersionNumber,
+            controller: _latestAndroidController,
+            prefixIcon: Icons.system_update_alt,
+          ),
+          second: AppTextField(
+            label: AppStrings.latestIosVersion,
+            hintText: AppStrings.hintVersionNumber,
+            controller: _latestIosController,
+            prefixIcon: Icons.system_update_alt,
+          ),
         ),
         SizedBox(height: 16.h),
 
         // Store URLs
-        Row(
-          children: [
-            Expanded(
-              child: AppTextField(
-                label: AppStrings.playStoreUrl,
-                hintText: AppStrings.hintPlayStoreUrl,
-                controller: _storeAndroidController,
-                prefixIcon: Icons.link,
-              ),
-            ),
-            SizedBox(width: 16.w),
-            Expanded(
-              child: AppTextField(
-                label: AppStrings.appStoreUrl,
-                hintText: AppStrings.hintAppStoreUrl,
-                controller: _storeIosController,
-                prefixIcon: Icons.link,
-              ),
-            ),
-          ],
+        AppFieldPair(
+          first: AppTextField(
+            label: AppStrings.playStoreUrl,
+            hintText: AppStrings.hintPlayStoreUrl,
+            controller: _storeAndroidController,
+            prefixIcon: Icons.link,
+          ),
+          second: AppTextField(
+            label: AppStrings.appStoreUrl,
+            hintText: AppStrings.hintAppStoreUrl,
+            controller: _storeIosController,
+            prefixIcon: Icons.link,
+          ),
         ),
         SizedBox(height: 16.h),
 
         // Update Messages
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: AppTextField(
-                label: AppStrings.updateMessageAr,
-                hintText: AppStrings.updateMessageArHint,
-                controller: _msgArController,
-                maxLines: 2,
-              ),
-            ),
-            SizedBox(width: 16.w),
-            Expanded(
-              child: AppTextField(
-                label: AppStrings.updateMessageEn,
-                hintText: AppStrings.updateMessageEnHint,
-                controller: _msgEnController,
-                maxLines: 2,
-              ),
-            ),
-          ],
+        AppFieldPair(
+          first: AppTextField(
+            textLanguage: TextFieldLanguage.arabic,
+            label: AppStrings.updateMessageAr,
+            hintText: AppStrings.updateMessageArHint,
+            controller: _msgArController,
+            maxLines: 2,
+          ),
+          second: AppTextField(
+            textLanguage: TextFieldLanguage.english,
+            label: AppStrings.updateMessageEn,
+            hintText: AppStrings.updateMessageEnHint,
+            controller: _msgEnController,
+            maxLines: 2,
+          ),
         ),
         SizedBox(height: 24.h),
 

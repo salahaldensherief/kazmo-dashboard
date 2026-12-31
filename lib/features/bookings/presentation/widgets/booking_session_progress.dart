@@ -1,10 +1,11 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
-import 'package:play_spot_dashboard/features/bookings/domain/entities/booking.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/entities/booking.dart';
 
 /// Live session progress. Owns a light timer so the bar and the remaining
 /// minutes stay fresh without the parent list having to rebuild.
@@ -36,6 +37,7 @@ class _BookingSessionProgressState extends State<BookingSessionProgress> {
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
     final start = widget.booking.startDateTime;
     final end = widget.booking.endDateTime;
     final now = DateTime.now();
@@ -60,9 +62,9 @@ class _BookingSessionProgressState extends State<BookingSessionProgress> {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
       decoration: BoxDecoration(
-        color: AppColors.success.withValues(alpha: 0.10),
+        color: AppColorTokens.of(context).success.withValues(alpha: 0.10),
         borderRadius: BorderRadius.circular(10.r),
-        border: Border.all(color: AppColors.success.withValues(alpha: 0.3)),
+        border: Border.all(color: AppColorTokens.of(context).success.withValues(alpha: 0.3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -72,12 +74,16 @@ class _BookingSessionProgressState extends State<BookingSessionProgress> {
             children: [
               Row(
                 children: [
-                  Icon(Icons.timer_outlined, size: 13.r, color: AppColors.success),
+                  Icon(
+                    Icons.timer_outlined,
+                    size: 13.r,
+                    color: AppColorTokens.of(context).success,
+                  ),
                   SizedBox(width: 4.w),
                   AppText.body(
                     AppStrings.sessionActive,
                     fontSize: 11.sp,
-                    color: AppColors.success,
+                    color: AppColorTokens.of(context).success,
                     fontWeight: FontWeight.bold,
                   ),
                 ],
@@ -85,7 +91,7 @@ class _BookingSessionProgressState extends State<BookingSessionProgress> {
               AppText.body(
                 remainingText,
                 fontSize: 11.sp,
-                color: almostDone ? AppColors.warning : AppColors.textPrimary,
+                color: almostDone ? AppColorTokens.of(context).warning : AppColorTokens.of(context).ink,
                 fontWeight: FontWeight.w600,
               ),
             ],
@@ -96,9 +102,9 @@ class _BookingSessionProgressState extends State<BookingSessionProgress> {
             child: LinearProgressIndicator(
               value: progress,
               minHeight: 5.h,
-              backgroundColor: AppColors.mutedBackground,
+              backgroundColor: AppColorTokens.of(context).surfaceSubtle,
               valueColor: AlwaysStoppedAnimation<Color>(
-                progress > 0.9 ? AppColors.warning : AppColors.success,
+                progress > 0.9 ? AppColorTokens.of(context).warning : AppColorTokens.of(context).success,
               ),
             ),
           ),

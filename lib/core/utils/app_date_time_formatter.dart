@@ -6,14 +6,24 @@ class AppDateTimeFormatter {
   AppDateTimeFormatter._();
 
   /// Format time in 12-hour format with AM/PM (e.g. "09:30 AM" or "09:30 ص")
-  static String formatTime(DateTime? dateTime, {String fallback = '--:--'}) {
+  static String formatTime(
+    DateTime? dateTime, {
+    String? locale,
+    String fallback = '--:--',
+  }) {
     if (dateTime == null) return fallback;
-    return DateFormat('hh:mm a').format(dateTime.toLocal());
+    return DateFormat('hh:mm a', locale).format(dateTime.toLocal());
   }
 
   /// Format raw time string like "14:30:00" to 12-hour format ("02:30 PM")
-  static String formatTimeString(String? timeStr, {String fallback = '--:--'}) {
-    if (timeStr == null || timeStr.trim().isEmpty || timeStr == 'null') return fallback;
+  static String formatTimeString(
+    String? timeStr, {
+    String? locale,
+    String fallback = '--:--',
+  }) {
+    if (timeStr == null || timeStr.trim().isEmpty || timeStr == 'null') {
+      return fallback;
+    }
     try {
       final clean = timeStr.trim();
       final parts = clean.split(':');
@@ -22,58 +32,113 @@ class AppDateTimeFormatter {
         final minute = int.parse(parts[1]);
         final now = DateTime.now();
         final dt = DateTime(now.year, now.month, now.day, hour, minute);
-        return formatTime(dt, fallback: fallback);
+        return formatTime(dt, locale: locale, fallback: fallback);
       }
-    } catch (_) {}
+    } on Object catch (_) {}
     return timeStr;
   }
 
   /// Format full date (e.g. "2026-09-27")
-  static String formatDate(DateTime? dateTime, {String pattern = 'yyyy-MM-dd', String fallback = '--'}) {
+  static String formatDate(
+    DateTime? dateTime, {
+    String pattern = 'yyyy-MM-dd',
+    String? locale,
+    String fallback = '--',
+  }) {
     if (dateTime == null) return fallback;
-    return DateFormat(pattern).format(dateTime.toLocal());
+    return DateFormat(pattern, locale).format(dateTime.toLocal());
   }
 
   /// Format short date with month name (e.g. "Sep 27")
-  static String formatShortDate(DateTime? dateTime, {String fallback = '--'}) {
+  static String formatShortDate(
+    DateTime? dateTime, {
+    String? locale,
+    String fallback = '--',
+  }) {
     if (dateTime == null) return fallback;
-    return DateFormat('MMM dd').format(dateTime.toLocal());
+    return DateFormat('MMM dd', locale).format(dateTime.toLocal());
   }
 
   /// Format full date & 12-hour time (e.g. "2026-09-27 09:30 AM")
-  static String formatDateTime(DateTime? dateTime, {String fallback = '--'}) {
+  static String formatDateTime(
+    DateTime? dateTime, {
+    String? locale,
+    String fallback = '--',
+  }) {
     if (dateTime == null) return fallback;
-    return DateFormat('yyyy-MM-dd hh:mm a').format(dateTime.toLocal());
+    return DateFormat('yyyy-MM-dd hh:mm a', locale).format(dateTime.toLocal());
   }
 
   /// Format date and time with slash separators (e.g. "2026/09/27 - 09:30 AM")
-  static String formatDateTimeSlash(DateTime? dateTime, {String fallback = '--'}) {
+  static String formatDateTimeSlash(
+    DateTime? dateTime, {
+    String? locale,
+    String fallback = '--',
+  }) {
     if (dateTime == null) return fallback;
-    return DateFormat('yyyy/MM/dd - hh:mm a').format(dateTime.toLocal());
+    return DateFormat('yyyy/MM/dd - hh:mm a', locale).format(dateTime.toLocal());
   }
 
   /// Format full date time with seconds (e.g. "2026/09/27 09:30:15 AM")
-  static String formatDateTimeWithSeconds(DateTime? dateTime, {String fallback = '--'}) {
+  static String formatDateTimeWithSeconds(
+    DateTime? dateTime, {
+    String? locale,
+    String fallback = '--',
+  }) {
     if (dateTime == null) return fallback;
-    return DateFormat('yyyy/MM/dd hh:mm:ss a').format(dateTime.toLocal());
+    return DateFormat(
+      'yyyy/MM/dd hh:mm:ss a',
+      locale,
+    ).format(dateTime.toLocal());
   }
 
   /// Format month and year (e.g. "September 2026")
-  static String formatMonthYear(DateTime? dateTime, {String fallback = '--'}) {
+  static String formatMonthYear(
+    DateTime? dateTime, {
+    String? locale,
+    String fallback = '--',
+  }) {
     if (dateTime == null) return fallback;
-    return DateFormat('MMMM yyyy').format(dateTime.toLocal());
+    return DateFormat('MMMM yyyy', locale).format(dateTime.toLocal());
   }
 
   /// Format day of week, date and time (e.g. "Sun, Sep 27, 2026 09:30 AM")
-  static String formatFullHeaderDate(DateTime? dateTime, {String fallback = '--'}) {
+  static String formatFullHeaderDate(
+    DateTime? dateTime, {
+    String? locale,
+    String fallback = '--',
+  }) {
     if (dateTime == null) return fallback;
-    return DateFormat('EEE, MMM dd, yyyy • hh:mm a').format(dateTime.toLocal());
+    return DateFormat(
+      'EEE, MMM dd, yyyy • hh:mm a',
+      locale,
+    ).format(dateTime.toLocal());
   }
 }
 
 extension DateTimeFormatExtension on DateTime {
-  String toTimeStr({String fallback = '--:--'}) => AppDateTimeFormatter.formatTime(this, fallback: fallback);
-  String toDateStr({String pattern = 'yyyy-MM-dd', String fallback = '--'}) => AppDateTimeFormatter.formatDate(this, pattern: pattern, fallback: fallback);
-  String toDateTimeStr({String fallback = '--'}) => AppDateTimeFormatter.formatDateTime(this, fallback: fallback);
-  String toDateTimeSlashStr({String fallback = '--'}) => AppDateTimeFormatter.formatDateTimeSlash(this, fallback: fallback);
+  String toTimeStr({String? locale, String fallback = '--:--'}) =>
+      AppDateTimeFormatter.formatTime(this, locale: locale, fallback: fallback);
+  String toDateStr({
+    String pattern = 'yyyy-MM-dd',
+    String? locale,
+    String fallback = '--',
+  }) => AppDateTimeFormatter.formatDate(
+    this,
+    pattern: pattern,
+    locale: locale,
+    fallback: fallback,
+  );
+  String toDateTimeStr({String? locale, String fallback = '--'}) =>
+      AppDateTimeFormatter.formatDateTime(
+        this,
+        locale: locale,
+        fallback: fallback,
+      );
+  String toDateTimeSlashStr({String? locale, String fallback = '--'}) =>
+      AppDateTimeFormatter.formatDateTimeSlash(
+        this,
+        locale: locale,
+        fallback: fallback,
+      );
 }

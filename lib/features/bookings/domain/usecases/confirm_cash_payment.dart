@@ -1,5 +1,5 @@
 import 'package:dartz/dartz.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
 import '../repositories/booking_repository.dart';
 
 class ConfirmCashPayment {
@@ -10,6 +10,7 @@ class ConfirmCashPayment {
   Future<Either<Failure, void>> call(
     String bookingId, {
     String? shiftId,
+    double? amount,
     double? discountAmount,
     double? discountPercentage,
     String? discountReason,
@@ -17,6 +18,7 @@ class ConfirmCashPayment {
     return await repository.confirmCashPayment(
       bookingId,
       shiftId: shiftId,
+      amount: amount,
       discountAmount: discountAmount,
       discountPercentage: discountPercentage,
       discountReason: discountReason,

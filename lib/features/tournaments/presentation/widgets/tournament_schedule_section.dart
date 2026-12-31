@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_text_field.dart';
 
 class TournamentScheduleSection extends StatelessWidget {
@@ -44,11 +44,11 @@ class TournamentScheduleSection extends StatelessWidget {
       builder: (context, child) {
         return Theme(
           data: Theme.of(context).copyWith(
-            colorScheme: const ColorScheme.dark(
-              primary: AppColors.neonBlue,
+            colorScheme: ColorScheme.dark(
+              primary: AppColorTokens.of(context).accentInk,
               onPrimary: Colors.black,
-              surface: AppColors.cardBackground,
-              onSurface: AppColors.textPrimary,
+              surface: AppColorTokens.of(context).surface,
+              onSurface: AppColorTokens.of(context).ink,
             ),
           ),
           child: child ?? const SizedBox(),
@@ -63,11 +63,11 @@ class TournamentScheduleSection extends StatelessWidget {
         builder: (context, child) {
           return Theme(
             data: Theme.of(context).copyWith(
-              colorScheme: const ColorScheme.dark(
-                primary: AppColors.neonBlue,
+              colorScheme: ColorScheme.dark(
+                primary: AppColorTokens.of(context).accentInk,
                 onPrimary: Colors.black,
-                surface: AppColors.cardBackground,
-                onSurface: AppColors.textPrimary,
+                surface: AppColorTokens.of(context).surface,
+                onSurface: AppColorTokens.of(context).ink,
               ),
             ),
             child: child ?? const SizedBox(),
@@ -108,68 +108,78 @@ class TournamentScheduleSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           AppStrings.schedule,
           style: TextStyle(
-            color: AppColors.textPrimary,
+            color: AppColorTokens.of(context).ink,
             fontSize: 16.sp,
             fontWeight: FontWeight.bold,
           ),
         ),
         SizedBox(height: 12.h),
-        Wrap(
-          spacing: 16.w,
-          runSpacing: 16.h,
-          children: [
-            SizedBox(
-              width: 320.w,
-              child: _buildField(
-                context,
-                AppStrings.regOpensAt,
-                registrationOpensAt,
-                onRegistrationOpensChanged,
-              ),
-            ),
-            SizedBox(
-              width: 320.w,
-              child: _buildField(
-                context,
-                AppStrings.regClosesAt,
-                registrationClosesAt,
-                onRegistrationClosesChanged,
-              ),
-            ),
-            SizedBox(
-              width: 320.w,
-              child: _buildField(
-                context,
-                AppStrings.checkInOpensAt,
-                checkInOpensAt,
-                onCheckInOpensChanged,
-              ),
-            ),
-            SizedBox(
-              width: 320.w,
-              child: _buildField(
-                context,
-                AppStrings.startDate,
-                startDate,
-                onStartDateChanged,
-              ),
-            ),
-            SizedBox(
-              width: 320.w,
-              child: _buildField(
-                context,
-                AppStrings.endDate,
-                endDate,
-                onEndDateChanged,
-              ),
-            ),
-          ],
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final useTwoCols = constraints.maxWidth >= 460;
+            final spacing = 16.0;
+            final itemWidth = useTwoCols
+                ? (constraints.maxWidth - spacing) / 2
+                : constraints.maxWidth;
+            return Wrap(
+              spacing: spacing,
+              runSpacing: 14.h,
+              children: [
+                SizedBox(
+                  width: itemWidth,
+                  child: _buildField(
+                    context,
+                    AppStrings.regOpensAt,
+                    registrationOpensAt,
+                    onRegistrationOpensChanged,
+                  ),
+                ),
+                SizedBox(
+                  width: itemWidth,
+                  child: _buildField(
+                    context,
+                    AppStrings.regClosesAt,
+                    registrationClosesAt,
+                    onRegistrationClosesChanged,
+                  ),
+                ),
+                SizedBox(
+                  width: itemWidth,
+                  child: _buildField(
+                    context,
+                    AppStrings.checkInOpensAt,
+                    checkInOpensAt,
+                    onCheckInOpensChanged,
+                  ),
+                ),
+                SizedBox(
+                  width: itemWidth,
+                  child: _buildField(
+                    context,
+                    AppStrings.startDate,
+                    startDate,
+                    onStartDateChanged,
+                  ),
+                ),
+                SizedBox(
+                  width: itemWidth,
+                  child: _buildField(
+                    context,
+                    AppStrings.endDate,
+                    endDate,
+                    onEndDateChanged,
+                  ),
+                ),
+              ],
+            );
+          },
         ),
       ],
     );

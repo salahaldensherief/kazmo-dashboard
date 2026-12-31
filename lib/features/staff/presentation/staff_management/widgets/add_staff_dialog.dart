@@ -1,16 +1,18 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
-import 'package:play_spot_dashboard/core/utils/app_validator.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
-import 'package:play_spot_dashboard/features/staff/domain/entities/staff_entity.dart';
-import 'package:play_spot_dashboard/features/staff/data/models/staff_params.dart';
-import 'package:play_spot_dashboard/features/staff/presentation/staff_management/staff_cubit.dart';
-import 'package:play_spot_dashboard/features/staff/presentation/staff_management/staff_state.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_dialog.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text_field.dart';
+import 'package:kazmo_dashboard/core/utils/app_validator.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_cubit.dart';
+import 'package:kazmo_dashboard/features/staff/domain/entities/staff_entity.dart';
+import 'package:kazmo_dashboard/features/staff/data/models/staff_params.dart';
+import 'package:kazmo_dashboard/features/staff/presentation/staff_management/staff_cubit.dart';
+import 'package:kazmo_dashboard/features/staff/presentation/staff_management/staff_state.dart';
 import 'role_chip.dart';
 
 class AddStaffDialog extends StatefulWidget {
@@ -65,6 +67,7 @@ class _AddStaffDialogState extends State<AddStaffDialog> {
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
     return BlocListener<StaffCubit, StaffState>(
       bloc: widget.cubit,
       listenWhen: (prev, curr) => prev.status != curr.status,
@@ -76,102 +79,80 @@ class _AddStaffDialogState extends State<AddStaffDialog> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(state.errorMessage ?? AppStrings.error),
-              backgroundColor: AppColors.danger,
+              backgroundColor: AppColorTokens.of(context).danger,
             ),
           );
         }
       },
-      child: Dialog(
-        backgroundColor: AppColors.cardBackground,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16.r),
-        ),
-        child: Container(
-          width: 500.w,
-          padding: EdgeInsets.all(32.r),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  isEdit ? AppStrings.editStaff : AppStrings.addStaff,
-                  style: TextStyle(
-                    color: AppColors.textPrimary,
-                    fontSize: 20.sp,
-                    fontWeight: FontWeight.bold,
-                    fontFamily: 'Orbitron',
+      child: AppDialog(
+        title: isEdit ? AppStrings.editStaff : AppStrings.addStaff,
+        width: 520.w,
+        actions: [
+          AppButton(
+            text: AppStrings.cancel,
+            variant: AppButtonVariant.outlined,
+            onPressed: () => Navigator.pop(context),
+          ),
+          SizedBox(width: 16.w),
+          AppButton(
+            text: isEdit ? AppStrings.saveChanges : AppStrings.addStaff,
+            onPressed: _submit,
+          ),
+        ],
+        child: Form(
+          key: _formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              AppTextField(
+                label: AppStrings.staffName,
+                controller: _nameController,
+                validator: AppValidator.validateRequired,
+              ),
+              SizedBox(height: 16.h),
+              Row(
+                children: [
+                  Expanded(
+                    child: AppTextField(
+                      label: AppStrings.email,
+                      controller: _emailController,
+                      validator: AppValidator.validateEmail,
+                      readOnly: isEdit,
+                    ),
                   ),
-                ),
-                SizedBox(height: 24.h),
-                AppTextField(
-                  label: AppStrings.staffName,
-                  controller: _nameController,
-                  validator: AppValidator.validateRequired,
-                ),
-                SizedBox(height: 16.h),
-                Row(
-                  children: [
-                    Expanded(
-                      child: AppTextField(
-                        label: AppStrings.email,
-                        controller: _emailController,
-                        validator: AppValidator.validateEmail,
-                        readOnly: isEdit,
-                      ),
+                  SizedBox(width: 16.w),
+                  Expanded(
+                    child: AppTextField(
+                      label: AppStrings.staffPhone,
+                      controller: _phoneController,
+                      validator: AppValidator.validateRequired,
                     ),
-                    SizedBox(width: 16.w),
-                    Expanded(
-                      child: AppTextField(
-                        label: AppStrings.staffPhone,
-                        controller: _phoneController,
-                        validator: AppValidator.validateRequired,
-                      ),
-                    ),
-                  ],
-                ),
-                if (!isEdit) ...[
-                  SizedBox(height: 16.h),
-                  AppTextField(
-                    label: AppStrings.tempPassword,
-                    controller: _passwordController,
-                    validator: (v) =>
-                        AppValidator.validatePassword(v, minLength: 8),
-                    isPassword: true,
                   ),
                 ],
-                SizedBox(height: 24.h),
-                Text(
-                  AppStrings.roleLabel,
-                  style: TextStyle(
-                    color: AppColors.textPrimary,
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-                SizedBox(height: 12.h),
-                _buildRoleSelection(),
-                SizedBox(height: 32.h),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    AppButton(
-                      text: AppStrings.cancel,
-                      variant: AppButtonVariant.outlined,
-                      onPressed: () => Navigator.pop(context),
-                    ),
-                    SizedBox(width: 16.w),
-                    AppButton(
-                      text: isEdit
-                          ? AppStrings.saveChanges
-                          : AppStrings.addStaff,
-                      onPressed: _submit,
-                    ),
-                  ],
+              ),
+              if (!isEdit) ...[
+                SizedBox(height: 16.h),
+                AppTextField(
+                  label: AppStrings.tempPassword,
+                  controller: _passwordController,
+                  validator: (v) =>
+                      AppValidator.validatePassword(v, minLength: 8),
+                  isPassword: true,
                 ),
               ],
-            ),
+              SizedBox(height: 24.h),
+              Text(
+                AppStrings.roleLabel,
+                style: TextStyle(
+                  color: AppColorTokens.of(context).ink,
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              SizedBox(height: 12.h),
+              _buildRoleSelection(),
+            ],
           ),
         ),
       ),

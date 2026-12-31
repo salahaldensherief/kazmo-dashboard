@@ -1,11 +1,13 @@
+import 'package:kazmo_dashboard/art_core/widgets/app_dialog.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
-import 'package:play_spot_dashboard/art_core/widgets/data_table_widget.dart';
-import 'package:play_spot_dashboard/art_core/widgets/status_badge.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text.dart';
+import 'package:kazmo_dashboard/art_core/widgets/data_table_widget.dart';
+import 'package:kazmo_dashboard/art_core/widgets/status_badge.dart';
 import '../../../marketing/domain/entities/redemption_option_entity.dart';
 import '../cubit/loyalty_cubit.dart';
 
@@ -23,6 +25,7 @@ class LoyaltyDataTable extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
     return DataTableWidget(
       columns: [
         AppStrings.nameEn,
@@ -31,64 +34,97 @@ class LoyaltyDataTable extends StatelessWidget {
         AppStrings.status,
         AppStrings.actions,
       ],
-      rows: options.map((opt) => DataRow(
-        cells: [
-          DataCell(
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                AppText.body(opt.titleEn, color: AppColors.textPrimary, fontWeight: FontWeight.bold),
-                AppText.body(opt.titleAr, color: AppColors.textSecondary, fontSize: 11.sp),
-              ],
-            ),
-          ),
-          DataCell(AppText.body(opt.pointsCost.toString())),
-          DataCell(
-            AppText.body(
-              opt.rewardType == 'discount_fixed' 
-                ? "${opt.rewardValue.toStringAsFixed(0)} ${AppStrings.egp} Off" 
-                : "Free Hour",
-              color: AppColors.neonBlue,
-            )
-          ),
-          DataCell(
-            opt.isActive ? StatusBadge.success(AppStrings.active.toUpperCase()) : StatusBadge.danger(AppStrings.inactive.toUpperCase())
-          ),
-          DataCell(
-            Row(
-              children: [
-                IconButton(
-                  icon: const Icon(Icons.edit_outlined, color: AppColors.textSecondary, size: 20),
-                  onPressed: () => onEdit(opt),
-                ),
-                IconButton(
-                  icon: Icon(
-                    opt.isActive ? Icons.visibility_off_outlined : Icons.visibility_outlined, 
-                    color: opt.isActive ? AppColors.warning : AppColors.success, 
-                    size: 20
+      rows: options
+          .map(
+            (opt) => DataRow(
+              cells: [
+                DataCell(
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      AppText.body(
+                        opt.titleEn,
+                        color: AppColorTokens.of(context).ink,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      AppText.body(
+                        opt.titleAr,
+                        color: AppColorTokens.of(context).ink2,
+                        fontSize: 11.sp,
+                      ),
+                    ],
                   ),
-                  onPressed: () => cubit.toggleOptionStatus(opt.id, !opt.isActive),
                 ),
-                IconButton(
-                  icon: const Icon(Icons.delete_outline, color: AppColors.danger, size: 20),
-                  onPressed: () => _confirmDelete(context, opt),
+                DataCell(AppText.body(opt.pointsCost.toString())),
+                DataCell(
+                  AppText.body(
+                    opt.rewardType == 'discount_fixed'
+                        ? "${opt.rewardValue.toStringAsFixed(0)} ${AppStrings.egp} Off"
+                        : "Free Hour",
+                    color: AppColorTokens.of(context).accentInk,
+                  ),
+                ),
+                DataCell(
+                  opt.isActive
+                      ? StatusBadge.success(AppStrings.active.toUpperCase())
+                      : StatusBadge.danger(AppStrings.inactive.toUpperCase()),
+                ),
+                DataCell(
+                  Row(
+                    children: [
+                      IconButton(
+                        icon: Icon(
+                          Icons.edit_outlined,
+                          color: AppColorTokens.of(context).ink2,
+                          size: 20,
+                        ),
+                        onPressed: () => onEdit(opt),
+                      ),
+                      AppButton(
+                        text: opt.isActive
+                            ? AppStrings.inactive
+                            : AppStrings.active,
+                        variant: opt.isActive
+                            ? AppButtonVariant.danger
+                            : AppButtonVariant.success,
+                        onPressed: () async {
+                          final val = !opt.isActive;
+                          if (!val) {
+                            final ok = await AppDialog.confirm(
+                              context: context,
+                              title: AppStrings.inactive,
+                              message: AppStrings.confirmDeactivateReward,
+                              confirmText: AppStrings.inactive,
+                              confirmColor: AppColorTokens.of(context).danger,
+                            );
+                            if (!context.mounted || ok != true) return;
+                          }
+                          if (!cubit.isClosed) {
+                            await cubit.toggleOptionStatus(opt.id, val);
+                          }
+                        },
+                      ),
+                      AppButton(
+                        text: AppStrings.delete,
+                        variant: AppButtonVariant.danger,
+                        onPressed: () => _confirmDelete(context, opt),
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),
-          ),
-        ],
-      )).toList(),
+          )
+          .toList(),
     );
   }
 
   void _confirmDelete(BuildContext context, RedemptionOptionEntity option) {
     showDialog(
       context: context,
-      builder: (diagContext) => AlertDialog(
-        backgroundColor: AppColors.cardBackground,
-        title: Text(AppStrings.deleteConfirmation, style: const TextStyle(color: AppColors.textPrimary)),
-        content: Text('${AppStrings.deleteWarning} "${option.titleEn}"?'),
+      builder: (diagContext) => AppDialog(
+        title: AppStrings.deleteConfirmation,
         actions: [
           AppButton(
             text: AppStrings.cancel,
@@ -104,6 +140,7 @@ class LoyaltyDataTable extends StatelessWidget {
             },
           ),
         ],
+        child: Text('${AppStrings.deleteWarning} "${option.titleEn}"?'),
       ),
     );
   }

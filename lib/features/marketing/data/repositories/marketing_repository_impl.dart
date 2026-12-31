@@ -1,6 +1,7 @@
+import '../marketing_failure_mapper.dart';
 import 'dart:typed_data';
 import 'package:dartz/dartz.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
 import '../../../../core/utils/paginated_result.dart';
 import '../../domain/entities/notification_entity.dart';
 import '../../domain/entities/promo_entity.dart';
@@ -25,8 +26,8 @@ class MarketingRepositoryImpl implements MarketingRepository {
         city: city,
       );
       return Right(promos);
-    } catch (e) {
-      return Left(ServerFailure(e.toString()));
+    } on Object catch (e) {
+      return Left(marketingFailure(e));
     }
   }
 
@@ -55,8 +56,8 @@ class MarketingRepositoryImpl implements MarketingRepository {
         ),
       );
       return const Right(null);
-    } catch (e) {
-      return Left(ServerFailure(e.toString()));
+    } on Object catch (e) {
+      return Left(marketingFailure(e));
     }
   }
 
@@ -85,8 +86,8 @@ class MarketingRepositoryImpl implements MarketingRepository {
         ),
       );
       return const Right(null);
-    } catch (e) {
-      return Left(ServerFailure(e.toString()));
+    } on Object catch (e) {
+      return Left(marketingFailure(e));
     }
   }
 
@@ -95,8 +96,18 @@ class MarketingRepositoryImpl implements MarketingRepository {
     try {
       await remoteDataSource.deletePromotion(id);
       return const Right(null);
-    } catch (e) {
-      return Left(ServerFailure(e.toString()));
+    } on Object catch (e) {
+      return Left(marketingFailure(e));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> resharePromotion(String id) async {
+    try {
+      await remoteDataSource.resharePromotion(id);
+      return const Right(null);
+    } on Object catch (e) {
+      return Left(marketingFailure(e));
     }
   }
 
@@ -113,7 +124,7 @@ class MarketingRepositoryImpl implements MarketingRepository {
         loungeId,
       );
       return Right(url);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -137,7 +148,7 @@ class MarketingRepositoryImpl implements MarketingRepository {
         ),
       );
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -147,7 +158,7 @@ class MarketingRepositoryImpl implements MarketingRepository {
     try {
       final notifications = await remoteDataSource.getNotifications();
       return Right(notifications);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -165,7 +176,7 @@ class MarketingRepositoryImpl implements MarketingRepository {
         offset: offset,
       );
       return Right(notifications);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -179,7 +190,7 @@ class MarketingRepositoryImpl implements MarketingRepository {
         pageSize: pageSize,
       );
       return Right(result);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -191,7 +202,7 @@ class MarketingRepositoryImpl implements MarketingRepository {
     try {
       await remoteDataSource.markNotificationRead(notificationId);
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -201,7 +212,7 @@ class MarketingRepositoryImpl implements MarketingRepository {
     try {
       await remoteDataSource.markAllNotificationsRead();
       return const Right(null);
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }

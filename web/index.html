@@ -5,28 +5,28 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="PlaySpot Dashboard - Book, Play & Win">
+  <meta name="description" content="KAZMO Dashboard - Gaming Lounge Management">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="PlaySpot Dashboard">
+  <meta name="apple-mobile-web-app-title" content="KAZMO Dashboard">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>PlaySpot Dashboard</title>
+  <title>KAZMO Dashboard</title>
   <link rel="manifest" href="manifest.json">
 
-  <!-- Business Fonts: Cairo for Arabic, Inter for English | Branding: Orbitron -->
+  <!-- Business Fonts: Cairo for Arabic, Inter for English -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;600;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 
   <style>
     body {
-      background-color: #0A0A0F;
+      background-color: #0B0F17;
       margin: 0;
       padding: 0;
       overflow: hidden;
@@ -47,11 +47,6 @@
     }
 
     .logo-container {
-      padding: 16px 20px;
-      border: 2.5px solid #00D9FF;
-      border-radius: 24px;
-      background-color: #000000;
-      box-shadow: 0 0 30px rgba(0, 217, 255, 0.35);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -59,12 +54,11 @@
 
     .app-logo {
       width: 240px;
-      height: 150px;
-      object-fit: contain;
+      height: auto;
     }
 
     @keyframes elastic-scale {
-      0% { transform: scale(0.85); opacity: 0; }
+      0% { transform: scale(0.88); opacity: 0; }
       100% { transform: scale(1); opacity: 1; }
     }
   </style>
@@ -72,7 +66,11 @@
 <body>
   <div id="splash">
     <div class="logo-container">
-      <img class="app-logo" src="favicon.png" alt="PlaySpot Logo" />
+      <svg class="app-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 104" fill-rule="evenodd" role="img" aria-label="KAZMO K.O">
+        <path fill="#F8FAFC" transform="matrix(1 0 -0.18 1 20 2)" d="M0 0H28V35L58 0H94L50 50L94 100H58L28 65V100H0Z"/>
+        <path fill="#F8FAFC" transform="matrix(1 0 -0.18 1 20 2)" d="M104 0 H167L188 22V78L167 100H104L86 80V68L102 50L86 32V20Z M122 24H152L161 34V66L152 76H122L113 66V34Z"/>
+        <path fill="#6265F1" transform="matrix(1 0 -0.18 1 6 2)" d="M89 31L106 50L89 69L72 50Z"/>
+      </svg>
     </div>
   </div>
 

@@ -1,6 +1,8 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
 import 'package:flutter/material.dart';
-import 'package:play_spot_dashboard/art_core/widgets/status_badge.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:kazmo_dashboard/art_core/widgets/status_badge.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
 
 class PayoutStatusBadge extends StatelessWidget {
   final String status;
@@ -9,25 +11,30 @@ class PayoutStatusBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
+    final tokens = AppColorTokens.of(context);
     switch (status) {
       case 'pending':
-        return StatusBadge.warning('PENDING');
+        return StatusBadge.warning(AppStrings.pending);
       case 'approved':
-        return StatusBadge.info('APPROVED');
+        return StatusBadge.info(AppStrings.approved);
       case 'processing':
-        return const StatusBadge(text: 'PROCESSING', color: Colors.purpleAccent);
+        return StatusBadge(text: AppStrings.inProgress, color: tokens.purple);
       case 'paid':
-        return StatusBadge.success('PAID');
+        return StatusBadge.success(AppStrings.paid);
       case 'failed':
-        return StatusBadge.danger('FAILED');
+        return StatusBadge.danger(AppStrings.actionFailed);
       case 'cancelled':
-        return const StatusBadge(text: 'CANCELLED', color: Colors.grey);
+        return StatusBadge.neutral(AppStrings.cancelled);
       case 'reversed':
-        return const StatusBadge(text: 'REVERSED', color: Colors.deepOrange);
+        return StatusBadge(
+          text: AppStrings.payoutReversed,
+          color: tokens.warning,
+        );
       case 'needs_review':
-        return const StatusBadge(text: 'NEEDS REVIEW', color: Colors.redAccent);
+        return StatusBadge.danger(AppStrings.needsAttention);
       default:
-        return StatusBadge(text: status.toUpperCase(), color: AppColors.textPrimary);
+        return StatusBadge(text: status.toUpperCase(), color: tokens.ink);
     }
   }
 }

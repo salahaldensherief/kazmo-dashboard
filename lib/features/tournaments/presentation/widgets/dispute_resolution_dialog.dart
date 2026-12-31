@@ -1,7 +1,8 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 import '../../../../art_core/widgets/app_cached_image.dart';
 import '../../../../art_core/widgets/app_dialog.dart';
@@ -15,7 +16,8 @@ class DisputeResolutionDialog extends StatefulWidget {
     required int p1Score,
     required int p2Score,
     required String resolutionNotes,
-  }) onResolve;
+  })
+  onResolve;
 
   const DisputeResolutionDialog({
     super.key,
@@ -24,7 +26,8 @@ class DisputeResolutionDialog extends StatefulWidget {
   });
 
   @override
-  State<DisputeResolutionDialog> createState() => _DisputeResolutionDialogState();
+  State<DisputeResolutionDialog> createState() =>
+      _DisputeResolutionDialogState();
 }
 
 class _DisputeResolutionDialogState extends State<DisputeResolutionDialog> {
@@ -36,10 +39,20 @@ class _DisputeResolutionDialogState extends State<DisputeResolutionDialog> {
   @override
   void initState() {
     super.initState();
-    _p1ScoreController = TextEditingController(text: widget.match.player1Score.toString());
-    _p2ScoreController = TextEditingController(text: widget.match.player2Score.toString());
+    _p1ScoreController = TextEditingController(
+      text: widget.match.player1Score.toString(),
+    );
+    _p2ScoreController = TextEditingController(
+      text: widget.match.player2Score.toString(),
+    );
     _notesController = TextEditingController();
-    _selectedWinnerId = widget.match.player1Id;
+    if (widget.match.player1Score > widget.match.player2Score) {
+      _selectedWinnerId = widget.match.player1Id;
+    } else if (widget.match.player2Score > widget.match.player1Score) {
+      _selectedWinnerId = widget.match.player2Id;
+    } else {
+      _selectedWinnerId = null;
+    }
   }
 
   @override
@@ -58,14 +71,33 @@ class _DisputeResolutionDialogState extends State<DisputeResolutionDialog> {
 
     if (winnerId == null || winnerId.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppStrings.selectWinnerError), backgroundColor: AppColors.danger),
+        SnackBar(
+          content: Text(AppStrings.selectWinnerError),
+          backgroundColor: AppColorTokens.of(context).danger,
+        ),
+      );
+      return;
+    }
+
+    final isP1Winner = winnerId == widget.match.player1Id;
+    final isP2Winner = winnerId == widget.match.player2Id;
+    if ((isP1Winner && p1Score <= p2Score) ||
+        (isP2Winner && p2Score <= p1Score)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppStrings.disputeWinnerScoreMismatch),
+          backgroundColor: AppColorTokens.of(context).danger,
+        ),
       );
       return;
     }
 
     if (notes.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppStrings.notesRequiredError), backgroundColor: AppColors.danger),
+        SnackBar(
+          content: Text(AppStrings.notesRequiredError),
+          backgroundColor: AppColorTokens.of(context).danger,
+        ),
       );
       return;
     }
@@ -81,10 +113,14 @@ class _DisputeResolutionDialogState extends State<DisputeResolutionDialog> {
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
     final m = widget.match;
+    final matchLabel = 'tournament_match_number'.tr(
+      args: ['${m.matchNumber}'],
+    );
 
     return AppDialog(
-      title: '${AppStrings.disputesRoom} #${m.matchNumber}',
+      title: '${AppStrings.roundLabel} ${m.round} — $matchLabel',
       width: 600.w,
       actions: [
         AppButton(
@@ -95,7 +131,7 @@ class _DisputeResolutionDialogState extends State<DisputeResolutionDialog> {
         SizedBox(width: 12.w),
         AppButton(
           text: AppStrings.resolveDispute,
-          backgroundColor: AppColors.success,
+          variant: AppButtonVariant.success,
           onPressed: _handleSubmit,
         ),
       ],
@@ -106,7 +142,7 @@ class _DisputeResolutionDialogState extends State<DisputeResolutionDialog> {
           Container(
             padding: EdgeInsets.all(16.r),
             decoration: BoxDecoration(
-              color: AppColors.mutedBackground,
+              color: AppColorTokens.of(context).surfaceSubtle,
               borderRadius: BorderRadius.circular(10.r),
             ),
             child: Row(
@@ -114,54 +150,111 @@ class _DisputeResolutionDialogState extends State<DisputeResolutionDialog> {
               children: [
                 Column(
                   children: [
-                    Text(AppStrings.disputePlayerOne, style: TextStyle(color: AppColors.textSecondary, fontSize: 12.sp)),
+                    Text(
+                      AppStrings.disputePlayerOne,
+                      style: TextStyle(
+                        color: AppColorTokens.of(context).ink2,
+                        fontSize: 12.sp,
+                      ),
+                    ),
                     SizedBox(height: 4.h),
-                    Text(m.player1Name ?? 'P1', style: TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.bold, fontSize: 16.sp)),
+                    Text(
+                      m.player1Name ?? 'P1',
+                      style: TextStyle(
+                        color: AppColorTokens.of(context).ink,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16.sp,
+                      ),
+                    ),
                   ],
                 ),
-                Text(AppStrings.vs, style: TextStyle(color: AppColors.neonBlue, fontWeight: FontWeight.bold, fontSize: 18.sp)),
+                Text(
+                  AppStrings.vs,
+                  style: TextStyle(
+                    color: AppColorTokens.of(context).accentInk,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 18.sp,
+                  ),
+                ),
                 Column(
                   children: [
-                    Text(AppStrings.disputePlayerTwo, style: TextStyle(color: AppColors.textSecondary, fontSize: 12.sp)),
+                    Text(
+                      AppStrings.disputePlayerTwo,
+                      style: TextStyle(
+                        color: AppColorTokens.of(context).ink2,
+                        fontSize: 12.sp,
+                      ),
+                    ),
                     SizedBox(height: 4.h),
-                    Text(m.player2Name ?? 'P2', style: TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.bold, fontSize: 16.sp)),
+                    Text(
+                      m.player2Name ?? 'P2',
+                      style: TextStyle(
+                        color: AppColorTokens.of(context).ink,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16.sp,
+                      ),
+                    ),
                   ],
                 ),
               ],
             ),
           ),
           SizedBox(height: 16.h),
-          if (m.disputeReason != null && m.disputeReason!.isNotEmpty) ...[
-            Text(AppStrings.disputeReasonLabel, style: TextStyle(color: AppColors.danger, fontWeight: FontWeight.bold, fontSize: 14.sp)),
+          if (m.disputeReason != null &&
+              (m.disputeReason?.isNotEmpty ?? false)) ...[
+            Text(
+              AppStrings.disputeReasonLabel,
+              style: TextStyle(
+                color: AppColorTokens.of(context).danger,
+                fontWeight: FontWeight.bold,
+                fontSize: 14.sp,
+              ),
+            ),
             SizedBox(height: 6.h),
             Container(
               width: double.infinity,
               padding: EdgeInsets.all(12.r),
               decoration: BoxDecoration(
-                color: AppColors.danger.withAlpha(20),
+                color: AppColorTokens.of(context).danger.withAlpha(20),
                 borderRadius: BorderRadius.circular(8.r),
-                border: Border.all(color: AppColors.danger.withAlpha(80)),
+                border: Border.all(color: AppColorTokens.of(context).danger.withAlpha(80)),
               ),
-              child: Text(m.disputeReason!, style: TextStyle(color: AppColors.textPrimary, fontSize: 13.sp)),
+              child: Text(
+                m.disputeReason ?? '',
+                style: TextStyle(color: AppColorTokens.of(context).ink, fontSize: 13.sp),
+              ),
             ),
             SizedBox(height: 16.h),
           ],
-          if (m.proofUrl != null && m.proofUrl!.isNotEmpty) ...[
-            Text(AppStrings.disputeProofImageLabel, style: TextStyle(color: AppColors.textPrimary, fontSize: 14.sp)),
+          if (m.proofUrl != null && (m.proofUrl?.isNotEmpty ?? false)) ...[
+            Text(
+              AppStrings.disputeProofImageLabel,
+              style: TextStyle(color: AppColorTokens.of(context).ink, fontSize: 14.sp),
+            ),
             SizedBox(height: 6.h),
             Container(
               height: 220.h,
               width: double.infinity,
               decoration: BoxDecoration(
-                color: AppColors.mutedBackground,
+                color: AppColorTokens.of(context).surfaceSubtle,
                 borderRadius: BorderRadius.circular(8.r),
               ),
               clipBehavior: Clip.antiAlias,
-              child: AppCachedImage(imageUrl: m.proofUrl!, fit: BoxFit.contain),
+              child: AppCachedImage(
+                imageUrl: m.proofUrl ?? '',
+                fit: BoxFit.contain,
+              ),
             ),
             SizedBox(height: 20.h),
           ],
-          Text(AppStrings.disputeSelectWinner, style: TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.bold, fontSize: 15.sp)),
+          Text(
+            AppStrings.disputeSelectWinner,
+            style: TextStyle(
+              color: AppColorTokens.of(context).ink,
+              fontWeight: FontWeight.bold,
+              fontSize: 15.sp,
+            ),
+          ),
           SizedBox(height: 12.h),
           RadioGroup<String>(
             groupValue: _selectedWinnerId,
@@ -170,16 +263,28 @@ class _DisputeResolutionDialogState extends State<DisputeResolutionDialog> {
               children: [
                 Expanded(
                   child: RadioListTile<String>(
-                    title: Text(m.player1Name ?? 'P1', style: TextStyle(color: AppColors.textPrimary, fontSize: 14.sp)),
+                    title: Text(
+                      m.player1Name ?? 'P1',
+                      style: TextStyle(
+                        color: AppColorTokens.of(context).ink,
+                        fontSize: 14.sp,
+                      ),
+                    ),
                     value: m.player1Id ?? '',
-                    activeColor: AppColors.neonBlue,
+                    activeColor: AppColorTokens.of(context).accentInk,
                   ),
                 ),
                 Expanded(
                   child: RadioListTile<String>(
-                    title: Text(m.player2Name ?? 'P2', style: TextStyle(color: AppColors.textPrimary, fontSize: 14.sp)),
+                    title: Text(
+                      m.player2Name ?? 'P2',
+                      style: TextStyle(
+                        color: AppColorTokens.of(context).ink,
+                        fontSize: 14.sp,
+                      ),
+                    ),
                     value: m.player2Id ?? '',
-                    activeColor: AppColors.neonBlue,
+                    activeColor: AppColorTokens.of(context).accentInk,
                   ),
                 ),
               ],

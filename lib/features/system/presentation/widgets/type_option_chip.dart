@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
 
 class TypeOptionChip extends StatelessWidget {
   final String label;
@@ -24,17 +24,17 @@ class TypeOptionChip extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
         decoration: BoxDecoration(
-          color: isSelected ? color.withAlpha(30) : AppColors.mutedBackground,
+          color: isSelected ? color.withAlpha(30) : AppColorTokens.of(context).surfaceSubtle,
           borderRadius: BorderRadius.circular(8.r),
           border: Border.all(
-            color: isSelected ? color : AppColors.borderDefault,
+            color: isSelected ? color : AppColorTokens.of(context).border,
             width: isSelected ? 1.5 : 1,
           ),
         ),
         child: Text(
           label,
           style: TextStyle(
-            color: isSelected ? color : AppColors.textSecondary,
+            color: isSelected ? color : AppColorTokens.of(context).ink2,
             fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
             fontSize: 13.sp,
           ),

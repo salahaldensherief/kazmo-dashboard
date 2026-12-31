@@ -1,20 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
-import 'package:play_spot_dashboard/core/router/router_keys.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
-import 'package:play_spot_dashboard/features/bookings/presentation/cubit/booking_state.dart';
-import 'package:play_spot_dashboard/features/requests/presentation/client_requests_cubit.dart';
-import 'package:play_spot_dashboard/features/requests/presentation/client_requests_state.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/core/router/router_keys.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/cubit/booking_cubit.dart';
+import 'package:kazmo_dashboard/features/bookings/presentation/cubit/booking_state.dart';
+import 'package:kazmo_dashboard/features/requests/presentation/client_requests_cubit.dart';
+import 'package:kazmo_dashboard/features/requests/presentation/client_requests_state.dart';
 import 'activity_item.dart';
+import 'package:kazmo_dashboard/features/bookings/domain/entities/booking.dart';
 
 class RecentActivityCard extends StatelessWidget {
-  const RecentActivityCard({super.key});
+  const RecentActivityCard({super.key, this.isSuperAdmin = false});
+  final bool isSuperAdmin;
 
   @override
   Widget build(BuildContext context) {
@@ -24,91 +28,150 @@ class RecentActivityCard extends StatelessWidget {
         return BlocBuilder<BookingCubit, BookingState>(
           buildWhen: (prev, curr) => prev.bookings != curr.bookings,
           builder: (context, bookingState) {
-            final requests = requestsState.requests;
+            final colors = AppColorTokens.of(context);
+            final isArabic = Directionality.of(context) == TextDirection.rtl;
+            final requests = isSuperAdmin
+                ? requestsState.requests.take(0)
+                : requestsState.requests;
             final bookings = bookingState.bookings;
 
             final activityWidgets = <Widget>[];
 
-            // 1. Add recent client requests
             for (final req in requests.take(3)) {
+              final reqUserName = req.userName;
+              final reqRoomName = req.roomName;
+              final actionTitle =
+                  context.locale.languageCode == 'ar' && req.titleAr.isNotEmpty
+                  ? req.titleAr
+                  : req.titleEn.isNotEmpty
+                  ? req.titleEn
+                  : AppStrings.userLabel;
+              final resolvedTarget =
+                  (reqRoomName != null &&
+                      reqRoomName.isNotEmpty &&
+                      !actionTitle.contains(reqRoomName))
+                  ? reqRoomName
+                  : '';
               activityWidgets.add(
                 ActivityItem(
-                  user: (req.userName != null && req.userName!.isNotEmpty) ? req.userName! : AppStrings.userLabel,
-                  action: req.titleEn.isNotEmpty ? req.titleEn : req.type.name,
-                  target: (req.roomName != null && req.roomName!.isNotEmpty) ? req.roomName! : AppStrings.rooms,
-                  time: 'Active',
-                  icon: req.isCanteenOrder ? Icons.fastfood_outlined : Icons.notifications_active_outlined,
-                  iconColor: AppColors.warning,
+                  user: (reqUserName != null && reqUserName.isNotEmpty)
+                      ? reqUserName
+                      : AppStrings.userLabel,
+                  action: actionTitle,
+                  target: resolvedTarget,
+                  time: AppStrings.active,
+                  icon: req.isCanteenOrder
+                      ? Icons.fastfood_outlined
+                      : Icons.notifications_active_outlined,
+                  iconColor: colors.warning,
                 ),
               );
             }
 
-            // 2. Add recent bookings
             for (final b in bookings.take(3)) {
+              final bUserName = b.userName;
               activityWidgets.add(
                 ActivityItem(
-                  user: (b.userName != null && b.userName!.isNotEmpty) ? b.userName! : AppStrings.userLabel,
-                  action: AppStrings.bookingDetails,
+                  user: (bUserName != null && bUserName.isNotEmpty)
+                      ? bUserName
+                      : AppStrings.userLabel,
+                  action: AppStrings.bookingActivityAction,
                   target: b.roomName.isNotEmpty ? b.roomName : AppStrings.rooms,
-                  time: b.status.name,
+                  time: b.status == BookingStatus.rejected
+                      ? AppStrings.requestRejected
+                      : b.status.toDbString().tr(),
                   icon: Icons.event_available_outlined,
-                  iconColor: AppColors.neonBlue,
+                  iconColor: colors.accentInk,
                 ),
               );
             }
 
             return Container(
-              padding: EdgeInsets.all(20.r),
+              padding: const EdgeInsets.all(AppSpacingTokens.s16),
               decoration: BoxDecoration(
-                color: AppColors.cardBackground,
-                borderRadius: BorderRadius.circular(16.r),
-                border: Border.all(color: AppColors.borderDefault),
+                color: colors.surface,
+                borderRadius: AppRadiusTokens.cardBorderRadius,
+                border: Border.all(color: colors.border),
+                boxShadow: colors.cardShadow,
               ),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Expanded(
-                        child: AppText.heading(
-                          AppStrings.recentActivity,
-                          fontSize: 18.sp,
-                          maxLines: 1,
+                      Container(
+                        width: 32,
+                        height: 32,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: colors.accentSoft,
+                          borderRadius: BorderRadius.circular(9),
+                          border: Border.all(color: colors.accentBorder),
+                        ),
+                        child: Icon(
+                          Icons.history_rounded,
+                          color: colors.accentInk,
+                          size: 17,
                         ),
                       ),
-                      AppButton(
-                        text: AppStrings.viewAll,
-                        variant: AppButtonVariant.text,
-                        onPressed: () => context.push(RouterKeys.loungeAdminLiveOps),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          AppStrings.recentActivity,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTypographyTokens.title(
+                            color: colors.ink,
+                            isArabic: isArabic,
+                          ).copyWith(fontSize: 16),
+                        ),
                       ),
+                      if (!isSuperAdmin)
+                        AppButton(
+                          text: AppStrings.viewAll,
+                          variant: AppButtonVariant.text,
+                          height: 40,
+                          fontSize: 13,
+                          onPressed: () =>
+                              context.push(RouterKeys.loungeAdminLiveOps),
+                        ),
                     ],
                   ),
-                  SizedBox(height: 16.h),
+                  const SizedBox(height: AppSpacingTokens.s12),
                   if (activityWidgets.isNotEmpty)
                     ...activityWidgets
-                  else ...[
-                    SizedBox(height: 24.h),
-                    Center(
-                      child: Column(
+                  else
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 20,
+                      ),
+                      decoration: BoxDecoration(
+                        color: colors.surfaceSubtle,
+                        borderRadius: AppRadiusTokens.controlBorderRadius,
+                        border: Border.all(color: colors.border),
+                      ),
+                      child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Icon(
                             Icons.history_toggle_off_outlined,
-                            size: 40.r,
-                            color: AppColors.textMuted,
+                            size: 20,
+                            color: colors.inkMuted,
                           ),
-                          SizedBox(height: 12.h),
-                          AppText.body(
-                            AppStrings.noResultsMatching.replaceFirst("\"{}\"", ""),
-                            color: AppColors.textSecondary,
-                            fontSize: 13.sp,
+                          const SizedBox(width: 8),
+                          Flexible(
+                            child: Text(
+                              AppStrings.noRecentActivity,
+                              style: AppTypographyTokens.body(
+                                color: colors.inkSecondary,
+                                isArabic: isArabic,
+                              ).copyWith(fontSize: 13),
+                            ),
                           ),
-                          SizedBox(height: 12.h),
                         ],
                       ),
                     ),
-                  ],
                 ],
               ),
             );

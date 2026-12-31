@@ -1,4 +1,4 @@
-import 'package:play_spot_dashboard/core/utils/paginated_result.dart';
+import 'package:kazmo_dashboard/core/utils/paginated_result.dart';
 import '../models/tournament_audit_log_model.dart';
 import '../models/tournament_match_model.dart';
 import '../models/tournament_model.dart';
@@ -16,7 +16,10 @@ abstract class TournamentRemoteDataSource {
   });
   Future<TournamentModel> createTournament(TournamentModel tournament);
   Future<TournamentModel> updateTournament(TournamentModel tournament);
-  Future<void> saveTournamentPrizes(String tournamentId, List<TournamentPrizeModel> prizes);
+  Future<void> saveTournamentPrizes(
+    String tournamentId,
+    List<TournamentPrizeModel> prizes,
+  );
   Future<void> publishTournament(String tournamentId);
   Future<void> cancelTournament(String tournamentId, String reason);
   Future<void> deleteDraftTournament(String tournamentId);

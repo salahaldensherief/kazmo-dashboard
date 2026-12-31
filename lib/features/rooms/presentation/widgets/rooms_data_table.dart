@@ -1,15 +1,22 @@
+import 'package:kazmo_dashboard/art_core/di/provider_scope.dart';
+import 'package:kazmo_dashboard/core/utils/operational_branch.dart';
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
+import '../../../permissions/presentation/cubit/permissions_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
-import 'package:play_spot_dashboard/art_core/widgets/data_table_widget.dart';
-import 'package:play_spot_dashboard/art_core/widgets/status_badge.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/features/auth/presentation/login/login_cubit.dart';
-import 'package:play_spot_dashboard/features/categories/presentation/categories/category_cubit.dart';
-import 'package:play_spot_dashboard/features/rooms/presentation/widgets/room_dialog.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_component_tokens.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'room_status_confirmation.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_dialog.dart';
+import 'package:kazmo_dashboard/art_core/widgets/data_table_widget.dart';
+import 'package:kazmo_dashboard/art_core/widgets/status_badge.dart';
+import 'package:kazmo_dashboard/features/auth/presentation/login/login_cubit.dart';
+import 'package:kazmo_dashboard/features/categories/presentation/categories/category_cubit.dart';
+import 'package:kazmo_dashboard/features/rooms/presentation/widgets/room_dialog.dart';
 import '../../domain/entities/room_entity.dart';
 import '../cubit/room_cubit.dart';
 
@@ -20,79 +27,171 @@ class RoomsDataTable extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final user = context.read<LoginCubit>().state.user;
-    final loungeId = user?.loungeId ?? '';
-    final bool canEdit = user?.canEditSetup ?? false;
+    context.locale;
+    final colors = AppColorTokens.of(context);
+    final ar = Directionality.of(context) == TextDirection.rtl;
+    final user = context.watch<LoginCubit>().state.user;
+    final permissions = context.watch<PermissionsCubit>();
+    final loungeId = context.operationalLoungeId(watch: true) ?? '';
+    final bool canEdit =
+        user != null &&
+        permissions.hasPermission(
+          'rooms_manage',
+          userRole: user.role.name,
+          userId: user.id,
+        );
     final roomCubit = context.read<RoomCubit>();
     final categoryCubit = context.read<CategoryCubit>();
 
     return DataTableWidget(
       mobileCardBuilder: (ctx, index) {
         final room = rooms[index];
-        return _buildMobileRoomCard(ctx, room, canEdit, roomCubit, categoryCubit, loungeId);
+        return _buildMobileRoomCard(
+          ctx,
+          room,
+          canEdit,
+          roomCubit,
+          categoryCubit,
+          loungeId,
+        );
       },
       columns: [
         AppStrings.roomName,
         AppStrings.spaceType,
-        'Pricing',
-        'Extra Ctr.',
+        AppStrings.pricePerHour,
+        AppStrings.extraControllerPrice,
         AppStrings.status,
-        if (canEdit) 'Online Toggle',
-        if (canEdit) AppStrings.actions
+        if (canEdit) AppStrings.onlineToggle,
+        if (canEdit) AppStrings.actions,
       ],
-      rows: rooms.map((room) => DataRow(
-        cells: [
-          DataCell(
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(room.nameAr.isNotEmpty ? room.nameAr : room.nameEn, style: const TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.bold)),
-                if (room.nameEn.isNotEmpty && room.nameEn != room.nameAr)
-                  Text(room.nameEn, style: TextStyle(color: AppColors.textSecondary, fontSize: 11.sp)),
+      rows: rooms
+          .map(
+            (room) => DataRow(
+              cells: [
+                DataCell(
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        context.locale.languageCode == 'ar'
+                            ? (room.nameAr.isNotEmpty
+                                  ? room.nameAr
+                                  : room.nameEn)
+                            : (room.nameEn.isNotEmpty
+                                  ? room.nameEn
+                                  : room.nameAr),
+                        style: AppTypographyTokens.bodyStrong(
+                          color: colors.ink,
+                          isArabic: ar,
+                        ),
+                      ),
+                      if (room.nameEn.isNotEmpty &&
+                          room.nameAr.isNotEmpty &&
+                          room.nameEn != room.nameAr)
+                        Text(
+                          ar ? room.nameEn : room.nameAr,
+                          style: AppTypographyTokens.body(
+                            color: colors.ink2,
+                            isArabic: ar,
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                DataCell(
+                  _getSpaceTypeBadge(
+                    (room.spaceType?.trim().isNotEmpty ?? false)
+                        ? room.spaceType
+                        : room.spaceTypeId,
+                  ),
+                ),
+                DataCell(
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        '${AppStrings.singlePrice}: ${room.hourlyRateSingle.toStringAsFixed(0)} ${AppStrings.egpPerHour}',
+                        style: AppTypographyTokens.bodyStrong(
+                          color: colors.ink,
+                          isArabic: ar,
+                        ),
+                      ),
+                      Text(
+                        '${AppStrings.multiPrice}: ${room.hourlyRateMulti.toStringAsFixed(0)} ${AppStrings.egpPerHour}',
+                        style: AppTypographyTokens.body(
+                          color: colors.ink2,
+                          isArabic: ar,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                DataCell(
+                  Text(
+                    '+${room.extraControllerPrice.toStringAsFixed(0)} ${AppStrings.egpPerHour}',
+                    style: AppTypographyTokens.body(
+                      color: colors.ink2,
+                      isArabic: ar,
+                    ),
+                  ),
+                ),
+                DataCell(_getStatusBadge(room.status)),
+                if (canEdit)
+                  DataCell(
+                    Switch(
+                      value: room.status == RoomStatusEnum.available,
+                      activeThumbColor: colors.accent,
+                      onChanged: room.status == RoomStatusEnum.occupied
+                          ? null
+                          : (_) => _toggleStatus(context, roomCubit, room),
+                    ),
+                  ),
+                if (canEdit)
+                  DataCell(
+                    Row(
+                      children: [
+                        IconButton(
+                          tooltip: AppStrings.editRoom,
+                          icon: Icon(
+                            Icons.edit_outlined,
+                            color: colors.inkSecondary,
+                            size: AppComponentTokens.buttonIconSize,
+                          ),
+                          constraints: const BoxConstraints(
+                            minWidth: 48,
+                            minHeight: 48,
+                          ),
+                          onPressed: () => _showEditDialog(
+                            context,
+                            roomCubit,
+                            categoryCubit,
+                            loungeId,
+                            room,
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: AppStrings.delete,
+                          icon: Icon(
+                            Icons.delete_outline,
+                            color: colors.danger,
+                            size: AppComponentTokens.buttonIconSize,
+                          ),
+                          constraints: const BoxConstraints(
+                            minWidth: 48,
+                            minHeight: 48,
+                          ),
+                          onPressed: () =>
+                              _confirmDelete(context, roomCubit, room),
+                        ),
+                      ],
+                    ),
+                  ),
               ],
             ),
-          ),
-          DataCell(_getSpaceTypeBadge(room.spaceType ?? room.spaceTypeId)),
-          DataCell(
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text('Single: ${room.hourlyRateSingle.toStringAsFixed(0)} ${AppStrings.egp}/hr', style: const TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.bold)),
-                Text('Multi: ${room.hourlyRateMulti.toStringAsFixed(0)} ${AppStrings.egp}/hr', style: TextStyle(color: AppColors.textSecondary, fontSize: 11.sp)),
-              ],
-            ),
-          ),
-          DataCell(Text('+${room.extraControllerPrice.toStringAsFixed(0)} ${AppStrings.egpPerHour}', style: TextStyle(color: AppColors.textSecondary, fontSize: 12.sp))),
-          DataCell(_getStatusBadge(room.status)),
-          if (canEdit)
-            DataCell(
-              Switch(
-                value: room.status == RoomStatusEnum.available,
-                activeThumbColor: AppColors.neonBlue,
-                onChanged: (val) => roomCubit.toggleRoomStatus(room.id, room.status),
-              ),
-            ),
-          if (canEdit)
-            DataCell(
-              Row(
-                children: [
-                  IconButton(
-                    icon: Icon(Icons.edit_outlined, color: AppColors.textSecondary, size: 20.r),
-                    constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-                    onPressed: () => _showEditDialog(context, roomCubit, categoryCubit, loungeId, room),
-                  ),
-                  IconButton(
-                    icon: Icon(Icons.delete_outline, color: AppColors.danger, size: 20.r),
-                    constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-                    onPressed: () => _confirmDelete(context, roomCubit, room),
-                  ),
-                ],
-              ),
-            ),
-        ],
-      )).toList(),
+          )
+          .toList(),
     );
   }
 
@@ -104,102 +203,138 @@ class RoomsDataTable extends StatelessWidget {
     CategoryCubit categoryCubit,
     String loungeId,
   ) {
+    final colors = AppColorTokens.of(context);
+    final ar = Directionality.of(context) == TextDirection.rtl;
     final isOccupied = room.status == RoomStatusEnum.occupied;
     final isAvailable = room.status == RoomStatusEnum.available;
 
     return Container(
-      padding: EdgeInsets.all(16.r),
+      padding: const EdgeInsets.all(AppSpacingTokens.s16),
       decoration: BoxDecoration(
-        color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(12.r),
+        color: colors.surface,
+        borderRadius: AppRadiusTokens.cardBorderRadius,
         border: Border.all(
           color: isOccupied
-              ? AppColors.danger.withValues(alpha: 0.5)
-              : AppColors.borderDefault,
+              ? colors.danger.withValues(alpha: 0.45)
+              : colors.border,
         ),
+        boxShadow: colors.cardShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            spacing: AppSpacingTokens.s8,
             children: [
               Expanded(
                 child: Text(
-                  room.nameAr.isNotEmpty ? room.nameAr : room.nameEn,
-                  style: TextStyle(
-                    color: AppColors.textPrimary,
-                    fontSize: 15.sp,
-                    fontWeight: FontWeight.bold,
+                  context.locale.languageCode == 'ar'
+                      ? (room.nameAr.isNotEmpty ? room.nameAr : room.nameEn)
+                      : (room.nameEn.isNotEmpty ? room.nameEn : room.nameAr),
+                  style: AppTypographyTokens.bodyStrong(
+                    color: colors.ink,
+                    isArabic: ar,
                   ),
                 ),
               ),
-              _getSpaceTypeBadge(room.spaceType ?? room.spaceTypeId),
+              _getSpaceTypeBadge(
+                (room.spaceType?.trim().isNotEmpty ?? false)
+                    ? room.spaceType
+                    : room.spaceTypeId,
+              ),
             ],
           ),
-          SizedBox(height: 8.h),
+          const SizedBox(height: AppSpacingTokens.s8),
 
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          Wrap(
+            spacing: AppSpacingTokens.s12,
+            runSpacing: AppSpacingTokens.s8,
             children: [
               Text(
-                'فردي: ${room.hourlyRateSingle.toStringAsFixed(0)} ج.م/ساعة',
-                style: TextStyle(color: AppColors.textSecondary, fontSize: 12.sp),
+                '${AppStrings.singlePrice}: ${room.hourlyRateSingle.toStringAsFixed(0)} ${AppStrings.egpPerHour}',
+                style: AppTypographyTokens.body(
+                  color: colors.ink2,
+                  isArabic: ar,
+                ),
               ),
               Text(
-                'زوجي: ${room.hourlyRateMulti.toStringAsFixed(0)} ج.م/ساعة',
-                style: TextStyle(color: AppColors.textSecondary, fontSize: 12.sp),
+                '${AppStrings.multiPrice}: ${room.hourlyRateMulti.toStringAsFixed(0)} ${AppStrings.egpPerHour}',
+                style: AppTypographyTokens.body(
+                  color: colors.ink2,
+                  isArabic: ar,
+                ),
               ),
             ],
           ),
-          SizedBox(height: 12.h),
+          const SizedBox(height: AppSpacingTokens.s12),
 
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          Wrap(
+            spacing: AppSpacingTokens.s12,
+            runSpacing: AppSpacingTokens.s8,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               _getStatusBadge(room.status),
               if (canEdit)
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
-                      'متاحة أونلاين',
-                      style: TextStyle(color: AppColors.textMuted, fontSize: 11.sp),
+                    Flexible(
+                      child: Text(
+                        AppStrings.onlineAvailable,
+                        style: AppTypographyTokens.label(
+                          color: colors.ink2,
+                          isArabic: ar,
+                        ),
+                      ),
                     ),
-                    SizedBox(width: 4.w),
+                    const SizedBox(width: AppSpacingTokens.s4),
                     Switch(
                       value: isAvailable,
-                      activeThumbColor: AppColors.neonBlue,
-                      onChanged: (_) => cubit.toggleRoomStatus(room.id, room.status),
+                      activeThumbColor: colors.accent,
+                      onChanged: isOccupied
+                          ? null
+                          : (_) => _toggleStatus(context, cubit, room),
                     ),
                   ],
                 ),
             ],
           ),
           if (canEdit) ...[
-            SizedBox(height: 12.h),
-            const Divider(color: AppColors.divider),
-            SizedBox(height: 8.h),
+            const SizedBox(height: AppSpacingTokens.s12),
+            Divider(color: colors.border),
+            const SizedBox(height: AppSpacingTokens.s8),
             Row(
               children: [
-                Expanded(
-                  child: AppButton(
-                    text: isOccupied ? 'إنهاء حجز (مشغولة)' : 'حجز مباشر (Walk-in)',
-                    variant: isOccupied ? AppButtonVariant.outlined : AppButtonVariant.primary,
-                    icon: isOccupied ? Icons.check_circle_outline : Icons.play_arrow_rounded,
-                    height: 48.h,
-                    onPressed: () => cubit.toggleWalkInStatus(room.id, room.status),
+                IconButton(
+                  tooltip: AppStrings.editRoom,
+                  icon: Icon(
+                    Icons.edit_outlined,
+                    color: colors.inkSecondary,
+                    size: AppComponentTokens.buttonIconSize,
+                  ),
+                  constraints: const BoxConstraints(
+                    minWidth: 48,
+                    minHeight: 48,
+                  ),
+                  onPressed: () => _showEditDialog(
+                    context,
+                    cubit,
+                    categoryCubit,
+                    loungeId,
+                    room,
                   ),
                 ),
-                SizedBox(width: 8.w),
                 IconButton(
-                  icon: Icon(Icons.edit_outlined, color: AppColors.textSecondary, size: 22.r),
-                  constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-                  onPressed: () => _showEditDialog(context, cubit, categoryCubit, loungeId, room),
-                ),
-                IconButton(
-                  icon: Icon(Icons.delete_outline, color: AppColors.danger, size: 22.r),
-                  constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+                  tooltip: AppStrings.delete,
+                  icon: Icon(
+                    Icons.delete_outline,
+                    color: colors.danger,
+                    size: AppComponentTokens.buttonIconSize,
+                  ),
+                  constraints: const BoxConstraints(
+                    minWidth: 48,
+                    minHeight: 48,
+                  ),
                   onPressed: () => _confirmDelete(context, cubit, room),
                 ),
               ],
@@ -210,28 +345,76 @@ class RoomsDataTable extends StatelessWidget {
     );
   }
 
-  void _showEditDialog(BuildContext context, RoomCubit cubit, CategoryCubit categoryCubit, String loungeId, RoomEntity room) {
+  void _showEditDialog(
+    BuildContext context,
+    RoomCubit cubit,
+    CategoryCubit categoryCubit,
+    String loungeId,
+    RoomEntity room,
+  ) {
+    final guard = BranchOperationGuard.capture(context, loungeId);
+    if (room.loungeId != loungeId || !guard.canManageRooms) return;
+    final loginCubit = context.read<LoginCubit>();
+    final permissionsCubit = context.read<PermissionsCubit>();
     showDialog(
       context: context,
-      builder: (_) => RoomDialog(
-        loungeId: loungeId, 
-        room: room,
-        categoryCubit: categoryCubit,
-        onSave: (updatedRoom) => cubit.updateRoom(updatedRoom),
+      builder: (_) => MultiBlocProviderScope(
+        providers: [
+          BlocProvider.value(value: cubit),
+          BlocProvider.value(value: categoryCubit),
+          BlocProvider.value(value: loginCubit),
+          BlocProvider.value(value: permissionsCubit),
+        ],
+        child: RoomDialog(
+          loungeId: loungeId,
+          canSubmit: () => guard.canManageRooms,
+          room: room,
+          categoryCubit: categoryCubit,
+          onSave: (updatedRoom) => cubit.updateRoom(updatedRoom),
+        ),
       ),
     );
   }
 
-  void _confirmDelete(BuildContext context, RoomCubit cubit, RoomEntity room) async {
+  Future<void> _toggleStatus(
+    BuildContext context,
+    RoomCubit cubit,
+    RoomEntity room,
+  ) async {
+    final guard = BranchOperationGuard.capture(context, room.loungeId);
+    if (!guard.canManageRooms || room.status == RoomStatusEnum.occupied) return;
+    if (room.status == RoomStatusEnum.available &&
+        !await confirmRoomStatus(context, room.nameEn, room.nameAr)) {
+      return;
+    }
+    if (!context.mounted || cubit.isClosed || !guard.canManageRooms) return;
+    if (!cubit.state.rooms.any(
+      (current) => current.id == room.id && current.status == room.status,
+    )) {
+      return;
+    }
+    await cubit.toggleRoomStatus(room.id, room.status);
+  }
+
+  void _confirmDelete(
+    BuildContext context,
+    RoomCubit cubit,
+    RoomEntity room,
+  ) async {
+    final guard = BranchOperationGuard.capture(context, room.loungeId);
+    if (!guard.canManageRooms) return;
     final confirmed = await AppDialog.confirm(
       context: context,
       title: AppStrings.deleteConfirmation,
       message: '${AppStrings.deleteWarning} "${room.nameEn}"?',
       confirmText: AppStrings.delete,
-      confirmColor: AppColors.danger,
+      confirmColor: AppColorTokens.of(context).danger,
     );
 
-    if (confirmed == true) {
+    if (confirmed == true &&
+        context.mounted &&
+        !cubit.isClosed &&
+        guard.canManageRooms) {
       cubit.deleteRoom(room.id);
     }
   }
@@ -239,24 +422,36 @@ class RoomsDataTable extends StatelessWidget {
   Widget _getStatusBadge(RoomStatusEnum status) {
     switch (status) {
       case RoomStatusEnum.available:
-        return StatusBadge.success('Available');
+        return StatusBadge.success(AppStrings.availableStatus);
       case RoomStatusEnum.maintenance:
-        return StatusBadge.warning('Maintenance');
+        return StatusBadge.warning(AppStrings.maintenanceStatus);
       case RoomStatusEnum.occupied:
-        return StatusBadge.danger('Occupied');
+        return StatusBadge.danger(AppStrings.occupiedStatus);
     }
   }
 
   Widget _getSpaceTypeBadge(String? type) {
-    final typeLower = type?.toLowerCase() ?? '';
-    if (typeLower.contains('open') || typeLower.contains('صالة') || typeLower == 'open_area') {
+    final trimmed = type?.trim() ?? '';
+    final typeLower = trimmed.toLowerCase();
+    if (typeLower.contains('open') ||
+        typeLower.contains('صالة') ||
+        typeLower == 'open_area') {
       return StatusBadge.info(AppStrings.openArea);
-    } else if (typeLower.contains('vip') || typeLower.contains('فيب') || typeLower == 'vip_room') {
+    } else if (typeLower.contains('vip') ||
+        typeLower.contains('فيب') ||
+        typeLower == 'vip_room') {
       return StatusBadge.warning(AppStrings.vipRoom);
-    } else if (typeLower.contains('standard') || typeLower.contains('عادية') || typeLower == 'standard_room') {
+    } else if (typeLower == 'vr' || typeLower.contains('vr')) {
+      return StatusBadge.info('VR');
+    } else if (typeLower.isEmpty ||
+        typeLower.contains('standard') ||
+        typeLower.contains('private') ||
+        typeLower.contains('console') ||
+        typeLower.contains('عادية') ||
+        typeLower == 'standard_room') {
       return StatusBadge.secondary(AppStrings.standardRoom);
     } else {
-      return StatusBadge.neutral(type ?? 'N/A');
+      return StatusBadge.neutral(trimmed);
     }
   }
 }

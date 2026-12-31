@@ -1,5 +1,5 @@
 import 'package:dartz/dartz.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
 import '../../domain/entities/shift_audit_log_entity.dart';
 import '../../domain/entities/shift_entity.dart';
 import '../../domain/entities/shift_expense_entity.dart';
@@ -25,12 +25,15 @@ class ShiftDetailsFetcher {
 
     final expensesRes = results[0] as Either<Failure, List<ShiftExpenseEntity>>;
     final paymentsRes = results[1] as Either<Failure, List<ShiftPaymentEntity>>;
-    final bookingsRes = results[2] as Either<Failure, List<Map<String, dynamic>>>;
-    final auditLogsRes = results[3] as Either<Failure, List<ShiftAuditLogEntity>>;
+    final bookingsRes =
+        results[2] as Either<Failure, List<Map<String, dynamic>>>;
+    final auditLogsRes =
+        results[3] as Either<Failure, List<ShiftAuditLogEntity>>;
 
     return currentState.copyWith(
       selectedShiftDetails: shift,
       expenses: expensesRes.getOrElse(() => []),
+      paymentsUnavailable: paymentsRes.isLeft(),
       payments: paymentsRes.getOrElse(() => []),
       shiftBookings: bookingsRes.getOrElse(() => []),
       auditLogs: auditLogsRes.getOrElse(() => []),

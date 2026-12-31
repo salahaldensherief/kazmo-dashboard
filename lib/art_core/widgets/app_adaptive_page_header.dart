@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
-import 'package:play_spot_dashboard/core/responsive/app_breakpoints.dart';
+import 'app_text.dart';
+import '../theme/app_component_tokens.dart';
+import '../theme/app_color_tokens.dart';
+import '../theme/app_spacing_tokens.dart';
+import '../theme/app_typography_tokens.dart';
 
 class AppAdaptivePageHeader extends StatelessWidget {
+  final List<Widget> additionalActions;
+  final Color? accentColor;
   final String title;
   final String? subtitle;
   final Widget? primaryAction;
@@ -14,83 +17,95 @@ class AppAdaptivePageHeader extends StatelessWidget {
     super.key,
     required this.title,
     this.subtitle,
+    this.accentColor,
+    this.additionalActions = const [],
     this.primaryAction,
     this.secondaryAction,
   });
 
   @override
   Widget build(BuildContext context) {
-    final isMobile = AppBreakpoints.isMobile(context);
-
-    if (isMobile) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          AppText.heading(title, fontSize: 20.sp),
-          if (subtitle != null && subtitle!.trim().isNotEmpty) ...[
-            SizedBox(height: 4.h),
-            AppText.body(subtitle!, fontSize: 13.sp, color: AppColors.textSecondary),
-          ],
-          if (primaryAction != null || secondaryAction != null) ...[
-            SizedBox(height: 12.h),
-            Row(
-              children: [
-                if (secondaryAction != null) ...[
-                  Expanded(child: secondaryAction!),
-                  if (primaryAction != null) SizedBox(width: 8.w),
-                ],
-                if (primaryAction != null) Expanded(child: primaryAction!),
-              ],
-            ),
-          ],
-        ],
-      );
-    }
-
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: TextStyle(
-                  color: AppColors.textPrimary,
-                  fontSize: 26.sp,
-                  fontWeight: FontWeight.bold,
-                  fontFamily: 'Orbitron',
-                ),
-              ),
-              if (subtitle != null && subtitle!.trim().isNotEmpty) ...[
-                SizedBox(height: 6.h),
-                Text(
-                  subtitle!,
-                  style: TextStyle(
-                    color: AppColors.textSecondary,
-                    fontSize: 14.sp,
-                  ),
-                ),
-              ],
-            ],
+    final colors = AppColorTokens.of(context);
+    final ar = Directionality.of(context) == TextDirection.rtl;
+    final detail = subtitle?.trim();
+    final heading = DecoratedBox(
+      decoration: BoxDecoration(
+        border: BorderDirectional(
+          start: BorderSide(
+            color: accentColor ?? colors.accent,
+            width: AppSpacingTokens.s4,
           ),
         ),
-        if (primaryAction != null || secondaryAction != null) ...[
-          SizedBox(width: 16.w),
-          Row(
+      ),
+      child: Padding(
+        padding: const EdgeInsetsDirectional.only(start: AppSpacingTokens.s12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Semantics(
+              header: true,
+              child: AppText(
+                title,
+                style: AppTypographyTokens.heading(
+                  color: colors.ink,
+                  isArabic: ar,
+                ),
+              ),
+            ),
+            if (detail != null && detail.isNotEmpty)
+              Padding(
+                padding: const EdgeInsetsDirectional.only(
+                  top: AppSpacingTokens.s4,
+                ),
+                child: AppText(
+                  detail,
+                  style: AppTypographyTokens.body(
+                    color: colors.ink2,
+                    isArabic: ar,
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (primaryAction == null &&
+        secondaryAction == null &&
+        additionalActions.isEmpty) {
+      return heading;
+    }
+    final actions = Wrap(
+      spacing: AppSpacingTokens.s8,
+      runSpacing: AppSpacingTokens.s8,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [...additionalActions, ?secondaryAction, ?primaryAction],
+    );
+    return LayoutBuilder(
+      builder: (context, box) {
+        if (!box.hasBoundedWidth ||
+            box.maxWidth < AppComponentTokens.inlineHeaderWidth ||
+            MediaQuery.textScalerOf(context).scale(16) > 20) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
-            children: [
-              if (secondaryAction case final secAction?) ...[
-                secAction,
-                if (primaryAction != null) SizedBox(width: 12.w),
-              ],
-              ?primaryAction,
-            ],
-          ),
-        ],
-      ],
+            spacing: AppSpacingTokens.s12,
+            children: [heading, actions],
+          );
+        }
+        return Row(
+          spacing: AppSpacingTokens.s16,
+          children: [
+            Expanded(child: heading),
+            Flexible(
+              child: Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: actions,
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }

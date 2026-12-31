@@ -1,24 +1,31 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:intl/intl.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/layouts/dashboard_layout.dart';
-import 'package:play_spot_dashboard/art_core/theme/app_colors.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_adaptive_page_header.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text.dart';
-import 'package:play_spot_dashboard/art_core/widgets/status_badge.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_typography_tokens.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_component_tokens.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/layouts/dashboard_layout.dart';
+import 'package:kazmo_dashboard/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_adaptive_page_header.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text.dart';
+import 'package:kazmo_dashboard/art_core/widgets/data_table_widget.dart';
+import 'package:kazmo_dashboard/art_core/widgets/shimmer_loading.dart';
+import 'package:kazmo_dashboard/art_core/widgets/status_badge.dart';
 import '../domain/entities/app_settings_entity.dart';
 import '../domain/entities/support_ticket_entity.dart';
 import 'support_cubit.dart';
 import 'support_state.dart';
+import 'widgets/create_support_ticket_dialog.dart';
 
 class LoungeOwnerSupportScreen extends StatefulWidget {
   const LoungeOwnerSupportScreen({super.key});
 
   @override
-  State<LoungeOwnerSupportScreen> createState() => _LoungeOwnerSupportScreenState();
+  State<LoungeOwnerSupportScreen> createState() =>
+      _LoungeOwnerSupportScreenState();
 }
 
 class _LoungeOwnerSupportScreenState extends State<LoungeOwnerSupportScreen> {
@@ -33,12 +40,67 @@ class _LoungeOwnerSupportScreenState extends State<LoungeOwnerSupportScreen> {
     });
   }
 
+  void _showCreateTicketDialog() {
+    final cubit = context.read<SupportCubit>();
+    showDialog<bool>(
+      context: context,
+      builder: (_) => BlocProvider.value(
+        value: cubit,
+        child: const CreateSupportTicketDialog(),
+      ),
+    );
+  }
+
+  String _localizedIssueType(String raw) {
+    switch (raw.trim().toLowerCase()) {
+      case 'technical':
+        return AppStrings.ticketIssueTechnical;
+      case 'billing':
+        return AppStrings.ticketIssueBilling;
+      case 'account':
+        return AppStrings.ticketIssueAccount;
+      case 'other':
+        return AppStrings.ticketIssueOther;
+      default:
+        return raw;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
     return DashboardLayout(
       title: AppStrings.supportAndHelp,
       activeRoute: 'Support',
-      child: BlocBuilder<SupportCubit, SupportState>(
+      child: BlocConsumer<SupportCubit, SupportState>(
+        listenWhen: (previous, current) =>
+            previous.actionStatus != current.actionStatus &&
+            (current.actionStatus == SupportStatus.success ||
+                current.actionStatus == SupportStatus.failure),
+        listener: (context, state) {
+          final colors = AppColorTokens.of(context);
+          if (state.actionStatus == SupportStatus.success &&
+              state.successMessage != null) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(state.successMessage ?? ''),
+                backgroundColor: colors.success,
+              ),
+            );
+          } else if (state.actionStatus == SupportStatus.failure &&
+              state.errorMessage != null) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(state.errorMessage ?? AppStrings.error),
+                backgroundColor: colors.danger,
+              ),
+            );
+          }
+        },
+        buildWhen: (previous, current) =>
+            previous.status != current.status ||
+            previous.settings != current.settings ||
+            previous.tickets != current.tickets,
         builder: (context, state) {
           final isLoading = state.status == SupportStatus.loading;
 
@@ -46,35 +108,48 @@ class _LoungeOwnerSupportScreenState extends State<LoungeOwnerSupportScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               AppAdaptivePageHeader(
-                title: AppStrings.supportCenter,
+                title: AppStrings.supportAndHelp,
                 subtitle: AppStrings.supportCenterSubtitle,
-                primaryAction: AppButton(
-                  text: AppStrings.refresh,
-                  icon: Icons.refresh,
-                  variant: AppButtonVariant.outlined,
-                  onPressed: () {
-                    context.read<SupportCubit>().loadAppSettings();
-                    context.read<SupportCubit>().loadTickets();
-                  },
+                primaryAction: Wrap(
+                  spacing: AppSpacingTokens.s8,
+                  runSpacing: AppSpacingTokens.s8,
+                  children: [
+                    AppButton(
+                      text: AppStrings.refresh,
+                      icon: Icons.refresh,
+                      variant: AppButtonVariant.outlined,
+                      onPressed: () {
+                        context.read<SupportCubit>().loadAppSettings();
+                        context.read<SupportCubit>().loadTickets();
+                      },
+                    ),
+                    AppButton(
+                      text: AppStrings.newSupportTicket,
+                      icon: Icons.add_comment_outlined,
+                      variant: AppButtonVariant.primary,
+                      onPressed: _showCreateTicketDialog,
+                    ),
+                  ],
                 ),
               ),
-              SizedBox(height: 24.h),
+              const SizedBox(height: AppSpacingTokens.s24),
 
               // Direct Support Channels
               _buildSupportSettingsCard(state.settings),
-              SizedBox(height: 24.h),
+              const SizedBox(height: AppSpacingTokens.s24),
 
               // User's Support Tickets
-              AppText.heading(AppStrings.supportTickets, fontSize: 18.sp),
-              SizedBox(height: 12.h),
+              AppText(
+                AppStrings.supportTickets,
+                style: AppTypographyTokens.title(
+                  color: AppColorTokens.of(context).ink,
+                  isArabic: Directionality.of(context) == TextDirection.rtl,
+                ),
+              ),
+              const SizedBox(height: AppSpacingTokens.s12),
 
               if (isLoading)
-                const Center(
-                  child: Padding(
-                    padding: EdgeInsets.all(32.0),
-                    child: CircularProgressIndicator(color: AppColors.neonBlue),
-                  ),
-                )
+                const TableShimmer(rows: 4, columns: 4)
               else if (state.tickets.isEmpty)
                 _buildEmptyTicketsCard()
               else
@@ -87,159 +162,270 @@ class _LoungeOwnerSupportScreenState extends State<LoungeOwnerSupportScreen> {
   }
 
   Widget _buildSupportSettingsCard(AppSettingsEntity? settings) {
+    final colors = AppColorTokens.of(context);
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
+    final whatsapp = settings?.whatsappPhone.trim() ?? '';
+    final phone = settings?.supportPhone.trim() ?? '';
+    final email = settings?.supportEmail.trim() ?? '';
+    final configuredTiles = <Widget>[
+      if (whatsapp.isNotEmpty)
+        _buildContactTile(
+          icon: Icons.chat_bubble_outline,
+          color: colors.success,
+          title: AppStrings.whatsappSupport,
+          value: whatsapp,
+        ),
+      if (phone.isNotEmpty)
+        _buildContactTile(
+          icon: Icons.phone_outlined,
+          color: colors.accent,
+          title: AppStrings.phone,
+          value: phone,
+        ),
+      if (email.isNotEmpty)
+        _buildContactTile(
+          icon: Icons.email_outlined,
+          color: colors.warning,
+          title: AppStrings.email,
+          value: email,
+        ),
+    ];
+
     return Container(
-      padding: EdgeInsets.all(20.r),
+      padding: const EdgeInsets.all(AppSpacingTokens.s16),
       decoration: BoxDecoration(
-        color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: AppColors.borderDefault),
+        color: colors.surface,
+        borderRadius: AppRadiusTokens.cardBorderRadius,
+        border: Border.all(color: colors.border),
+        boxShadow: colors.cardShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Icon(Icons.headset_mic_outlined, color: AppColors.neonBlue, size: 24.r),
-              SizedBox(width: 8.w),
-              AppText.heading(AppStrings.directSupportChannels, fontSize: 18.sp),
-            ],
+          AppText(
+            AppStrings.directSupportChannels,
+            style: AppTypographyTokens.title(
+              color: colors.ink,
+              isArabic: isArabic,
+            ),
           ),
-          SizedBox(height: 16.h),
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final isNarrow = constraints.maxWidth < 650;
-              final tiles = [
-                _buildContactTile(
-                  icon: Icons.chat_bubble_outline,
-                  color: AppColors.success,
-                  title: AppStrings.whatsappSupport,
-                  value: settings?.whatsappPhone ?? '+201000000000',
+          const SizedBox(height: AppSpacingTokens.s16),
+          if (configuredTiles.isEmpty)
+            Row(
+              children: [
+                Icon(
+                  Icons.info_outline_rounded,
+                  color: colors.inkSecondary,
+                  size: AppComponentTokens.buttonIconSize,
                 ),
-                _buildContactTile(
-                  icon: Icons.phone_outlined,
-                  color: AppColors.neonBlue,
-                  title: AppStrings.phone,
-                  value: settings?.supportPhone ?? '19000',
+                const SizedBox(width: AppSpacingTokens.s12),
+                Expanded(
+                  child: AppText(
+                    AppStrings.noSupportChannelsConfigured,
+                    style: AppTypographyTokens.body(
+                      color: colors.inkSecondary,
+                      isArabic: isArabic,
+                    ),
+                  ),
                 ),
-                _buildContactTile(
-                  icon: Icons.email_outlined,
-                  color: AppColors.warning,
-                  title: AppStrings.email,
-                  value: settings?.supportEmail ?? 'support@playspot.app',
-                ),
-                _buildContactTile(
-                  icon: Icons.account_balance_wallet_outlined,
-                  color: AppColors.neonGreen,
-                  title: AppStrings.vodafoneCash,
-                  value: settings?.vodafoneCashNumber ?? '01000000000',
-                ),
-              ];
-
-              if (isNarrow) {
-                return Column(
-                  children: tiles
-                      .map((tile) => Padding(
-                            padding: EdgeInsets.only(bottom: 12.h),
-                            child: tile,
-                          ))
-                      .toList(),
+              ],
+            )
+          else
+            LayoutBuilder(
+              builder: (context, constraints) {
+                const gap = AppSpacingTokens.s12;
+                final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
+                final narrow =
+                    constraints.maxWidth <
+                    (2 * AppComponentTokens.tableCardWidth + gap) * scale;
+                final width = narrow || configuredTiles.length == 1
+                    ? constraints.maxWidth
+                    : (constraints.maxWidth - gap) / 2;
+                return Wrap(
+                  spacing: gap,
+                  runSpacing: gap,
+                  children: [
+                    for (final tile in configuredTiles)
+                      SizedBox(width: width, child: tile),
+                  ],
                 );
-              }
-
-              return GridView.count(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                crossAxisCount: 2,
-                crossAxisSpacing: 12.w,
-                mainAxisSpacing: 12.h,
-                childAspectRatio: 3.2,
-                children: tiles,
-              );
-            },
-          ),
+              },
+            ),
         ],
       ),
     );
   }
 
   Widget _buildEmptyTicketsCard() {
+    final colors = AppColorTokens.of(context);
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(32.r),
+      padding: const EdgeInsets.all(AppSpacingTokens.s32),
       decoration: BoxDecoration(
-        color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: AppColors.borderDefault),
+        color: colors.surface,
+        borderRadius: AppRadiusTokens.cardBorderRadius,
+        border: Border.all(color: colors.border),
+        boxShadow: colors.cardShadow,
       ),
       child: Column(
         children: [
-          Icon(Icons.assignment_outlined, color: AppColors.textSecondary, size: 48.r),
-          SizedBox(height: 12.h),
-          AppText.body(AppStrings.noTicketsFound, color: AppColors.textSecondary),
+          Icon(
+            Icons.assignment_outlined,
+            color: colors.inkMuted,
+            size: AppSpacingTokens.s48,
+          ),
+          const SizedBox(height: AppSpacingTokens.s12),
+          AppText.body(AppStrings.noTicketsFound, color: colors.inkSecondary),
         ],
       ),
     );
   }
 
   Widget _buildTicketsTable(List<SupportTicketEntity> tickets) {
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: AppColors.borderDefault),
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(16.r),
-        child: SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: DataTable(
-            headingRowColor: WidgetStateProperty.all(AppColors.mutedBackground),
-            columns: [
-              DataColumn(label: _buildHeaderCell(AppStrings.nameAndDetails)),
-              DataColumn(label: _buildHeaderCell(AppStrings.issueType)),
-              DataColumn(label: _buildHeaderCell(AppStrings.status)),
-              DataColumn(label: _buildHeaderCell(AppStrings.date)),
-            ],
-            rows: tickets.map((ticket) {
-              return DataRow(
-                cells: [
-                  DataCell(
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          ticket.userName,
-                          style: TextStyle(
-                            color: AppColors.textPrimary,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 14.sp,
-                          ),
-                        ),
-                        SizedBox(height: 2.h),
-                        Text(
-                          ticket.message,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(color: AppColors.textSecondary, fontSize: 12.sp),
-                        ),
-                      ],
+    final colors = AppColorTokens.of(context);
+    final locale = context.locale.languageCode;
+    return DataTableWidget(
+      columns: [
+        AppStrings.nameAndDetails,
+        AppStrings.issueType,
+        AppStrings.status,
+        AppStrings.date,
+      ],
+      mobileCardBuilder: (context, index) {
+        final ticket = tickets[index];
+        final createdAt = ticket.createdAt;
+        final dateStr = createdAt != null
+            ? DateFormat('yyyy-MM-dd hh:mm a', locale).format(createdAt)
+            : AppStrings.notAvailable;
+        return Container(
+          padding: const EdgeInsets.all(AppSpacingTokens.s16),
+          decoration: BoxDecoration(
+            color: colors.surface,
+            borderRadius: AppRadiusTokens.controlBorderRadius,
+            border: Border.all(color: colors.border),
+            boxShadow: colors.cardShadow,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: Text(
+                      ticket.userName,
+                      style: AppTypographyTokens.bodyStrong(
+                        color: colors.ink,
+                        isArabic:
+                            Directionality.of(context) == TextDirection.rtl,
+                      ),
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                  DataCell(Text(ticket.issueType, style: TextStyle(color: AppColors.textPrimary, fontSize: 13.sp))),
-                  DataCell(_getStatusBadge(ticket.status)),
-                  DataCell(
-                    Text(
-                      ticket.createdAt != null ? DateFormat('yyyy-MM-dd hh:mm a').format(ticket.createdAt!) : 'N/A',
-                      style: TextStyle(color: AppColors.textSecondary, fontSize: 12.sp),
+                  _getStatusBadge(ticket.status),
+                ],
+              ),
+              const SizedBox(height: AppSpacingTokens.s8),
+              Text(
+                ticket.message,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: AppTypographyTokens.body(
+                  color: colors.inkSecondary,
+                  isArabic: Directionality.of(context) == TextDirection.rtl,
+                ),
+              ),
+              const SizedBox(height: AppSpacingTokens.s12),
+              Wrap(
+                spacing: AppSpacingTokens.s8,
+                runSpacing: AppSpacingTokens.s4,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: AppSpacingTokens.s8,
+                      vertical: AppSpacingTokens.s4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: colors.surfaceSunken,
+                      borderRadius: AppRadiusTokens.controlBorderRadius,
+                    ),
+                    child: Text(
+                      _localizedIssueType(ticket.issueType),
+                      style: AppTypographyTokens.label(
+                        color: colors.ink,
+                        isArabic:
+                            Directionality.of(context) == TextDirection.rtl,
+                      ),
+                    ),
+                  ),
+                  Text(
+                    dateStr,
+                    style: AppTypographyTokens.label(
+                      color: colors.inkMuted,
+                      isArabic: Directionality.of(context) == TextDirection.rtl,
                     ),
                   ),
                 ],
-              );
-            }).toList(),
+              ),
+            ],
           ),
-        ),
-      ),
+        );
+      },
+      rows: tickets.map((ticket) {
+        final createdAt = ticket.createdAt;
+        final dateStr = createdAt != null
+            ? DateFormat('yyyy-MM-dd hh:mm a', locale).format(createdAt)
+            : AppStrings.notAvailable;
+        return DataRow(
+          cells: [
+            DataCell(
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    ticket.userName,
+                    style: AppTypographyTokens.bodyStrong(
+                      color: colors.ink,
+                      isArabic: Directionality.of(context) == TextDirection.rtl,
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacingTokens.s4),
+                  Text(
+                    ticket.message,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypographyTokens.label(
+                      color: colors.inkSecondary,
+                      isArabic: Directionality.of(context) == TextDirection.rtl,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            DataCell(
+              Text(
+                _localizedIssueType(ticket.issueType),
+                style: AppTypographyTokens.body(
+                  color: colors.ink,
+                  isArabic: Directionality.of(context) == TextDirection.rtl,
+                ),
+              ),
+            ),
+            DataCell(_getStatusBadge(ticket.status)),
+            DataCell(
+              Text(
+                dateStr,
+                style: AppTypographyTokens.label(
+                  color: colors.inkSecondary,
+                  isArabic: Directionality.of(context) == TextDirection.rtl,
+                ),
+              ),
+            ),
+          ],
+        );
+      }).toList(),
     );
   }
 
@@ -247,58 +433,59 @@ class _LoungeOwnerSupportScreenState extends State<LoungeOwnerSupportScreen> {
     required IconData icon,
     required Color color,
     required String title,
-    required String value,
+    required String? value,
   }) {
+    final colors = AppColorTokens.of(context);
     return Container(
-      padding: EdgeInsets.all(12.r),
+      padding: const EdgeInsets.all(AppSpacingTokens.s12),
       decoration: BoxDecoration(
-        color: AppColors.scaffoldBackground,
-        borderRadius: BorderRadius.circular(10.r),
-        border: Border.all(color: AppColors.borderDefault),
+        color: colors.surfaceSunken,
+        borderRadius: AppRadiusTokens.controlBorderRadius,
+        border: Border.all(color: colors.border),
       ),
       child: Row(
         children: [
           Container(
-            padding: EdgeInsets.all(8.r),
+            padding: const EdgeInsets.all(AppSpacingTokens.s8),
             decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.15),
-              borderRadius: BorderRadius.circular(8.r),
+              color: color.withValues(alpha: 0.14),
+              borderRadius: AppRadiusTokens.controlBorderRadius,
             ),
-            child: Icon(icon, color: color, size: 20.r),
+            child: Icon(
+              icon,
+              color: color,
+              size: AppComponentTokens.buttonIconSize,
+            ),
           ),
-          SizedBox(width: 12.w),
+          const SizedBox(width: AppSpacingTokens.s12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(title, style: TextStyle(color: AppColors.textSecondary, fontSize: 12.sp)),
-                SizedBox(height: 2.h),
-                SelectableText(
-                  value,
-                  style: TextStyle(
-                    color: AppColors.textPrimary,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 14.sp,
+                Text(
+                  title,
+                  style: AppTypographyTokens.label(
+                    color: colors.inkSecondary,
+                    isArabic: Directionality.of(context) == TextDirection.rtl,
                   ),
                 ),
+                const SizedBox(height: AppSpacingTokens.s4),
+                if (value != null && value.trim().isNotEmpty)
+                  SelectableText(
+                    value,
+                    textDirection: TextDirection.ltr,
+                    style: AppTypographyTokens.bodyStrong(
+                      color: colors.ink,
+                      isArabic: Directionality.of(context) == TextDirection.rtl,
+                    ),
+                  )
+                else
+                  AppText(AppStrings.notAvailable, color: colors.ink2),
               ],
             ),
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _buildHeaderCell(String text) {
-    return Padding(
-      padding: EdgeInsets.all(12.r),
-      child: Text(
-        text,
-        style: TextStyle(
-          color: AppColors.textPrimary,
-          fontWeight: FontWeight.bold,
-          fontSize: 13.sp,
-        ),
       ),
     );
   }

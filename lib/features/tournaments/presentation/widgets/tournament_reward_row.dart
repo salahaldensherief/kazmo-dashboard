@@ -1,7 +1,8 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_text_field.dart';
 import '../../domain/entities/tournament_prize_reward_entity.dart';
 
@@ -23,15 +24,43 @@ class TournamentRewardRow extends StatelessWidget {
     required this.onDelete,
   });
 
+  DropdownMenuItem<TournamentPrizeType> _buildTypeItem(
+    BuildContext context, {
+    required TournamentPrizeType value,
+    required IconData icon,
+    required String label,
+  }) {
+    final tokens = AppColorTokens.of(context);
+    return DropdownMenuItem<TournamentPrizeType>(
+      value: value,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 16, color: tokens.accentInk),
+          SizedBox(width: 6.w),
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
+    final tokens = AppColorTokens.of(context);
     return Container(
       margin: EdgeInsets.only(bottom: 12.h),
       padding: EdgeInsets.all(12.r),
       decoration: BoxDecoration(
-        color: AppColors.mutedBackground,
+        color: tokens.surfaceSubtle,
         borderRadius: BorderRadius.circular(8.r),
-        border: Border.all(color: AppColors.borderDefault.withAlpha(50)),
+        border: Border.all(color: tokens.border.withAlpha(50)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -39,48 +68,68 @@ class TournamentRewardRow extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                flex: 2,
+                flex: 3,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       AppStrings.prizeType,
-                      style: TextStyle(color: AppColors.textSecondary, fontSize: 11.sp),
+                      style: TextStyle(
+                        color: tokens.ink2,
+                        fontSize: 11.sp,
+                      ),
                     ),
                     SizedBox(height: 4.h),
                     DropdownButtonFormField<TournamentPrizeType>(
                       initialValue: reward.type,
-                      dropdownColor: AppColors.cardBackground,
-                      style: TextStyle(color: AppColors.textPrimary, fontSize: 13.sp),
+                      isExpanded: true,
+                      dropdownColor: tokens.surface,
+                      style: TextStyle(
+                        color: tokens.ink,
+                        fontSize: 13.sp,
+                      ),
                       decoration: InputDecoration(
                         filled: true,
-                        fillColor: AppColors.cardBackground,
-                        contentPadding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
+                        fillColor: tokens.surface,
+                        contentPadding: EdgeInsets.symmetric(
+                          horizontal: 10.w,
+                          vertical: 8.h,
+                        ),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8.r),
-                          borderSide: const BorderSide(color: AppColors.borderDefault),
+                          borderSide: BorderSide(color: tokens.border),
                         ),
                       ),
                       items: [
-                        DropdownMenuItem(
+                        _buildTypeItem(
+                          context,
                           value: TournamentPrizeType.trophy,
-                          child: Text('🏆 ${AppStrings.prizeTrophy}'),
+                          icon: Icons.emoji_events_outlined,
+                          label: AppStrings.prizeTrophy,
                         ),
-                        DropdownMenuItem(
+                        _buildTypeItem(
+                          context,
                           value: TournamentPrizeType.cash,
-                          child: Text('💵 ${AppStrings.prizeCash}'),
+                          icon: Icons.payments_outlined,
+                          label: AppStrings.prizeCash,
                         ),
-                        DropdownMenuItem(
+                        _buildTypeItem(
+                          context,
                           value: TournamentPrizeType.points,
-                          child: Text('⭐ ${AppStrings.prizePoints}'),
+                          icon: Icons.stars_rounded,
+                          label: AppStrings.prizePoints,
                         ),
-                        DropdownMenuItem(
+                        _buildTypeItem(
+                          context,
                           value: TournamentPrizeType.voucher,
-                          child: Text('🎟️ ${AppStrings.prizeVoucher}'),
+                          icon: Icons.confirmation_number_outlined,
+                          label: AppStrings.prizeVoucher,
                         ),
-                        DropdownMenuItem(
+                        _buildTypeItem(
+                          context,
                           value: TournamentPrizeType.custom,
-                          child: Text('🎁 ${AppStrings.prizeCustom}'),
+                          icon: Icons.card_giftcard_outlined,
+                          label: AppStrings.prizeCustom,
                         ),
                       ],
                       onChanged: (newType) {
@@ -96,6 +145,7 @@ class TournamentRewardRow extends StatelessWidget {
               Expanded(
                 flex: 3,
                 child: AppTextField(
+                  textLanguage: TextFieldLanguage.arabic,
                   initialValue: reward.titleAr ?? reward.title ?? '',
                   label: AppStrings.titleAr,
                   onChanged: (val) {
@@ -107,6 +157,7 @@ class TournamentRewardRow extends StatelessWidget {
               Expanded(
                 flex: 3,
                 child: AppTextField(
+                  textLanguage: TextFieldLanguage.english,
                   initialValue: reward.titleEn ?? '',
                   label: AppStrings.titleEn,
                   onChanged: (val) {
@@ -117,7 +168,11 @@ class TournamentRewardRow extends StatelessWidget {
               if (canDelete) ...[
                 SizedBox(width: 8.w),
                 IconButton(
-                  icon: const Icon(Icons.close, color: AppColors.danger, size: 20),
+                  icon: Icon(
+                    Icons.close,
+                    color: tokens.danger,
+                    size: 20,
+                  ),
                   tooltip: AppStrings.cancel,
                   onPressed: onDelete,
                 ),
@@ -131,12 +186,14 @@ class TournamentRewardRow extends StatelessWidget {
                 Expanded(
                   flex: 2,
                   child: AppTextField(
-                    initialValue: reward.value != null ? reward.value.toString() : '',
+                    initialValue: reward.value != null
+                        ? reward.value.toString()
+                        : '',
                     label: reward.isCash
                         ? '${AppStrings.prizeValue} (${reward.currency ?? "EGP"})'
                         : reward.isPoints
-                            ? 'عدد النقاط'
-                            : 'نسبة الخصم / القيمة',
+                        ? 'reward_points_count'.tr()
+                        : 'reward_discount_value'.tr(),
                     keyboardType: TextInputType.number,
                     onChanged: (val) {
                       final parsed = double.tryParse(val.trim());
@@ -148,7 +205,7 @@ class TournamentRewardRow extends StatelessWidget {
               ],
               if (reward.isCash) ...[
                 Expanded(
-                  flex: 1,
+                  flex: 2,
                   child: AppTextField(
                     initialValue: reward.currency ?? 'EGP',
                     label: AppStrings.currency,
@@ -162,10 +219,14 @@ class TournamentRewardRow extends StatelessWidget {
               Expanded(
                 flex: 3,
                 child: AppTextField(
-                  initialValue: reward.descriptionAr ?? reward.description ?? '',
+                  textLanguage: TextFieldLanguage.arabic,
+                  initialValue:
+                      reward.descriptionAr ?? reward.description ?? '',
                   label: AppStrings.descriptionAr,
                   onChanged: (val) {
-                    onUpdate(reward.copyWith(descriptionAr: val, description: val));
+                    onUpdate(
+                      reward.copyWith(descriptionAr: val, description: val),
+                    );
                   },
                 ),
               ),
@@ -173,6 +234,7 @@ class TournamentRewardRow extends StatelessWidget {
               Expanded(
                 flex: 3,
                 child: AppTextField(
+                  textLanguage: TextFieldLanguage.english,
                   initialValue: reward.descriptionEn ?? '',
                   label: AppStrings.descriptionEn,
                   onChanged: (val) {

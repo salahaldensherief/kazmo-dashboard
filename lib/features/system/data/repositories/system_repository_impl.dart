@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:play_spot_dashboard/core/error/failures.dart';
+import 'package:kazmo_dashboard/core/error/failures.dart';
 import '../../domain/entities/app_status_entity.dart';
 import '../../domain/entities/announcement_entity.dart';
 import '../../domain/repositories/system_repository.dart';
@@ -20,7 +20,7 @@ class SystemRepositoryImpl implements SystemRepository {
       return Right(status);
     } on PostgrestException catch (e) {
       return Left(ServerFailure(e.message));
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -41,24 +41,28 @@ class SystemRepositoryImpl implements SystemRepository {
         expectedEndTime: expectedEndTime,
       );
 
-      await remoteDataSource.updateAppStatus(AppStatusModel.fromEntity(updated));
+      await remoteDataSource.updateAppStatus(
+        AppStatusModel.fromEntity(updated),
+      );
       return const Right(null);
     } on PostgrestException catch (e) {
       return Left(ServerFailure(e.message));
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
 
   @override
-  Future<Either<Failure, void>> updateAppVersions(AppStatusEntity appStatus) async {
+  Future<Either<Failure, void>> updateAppVersions(
+    AppStatusEntity appStatus,
+  ) async {
     try {
       final model = AppStatusModel.fromEntity(appStatus);
       await remoteDataSource.updateAppStatus(model);
       return const Right(null);
     } on PostgrestException catch (e) {
       return Left(ServerFailure(e.message));
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -70,20 +74,22 @@ class SystemRepositoryImpl implements SystemRepository {
       return Right(announcements);
     } on PostgrestException catch (e) {
       return Left(ServerFailure(e.message));
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
 
   @override
-  Future<Either<Failure, void>> createAnnouncement(AnnouncementEntity announcement) async {
+  Future<Either<Failure, void>> createAnnouncement(
+    AnnouncementEntity announcement,
+  ) async {
     try {
       final model = AnnouncementModel.fromEntity(announcement);
       await remoteDataSource.createAnnouncement(model);
       return const Right(null);
     } on PostgrestException catch (e) {
       return Left(ServerFailure(e.message));
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }
@@ -95,7 +101,7 @@ class SystemRepositoryImpl implements SystemRepository {
       return const Right(null);
     } on PostgrestException catch (e) {
       return Left(ServerFailure(e.message));
-    } catch (e) {
+    } on Object catch (e) {
       return Left(ServerFailure(e.toString()));
     }
   }

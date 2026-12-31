@@ -1,10 +1,12 @@
+import 'package:kazmo_dashboard/art_core/theme/app_spacing_tokens.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:play_spot_dashboard/art_core/app_strings.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_button.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_dialog.dart';
-import 'package:play_spot_dashboard/art_core/widgets/app_text_field.dart';
-import 'package:play_spot_dashboard/features/auth/domain/entities/user_entity.dart';
+import 'package:kazmo_dashboard/art_core/app_strings.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_button.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_dialog.dart';
+import 'package:kazmo_dashboard/art_core/widgets/app_text_field.dart';
+import 'package:kazmo_dashboard/features/auth/domain/entities/user_entity.dart';
 
 class EditAdminDialog extends StatefulWidget {
   final UserEntity admin;
@@ -42,18 +44,14 @@ class _EditAdminDialogState extends State<EditAdminDialog> {
   }
 
   void _submit() {
-    if (_formKey.currentState!.validate()) {
-      if (widget.onSave != null) {
-        widget.onSave!(
-          _nameController.text,
-          _emailController.text,
-        );
-      }
+    if (_formKey.currentState?.validate() == true) {
+      widget.onSave?.call(_nameController.text, _emailController.text);
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
     return AppDialog(
       title: AppStrings.editAdmin,
       width: 500.w,
@@ -63,7 +61,7 @@ class _EditAdminDialogState extends State<EditAdminDialog> {
           variant: AppButtonVariant.outlined,
           onPressed: () => Navigator.pop(context),
         ),
-        SizedBox(width: 16.w),
+        SizedBox(width: AppSpacingTokens.s16.w),
         AppButton(
           text: AppStrings.saveChanges,
           isLoading: widget.isLoading,
@@ -78,14 +76,17 @@ class _EditAdminDialogState extends State<EditAdminDialog> {
             AppTextField(
               label: AppStrings.fullName,
               controller: _nameController,
-              validator: (val) => val == null || val.isEmpty ? AppStrings.fieldRequired : null,
+              validator: (val) =>
+                  val == null || val.isEmpty ? AppStrings.fieldRequired : null,
             ),
-            SizedBox(height: 16.h),
+            SizedBox(height: AppSpacingTokens.s16.h),
             AppTextField(
               label: AppStrings.email,
               controller: _emailController,
               keyboardType: TextInputType.emailAddress,
-              validator: (val) => val == null || !val.contains('@') ? AppStrings.invalidEmail : null,
+              validator: (val) => val == null || !val.contains('@')
+                  ? AppStrings.invalidEmail
+                  : null,
             ),
           ],
         ),

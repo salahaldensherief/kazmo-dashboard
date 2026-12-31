@@ -1,7 +1,8 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/app_colors.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/app_button.dart';
 
 class TournamentPrizeBanner extends StatelessWidget {
@@ -16,12 +17,13 @@ class TournamentPrizeBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    EasyLocalization.of(context);
     return Container(
       padding: EdgeInsets.all(12.r),
       decoration: BoxDecoration(
-        color: AppColors.mutedBackground,
+        color: AppColorTokens.of(context).surfaceSubtle,
         borderRadius: BorderRadius.circular(10.r),
-        border: Border.all(color: AppColors.borderDefault),
+        border: Border.all(color: AppColorTokens.of(context).border),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -32,7 +34,7 @@ class TournamentPrizeBanner extends StatelessWidget {
               Text(
                 AppStrings.tournamentPrizes,
                 style: TextStyle(
-                  color: AppColors.textPrimary,
+                  color: AppColorTokens.of(context).ink,
                   fontSize: 14.sp,
                   fontWeight: FontWeight.bold,
                 ),
@@ -40,10 +42,12 @@ class TournamentPrizeBanner extends StatelessWidget {
               SizedBox(height: 2.h),
               Text(
                 prizeCount == 0
-                    ? 'لم يتم تخصيص جوائز للمراكز بعد'
-                    : 'تم تخصيص $prizeCount مراكز للجوائز',
+                    ? 'tournament_prizes_not_assigned'.tr()
+                    : 'tournament_prize_placements_count'.tr(
+                        args: [(prizeCount).toString()],
+                      ),
                 style: TextStyle(
-                  color: AppColors.textSecondary,
+                  color: AppColorTokens.of(context).ink2,
                   fontSize: 12.sp,
                 ),
               ),
